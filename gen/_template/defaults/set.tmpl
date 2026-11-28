@@ -29,7 +29,11 @@
 	{{- else -}}
 		var {{ $.LocalVar }} {{ $t.AliasTo.Go }}
 		{{ template "defaults/set" sub_default_elem $t.AliasTo $.LocalVar $.Default.Value $.NextDepth }}
+		{{- if $t.AliasEmbed }}
+		{{ $.Var }} = {{ $t.Go }}{ {{- $.LocalVar -}} }
+		{{- else }}
 		{{ $.Var }} = {{ $t.Go }}({{ $.LocalVar }})
+		{{- end }}
 	{{- end }}
 {{- else if $t.IsPointer -}}
 	{{- if or $t.PointerTo.IsPrimitive $t.PointerTo.IsEnum -}}
