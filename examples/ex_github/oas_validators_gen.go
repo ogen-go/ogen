@@ -6,7 +6,6 @@ import (
 	"fmt"
 
 	"github.com/go-faster/errors"
-
 	"github.com/ogen-go/ogen/validate"
 )
 
@@ -18,13 +17,17 @@ func (s *ActionsCreateOrUpdateEnvironmentSecretReq) Validate() error {
 	var failures []validate.FieldError
 	if err := func() error {
 		if err := (validate.String{
-			MinLength:    0,
-			MinLengthSet: false,
-			MaxLength:    0,
-			MaxLengthSet: false,
-			Email:        false,
-			Hostname:     false,
-			Regex:        regexMap["^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=|[A-Za-z0-9+/]{4})$"],
+			MinLength:     0,
+			MinLengthSet:  false,
+			MaxLength:     0,
+			MaxLengthSet:  false,
+			Email:         false,
+			Hostname:      false,
+			Regex:         regexMap["^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=|[A-Za-z0-9+/]{4})$"],
+			MinNumeric:    0,
+			MinNumericSet: false,
+			MaxNumeric:    0,
+			MaxNumericSet: false,
 		}).Validate(string(s.EncryptedValue)); err != nil {
 			return errors.Wrap(err, "string")
 		}
@@ -51,13 +54,17 @@ func (s *ActionsCreateOrUpdateOrgSecretReq) Validate() error {
 		if value, ok := s.EncryptedValue.Get(); ok {
 			if err := func() error {
 				if err := (validate.String{
-					MinLength:    0,
-					MinLengthSet: false,
-					MaxLength:    0,
-					MaxLengthSet: false,
-					Email:        false,
-					Hostname:     false,
-					Regex:        regexMap["^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=|[A-Za-z0-9+/]{4})$"],
+					MinLength:     0,
+					MinLengthSet:  false,
+					MaxLength:     0,
+					MaxLengthSet:  false,
+					Email:         false,
+					Hostname:      false,
+					Regex:         regexMap["^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=|[A-Za-z0-9+/]{4})$"],
+					MinNumeric:    0,
+					MinNumericSet: false,
+					MaxNumeric:    0,
+					MaxNumericSet: false,
 				}).Validate(string(value)); err != nil {
 					return errors.Wrap(err, "string")
 				}
@@ -113,13 +120,17 @@ func (s *ActionsCreateOrUpdateRepoSecretReq) Validate() error {
 		if value, ok := s.EncryptedValue.Get(); ok {
 			if err := func() error {
 				if err := (validate.String{
-					MinLength:    0,
-					MinLengthSet: false,
-					MaxLength:    0,
-					MaxLengthSet: false,
-					Email:        false,
-					Hostname:     false,
-					Regex:        regexMap["^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=|[A-Za-z0-9+/]{4})$"],
+					MinLength:     0,
+					MinLengthSet:  false,
+					MaxLength:     0,
+					MaxLengthSet:  false,
+					Email:         false,
+					Hostname:      false,
+					Regex:         regexMap["^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=|[A-Za-z0-9+/]{4})$"],
+					MinNumeric:    0,
+					MinNumericSet: false,
+					MaxNumeric:    0,
+					MaxNumericSet: false,
 				}).Validate(string(value)); err != nil {
 					return errors.Wrap(err, "string")
 				}
@@ -182,6 +193,45 @@ func (s ActionsCreateSelfHostedRunnerGroupForOrgReqVisibility) Validate() error 
 	default:
 		return errors.Errorf("invalid value: %v", s)
 	}
+}
+
+func (s *ActionsCreateWorkflowDispatchReq) Validate() error {
+	if s == nil {
+		return validate.ErrNilPointer
+	}
+
+	var failures []validate.FieldError
+	if err := func() error {
+		if value, ok := s.Inputs.Get(); ok {
+			if err := func() error {
+				if err := value.Validate(); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "inputs",
+			Error: err,
+		})
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+	return nil
+}
+
+func (s ActionsCreateWorkflowDispatchReqInputs) Validate() error {
+	var failures []validate.FieldError
+
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+	return nil
 }
 
 func (s *ActionsEnterprisePermissions) Validate() error {
@@ -997,37 +1047,50 @@ func (s *ActionsListWorkflowRunsForRepoOKHeaders) Validate() error {
 	return nil
 }
 
-func (s ActionsListWorkflowRunsForRepoStatus) Validate() error {
-	switch s {
-	case "completed":
-		return nil
-	case "action_required":
-		return nil
-	case "cancelled":
-		return nil
-	case "failure":
-		return nil
-	case "neutral":
-		return nil
-	case "skipped":
-		return nil
-	case "stale":
-		return nil
-	case "success":
-		return nil
-	case "timed_out":
-		return nil
-	case "in_progress":
-		return nil
-	case "queued":
-		return nil
-	case "requested":
-		return nil
-	case "waiting":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
+func (s *ActionsListWorkflowRunsOK) Validate() error {
+	if s == nil {
+		return validate.ErrNilPointer
 	}
+
+	var failures []validate.FieldError
+	if err := func() error {
+		if s.WorkflowRuns == nil {
+			return errors.New("nil is invalid value")
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "workflow_runs",
+			Error: err,
+		})
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+	return nil
+}
+
+func (s *ActionsListWorkflowRunsOKHeaders) Validate() error {
+	if s == nil {
+		return validate.ErrNilPointer
+	}
+
+	var failures []validate.FieldError
+	if err := func() error {
+		if err := s.Response.Validate(); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "Response",
+			Error: err,
+		})
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+	return nil
 }
 
 func (s *ActionsOrganizationPermissions) Validate() error {
@@ -1448,18 +1511,7 @@ func (s *ActivityListRepoNotificationsForAuthenticatedUserOKHeaders) Validate() 
 	return nil
 }
 
-func (s ActivityListReposStarredByAuthenticatedUserDirection) Validate() error {
-	switch s {
-	case "asc":
-		return nil
-	case "desc":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
-	}
-}
-
-func (s *ActivityListReposStarredByAuthenticatedUserOKHeaders) Validate() error {
+func (s *ActivityListReposStarredByAuthenticatedUserOKApplicationJSONHeaders) Validate() error {
 	if s == nil {
 		return validate.ErrNilPointer
 	}
@@ -1482,15 +1534,27 @@ func (s *ActivityListReposStarredByAuthenticatedUserOKHeaders) Validate() error 
 	return nil
 }
 
-func (s ActivityListReposStarredByAuthenticatedUserSort) Validate() error {
-	switch s {
-	case "created":
-		return nil
-	case "updated":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
+func (s *ActivityListReposStarredByAuthenticatedUserOKApplicationVndGithubV3StarJSONHeaders) Validate() error {
+	if s == nil {
+		return validate.ErrNilPointer
 	}
+
+	var failures []validate.FieldError
+	if err := func() error {
+		if s.Response == nil {
+			return errors.New("nil is invalid value")
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "Response",
+			Error: err,
+		})
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+	return nil
 }
 
 func (s *ActivityListReposWatchedByUserOKHeaders) Validate() error {
@@ -2515,13 +2579,17 @@ func (s *AppsCreateContentAttachmentReq) Validate() error {
 	var failures []validate.FieldError
 	if err := func() error {
 		if err := (validate.String{
-			MinLength:    0,
-			MinLengthSet: false,
-			MaxLength:    1024,
-			MaxLengthSet: true,
-			Email:        false,
-			Hostname:     false,
-			Regex:        nil,
+			MinLength:     0,
+			MinLengthSet:  false,
+			MaxLength:     1024,
+			MaxLengthSet:  true,
+			Email:         false,
+			Hostname:      false,
+			Regex:         nil,
+			MinNumeric:    0,
+			MinNumericSet: false,
+			MaxNumeric:    0,
+			MaxNumericSet: false,
 		}).Validate(string(s.Title)); err != nil {
 			return errors.Wrap(err, "string")
 		}
@@ -2534,13 +2602,17 @@ func (s *AppsCreateContentAttachmentReq) Validate() error {
 	}
 	if err := func() error {
 		if err := (validate.String{
-			MinLength:    0,
-			MinLengthSet: false,
-			MaxLength:    262144,
-			MaxLengthSet: true,
-			Email:        false,
-			Hostname:     false,
-			Regex:        nil,
+			MinLength:     0,
+			MinLengthSet:  false,
+			MaxLength:     262144,
+			MaxLengthSet:  true,
+			Email:         false,
+			Hostname:      false,
+			Regex:         nil,
+			MinNumeric:    0,
+			MinNumericSet: false,
+			MaxNumeric:    0,
+			MaxNumericSet: false,
 		}).Validate(string(s.Body)); err != nil {
 			return errors.Wrap(err, "string")
 		}
@@ -2661,17 +2733,6 @@ func (s *AppsListAccountsForPlanOKHeaders) Validate() error {
 	return nil
 }
 
-func (s AppsListAccountsForPlanSort) Validate() error {
-	switch s {
-	case "created":
-		return nil
-	case "updated":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
-	}
-}
-
 func (s AppsListAccountsForPlanStubbedDirection) Validate() error {
 	switch s {
 	case "asc":
@@ -2721,17 +2782,6 @@ func (s *AppsListAccountsForPlanStubbedOKHeaders) Validate() error {
 		return &validate.Error{Fields: failures}
 	}
 	return nil
-}
-
-func (s AppsListAccountsForPlanStubbedSort) Validate() error {
-	switch s {
-	case "created":
-		return nil
-	case "updated":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
-	}
 }
 
 func (s *AppsListInstallationReposForAuthenticatedUserOK) Validate() error {
@@ -3069,6 +3119,30 @@ func (s *AppsUpdateWebhookConfigForAppReq) Validate() error {
 		return &validate.Error{Fields: failures}
 	}
 	return nil
+}
+
+func (s AuditLogInclude) Validate() error {
+	switch s {
+	case "web":
+		return nil
+	case "git":
+		return nil
+	case "all":
+		return nil
+	default:
+		return errors.Errorf("invalid value: %v", s)
+	}
+}
+
+func (s AuditLogOrder) Validate() error {
+	switch s {
+	case "desc":
+		return nil
+	case "asc":
+		return nil
+	default:
+		return errors.Errorf("invalid value: %v", s)
+	}
 }
 
 func (s *AuthenticationToken) Validate() error {
@@ -3614,6 +3688,463 @@ func (s CheckSuiteStatus) Validate() error {
 	}
 }
 
+func (s *ChecksCreateReq) Validate() error {
+	if s == nil {
+		return validate.ErrNilPointer
+	}
+
+	var failures []validate.FieldError
+	if err := func() error {
+		if value, ok := s.Status.Get(); ok {
+			if err := func() error {
+				if err := value.Validate(); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "status",
+			Error: err,
+		})
+	}
+	if err := func() error {
+		if value, ok := s.Conclusion.Get(); ok {
+			if err := func() error {
+				if err := value.Validate(); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "conclusion",
+			Error: err,
+		})
+	}
+	if err := func() error {
+		if value, ok := s.Output.Get(); ok {
+			if err := func() error {
+				if err := value.Validate(); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "output",
+			Error: err,
+		})
+	}
+	if err := func() error {
+		if s.Actions == nil {
+			return nil // optional
+		}
+		if err := (validate.Array{
+			MinLength:    0,
+			MinLengthSet: false,
+			MaxLength:    3,
+			MaxLengthSet: true,
+		}).ValidateLength(len(s.Actions)); err != nil {
+			return errors.Wrap(err, "array")
+		}
+		var failures []validate.FieldError
+		for i, elem := range s.Actions {
+			if err := func() error {
+				if err := elem.Validate(); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				failures = append(failures, validate.FieldError{
+					Name:  fmt.Sprintf("[%d]", i),
+					Error: err,
+				})
+			}
+		}
+		if len(failures) > 0 {
+			return &validate.Error{Fields: failures}
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "actions",
+			Error: err,
+		})
+	}
+	if err := func() error {
+		if err := s.OneOf.Validate(); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "OneOf",
+			Error: err,
+		})
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+	return nil
+}
+
+func (s *ChecksCreateReqActionsItem) Validate() error {
+	if s == nil {
+		return validate.ErrNilPointer
+	}
+
+	var failures []validate.FieldError
+	if err := func() error {
+		if err := (validate.String{
+			MinLength:     0,
+			MinLengthSet:  false,
+			MaxLength:     20,
+			MaxLengthSet:  true,
+			Email:         false,
+			Hostname:      false,
+			Regex:         nil,
+			MinNumeric:    0,
+			MinNumericSet: false,
+			MaxNumeric:    0,
+			MaxNumericSet: false,
+		}).Validate(string(s.Label)); err != nil {
+			return errors.Wrap(err, "string")
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "label",
+			Error: err,
+		})
+	}
+	if err := func() error {
+		if err := (validate.String{
+			MinLength:     0,
+			MinLengthSet:  false,
+			MaxLength:     40,
+			MaxLengthSet:  true,
+			Email:         false,
+			Hostname:      false,
+			Regex:         nil,
+			MinNumeric:    0,
+			MinNumericSet: false,
+			MaxNumeric:    0,
+			MaxNumericSet: false,
+		}).Validate(string(s.Description)); err != nil {
+			return errors.Wrap(err, "string")
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "description",
+			Error: err,
+		})
+	}
+	if err := func() error {
+		if err := (validate.String{
+			MinLength:     0,
+			MinLengthSet:  false,
+			MaxLength:     20,
+			MaxLengthSet:  true,
+			Email:         false,
+			Hostname:      false,
+			Regex:         nil,
+			MinNumeric:    0,
+			MinNumericSet: false,
+			MaxNumeric:    0,
+			MaxNumericSet: false,
+		}).Validate(string(s.Identifier)); err != nil {
+			return errors.Wrap(err, "string")
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "identifier",
+			Error: err,
+		})
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+	return nil
+}
+
+func (s ChecksCreateReqConclusion) Validate() error {
+	switch s {
+	case "action_required":
+		return nil
+	case "cancelled":
+		return nil
+	case "failure":
+		return nil
+	case "neutral":
+		return nil
+	case "success":
+		return nil
+	case "skipped":
+		return nil
+	case "stale":
+		return nil
+	case "timed_out":
+		return nil
+	default:
+		return errors.Errorf("invalid value: %v", s)
+	}
+}
+
+func (s *ChecksCreateReqOutput) Validate() error {
+	if s == nil {
+		return validate.ErrNilPointer
+	}
+
+	var failures []validate.FieldError
+	if err := func() error {
+		if err := (validate.String{
+			MinLength:     0,
+			MinLengthSet:  false,
+			MaxLength:     65535,
+			MaxLengthSet:  true,
+			Email:         false,
+			Hostname:      false,
+			Regex:         nil,
+			MinNumeric:    0,
+			MinNumericSet: false,
+			MaxNumeric:    0,
+			MaxNumericSet: false,
+		}).Validate(string(s.Summary)); err != nil {
+			return errors.Wrap(err, "string")
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "summary",
+			Error: err,
+		})
+	}
+	if err := func() error {
+		if value, ok := s.Text.Get(); ok {
+			if err := func() error {
+				if err := (validate.String{
+					MinLength:     0,
+					MinLengthSet:  false,
+					MaxLength:     65535,
+					MaxLengthSet:  true,
+					Email:         false,
+					Hostname:      false,
+					Regex:         nil,
+					MinNumeric:    0,
+					MinNumericSet: false,
+					MaxNumeric:    0,
+					MaxNumericSet: false,
+				}).Validate(string(value)); err != nil {
+					return errors.Wrap(err, "string")
+				}
+				return nil
+			}(); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "text",
+			Error: err,
+		})
+	}
+	if err := func() error {
+		if s.Annotations == nil {
+			return nil // optional
+		}
+		if err := (validate.Array{
+			MinLength:    0,
+			MinLengthSet: false,
+			MaxLength:    50,
+			MaxLengthSet: true,
+		}).ValidateLength(len(s.Annotations)); err != nil {
+			return errors.Wrap(err, "array")
+		}
+		var failures []validate.FieldError
+		for i, elem := range s.Annotations {
+			if err := func() error {
+				if err := elem.Validate(); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				failures = append(failures, validate.FieldError{
+					Name:  fmt.Sprintf("[%d]", i),
+					Error: err,
+				})
+			}
+		}
+		if len(failures) > 0 {
+			return &validate.Error{Fields: failures}
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "annotations",
+			Error: err,
+		})
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+	return nil
+}
+
+func (s *ChecksCreateReqOutputAnnotationsItem) Validate() error {
+	if s == nil {
+		return validate.ErrNilPointer
+	}
+
+	var failures []validate.FieldError
+	if err := func() error {
+		if err := s.AnnotationLevel.Validate(); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "annotation_level",
+			Error: err,
+		})
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+	return nil
+}
+
+func (s ChecksCreateReqOutputAnnotationsItemAnnotationLevel) Validate() error {
+	switch s {
+	case "notice":
+		return nil
+	case "warning":
+		return nil
+	case "failure":
+		return nil
+	default:
+		return errors.Errorf("invalid value: %v", s)
+	}
+}
+
+func (s ChecksCreateReqStatus) Validate() error {
+	switch s {
+	case "queued":
+		return nil
+	case "in_progress":
+		return nil
+	case "completed":
+		return nil
+	default:
+		return errors.Errorf("invalid value: %v", s)
+	}
+}
+
+func (s ChecksCreateReqSum) Validate() error {
+	switch s.Type {
+	case ChecksCreateReqSum0ChecksCreateReqSum:
+		if err := s.ChecksCreateReqSum0.Validate(); err != nil {
+			return err
+		}
+		return nil
+	case ChecksCreateReqSum1ChecksCreateReqSum:
+		if err := s.ChecksCreateReqSum1.Validate(); err != nil {
+			return err
+		}
+		return nil
+	default:
+		return errors.Errorf("invalid type %q", s.Type)
+	}
+}
+
+func (s *ChecksCreateReqSum0) Validate() error {
+	if s == nil {
+		return validate.ErrNilPointer
+	}
+
+	var failures []validate.FieldError
+	if err := func() error {
+		if err := s.Status.Validate(); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "status",
+			Error: err,
+		})
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+	return nil
+}
+
+func (s ChecksCreateReqSum0Status) Validate() error {
+	switch s {
+	case "completed":
+		return nil
+	default:
+		return errors.Errorf("invalid value: %v", s)
+	}
+}
+
+func (s *ChecksCreateReqSum1) Validate() error {
+	if s == nil {
+		return validate.ErrNilPointer
+	}
+
+	var failures []validate.FieldError
+	if err := func() error {
+		if value, ok := s.Status.Get(); ok {
+			if err := func() error {
+				if err := value.Validate(); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "status",
+			Error: err,
+		})
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+	return nil
+}
+
+func (s ChecksCreateReqSum1Status) Validate() error {
+	switch s {
+	case "queued":
+		return nil
+	case "in_progress":
+		return nil
+	default:
+		return errors.Errorf("invalid value: %v", s)
+	}
+}
+
 func (s *ChecksCreateSuiteCreated) Validate() error {
 	alias := (*CheckSuite)(s)
 	if err := alias.Validate(); err != nil {
@@ -3727,19 +4258,6 @@ func (s *ChecksListForRefOKHeaders) Validate() error {
 	return nil
 }
 
-func (s ChecksListForRefStatus) Validate() error {
-	switch s {
-	case "queued":
-		return nil
-	case "in_progress":
-		return nil
-	case "completed":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
-	}
-}
-
 func (s ChecksListForSuiteFilter) Validate() error {
 	switch s {
 	case "latest":
@@ -3812,19 +4330,6 @@ func (s *ChecksListForSuiteOKHeaders) Validate() error {
 		return &validate.Error{Fields: failures}
 	}
 	return nil
-}
-
-func (s ChecksListForSuiteStatus) Validate() error {
-	switch s {
-	case "queued":
-		return nil
-	case "in_progress":
-		return nil
-	case "completed":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
-	}
 }
 
 func (s *ChecksListSuitesForRefOK) Validate() error {
@@ -4330,13 +4835,17 @@ func (s *CodeScanningAnalysis) Validate() error {
 func (s CodeScanningAnalysisCommitSha) Validate() error {
 	alias := (string)(s)
 	if err := (validate.String{
-		MinLength:    40,
-		MinLengthSet: true,
-		MaxLength:    40,
-		MaxLengthSet: true,
-		Email:        false,
-		Hostname:     false,
-		Regex:        regexMap["^[0-9a-fA-F]+$"],
+		MinLength:     40,
+		MinLengthSet:  true,
+		MaxLength:     40,
+		MaxLengthSet:  true,
+		Email:         false,
+		Hostname:      false,
+		Regex:         regexMap["^[0-9a-fA-F]+$"],
+		MinNumeric:    0,
+		MinNumericSet: false,
+		MaxNumeric:    0,
+		MaxNumericSet: false,
 	}).Validate(string(alias)); err != nil {
 		return errors.Wrap(err, "string")
 	}
@@ -4824,13 +5333,17 @@ func (s *ContentReferenceAttachment) Validate() error {
 	var failures []validate.FieldError
 	if err := func() error {
 		if err := (validate.String{
-			MinLength:    0,
-			MinLengthSet: false,
-			MaxLength:    1024,
-			MaxLengthSet: true,
-			Email:        false,
-			Hostname:     false,
-			Regex:        nil,
+			MinLength:     0,
+			MinLengthSet:  false,
+			MaxLength:     1024,
+			MaxLengthSet:  true,
+			Email:         false,
+			Hostname:      false,
+			Regex:         nil,
+			MinNumeric:    0,
+			MinNumericSet: false,
+			MaxNumeric:    0,
+			MaxNumericSet: false,
 		}).Validate(string(s.Title)); err != nil {
 			return errors.Wrap(err, "string")
 		}
@@ -4843,13 +5356,17 @@ func (s *ContentReferenceAttachment) Validate() error {
 	}
 	if err := func() error {
 		if err := (validate.String{
-			MinLength:    0,
-			MinLengthSet: false,
-			MaxLength:    262144,
-			MaxLengthSet: true,
-			Email:        false,
-			Hostname:     false,
-			Regex:        nil,
+			MinLength:     0,
+			MinLengthSet:  false,
+			MaxLength:     262144,
+			MaxLengthSet:  true,
+			Email:         false,
+			Hostname:      false,
+			Regex:         nil,
+			MinNumeric:    0,
+			MinNumericSet: false,
+			MaxNumeric:    0,
+			MaxNumericSet: false,
 		}).Validate(string(s.Body)); err != nil {
 			return errors.Wrap(err, "string")
 		}
@@ -4968,13 +5485,17 @@ func (s *DeploymentStatus) Validate() error {
 	}
 	if err := func() error {
 		if err := (validate.String{
-			MinLength:    0,
-			MinLengthSet: false,
-			MaxLength:    140,
-			MaxLengthSet: true,
-			Email:        false,
-			Hostname:     false,
-			Regex:        nil,
+			MinLength:     0,
+			MinLengthSet:  false,
+			MaxLength:     140,
+			MaxLengthSet:  true,
+			Email:         false,
+			Hostname:      false,
+			Regex:         nil,
+			MinNumeric:    0,
+			MinNumericSet: false,
+			MaxNumeric:    0,
+			MaxNumericSet: false,
 		}).Validate(string(s.Description)); err != nil {
 			return errors.Wrap(err, "string")
 		}
@@ -5097,6 +5618,17 @@ func (s DiffEntryStatus) Validate() error {
 	}
 }
 
+func (s Direction) Validate() error {
+	switch s {
+	case "asc":
+		return nil
+	case "desc":
+		return nil
+	default:
+		return errors.Errorf("invalid value: %v", s)
+	}
+}
+
 func (s *Email) Validate() error {
 	if s == nil {
 		return validate.ErrNilPointer
@@ -5105,13 +5637,17 @@ func (s *Email) Validate() error {
 	var failures []validate.FieldError
 	if err := func() error {
 		if err := (validate.String{
-			MinLength:    0,
-			MinLengthSet: false,
-			MaxLength:    0,
-			MaxLengthSet: false,
-			Email:        true,
-			Hostname:     false,
-			Regex:        nil,
+			MinLength:     0,
+			MinLengthSet:  false,
+			MaxLength:     0,
+			MaxLengthSet:  false,
+			Email:         true,
+			Hostname:      false,
+			Regex:         nil,
+			MinNumeric:    0,
+			MinNumericSet: false,
+			MaxNumeric:    0,
+			MaxNumericSet: false,
 		}).Validate(string(s.Email)); err != nil {
 			return errors.Wrap(err, "string")
 		}
@@ -5189,30 +5725,6 @@ func (s EnterpriseAdminCreateSelfHostedRunnerGroupForEnterpriseReqVisibility) Va
 	case "selected":
 		return nil
 	case "all":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
-	}
-}
-
-func (s EnterpriseAdminGetAuditLogInclude) Validate() error {
-	switch s {
-	case "web":
-		return nil
-	case "git":
-		return nil
-	case "all":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
-	}
-}
-
-func (s EnterpriseAdminGetAuditLogOrder) Validate() error {
-	switch s {
-	case "desc":
-		return nil
-	case "asc":
 		return nil
 	default:
 		return errors.Errorf("invalid value: %v", s)
@@ -6208,13 +6720,17 @@ func (s *GistComment) Validate() error {
 	var failures []validate.FieldError
 	if err := func() error {
 		if err := (validate.String{
-			MinLength:    0,
-			MinLengthSet: false,
-			MaxLength:    65535,
-			MaxLengthSet: true,
-			Email:        false,
-			Hostname:     false,
-			Regex:        nil,
+			MinLength:     0,
+			MinLengthSet:  false,
+			MaxLength:     65535,
+			MaxLengthSet:  true,
+			Email:         false,
+			Hostname:      false,
+			Regex:         nil,
+			MinNumeric:    0,
+			MinNumericSet: false,
+			MaxNumeric:    0,
+			MaxNumericSet: false,
 		}).Validate(string(s.Body)); err != nil {
 			return errors.Wrap(err, "string")
 		}
@@ -6391,13 +6907,17 @@ func (s *GistsCreateCommentReq) Validate() error {
 	var failures []validate.FieldError
 	if err := func() error {
 		if err := (validate.String{
-			MinLength:    0,
-			MinLengthSet: false,
-			MaxLength:    65535,
-			MaxLengthSet: true,
-			Email:        false,
-			Hostname:     false,
-			Regex:        nil,
+			MinLength:     0,
+			MinLengthSet:  false,
+			MaxLength:     65535,
+			MaxLengthSet:  true,
+			Email:         false,
+			Hostname:      false,
+			Regex:         nil,
+			MinNumeric:    0,
+			MinNumericSet: false,
+			MaxNumeric:    0,
+			MaxNumericSet: false,
 		}).Validate(string(s.Body)); err != nil {
 			return errors.Wrap(err, "string")
 		}
@@ -6672,13 +7192,17 @@ func (s *GistsUpdateCommentReq) Validate() error {
 	var failures []validate.FieldError
 	if err := func() error {
 		if err := (validate.String{
-			MinLength:    0,
-			MinLengthSet: false,
-			MaxLength:    65535,
-			MaxLengthSet: true,
-			Email:        false,
-			Hostname:     false,
-			Regex:        nil,
+			MinLength:     0,
+			MinLengthSet:  false,
+			MaxLength:     65535,
+			MaxLengthSet:  true,
+			Email:         false,
+			Hostname:      false,
+			Regex:         nil,
+			MinNumeric:    0,
+			MinNumericSet: false,
+			MaxNumeric:    0,
+			MaxNumericSet: false,
 		}).Validate(string(s.Body)); err != nil {
 			return errors.Wrap(err, "string")
 		}
@@ -6989,13 +7513,17 @@ func (s *GitRefObject) Validate() error {
 	var failures []validate.FieldError
 	if err := func() error {
 		if err := (validate.String{
-			MinLength:    40,
-			MinLengthSet: true,
-			MaxLength:    40,
-			MaxLengthSet: true,
-			Email:        false,
-			Hostname:     false,
-			Regex:        nil,
+			MinLength:     40,
+			MinLengthSet:  true,
+			MaxLength:     40,
+			MaxLengthSet:  true,
+			Email:         false,
+			Hostname:      false,
+			Regex:         nil,
+			MinNumeric:    0,
+			MinNumericSet: false,
+			MaxNumeric:    0,
+			MaxNumericSet: false,
 		}).Validate(string(s.Sha)); err != nil {
 			return errors.Wrap(err, "string")
 		}
@@ -8060,17 +8588,6 @@ func (s *IssuesListCommentsForRepoOKHeaders) Validate() error {
 	return nil
 }
 
-func (s IssuesListCommentsForRepoSort) Validate() error {
-	switch s {
-	case "created":
-		return nil
-	case "updated":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
-	}
-}
-
 func (s *IssuesListCommentsOKHeaders) Validate() error {
 	if s == nil {
 		return validate.ErrNilPointer
@@ -8109,17 +8626,6 @@ func (s *IssuesListCommentsOKHeaders) Validate() error {
 		return &validate.Error{Fields: failures}
 	}
 	return nil
-}
-
-func (s IssuesListDirection) Validate() error {
-	switch s {
-	case "asc":
-		return nil
-	case "desc":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
-	}
 }
 
 func (s *IssuesListEventsForRepoOKHeaders) Validate() error {
@@ -8175,17 +8681,6 @@ func (s IssuesListFilter) Validate() error {
 	case "repos":
 		return nil
 	case "all":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
-	}
-}
-
-func (s IssuesListForAuthenticatedUserDirection) Validate() error {
-	switch s {
-	case "asc":
-		return nil
-	case "desc":
 		return nil
 	default:
 		return errors.Errorf("invalid value: %v", s)
@@ -8277,17 +8772,6 @@ func (s IssuesListForAuthenticatedUserState) Validate() error {
 	}
 }
 
-func (s IssuesListForOrgDirection) Validate() error {
-	switch s {
-	case "asc":
-		return nil
-	case "desc":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
-	}
-}
-
 func (s IssuesListForOrgFilter) Validate() error {
 	switch s {
 	case "assigned":
@@ -8367,17 +8851,6 @@ func (s IssuesListForOrgState) Validate() error {
 	case "closed":
 		return nil
 	case "all":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
-	}
-}
-
-func (s IssuesListForRepoDirection) Validate() error {
-	switch s {
-	case "asc":
-		return nil
-	case "desc":
 		return nil
 	default:
 		return errors.Errorf("invalid value: %v", s)
@@ -9019,13 +9492,17 @@ func (s *MarketplaceAccount) Validate() error {
 		if value, ok := s.Email.Get(); ok {
 			if err := func() error {
 				if err := (validate.String{
-					MinLength:    0,
-					MinLengthSet: false,
-					MaxLength:    0,
-					MaxLengthSet: false,
-					Email:        true,
-					Hostname:     false,
-					Regex:        nil,
+					MinLength:     0,
+					MinLengthSet:  false,
+					MaxLength:     0,
+					MaxLengthSet:  false,
+					Email:         true,
+					Hostname:      false,
+					Regex:         nil,
+					MinNumeric:    0,
+					MinNumericSet: false,
+					MaxNumeric:    0,
+					MaxNumericSet: false,
 				}).Validate(string(value)); err != nil {
 					return errors.Wrap(err, "string")
 				}
@@ -9045,13 +9522,17 @@ func (s *MarketplaceAccount) Validate() error {
 		if value, ok := s.OrganizationBillingEmail.Get(); ok {
 			if err := func() error {
 				if err := (validate.String{
-					MinLength:    0,
-					MinLengthSet: false,
-					MaxLength:    0,
-					MaxLengthSet: false,
-					Email:        true,
-					Hostname:     false,
-					Regex:        nil,
+					MinLength:     0,
+					MinLengthSet:  false,
+					MaxLength:     0,
+					MaxLengthSet:  false,
+					Email:         true,
+					Hostname:      false,
+					Regex:         nil,
+					MinNumeric:    0,
+					MinNumericSet: false,
+					MaxNumeric:    0,
+					MaxNumericSet: false,
 				}).Validate(string(value)); err != nil {
 					return errors.Wrap(err, "string")
 				}
@@ -9795,13 +10276,17 @@ func (s *OAuthAuthorizationsCreateAuthorizationReq) Validate() error {
 		if value, ok := s.ClientID.Get(); ok {
 			if err := func() error {
 				if err := (validate.String{
-					MinLength:    0,
-					MinLengthSet: false,
-					MaxLength:    20,
-					MaxLengthSet: true,
-					Email:        false,
-					Hostname:     false,
-					Regex:        nil,
+					MinLength:     0,
+					MinLengthSet:  false,
+					MaxLength:     20,
+					MaxLengthSet:  true,
+					Email:         false,
+					Hostname:      false,
+					Regex:         nil,
+					MinNumeric:    0,
+					MinNumericSet: false,
+					MaxNumeric:    0,
+					MaxNumericSet: false,
 				}).Validate(string(value)); err != nil {
 					return errors.Wrap(err, "string")
 				}
@@ -9821,13 +10306,17 @@ func (s *OAuthAuthorizationsCreateAuthorizationReq) Validate() error {
 		if value, ok := s.ClientSecret.Get(); ok {
 			if err := func() error {
 				if err := (validate.String{
-					MinLength:    0,
-					MinLengthSet: false,
-					MaxLength:    40,
-					MaxLengthSet: true,
-					Email:        false,
-					Hostname:     false,
-					Regex:        nil,
+					MinLength:     0,
+					MinLengthSet:  false,
+					MaxLength:     40,
+					MaxLengthSet:  true,
+					Email:         false,
+					Hostname:      false,
+					Regex:         nil,
+					MinNumeric:    0,
+					MinNumericSet: false,
+					MaxNumeric:    0,
+					MaxNumericSet: false,
 				}).Validate(string(value)); err != nil {
 					return errors.Wrap(err, "string")
 				}
@@ -9873,13 +10362,17 @@ func (s *OAuthAuthorizationsGetOrCreateAuthorizationForAppAndFingerprintReq) Val
 	var failures []validate.FieldError
 	if err := func() error {
 		if err := (validate.String{
-			MinLength:    0,
-			MinLengthSet: false,
-			MaxLength:    40,
-			MaxLengthSet: true,
-			Email:        false,
-			Hostname:     false,
-			Regex:        nil,
+			MinLength:     0,
+			MinLengthSet:  false,
+			MaxLength:     40,
+			MaxLengthSet:  true,
+			Email:         false,
+			Hostname:      false,
+			Regex:         nil,
+			MinNumeric:    0,
+			MinNumericSet: false,
+			MaxNumeric:    0,
+			MaxNumericSet: false,
 		}).Validate(string(s.ClientSecret)); err != nil {
 			return errors.Wrap(err, "string")
 		}
@@ -9938,13 +10431,17 @@ func (s *OAuthAuthorizationsGetOrCreateAuthorizationForAppReq) Validate() error 
 	var failures []validate.FieldError
 	if err := func() error {
 		if err := (validate.String{
-			MinLength:    0,
-			MinLengthSet: false,
-			MaxLength:    40,
-			MaxLengthSet: true,
-			Email:        false,
-			Hostname:     false,
-			Regex:        nil,
+			MinLength:     0,
+			MinLengthSet:  false,
+			MaxLength:     40,
+			MaxLengthSet:  true,
+			Email:         false,
+			Hostname:      false,
+			Regex:         nil,
+			MinNumeric:    0,
+			MinNumericSet: false,
+			MaxNumeric:    0,
+			MaxNumericSet: false,
 		}).Validate(string(s.ClientSecret)); err != nil {
 			return errors.Wrap(err, "string")
 		}
@@ -10087,6 +10584,17 @@ func (s *OAuthAuthorizationsUpdateAuthorizationReq) Validate() error {
 		return &validate.Error{Fields: failures}
 	}
 	return nil
+}
+
+func (s Order) Validate() error {
+	switch s {
+	case "desc":
+		return nil
+	case "asc":
+		return nil
+	default:
+		return errors.Errorf("invalid value: %v", s)
+	}
 }
 
 func (s *OrgHook) Validate() error {
@@ -10239,13 +10747,17 @@ func (s *OrganizationFull) Validate() error {
 		if value, ok := s.Email.Get(); ok {
 			if err := func() error {
 				if err := (validate.String{
-					MinLength:    0,
-					MinLengthSet: false,
-					MaxLength:    0,
-					MaxLengthSet: false,
-					Email:        true,
-					Hostname:     false,
-					Regex:        nil,
+					MinLength:     0,
+					MinLengthSet:  false,
+					MaxLength:     0,
+					MaxLengthSet:  false,
+					Email:         true,
+					Hostname:      false,
+					Regex:         nil,
+					MinNumeric:    0,
+					MinNumericSet: false,
+					MaxNumeric:    0,
+					MaxNumericSet: false,
 				}).Validate(string(value)); err != nil {
 					return errors.Wrap(err, "string")
 				}
@@ -10265,13 +10777,17 @@ func (s *OrganizationFull) Validate() error {
 		if value, ok := s.BillingEmail.Get(); ok {
 			if err := func() error {
 				if err := (validate.String{
-					MinLength:    0,
-					MinLengthSet: false,
-					MaxLength:    0,
-					MaxLengthSet: false,
-					Email:        true,
-					Hostname:     false,
-					Regex:        nil,
+					MinLength:     0,
+					MinLengthSet:  false,
+					MaxLength:     0,
+					MaxLengthSet:  false,
+					Email:         true,
+					Hostname:      false,
+					Regex:         nil,
+					MinNumeric:    0,
+					MinNumericSet: false,
+					MaxNumeric:    0,
+					MaxNumericSet: false,
 				}).Validate(string(value)); err != nil {
 					return errors.Wrap(err, "string")
 				}
@@ -10435,30 +10951,6 @@ func (s *OrgsCreateWebhookReqConfig) Validate() error {
 		return &validate.Error{Fields: failures}
 	}
 	return nil
-}
-
-func (s OrgsGetAuditLogInclude) Validate() error {
-	switch s {
-	case "web":
-		return nil
-	case "git":
-		return nil
-	case "all":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
-	}
-}
-
-func (s OrgsGetAuditLogOrder) Validate() error {
-	switch s {
-	case "desc":
-		return nil
-	case "asc":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
-	}
 }
 
 func (s OrgsListBlockedUsersOKApplicationJSON) Validate() error {
@@ -11043,6 +11535,25 @@ func (s PackagePackageType) Validate() error {
 	}
 }
 
+func (s PackageType) Validate() error {
+	switch s {
+	case "npm":
+		return nil
+	case "maven":
+		return nil
+	case "rubygems":
+		return nil
+	case "docker":
+		return nil
+	case "nuget":
+		return nil
+	case "container":
+		return nil
+	default:
+		return errors.Errorf("invalid value: %v", s)
+	}
+}
+
 func (s *PackageVersion) Validate() error {
 	if s == nil {
 		return validate.ErrNilPointer
@@ -11167,114 +11678,13 @@ func (s PackageVisibility) Validate() error {
 	}
 }
 
-func (s PackagesDeletePackageForAuthenticatedUserPackageType) Validate() error {
+func (s PackageVisibilityParam) Validate() error {
 	switch s {
-	case "npm":
+	case "public":
 		return nil
-	case "maven":
+	case "private":
 		return nil
-	case "rubygems":
-		return nil
-	case "docker":
-		return nil
-	case "nuget":
-		return nil
-	case "container":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
-	}
-}
-
-func (s PackagesDeletePackageForOrgPackageType) Validate() error {
-	switch s {
-	case "npm":
-		return nil
-	case "maven":
-		return nil
-	case "rubygems":
-		return nil
-	case "docker":
-		return nil
-	case "nuget":
-		return nil
-	case "container":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
-	}
-}
-
-func (s PackagesDeletePackageForUserPackageType) Validate() error {
-	switch s {
-	case "npm":
-		return nil
-	case "maven":
-		return nil
-	case "rubygems":
-		return nil
-	case "docker":
-		return nil
-	case "nuget":
-		return nil
-	case "container":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
-	}
-}
-
-func (s PackagesDeletePackageVersionForAuthenticatedUserPackageType) Validate() error {
-	switch s {
-	case "npm":
-		return nil
-	case "maven":
-		return nil
-	case "rubygems":
-		return nil
-	case "docker":
-		return nil
-	case "nuget":
-		return nil
-	case "container":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
-	}
-}
-
-func (s PackagesDeletePackageVersionForOrgPackageType) Validate() error {
-	switch s {
-	case "npm":
-		return nil
-	case "maven":
-		return nil
-	case "rubygems":
-		return nil
-	case "docker":
-		return nil
-	case "nuget":
-		return nil
-	case "container":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
-	}
-}
-
-func (s PackagesDeletePackageVersionForUserPackageType) Validate() error {
-	switch s {
-	case "npm":
-		return nil
-	case "maven":
-		return nil
-	case "rubygems":
-		return nil
-	case "docker":
-		return nil
-	case "nuget":
-		return nil
-	case "container":
+	case "internal":
 		return nil
 	default:
 		return errors.Errorf("invalid value: %v", s)
@@ -11304,25 +11714,6 @@ func (s PackagesGetAllPackageVersionsForPackageOwnedByAuthenticatedUserOKApplica
 		return &validate.Error{Fields: failures}
 	}
 	return nil
-}
-
-func (s PackagesGetAllPackageVersionsForPackageOwnedByAuthenticatedUserPackageType) Validate() error {
-	switch s {
-	case "npm":
-		return nil
-	case "maven":
-		return nil
-	case "rubygems":
-		return nil
-	case "docker":
-		return nil
-	case "nuget":
-		return nil
-	case "container":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
-	}
 }
 
 func (s PackagesGetAllPackageVersionsForPackageOwnedByAuthenticatedUserState) Validate() error {
@@ -11361,25 +11752,6 @@ func (s PackagesGetAllPackageVersionsForPackageOwnedByOrgOKApplicationJSON) Vali
 	return nil
 }
 
-func (s PackagesGetAllPackageVersionsForPackageOwnedByOrgPackageType) Validate() error {
-	switch s {
-	case "npm":
-		return nil
-	case "maven":
-		return nil
-	case "rubygems":
-		return nil
-	case "docker":
-		return nil
-	case "nuget":
-		return nil
-	case "container":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
-	}
-}
-
 func (s PackagesGetAllPackageVersionsForPackageOwnedByOrgState) Validate() error {
 	switch s {
 	case "active":
@@ -11416,139 +11788,6 @@ func (s PackagesGetAllPackageVersionsForPackageOwnedByUserOKApplicationJSON) Val
 	return nil
 }
 
-func (s PackagesGetAllPackageVersionsForPackageOwnedByUserPackageType) Validate() error {
-	switch s {
-	case "npm":
-		return nil
-	case "maven":
-		return nil
-	case "rubygems":
-		return nil
-	case "docker":
-		return nil
-	case "nuget":
-		return nil
-	case "container":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
-	}
-}
-
-func (s PackagesGetPackageForAuthenticatedUserPackageType) Validate() error {
-	switch s {
-	case "npm":
-		return nil
-	case "maven":
-		return nil
-	case "rubygems":
-		return nil
-	case "docker":
-		return nil
-	case "nuget":
-		return nil
-	case "container":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
-	}
-}
-
-func (s PackagesGetPackageForOrganizationPackageType) Validate() error {
-	switch s {
-	case "npm":
-		return nil
-	case "maven":
-		return nil
-	case "rubygems":
-		return nil
-	case "docker":
-		return nil
-	case "nuget":
-		return nil
-	case "container":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
-	}
-}
-
-func (s PackagesGetPackageForUserPackageType) Validate() error {
-	switch s {
-	case "npm":
-		return nil
-	case "maven":
-		return nil
-	case "rubygems":
-		return nil
-	case "docker":
-		return nil
-	case "nuget":
-		return nil
-	case "container":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
-	}
-}
-
-func (s PackagesGetPackageVersionForAuthenticatedUserPackageType) Validate() error {
-	switch s {
-	case "npm":
-		return nil
-	case "maven":
-		return nil
-	case "rubygems":
-		return nil
-	case "docker":
-		return nil
-	case "nuget":
-		return nil
-	case "container":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
-	}
-}
-
-func (s PackagesGetPackageVersionForOrganizationPackageType) Validate() error {
-	switch s {
-	case "npm":
-		return nil
-	case "maven":
-		return nil
-	case "rubygems":
-		return nil
-	case "docker":
-		return nil
-	case "nuget":
-		return nil
-	case "container":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
-	}
-}
-
-func (s PackagesGetPackageVersionForUserPackageType) Validate() error {
-	switch s {
-	case "npm":
-		return nil
-	case "maven":
-		return nil
-	case "rubygems":
-		return nil
-	case "docker":
-		return nil
-	case "nuget":
-		return nil
-	case "container":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
-	}
-}
-
 func (s PackagesListPackagesForAuthenticatedUserPackageType) Validate() error {
 	switch s {
 	case "npm":
@@ -11562,19 +11801,6 @@ func (s PackagesListPackagesForAuthenticatedUserPackageType) Validate() error {
 	case "nuget":
 		return nil
 	case "container":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
-	}
-}
-
-func (s PackagesListPackagesForAuthenticatedUserVisibility) Validate() error {
-	switch s {
-	case "public":
-		return nil
-	case "private":
-		return nil
-	case "internal":
 		return nil
 	default:
 		return errors.Errorf("invalid value: %v", s)
@@ -11625,19 +11851,6 @@ func (s PackagesListPackagesForOrganizationPackageType) Validate() error {
 	}
 }
 
-func (s PackagesListPackagesForOrganizationVisibility) Validate() error {
-	switch s {
-	case "public":
-		return nil
-	case "private":
-		return nil
-	case "internal":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
-	}
-}
-
 func (s PackagesListPackagesForUserOKApplicationJSON) Validate() error {
 	alias := ([]Package)(s)
 	if alias == nil {
@@ -11664,133 +11877,6 @@ func (s PackagesListPackagesForUserOKApplicationJSON) Validate() error {
 }
 
 func (s PackagesListPackagesForUserPackageType) Validate() error {
-	switch s {
-	case "npm":
-		return nil
-	case "maven":
-		return nil
-	case "rubygems":
-		return nil
-	case "docker":
-		return nil
-	case "nuget":
-		return nil
-	case "container":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
-	}
-}
-
-func (s PackagesListPackagesForUserVisibility) Validate() error {
-	switch s {
-	case "public":
-		return nil
-	case "private":
-		return nil
-	case "internal":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
-	}
-}
-
-func (s PackagesRestorePackageForAuthenticatedUserPackageType) Validate() error {
-	switch s {
-	case "npm":
-		return nil
-	case "maven":
-		return nil
-	case "rubygems":
-		return nil
-	case "docker":
-		return nil
-	case "nuget":
-		return nil
-	case "container":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
-	}
-}
-
-func (s PackagesRestorePackageForOrgPackageType) Validate() error {
-	switch s {
-	case "npm":
-		return nil
-	case "maven":
-		return nil
-	case "rubygems":
-		return nil
-	case "docker":
-		return nil
-	case "nuget":
-		return nil
-	case "container":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
-	}
-}
-
-func (s PackagesRestorePackageForUserPackageType) Validate() error {
-	switch s {
-	case "npm":
-		return nil
-	case "maven":
-		return nil
-	case "rubygems":
-		return nil
-	case "docker":
-		return nil
-	case "nuget":
-		return nil
-	case "container":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
-	}
-}
-
-func (s PackagesRestorePackageVersionForAuthenticatedUserPackageType) Validate() error {
-	switch s {
-	case "npm":
-		return nil
-	case "maven":
-		return nil
-	case "rubygems":
-		return nil
-	case "docker":
-		return nil
-	case "nuget":
-		return nil
-	case "container":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
-	}
-}
-
-func (s PackagesRestorePackageVersionForOrgPackageType) Validate() error {
-	switch s {
-	case "npm":
-		return nil
-	case "maven":
-		return nil
-	case "rubygems":
-		return nil
-	case "docker":
-		return nil
-	case "nuget":
-		return nil
-	case "container":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
-	}
-}
-
-func (s PackagesRestorePackageVersionForUserPackageType) Validate() error {
 	switch s {
 	case "npm":
 		return nil
@@ -12000,6 +12086,19 @@ func (s *ParticipationStats) Validate() error {
 	return nil
 }
 
+func (s Per) Validate() error {
+	switch s {
+	case "":
+		return nil
+	case "day":
+		return nil
+	case "week":
+		return nil
+	default:
+		return errors.Errorf("invalid value: %v", s)
+	}
+}
+
 func (s *PrivateUser) Validate() error {
 	if s == nil {
 		return validate.ErrNilPointer
@@ -12010,13 +12109,17 @@ func (s *PrivateUser) Validate() error {
 		if value, ok := s.Email.Get(); ok {
 			if err := func() error {
 				if err := (validate.String{
-					MinLength:    0,
-					MinLengthSet: false,
-					MaxLength:    0,
-					MaxLengthSet: false,
-					Email:        true,
-					Hostname:     false,
-					Regex:        nil,
+					MinLength:     0,
+					MinLengthSet:  false,
+					MaxLength:     0,
+					MaxLengthSet:  false,
+					Email:         true,
+					Hostname:      false,
+					Regex:         nil,
+					MinNumeric:    0,
+					MinNumericSet: false,
+					MaxNumeric:    0,
+					MaxNumericSet: false,
 				}).Validate(string(value)); err != nil {
 					return errors.Wrap(err, "string")
 				}
@@ -12388,13 +12491,17 @@ func (s *ProjectsMoveCardReq) Validate() error {
 	var failures []validate.FieldError
 	if err := func() error {
 		if err := (validate.String{
-			MinLength:    0,
-			MinLengthSet: false,
-			MaxLength:    0,
-			MaxLengthSet: false,
-			Email:        false,
-			Hostname:     false,
-			Regex:        regexMap["^(?:top|bottom|after:\\d+)$"],
+			MinLength:     0,
+			MinLengthSet:  false,
+			MaxLength:     0,
+			MaxLengthSet:  false,
+			Email:         false,
+			Hostname:      false,
+			Regex:         regexMap["^(?:top|bottom|after:\\d+)$"],
+			MinNumeric:    0,
+			MinNumericSet: false,
+			MaxNumeric:    0,
+			MaxNumericSet: false,
 		}).Validate(string(s.Position)); err != nil {
 			return errors.Wrap(err, "string")
 		}
@@ -12419,13 +12526,17 @@ func (s *ProjectsMoveColumnReq) Validate() error {
 	var failures []validate.FieldError
 	if err := func() error {
 		if err := (validate.String{
-			MinLength:    0,
-			MinLengthSet: false,
-			MaxLength:    0,
-			MaxLengthSet: false,
-			Email:        false,
-			Hostname:     false,
-			Regex:        regexMap["^(?:first|last|after:\\d+)$"],
+			MinLength:     0,
+			MinLengthSet:  false,
+			MaxLength:     0,
+			MaxLengthSet:  false,
+			Email:         false,
+			Hostname:      false,
+			Regex:         regexMap["^(?:first|last|after:\\d+)$"],
+			MinNumeric:    0,
+			MinNumericSet: false,
+			MaxNumeric:    0,
+			MaxNumericSet: false,
 		}).Validate(string(s.Position)); err != nil {
 			return errors.Wrap(err, "string")
 		}
@@ -12571,6 +12682,7 @@ func (s *ProtectedBranchPullRequestReview) Validate() error {
 					MaxExclusive:  false,
 					MultipleOfSet: false,
 					MultipleOf:    0,
+					Pattern:       nil,
 				}).Validate(int64(value)); err != nil {
 					return errors.Wrap(err, "int")
 				}
@@ -12666,13 +12778,17 @@ func (s *PublicUser) Validate() error {
 		if value, ok := s.Email.Get(); ok {
 			if err := func() error {
 				if err := (validate.String{
-					MinLength:    0,
-					MinLengthSet: false,
-					MaxLength:    0,
-					MaxLengthSet: false,
-					Email:        true,
-					Hostname:     false,
-					Regex:        nil,
+					MinLength:     0,
+					MinLengthSet:  false,
+					MaxLength:     0,
+					MaxLengthSet:  false,
+					Email:         true,
+					Hostname:      false,
+					Regex:         nil,
+					MinNumeric:    0,
+					MinNumericSet: false,
+					MaxNumeric:    0,
+					MaxNumericSet: false,
 				}).Validate(string(value)); err != nil {
 					return errors.Wrap(err, "string")
 				}
@@ -13570,17 +13686,6 @@ func (s *PullsListReviewCommentsOKHeaders) Validate() error {
 		return &validate.Error{Fields: failures}
 	}
 	return nil
-}
-
-func (s PullsListReviewCommentsSort) Validate() error {
-	switch s {
-	case "created":
-		return nil
-	case "updated":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
-	}
 }
 
 func (s *PullsListReviewsOKHeaders) Validate() error {
@@ -15363,13 +15468,17 @@ func (s *ReposCreateDispatchEventReq) Validate() error {
 	var failures []validate.FieldError
 	if err := func() error {
 		if err := (validate.String{
-			MinLength:    1,
-			MinLengthSet: true,
-			MaxLength:    100,
-			MaxLengthSet: true,
-			Email:        false,
-			Hostname:     false,
-			Regex:        nil,
+			MinLength:     1,
+			MinLengthSet:  true,
+			MaxLength:     100,
+			MaxLengthSet:  true,
+			Email:         false,
+			Hostname:      false,
+			Regex:         nil,
+			MinNumeric:    0,
+			MinNumericSet: false,
+			MaxNumeric:    0,
+			MaxNumericSet: false,
 		}).Validate(string(s.EventType)); err != nil {
 			return errors.Wrap(err, "string")
 		}
@@ -15615,19 +15724,6 @@ func (s ReposGetAppsWithAccessToProtectedBranchOKApplicationJSON) Validate() err
 	return nil
 }
 
-func (s ReposGetClonesPer) Validate() error {
-	switch s {
-	case "":
-		return nil
-	case "day":
-		return nil
-	case "week":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
-	}
-}
-
 func (s ReposGetCodeFrequencyStatsOKApplicationJSON) Validate() error {
 	alias := ([]CodeFrequencyStat)(s)
 	if alias == nil {
@@ -15758,19 +15854,6 @@ func (s ReposGetUsersWithAccessToProtectedBranchOKApplicationJSON) Validate() er
 		return errors.New("nil is invalid value")
 	}
 	return nil
-}
-
-func (s ReposGetViewsPer) Validate() error {
-	switch s {
-	case "":
-		return nil
-	case "day":
-		return nil
-	case "week":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
-	}
 }
 
 func (s ReposListBranchesForHeadCommitOKApplicationJSON) Validate() error {
@@ -17846,6 +17929,331 @@ func (s *ScimGroupListEnterpriseResourcesItem) Validate() error {
 	return nil
 }
 
+func (s *ScimProvisionAndInviteUserReq) Validate() error {
+	if s == nil {
+		return validate.ErrNilPointer
+	}
+
+	var failures []validate.FieldError
+	if err := func() error {
+		if s.Emails == nil {
+			return errors.New("nil is invalid value")
+		}
+		if err := (validate.Array{
+			MinLength:    1,
+			MinLengthSet: true,
+			MaxLength:    0,
+			MaxLengthSet: false,
+		}).ValidateLength(len(s.Emails)); err != nil {
+			return errors.Wrap(err, "array")
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "emails",
+			Error: err,
+		})
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+	return nil
+}
+
+func (s *ScimSetInformationForProvisionedUserReq) Validate() error {
+	if s == nil {
+		return validate.ErrNilPointer
+	}
+
+	var failures []validate.FieldError
+	if err := func() error {
+		if s.Emails == nil {
+			return errors.New("nil is invalid value")
+		}
+		if err := (validate.Array{
+			MinLength:    1,
+			MinLengthSet: true,
+			MaxLength:    0,
+			MaxLengthSet: false,
+		}).ValidateLength(len(s.Emails)); err != nil {
+			return errors.Wrap(err, "array")
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "emails",
+			Error: err,
+		})
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+	return nil
+}
+
+func (s *ScimUpdateAttributeForUserReq) Validate() error {
+	if s == nil {
+		return validate.ErrNilPointer
+	}
+
+	var failures []validate.FieldError
+	if err := func() error {
+		if s.Operations == nil {
+			return errors.New("nil is invalid value")
+		}
+		if err := (validate.Array{
+			MinLength:    1,
+			MinLengthSet: true,
+			MaxLength:    0,
+			MaxLengthSet: false,
+		}).ValidateLength(len(s.Operations)); err != nil {
+			return errors.Wrap(err, "array")
+		}
+		var failures []validate.FieldError
+		for i, elem := range s.Operations {
+			if err := func() error {
+				if err := elem.Validate(); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				failures = append(failures, validate.FieldError{
+					Name:  fmt.Sprintf("[%d]", i),
+					Error: err,
+				})
+			}
+		}
+		if len(failures) > 0 {
+			return &validate.Error{Fields: failures}
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "Operations",
+			Error: err,
+		})
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+	return nil
+}
+
+func (s *ScimUpdateAttributeForUserReqOperationsItem) Validate() error {
+	if s == nil {
+		return validate.ErrNilPointer
+	}
+
+	var failures []validate.FieldError
+	if err := func() error {
+		if err := s.Op.Validate(); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "op",
+			Error: err,
+		})
+	}
+	if err := func() error {
+		if value, ok := s.Value.Get(); ok {
+			if err := func() error {
+				if err := value.Validate(); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "value",
+			Error: err,
+		})
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+	return nil
+}
+
+func (s ScimUpdateAttributeForUserReqOperationsItemOp) Validate() error {
+	switch s {
+	case "add":
+		return nil
+	case "remove":
+		return nil
+	case "replace":
+		return nil
+	default:
+		return errors.Errorf("invalid value: %v", s)
+	}
+}
+
+func (s ScimUpdateAttributeForUserReqOperationsItemValue) Validate() error {
+	switch s.Type {
+	case ScimUpdateAttributeForUserReqOperationsItemValue0ScimUpdateAttributeForUserReqOperationsItemValue:
+		return nil // no validation needed
+	case ScimUpdateAttributeForUserReqOperationsItemValue1ItemArrayScimUpdateAttributeForUserReqOperationsItemValue:
+		if s.ScimUpdateAttributeForUserReqOperationsItemValue1ItemArray == nil {
+			return errors.New("nil is invalid value")
+		}
+		return nil
+	case StringScimUpdateAttributeForUserReqOperationsItemValue:
+		return nil // no validation needed
+	default:
+		return errors.Errorf("invalid type %q", s.Type)
+	}
+}
+
+func (s *ScimUser) Validate() error {
+	if s == nil {
+		return validate.ErrNilPointer
+	}
+
+	var failures []validate.FieldError
+	if err := func() error {
+		if s.Schemas == nil {
+			return errors.New("nil is invalid value")
+		}
+		if err := (validate.Array{
+			MinLength:    1,
+			MinLengthSet: true,
+			MaxLength:    0,
+			MaxLengthSet: false,
+		}).ValidateLength(len(s.Schemas)); err != nil {
+			return errors.Wrap(err, "array")
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "schemas",
+			Error: err,
+		})
+	}
+	if err := func() error {
+		if s.Emails == nil {
+			return errors.New("nil is invalid value")
+		}
+		if err := (validate.Array{
+			MinLength:    1,
+			MinLengthSet: true,
+			MaxLength:    0,
+			MaxLengthSet: false,
+		}).ValidateLength(len(s.Emails)); err != nil {
+			return errors.Wrap(err, "array")
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "emails",
+			Error: err,
+		})
+	}
+	if err := func() error {
+		if s.Operations == nil {
+			return nil // optional
+		}
+		if err := (validate.Array{
+			MinLength:    1,
+			MinLengthSet: true,
+			MaxLength:    0,
+			MaxLengthSet: false,
+		}).ValidateLength(len(s.Operations)); err != nil {
+			return errors.Wrap(err, "array")
+		}
+		var failures []validate.FieldError
+		for i, elem := range s.Operations {
+			if err := func() error {
+				if err := elem.Validate(); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				failures = append(failures, validate.FieldError{
+					Name:  fmt.Sprintf("[%d]", i),
+					Error: err,
+				})
+			}
+		}
+		if len(failures) > 0 {
+			return &validate.Error{Fields: failures}
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "operations",
+			Error: err,
+		})
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+	return nil
+}
+
+func (s *ScimUserList) Validate() error {
+	if s == nil {
+		return validate.ErrNilPointer
+	}
+
+	var failures []validate.FieldError
+	if err := func() error {
+		if s.Schemas == nil {
+			return errors.New("nil is invalid value")
+		}
+		if err := (validate.Array{
+			MinLength:    1,
+			MinLengthSet: true,
+			MaxLength:    0,
+			MaxLengthSet: false,
+		}).ValidateLength(len(s.Schemas)); err != nil {
+			return errors.Wrap(err, "array")
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "schemas",
+			Error: err,
+		})
+	}
+	if err := func() error {
+		if s.Resources == nil {
+			return errors.New("nil is invalid value")
+		}
+		var failures []validate.FieldError
+		for i, elem := range s.Resources {
+			if err := func() error {
+				if err := elem.Validate(); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				failures = append(failures, validate.FieldError{
+					Name:  fmt.Sprintf("[%d]", i),
+					Error: err,
+				})
+			}
+		}
+		if len(failures) > 0 {
+			return &validate.Error{Fields: failures}
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "Resources",
+			Error: err,
+		})
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+	return nil
+}
+
 func (s *ScimUserListEnterprise) Validate() error {
 	if s == nil {
 		return validate.ErrNilPointer
@@ -17953,6 +18361,76 @@ func (s *ScimUserListEnterpriseResourcesItem) Validate() error {
 	return nil
 }
 
+func (s *ScimUserOperationsItem) Validate() error {
+	if s == nil {
+		return validate.ErrNilPointer
+	}
+
+	var failures []validate.FieldError
+	if err := func() error {
+		if err := s.Op.Validate(); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "op",
+			Error: err,
+		})
+	}
+	if err := func() error {
+		if value, ok := s.Value.Get(); ok {
+			if err := func() error {
+				if err := value.Validate(); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "value",
+			Error: err,
+		})
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+	return nil
+}
+
+func (s ScimUserOperationsItemOp) Validate() error {
+	switch s {
+	case "add":
+		return nil
+	case "remove":
+		return nil
+	case "replace":
+		return nil
+	default:
+		return errors.Errorf("invalid value: %v", s)
+	}
+}
+
+func (s ScimUserOperationsItemValue) Validate() error {
+	switch s.Type {
+	case StringScimUserOperationsItemValue:
+		return nil // no validation needed
+	case ScimUserOperationsItemValue1ScimUserOperationsItemValue:
+		return nil // no validation needed
+	case AnyArrayScimUserOperationsItemValue:
+		if s.AnyArray == nil {
+			return errors.New("nil is invalid value")
+		}
+		return nil
+	default:
+		return errors.Errorf("invalid type %q", s.Type)
+	}
+}
+
 func (s *SearchCodeOK) Validate() error {
 	if s == nil {
 		return validate.ErrNilPointer
@@ -17991,17 +18469,6 @@ func (s *SearchCodeOK) Validate() error {
 		return &validate.Error{Fields: failures}
 	}
 	return nil
-}
-
-func (s SearchCodeOrder) Validate() error {
-	switch s {
-	case "desc":
-		return nil
-	case "asc":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
-	}
 }
 
 func (s SearchCodeSort) Validate() error {
@@ -18053,17 +18520,6 @@ func (s *SearchCommitsOK) Validate() error {
 	return nil
 }
 
-func (s SearchCommitsOrder) Validate() error {
-	switch s {
-	case "desc":
-		return nil
-	case "asc":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
-	}
-}
-
 func (s SearchCommitsSort) Validate() error {
 	switch s {
 	case "author-date":
@@ -18113,17 +18569,6 @@ func (s *SearchIssuesAndPullRequestsOK) Validate() error {
 		return &validate.Error{Fields: failures}
 	}
 	return nil
-}
-
-func (s SearchIssuesAndPullRequestsOrder) Validate() error {
-	switch s {
-	case "desc":
-		return nil
-	case "asc":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
-	}
 }
 
 func (s SearchIssuesAndPullRequestsSort) Validate() error {
@@ -18195,17 +18640,6 @@ func (s *SearchLabelsOK) Validate() error {
 	return nil
 }
 
-func (s SearchLabelsOrder) Validate() error {
-	switch s {
-	case "desc":
-		return nil
-	case "asc":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
-	}
-}
-
 func (s SearchLabelsSort) Validate() error {
 	switch s {
 	case "created":
@@ -18255,17 +18689,6 @@ func (s *SearchReposOK) Validate() error {
 		return &validate.Error{Fields: failures}
 	}
 	return nil
-}
-
-func (s SearchReposOrder) Validate() error {
-	switch s {
-	case "desc":
-		return nil
-	case "asc":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
-	}
 }
 
 func (s SearchReposSort) Validate() error {
@@ -18361,17 +18784,6 @@ func (s *SearchUsersOK) Validate() error {
 		return &validate.Error{Fields: failures}
 	}
 	return nil
-}
-
-func (s SearchUsersOrder) Validate() error {
-	switch s {
-	case "desc":
-		return nil
-	case "asc":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
-	}
 }
 
 func (s SearchUsersSort) Validate() error {
@@ -18619,6 +19031,17 @@ func (s *ShortBranch) Validate() error {
 	return nil
 }
 
+func (s Sort) Validate() error {
+	switch s {
+	case "created":
+		return nil
+	case "updated":
+		return nil
+	default:
+		return errors.Errorf("invalid value: %v", s)
+	}
+}
+
 func (s *StatusCheckPolicy) Validate() error {
 	if s == nil {
 		return validate.ErrNilPointer
@@ -18640,6 +19063,19 @@ func (s *StatusCheckPolicy) Validate() error {
 		return &validate.Error{Fields: failures}
 	}
 	return nil
+}
+
+func (s StatusParameter) Validate() error {
+	switch s {
+	case "queued":
+		return nil
+	case "in_progress":
+		return nil
+	case "completed":
+		return nil
+	default:
+		return errors.Errorf("invalid value: %v", s)
+	}
 }
 
 func (s *TeamFull) Validate() error {
@@ -19149,17 +19585,6 @@ func (s *TeamsListChildLegacyOKHeaders) Validate() error {
 	return nil
 }
 
-func (s TeamsListDiscussionCommentsInOrgDirection) Validate() error {
-	switch s {
-	case "asc":
-		return nil
-	case "desc":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
-	}
-}
-
 func (s *TeamsListDiscussionCommentsInOrgOKHeaders) Validate() error {
 	if s == nil {
 		return validate.ErrNilPointer
@@ -19181,17 +19606,6 @@ func (s *TeamsListDiscussionCommentsInOrgOKHeaders) Validate() error {
 		return &validate.Error{Fields: failures}
 	}
 	return nil
-}
-
-func (s TeamsListDiscussionCommentsLegacyDirection) Validate() error {
-	switch s {
-	case "asc":
-		return nil
-	case "desc":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
-	}
 }
 
 func (s *TeamsListDiscussionCommentsLegacyOKHeaders) Validate() error {
@@ -19217,17 +19631,6 @@ func (s *TeamsListDiscussionCommentsLegacyOKHeaders) Validate() error {
 	return nil
 }
 
-func (s TeamsListDiscussionsInOrgDirection) Validate() error {
-	switch s {
-	case "asc":
-		return nil
-	case "desc":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
-	}
-}
-
 func (s *TeamsListDiscussionsInOrgOKHeaders) Validate() error {
 	if s == nil {
 		return validate.ErrNilPointer
@@ -19249,17 +19652,6 @@ func (s *TeamsListDiscussionsInOrgOKHeaders) Validate() error {
 		return &validate.Error{Fields: failures}
 	}
 	return nil
-}
-
-func (s TeamsListDiscussionsLegacyDirection) Validate() error {
-	switch s {
-	case "asc":
-		return nil
-	case "desc":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
-	}
 }
 
 func (s *TeamsListDiscussionsLegacyOKHeaders) Validate() error {
@@ -19855,13 +20247,17 @@ func (s *UserSearchResultItem) Validate() error {
 		if value, ok := s.Email.Get(); ok {
 			if err := func() error {
 				if err := (validate.String{
-					MinLength:    0,
-					MinLengthSet: false,
-					MaxLength:    0,
-					MaxLengthSet: false,
-					Email:        true,
-					Hostname:     false,
-					Regex:        nil,
+					MinLength:     0,
+					MinLengthSet:  false,
+					MaxLength:     0,
+					MaxLengthSet:  false,
+					Email:         true,
+					Hostname:      false,
+					Regex:         nil,
+					MinNumeric:    0,
+					MinNumericSet: false,
+					MaxNumeric:    0,
+					MaxNumericSet: false,
 				}).Validate(string(value)); err != nil {
 					return errors.Wrap(err, "string")
 				}
@@ -19923,13 +20319,17 @@ func (s UsersAddEmailForAuthenticatedReq) Validate() error {
 		for i, elem := range s.StringArray {
 			if err := func() error {
 				if err := (validate.String{
-					MinLength:    1,
-					MinLengthSet: true,
-					MaxLength:    0,
-					MaxLengthSet: false,
-					Email:        false,
-					Hostname:     false,
-					Regex:        nil,
+					MinLength:     1,
+					MinLengthSet:  true,
+					MaxLength:     0,
+					MaxLengthSet:  false,
+					Email:         false,
+					Hostname:      false,
+					Regex:         nil,
+					MinNumeric:    0,
+					MinNumericSet: false,
+					MaxNumeric:    0,
+					MaxNumericSet: false,
 				}).Validate(string(elem)); err != nil {
 					return errors.Wrap(err, "string")
 				}
@@ -19966,13 +20366,17 @@ func (s *UsersAddEmailForAuthenticatedReq0) Validate() error {
 		for i, elem := range s.Emails {
 			if err := func() error {
 				if err := (validate.String{
-					MinLength:    1,
-					MinLengthSet: true,
-					MaxLength:    0,
-					MaxLengthSet: false,
-					Email:        false,
-					Hostname:     false,
-					Regex:        nil,
+					MinLength:     1,
+					MinLengthSet:  true,
+					MaxLength:     0,
+					MaxLengthSet:  false,
+					Email:         false,
+					Hostname:      false,
+					Regex:         nil,
+					MinNumeric:    0,
+					MinNumericSet: false,
+					MaxNumeric:    0,
+					MaxNumericSet: false,
 				}).Validate(string(elem)); err != nil {
 					return errors.Wrap(err, "string")
 				}
@@ -20008,13 +20412,17 @@ func (s *UsersCreatePublicSSHKeyForAuthenticatedReq) Validate() error {
 	var failures []validate.FieldError
 	if err := func() error {
 		if err := (validate.String{
-			MinLength:    0,
-			MinLengthSet: false,
-			MaxLength:    0,
-			MaxLengthSet: false,
-			Email:        false,
-			Hostname:     false,
-			Regex:        regexMap["^ssh-(rsa|dss|ed25519) |^ecdsa-sha2-nistp(256|384|521) "],
+			MinLength:     0,
+			MinLengthSet:  false,
+			MaxLength:     0,
+			MaxLengthSet:  false,
+			Email:         false,
+			Hostname:      false,
+			Regex:         regexMap["^ssh-(rsa|dss|ed25519) |^ecdsa-sha2-nistp(256|384|521) "],
+			MinNumeric:    0,
+			MinNumericSet: false,
+			MaxNumeric:    0,
+			MaxNumericSet: false,
 		}).Validate(string(s.Key)); err != nil {
 			return errors.Wrap(err, "string")
 		}
@@ -20046,13 +20454,17 @@ func (s UsersDeleteEmailForAuthenticatedReq) Validate() error {
 		for i, elem := range s.StringArray {
 			if err := func() error {
 				if err := (validate.String{
-					MinLength:    1,
-					MinLengthSet: true,
-					MaxLength:    0,
-					MaxLengthSet: false,
-					Email:        false,
-					Hostname:     false,
-					Regex:        nil,
+					MinLength:     1,
+					MinLengthSet:  true,
+					MaxLength:     0,
+					MaxLengthSet:  false,
+					Email:         false,
+					Hostname:      false,
+					Regex:         nil,
+					MinNumeric:    0,
+					MinNumericSet: false,
+					MaxNumeric:    0,
+					MaxNumericSet: false,
 				}).Validate(string(elem)); err != nil {
 					return errors.Wrap(err, "string")
 				}
@@ -20089,13 +20501,17 @@ func (s *UsersDeleteEmailForAuthenticatedReq0) Validate() error {
 		for i, elem := range s.Emails {
 			if err := func() error {
 				if err := (validate.String{
-					MinLength:    1,
-					MinLengthSet: true,
-					MaxLength:    0,
-					MaxLengthSet: false,
-					Email:        false,
-					Hostname:     false,
-					Regex:        nil,
+					MinLength:     1,
+					MinLengthSet:  true,
+					MaxLength:     0,
+					MaxLengthSet:  false,
+					Email:         false,
+					Hostname:      false,
+					Regex:         nil,
+					MinNumeric:    0,
+					MinNumericSet: false,
+					MaxNumeric:    0,
+					MaxNumericSet: false,
 				}).Validate(string(elem)); err != nil {
 					return errors.Wrap(err, "string")
 				}
@@ -20733,6 +21149,39 @@ func (s *Workflow) Validate() error {
 		return &validate.Error{Fields: failures}
 	}
 	return nil
+}
+
+func (s WorkflowRunStatus) Validate() error {
+	switch s {
+	case "completed":
+		return nil
+	case "action_required":
+		return nil
+	case "cancelled":
+		return nil
+	case "failure":
+		return nil
+	case "neutral":
+		return nil
+	case "skipped":
+		return nil
+	case "stale":
+		return nil
+	case "success":
+		return nil
+	case "timed_out":
+		return nil
+	case "in_progress":
+		return nil
+	case "queued":
+		return nil
+	case "requested":
+		return nil
+	case "waiting":
+		return nil
+	default:
+		return errors.Errorf("invalid value: %v", s)
+	}
 }
 
 func (s WorkflowState) Validate() error {

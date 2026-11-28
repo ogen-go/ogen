@@ -20,6 +20,7 @@ type otelConfig struct {
 	Tracer             trace.Tracer
 	MeterProvider      metric.MeterProvider
 	Meter              metric.Meter
+	Attributes         []attribute.KeyValue
 }
 
 func (cfg *otelConfig) initOTEL() {
@@ -52,6 +53,9 @@ type serverConfig struct {
 	Prefix             string
 	Middleware 		   Middleware
 	MaxMultipartMemory int64
+	{{- if $.DocsOptionEnabled }}
+	Docs               *docsRouter
+	{{- end }}
 }
 
 // ServerOption is server config option.
@@ -75,20 +79,10 @@ func (o otelOptionFunc) applyServer(c *serverConfig) {
 
 func newServerConfig(opts ...ServerOption) serverConfig {
 	cfg := serverConfig{
-		NotFound: http.NotFound,
-		MethodNotAllowed: func(w http.ResponseWriter, r *http.Request, allowed string) {
-			status := http.StatusMethodNotAllowed
-			if r.Method == "OPTIONS" {
-				w.Header().Set("Access-Control-Allow-Methods", allowed)
-				w.Header().Set("Access-Control-Allow-Headers", "Content-Type")
-				status = http.StatusNoContent
-			} else {
-				w.Header().Set("Allow", allowed)
-			}
-			w.WriteHeader(status)
-		},
-		ErrorHandler: ogenerrors.DefaultErrorHandler,
-		Middleware:   nil,
+		NotFound:           http.NotFound,
+		MethodNotAllowed:   nil,
+		ErrorHandler:       ogenerrors.DefaultErrorHandler,
+		Middleware:         nil,
 		MaxMultipartMemory: 32 << 20, // 32 MB
 	}
 	for _, opt := range opts {
@@ -113,8 +107,44 @@ func (s baseServer) notFound(w http.ResponseWriter, r *http.Request) {
 	s.cfg.NotFound(w, r)
 }
 
-func (s baseServer) notAllowed(w http.ResponseWriter, r *http.Request, allowed string) {
-	s.cfg.MethodNotAllowed(w, r, allowed)
+type notAllowedParams struct {
+	allowedMethods string
+	allowedHeaders map[string]string
+	acceptPost     string
+	acceptPatch    string
+}
+
+func (s baseServer) notAllowed(w http.ResponseWriter, r *http.Request, params notAllowedParams) {
+	h := w.Header()
+	isOptions := r.Method == "OPTIONS"
+	if isOptions {
+		h.Set("Access-Control-Allow-Methods", params.allowedMethods)
+		if params.allowedHeaders != nil {
+			m := r.Header.Get("Access-Control-Request-Method")
+			if m != "" {
+				allowedHeaders, ok := params.allowedHeaders[strings.ToUpper(m)]
+				if ok {
+					h.Set("Access-Control-Allow-Headers", allowedHeaders)
+				}
+			}
+		}
+		if params.acceptPost != "" {
+			h.Set("Accept-Post", params.acceptPost)
+		}
+		if params.acceptPatch != "" {
+			h.Set("Accept-Patch", params.acceptPatch)
+		}
+	}
+	if s.cfg.MethodNotAllowed != nil {
+		s.cfg.MethodNotAllowed(w, r, params.allowedMethods)
+		return
+	}
+	status := http.StatusNoContent
+	if !isOptions {
+		h.Set("Allow", params.allowedMethods)
+		status = http.StatusMethodNotAllowed
+	}
+	w.WriteHeader(status)
 }
 
 func (cfg serverConfig) baseServer() (s baseServer, err error) {
@@ -139,7 +169,17 @@ type clientConfig struct {
 	{{- if $.AnyInstrumentable }}
 	otelConfig
 	{{- end }}
+	{{- if $.EditorsEnabled }}
+	// A list of callbacks for modifying requests which are generated before sending over
+	// the network.
+	RequestEditors  []RequestEditor
+	// A list of callbacks for modifying response.
+	ResponseEditors []ResponseEditor
+	{{- end }}
 	Client ht.Client
+	{{- if $.AnyClientSSEEnabled }}
+	sseCfg sseClientConfig
+	{{- end }}
 }
 
 // ClientOption is client config option.
@@ -232,6 +272,14 @@ func WithMeterProvider(provider metric.MeterProvider) Option {
 		}
 	})
 }
+
+// WithAttributes specifies default otel attributes.
+func WithAttributes(attributes ...attribute.KeyValue) Option {
+	return otelOptionFunc(func(cfg *otelConfig) {
+		cfg.Attributes = attributes
+	})
+}
+
 {{- end }}
 
 {{- if $.AnyClientEnabled }}
@@ -243,6 +291,40 @@ func WithClient(client ht.Client) ClientOption {
 		}
 	})
 }
+
+{{- if $.AnyClientSSEEnabled }}
+// WithSSEClientOptions configures default SSE client behavior.
+func WithSSEClientOptions(opts ...SSEClientOption) ClientOption {
+	return optionFunc[clientConfig](func(cfg *clientConfig) {
+		cfg.sseCfg.apply(opts...)
+	})
+}
+{{- end }}
+
+{{ if $.EditorsEnabled -}}
+// RequestEditor is the function signature for the RequestEditor callback function
+type RequestEditor func(ctx context.Context, req *http.Request) error
+
+// ResponseEditor is the function signature for the ResponseEditor callback function
+type ResponseEditor func(ctx context.Context, resp *http.Response) error
+
+// WithRequestEditor allows setting up a callback function, which will be
+// called right before sending the request. This can be used to mutate the request.
+func WithRequestEditor(fn RequestEditor) ClientOption {
+	return optionFunc[clientConfig](func(cfg *clientConfig) {
+		cfg.RequestEditors = append(cfg.RequestEditors, fn)
+	})
+}
+
+// WithResponseEditor allows setting up a callback function, which will be
+// called right after receiving the response. This can be used to mutate the response.
+func WithResponseEditor(fn ResponseEditor) ClientOption {
+	return optionFunc[clientConfig](func(cfg *clientConfig) {
+		cfg.ResponseEditors = append(cfg.ResponseEditors, fn)
+	})
+}
+{{- end }}
+
 {{- end }}
 
 {{- if $.AnyServerEnabled }}
@@ -303,6 +385,53 @@ func WithMaxMultipartMemory(max int64) ServerOption {
 		}
 	})
 }
+
+{{- if $.DocsOptionEnabled }}
+
+// docsRouter mounts docsHandler under a path prefix.
+type docsRouter struct {
+	prefix  string
+	handler docsHandler
+}
+
+// serve handles given path (with the server path prefix already cut).
+//
+// It returns false if the path is not a documentation path.
+func (d *docsRouter) serve(w http.ResponseWriter, r *http.Request, elem string) bool {
+	rest, ok := strings.CutPrefix(elem, d.prefix)
+	if !ok || (rest != "" && rest[0] != '/') {
+		return false
+	}
+	if !d.handler.match(rest) {
+		return false
+	}
+	return d.handler.serve(w, r, rest)
+}
+
+// WithDocs serves the embedded OpenAPI document{{ if $.SwaggerUIEnabled }} and Swagger UI{{ end }} under given
+// path prefix (relative to the prefix set by WithPathPrefix):
+//
+{{- if $.SwaggerUIEnabled }}
+//	<prefix>/              Swagger UI
+{{- end }}
+//	<prefix>/openapi.json  OpenAPI document encoded as JSON
+//	<prefix>/openapi.yaml  OpenAPI document encoded as YAML
+//
+// Documentation paths are matched before API routes and bypass Middleware.
+// An empty prefix mounts the documentation at the server root.
+func WithDocs(prefix string, opts ...DocsOption) ServerOption {
+	return optionFunc[serverConfig](func(cfg *serverConfig) {
+		prefix = strings.TrimSuffix(prefix, "/")
+		if prefix != "" && !strings.HasPrefix(prefix, "/") {
+			prefix = "/" + prefix
+		}
+		cfg.Docs = &docsRouter{
+			prefix:  prefix,
+			handler: newDocsHandler({{ $.SwaggerUIEnabled }}, opts...),
+		}
+	})
+}
+{{- end }}
 {{- end }}
 
 {{- end }}

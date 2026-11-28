@@ -17,7 +17,6 @@ import (
 
 	"github.com/go-faster/errors"
 	"github.com/go-faster/yaml"
-	"go.uber.org/multierr"
 	"go.uber.org/zap"
 	"golang.org/x/exp/maps"
 
@@ -36,16 +35,17 @@ func cleanDir(targetDir string, files []os.DirEntry) (rerr error) {
 			continue
 		}
 		name := f.Name()
-		if !(strings.HasSuffix(name, "_gen.go") || strings.HasSuffix(name, "_gen_test.go")) {
+		if !strings.HasSuffix(name, "_gen.go") && !strings.HasSuffix(name, "_gen_test.go") {
 			continue
 		}
-		if !(strings.HasPrefix(name, "openapi") || strings.HasPrefix(name, "oas")) {
+		if !strings.HasPrefix(name, "openapi") && !strings.HasPrefix(name, "oas") {
 			continue
 		}
 		// Do not return error if file does not exist.
+		//#nosec G703
 		if err := os.Remove(filepath.Join(targetDir, name)); err != nil && !os.IsNotExist(err) {
 			// Do not stop on first error, try to remove all files.
-			rerr = multierr.Append(rerr, err)
+			rerr = errors.Join(rerr, err)
 		}
 	}
 	return rerr
@@ -76,6 +76,7 @@ func generate(data []byte, packageName, targetDir string, clean bool, opts gen.O
 	// Clean target dir only after flag parsing, spec parsing and IR building.
 	switch files, err := os.ReadDir(targetDir); {
 	case os.IsNotExist(err):
+		//#nosec G703
 		if err := os.MkdirAll(targetDir, 0o750); err != nil {
 			return err
 		}
@@ -117,6 +118,7 @@ func handleGenerateError(w io.Writer, color bool, err error) (r bool) {
 	}
 
 	if msg, feature, ok := handleNotImplementedError(err); ok {
+		//#nosec 6705
 		_, _ = fmt.Fprintf(w, `
 %s
 Try to create ogen.yml with:
@@ -161,12 +163,15 @@ func handleNotImplementedError(err error) (msg, feature string, _ bool) {
 	if inferErr, ok := errors.Into[*gen.ErrFieldsDiscriminatorInference](err); ok {
 		printTyp := func(sb *strings.Builder, typ *ir.Type) {
 			if typ.Schema == nil {
+				//#nosec G705
 				fmt.Fprintf(sb, "%q", typ.Name)
 				return
 			}
 			if ref := typ.Schema.Ref; ref.IsZero() {
+				//#nosec G705
 				fmt.Fprintf(sb, "%q", typ.Name)
 			} else {
+				//#nosec G705
 				fmt.Fprintf(sb, "%q", ref.Ptr)
 			}
 			ptr := typ.Schema.Pointer
@@ -206,11 +211,13 @@ func handleNotImplementedError(err error) (msg, feature string, _ bool) {
 			})
 			for _, field := range properties {
 				if printedProperties >= propertyLimit {
+					//#nosec G705
 					fmt.Fprintf(&sb, "\t\t...%d more properties...\n", len(properties))
 					break
 				}
 				printedProperties++
 
+				//#nosec G705
 				fmt.Fprintf(&sb, "\t\tproperty %q also used by\n", field)
 
 				var (
@@ -219,6 +226,7 @@ func handleNotImplementedError(err error) (msg, feature string, _ bool) {
 				)
 				for _, typ := range alsoUsedBy {
 					if printedUsedBy >= usedByLimit {
+						//#nosec G705
 						fmt.Fprintf(&sb, "\t\t\t...%d more variants...\n", len(alsoUsedBy))
 						break
 					}
@@ -235,6 +243,38 @@ func handleNotImplementedError(err error) (msg, feature string, _ bool) {
 	}
 
 	return msg, feature, false
+}
+
+// stringSliceFlag is a flag.Value that accumulates values across repeated uses
+// and supports comma-separated lists in a single value.
+type stringSliceFlag []string
+
+func (s *stringSliceFlag) String() string {
+	if s == nil {
+		return ""
+	}
+	return strings.Join(*s, ",")
+}
+
+func (s *stringSliceFlag) Set(value string) error {
+	for part := range strings.SplitSeq(value, ",") {
+		if part = strings.TrimSpace(part); part != "" {
+			*s = append(*s, part)
+		}
+	}
+	return nil
+}
+
+// isFlagSet reports whether the named flag was explicitly provided on the
+// command line, even if its parsed value is empty.
+func isFlagSet(set *flag.FlagSet, name string) bool {
+	found := false
+	set.Visit(func(f *flag.Flag) {
+		if f.Name == name {
+			found = true
+		}
+	})
+	return found
 }
 
 func loadConfig(cfgPath string, log *zap.Logger) (opts gen.Options, _ error) {
@@ -258,6 +298,7 @@ func loadConfig(cfgPath string, log *zap.Logger) (opts gen.Options, _ error) {
 	}
 read:
 	log.Debug("Reading config file", zap.String("path", cfgPath))
+	//#nosec G703
 	data, err := os.ReadFile(cfgPath)
 	if err != nil {
 		return opts, err
@@ -277,6 +318,7 @@ func run() error {
 	set := flag.NewFlagSet(os.Args[0], flag.ExitOnError)
 	set.Usage = func() {
 		_, toolName := filepath.Split(os.Args[0])
+		//#nosec G705
 		_, _ = fmt.Fprintf(set.Output(), "Usage: %s [options] <spec>\n", toolName)
 		set.PrintDefaults()
 	}
@@ -290,6 +332,13 @@ func run() error {
 		packageName = set.String("package", "api", "Target package name")
 		clean       = set.Bool("clean", false, "Clean generated files before generation")
 
+		// Parser options.
+		strict = set.Bool("strict", false, "Disable cross-type constraint interpretation (reject pattern on numbers, min/max on strings)")
+
+		// Initialism options.
+		initialisms      stringSliceFlag
+		extraInitialisms stringSliceFlag
+
 		// Logging options.
 		logOptions ogenzap.Options
 
@@ -302,6 +351,12 @@ func run() error {
 		version = set.Bool("version", false, "Print version and exit")
 	)
 	logOptions.RegisterFlags(set)
+	set.Var(&initialisms, "initialisms",
+		"Replace the initialism set with this list (e.g. ID,URL,API), overriding the config file. "+
+			"Repeatable or comma-separated. Include \"inherit\" to keep the built-in set, "+
+			"or pass an empty value to disable all initialisms.")
+	set.Var(&extraInitialisms, "initialisms-extra",
+		"Extra initialisms to apply during naming, on top of the active set (e.g. FQDN). Repeatable or comma-separated.")
 
 	if err := set.Parse(os.Args[1:]); err != nil {
 		return err
@@ -328,6 +383,7 @@ func run() error {
 	}()
 
 	if f := *cpuProfile; f != "" {
+		//#nosec G703
 		f, err := os.Create(f)
 		if err != nil {
 			return errors.Wrap(err, "create cpu profile")
@@ -343,6 +399,7 @@ func run() error {
 		}
 	}
 	if f := *memProfile; f != "" {
+		//#nosec G703
 		f, err := os.Create(f)
 		if err != nil {
 			return errors.Wrap(err, "create memory profile")
@@ -365,6 +422,42 @@ func run() error {
 	opts, err := loadConfig(*cfgPath, logger)
 	if err != nil {
 		return errors.Wrap(err, "load config")
+	}
+
+	// Apply CLI flags that override config
+	if *strict {
+		strictVal := false
+		opts.Parser.AllowCrossTypeConstraints = &strictVal
+	}
+	// -initialisms replaces the configured list entirely. An explicitly provided
+	// but empty value disables all initialisms, matching `initialisms: []` in the
+	// config file.
+	if isFlagSet(set, "initialisms") {
+		list := gen.Initialisms(initialisms)
+		if list == nil {
+			list = gen.Initialisms{}
+		}
+		opts.Generator.Initialisms = list
+	}
+	// -initialisms-extra adds on top of the active set. When initialisms are not
+	// configured (nil), the active set is the built-in default, so splice it in
+	// via the inherit sentinel before appending.
+	if len(extraInitialisms) > 0 {
+		list := opts.Generator.Initialisms
+		if list == nil {
+			list = gen.Initialisms{gen.InitialismsInherit}
+		}
+		list = append(list, extraInitialisms...)
+		opts.Generator.Initialisms = list
+	}
+
+	if opts.Generator.GoVersion == "" {
+		v, err := detectGoVersion(*targetDir)
+		if err != nil {
+			return errors.Wrap(err, "detect target Go version")
+		}
+		logger.Debug("Detected target Go version", zap.String("version", v))
+		opts.Generator.GoVersion = v
 	}
 
 	data, err := opts.SetLocation(specPath, gen.RemoteOptions{})

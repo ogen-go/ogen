@@ -1,10 +1,24 @@
 {{- /*gotype: github.com/ogen-go/ogen/gen.Elem*/ -}}
 
-{{- define "json/dec_pointer" }}
-{{ $.Var }} = nil
+{{- define "json/dec_pointer_elem" }}
 var {{ $.NextVar }} {{ $.Type.PointerTo.Go }}
 {{- template "json/dec" pointer_elem $ }}
 {{ $.Var }} = &{{ $.NextVar }}
+{{- end -}}
+
+{{- define "json/dec_pointer" }}
+{{ $.Var }} = nil
+{{- if $.Type.NilSemantic.Null }}
+	if d.Next() == jx.Null {
+		if err := d.Null(); err != nil {
+			return err
+		}
+	} else {
+		{{- template "json/dec_pointer_elem" $ }}
+	}
+{{- else }}
+	{{- template "json/dec_pointer_elem" $ }}
+{{- end }}
 {{- end -}}
 
 {{- define "json/dec_array_elems" }}
@@ -25,6 +39,7 @@ if err := d.Arr(func(d *jx.Decoder) error {
 {{- if $t.NilSemantic.Null -}}
 	switch tt := d.Next(); tt {
 	case jx.Null:
+		{{ $.Var }} = nil
 		if err := d.Skip(); err != nil {
 			return err
 		}
@@ -44,9 +59,15 @@ if err := d.Arr(func(d *jx.Decoder) error {
 	{{ $.Var }}.Reset()
 {{- end }}
 {{- if $g.Format }}
-	if err := {{ $.Var }}.Decode(d, json.Decode{{ $g.JSON.Format }}); err != nil {
-		return err
-	}
+	{{ if $g.JSON.TimeFormat -}}
+		if err := {{ $.Var }}.Decode(d, json.NewTimeDecoder({{ $g.JSON.TimeFormat }})); err != nil {
+			return err
+		}
+	{{- else -}}
+		if err := {{ $.Var }}.Decode(d, json.Decode{{ $g.JSON.Decoder }}); err != nil {
+			return err
+		}
+	{{- end }}
 {{- else }}
 	if err := {{ $.Var }}.Decode(d); err != nil {
 		return err
@@ -60,8 +81,8 @@ if err := d.Arr(func(d *jx.Decoder) error {
 	{{- $j := $t.JSON -}}
 	{{- if $t.IsPointer }}
 		{{- template "json/dec_pointer" $ }}
-    {{- else if $t.IsGeneric }}
-        {{- template "json/dec_generic" $ }}
+	{{- else if $t.IsGeneric }}
+		{{- template "json/dec_generic" $ }}
 	{{- else if $t.IsArray }}
 		{{ template "json/dec_array" $ }}
 	{{- else if $t.IsMap }}
@@ -72,12 +93,18 @@ if err := d.Arr(func(d *jx.Decoder) error {
 		if err := {{ $.Var }}.Decode(d); err != nil {
 			return err
 		}
-    {{- else if $t.IsNull }}
+	{{- else if $t.IsNull }}
 		if err := d.Null(); err != nil {
 			return err
 		}
-	{{- else if $j.Format }}
-		v, err := json.Decode{{ $j.Format }}(d)
+	{{- else if $j.TimeFormat }}
+		v, err := json.DecodeTimeFormat(d, {{ $j.TimeFormat }})
+		{{ $.Var }} = v
+		if err != nil {
+			 return err
+		}
+	{{- else if $j.Decoder }}
+		v, err := json.Decode{{ $j.Decoder }}(d)
 		{{ $.Var }} = v
 		if err != nil {
 			 return err
@@ -89,6 +116,6 @@ if err := d.Arr(func(d *jx.Decoder) error {
 			return err
 		}
 	{{- else }}
-        {{ errorf "unsupported kind: %s" $t.Kind }}
+		{{ errorf "unsupported kind: %s" $t.Kind }}
 	{{- end }}
 {{- end -}}

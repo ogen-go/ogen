@@ -2,12 +2,13 @@ package gen
 
 import (
 	"fmt"
+	"slices"
 	"strings"
 
 	"github.com/go-faster/errors"
-	"github.com/ogen-go/ogen/gen/ir"
 	"go.uber.org/zap"
-	"golang.org/x/exp/slices"
+
+	"github.com/ogen-go/ogen/gen/ir"
 )
 
 type unimplementedError interface {
@@ -90,14 +91,24 @@ func (g *Generator) trySkip(err error, msg string, l position) error {
 		return err
 	}
 
-	reason := err.Error()
 	if uErr, ok := errors.Into[unimplementedError](err); ok {
-		reason = uErr.Error()
+		// Debug the original error "deep", to include the various messages added with Wrap*().
+		g.log.WithOptions(zap.AddCallerSkip(1)).Debug(msg,
+			zapPosition(l),
+			zap.String("reason_error", fmt.Errorf("%w", err).Error()),
+		)
+		// Then log the brief error briefly with Info.
+		g.log.WithOptions(zap.AddCallerSkip(1)).Info(msg,
+			zapPosition(l),
+			zap.String("reason_error", uErr.Error()),
+		)
+	} else {
+		// Log the original error "deep", to include the various messages added with Wrap*().
+		g.log.WithOptions(zap.AddCallerSkip(1)).Info(msg,
+			zapPosition(l),
+			zap.String("reason_error", fmt.Errorf("%w", err).Error()),
+		)
 	}
-	g.log.WithOptions(zap.AddCallerSkip(1)).Info(msg,
-		zapPosition(l),
-		zap.String("reason_error", reason),
-	)
 	return nil
 }
 
@@ -105,28 +116,43 @@ func (g *Generator) fail(err error) error {
 	if err == nil {
 		return nil
 	}
-	hasAll := slices.Contains(g.opt.IgnoreNotImplemented, "all")
-	handle := func(name string, err error) error {
-		if hook := g.opt.NotImplementedHook; hook != nil {
-			hook(name, err)
-		}
-		if hasAll || slices.Contains(g.opt.IgnoreNotImplemented, name) {
-			return nil
-		}
+	name, ok := skipErrorName(err)
+	if !ok {
 		return err
 	}
-	if notImplementedErr, ok := errors.Into[*ErrNotImplemented](err); ok {
-		return handle(notImplementedErr.Name, err)
+	if hook := g.opt.NotImplementedHook; hook != nil {
+		hook(name, err)
 	}
-	if _, ok := errors.Into[*ErrUnsupportedContentTypes](err); ok {
-		const name = "unsupported content types"
-		return handle(name, err)
-	}
-	if _, ok := errors.Into[*ErrFieldsDiscriminatorInference](err); ok {
-		const name = "discriminator inference"
-		return handle(name, err)
+	if g.ignoresErrorName(name) {
+		return nil
 	}
 	return err
+}
+
+// canSkip reports whether err is explicitly allowed by IgnoreNotImplemented.
+// Unlike fail, it does not invoke NotImplementedHook, so callers can inspect an
+// error before deciding at which level it should be reported and skipped.
+func (g *Generator) canSkip(err error) bool {
+	name, ok := skipErrorName(err)
+	return ok && g.ignoresErrorName(name)
+}
+
+func (g *Generator) ignoresErrorName(name string) bool {
+	return slices.Contains(g.opt.IgnoreNotImplemented, "all") ||
+		slices.Contains(g.opt.IgnoreNotImplemented, name)
+}
+
+func skipErrorName(err error) (string, bool) {
+	if notImplementedErr, ok := errors.Into[*ErrNotImplemented](err); ok {
+		return notImplementedErr.Name, true
+	}
+	if _, ok := errors.Into[*ErrUnsupportedContentTypes](err); ok {
+		return "unsupported content types", true
+	}
+	if _, ok := errors.Into[*ErrFieldsDiscriminatorInference](err); ok {
+		return "discriminator inference", true
+	}
+	return "", false
 }
 
 // ErrParseSpec reports that specification parsing failed.

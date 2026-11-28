@@ -5,10 +5,10 @@ package api
 import (
 	"net/http"
 	"net/url"
+	"time"
 
 	"github.com/go-faster/errors"
 	"github.com/go-faster/jx"
-
 	"github.com/ogen-go/ogen/conv"
 	"github.com/ogen-go/ogen/middleware"
 	"github.com/ogen-go/ogen/ogenerrors"
@@ -92,7 +92,7 @@ func decodeComplicatedParameterNameGetParams(args [0]string, argsEscaped bool, r
 				return err
 			}
 		} else {
-			return validate.ErrFieldRequired
+			return err
 		}
 		return nil
 	}(); err != nil {
@@ -128,7 +128,7 @@ func decodeComplicatedParameterNameGetParams(args [0]string, argsEscaped bool, r
 				return err
 			}
 		} else {
-			return validate.ErrFieldRequired
+			return err
 		}
 		return nil
 	}(); err != nil {
@@ -164,7 +164,7 @@ func decodeComplicatedParameterNameGetParams(args [0]string, argsEscaped bool, r
 				return err
 			}
 		} else {
-			return validate.ErrFieldRequired
+			return err
 		}
 		return nil
 	}(); err != nil {
@@ -200,7 +200,7 @@ func decodeComplicatedParameterNameGetParams(args [0]string, argsEscaped bool, r
 				return err
 			}
 		} else {
-			return validate.ErrFieldRequired
+			return err
 		}
 		return nil
 	}(); err != nil {
@@ -236,7 +236,7 @@ func decodeComplicatedParameterNameGetParams(args [0]string, argsEscaped bool, r
 				return err
 			}
 		} else {
-			return validate.ErrFieldRequired
+			return err
 		}
 		return nil
 	}(); err != nil {
@@ -328,7 +328,7 @@ func decodeContentParametersParams(args [1]string, argsEscaped bool, r *http.Req
 				return err
 			}
 		} else {
-			return validate.ErrFieldRequired
+			return err
 		}
 		return nil
 	}(); err != nil {
@@ -425,7 +425,7 @@ func decodeContentParametersParams(args [1]string, argsEscaped bool, r *http.Req
 				return err
 			}
 		} else {
-			return validate.ErrFieldRequired
+			return err
 		}
 		return nil
 	}(); err != nil {
@@ -468,7 +468,7 @@ func decodeContentParametersParams(args [1]string, argsEscaped bool, r *http.Req
 				return err
 			}
 		} else {
-			return validate.ErrFieldRequired
+			return err
 		}
 		return nil
 	}(); err != nil {
@@ -483,7 +483,7 @@ func decodeContentParametersParams(args [1]string, argsEscaped bool, r *http.Req
 
 // CookieParameterParams is parameters of cookieParameter operation.
 type CookieParameterParams struct {
-	Value string
+	Value string `customTag:"test"`
 }
 
 func unpackCookieParameterParams(packed middleware.Parameters) (params CookieParameterParams) {
@@ -523,7 +523,7 @@ func decodeCookieParameterParams(args [0]string, argsEscaped bool, r *http.Reque
 				return err
 			}
 		} else {
-			return validate.ErrFieldRequired
+			return err
 		}
 		return nil
 	}(); err != nil {
@@ -538,7 +538,7 @@ func decodeCookieParameterParams(args [0]string, argsEscaped bool, r *http.Reque
 
 // HeaderParameterParams is parameters of headerParameter operation.
 type HeaderParameterParams struct {
-	XValue string
+	XValue string `customTag:"test"`
 }
 
 func unpackHeaderParameterParams(packed middleware.Parameters) (params HeaderParameterParams) {
@@ -578,7 +578,7 @@ func decodeHeaderParameterParams(args [0]string, argsEscaped bool, r *http.Reque
 				return err
 			}
 		} else {
-			return validate.ErrFieldRequired
+			return err
 		}
 		return nil
 	}(); err != nil {
@@ -593,7 +593,7 @@ func decodeHeaderParameterParams(args [0]string, argsEscaped bool, r *http.Reque
 
 // ObjectCookieParameterParams is parameters of objectCookieParameter operation.
 type ObjectCookieParameterParams struct {
-	Value OneLevelObject
+	Value OneLevelObject `customTag:"test"`
 }
 
 func unpackObjectCookieParameterParams(packed middleware.Parameters) (params ObjectCookieParameterParams) {
@@ -622,7 +622,7 @@ func decodeObjectCookieParameterParams(args [0]string, argsEscaped bool, r *http
 				return err
 			}
 		} else {
-			return validate.ErrFieldRequired
+			return err
 		}
 		return nil
 	}(); err != nil {
@@ -637,8 +637,8 @@ func decodeObjectCookieParameterParams(args [0]string, argsEscaped bool, r *http
 
 // ObjectQueryParameterParams is parameters of objectQueryParameter operation.
 type ObjectQueryParameterParams struct {
-	FormObject OptOneLevelObject
-	DeepObject OptOneLevelObject
+	FormObject OptOneLevelObject `json:",omitempty,omitzero" customTag:"test"`
+	DeepObject OptOneLevelObject `json:",omitempty,omitzero" customTag:"test"`
 }
 
 func unpackObjectQueryParameterParams(packed middleware.Parameters) (params ObjectQueryParameterParams) {
@@ -730,9 +730,635 @@ func decodeObjectQueryParameterParams(args [0]string, argsEscaped bool, r *http.
 	return params, nil
 }
 
+// OptionalArrayParameterParams is parameters of optionalArrayParameter operation.
+type OptionalArrayParameterParams struct {
+	Query  []string `json:",omitempty" customTag:"test"`
+	Header []string `json:",omitempty" customTag:"test"`
+}
+
+func unpackOptionalArrayParameterParams(packed middleware.Parameters) (params OptionalArrayParameterParams) {
+	{
+		key := middleware.ParameterKey{
+			Name: "query",
+			In:   "query",
+		}
+		if v, ok := packed[key]; ok {
+			params.Query = v.([]string)
+		}
+	}
+	{
+		key := middleware.ParameterKey{
+			Name: "header",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Header = v.([]string)
+		}
+	}
+	return params
+}
+
+func decodeOptionalArrayParameterParams(args [0]string, argsEscaped bool, r *http.Request) (params OptionalArrayParameterParams, _ error) {
+	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
+	// Decode query: query.
+	if err := func() error {
+		cfg := uri.QueryParameterDecodingConfig{
+			Name:    "query",
+			Style:   uri.QueryStyleForm,
+			Explode: true,
+		}
+
+		if err := q.HasParam(cfg); err == nil {
+			if err := q.DecodeParam(cfg, func(d uri.Decoder) error {
+				params.Query = nil
+				return d.DecodeArray(func(d uri.Decoder) error {
+					var paramsDotQueryVal string
+					if err := func() error {
+						val, err := d.DecodeValue()
+						if err != nil {
+							return err
+						}
+
+						c, err := conv.ToString(val)
+						if err != nil {
+							return err
+						}
+
+						paramsDotQueryVal = c
+						return nil
+					}(); err != nil {
+						return err
+					}
+					params.Query = append(params.Query, paramsDotQueryVal)
+					return nil
+				})
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "query",
+			In:   "query",
+			Err:  err,
+		}
+	}
+	// Decode header: header.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "header",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				params.Header = nil
+				return d.DecodeArray(func(d uri.Decoder) error {
+					var paramsDotHeaderVal string
+					if err := func() error {
+						val, err := d.DecodeValue()
+						if err != nil {
+							return err
+						}
+
+						c, err := conv.ToString(val)
+						if err != nil {
+							return err
+						}
+
+						paramsDotHeaderVal = c
+						return nil
+					}(); err != nil {
+						return err
+					}
+					params.Header = append(params.Header, paramsDotHeaderVal)
+					return nil
+				})
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "header",
+			In:   "header",
+			Err:  err,
+		}
+	}
+	return params, nil
+}
+
+// OptionalContentParametersParams is parameters of optionalContentParameters operation.
+type OptionalContentParametersParams struct {
+	Query   OptUser `json:",omitempty,omitzero"`
+	XHeader OptUser `json:",omitempty,omitzero"`
+	Cookie  OptUser `json:",omitempty,omitzero"`
+}
+
+func unpackOptionalContentParametersParams(packed middleware.Parameters) (params OptionalContentParametersParams) {
+	{
+		key := middleware.ParameterKey{
+			Name: "query",
+			In:   "query",
+		}
+		if v, ok := packed[key]; ok {
+			params.Query = v.(OptUser)
+		}
+	}
+	{
+		key := middleware.ParameterKey{
+			Name: "X-Header",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.XHeader = v.(OptUser)
+		}
+	}
+	{
+		key := middleware.ParameterKey{
+			Name: "cookie",
+			In:   "cookie",
+		}
+		if v, ok := packed[key]; ok {
+			params.Cookie = v.(OptUser)
+		}
+	}
+	return params
+}
+
+func decodeOptionalContentParametersParams(args [0]string, argsEscaped bool, r *http.Request) (params OptionalContentParametersParams, _ error) {
+	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
+	c := uri.NewCookieDecoder(r)
+	// Decode query: query.
+	if err := func() error {
+		cfg := uri.QueryParameterDecodingConfig{
+			Name:    "query",
+			Style:   uri.QueryStyleForm,
+			Explode: true,
+		}
+
+		if err := q.HasParam(cfg); err == nil {
+			if err := q.DecodeParam(cfg, func(d uri.Decoder) error {
+				val, err := d.DecodeValue()
+				if err != nil {
+					return err
+				}
+				if err := func(d *jx.Decoder) error {
+					params.Query.Reset()
+					if err := params.Query.Decode(d); err != nil {
+						return err
+					}
+					return nil
+				}(jx.DecodeStr(val)); err != nil {
+					return err
+				}
+				return nil
+			}); err != nil {
+				return err
+			}
+			if err := func() error {
+				if value, ok := params.Query.Get(); ok {
+					if err := func() error {
+						if err := value.Validate(); err != nil {
+							return err
+						}
+						return nil
+					}(); err != nil {
+						return err
+					}
+				}
+				return nil
+			}(); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "query",
+			In:   "query",
+			Err:  err,
+		}
+	}
+	// Decode header: X-Header.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "X-Header",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				val, err := d.DecodeValue()
+				if err != nil {
+					return err
+				}
+				if err := func(d *jx.Decoder) error {
+					params.XHeader.Reset()
+					if err := params.XHeader.Decode(d); err != nil {
+						return err
+					}
+					return nil
+				}(jx.DecodeStr(val)); err != nil {
+					return err
+				}
+				return nil
+			}); err != nil {
+				return err
+			}
+			if err := func() error {
+				if value, ok := params.XHeader.Get(); ok {
+					if err := func() error {
+						if err := value.Validate(); err != nil {
+							return err
+						}
+						return nil
+					}(); err != nil {
+						return err
+					}
+				}
+				return nil
+			}(); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "X-Header",
+			In:   "header",
+			Err:  err,
+		}
+	}
+	// Decode cookie: cookie.
+	if err := func() error {
+		cfg := uri.CookieParameterDecodingConfig{
+			Name:    "cookie",
+			Explode: true,
+		}
+		if err := c.HasParam(cfg); err == nil {
+			if err := c.DecodeParam(cfg, func(d uri.Decoder) error {
+				val, err := d.DecodeValue()
+				if err != nil {
+					return err
+				}
+				if err := func(d *jx.Decoder) error {
+					params.Cookie.Reset()
+					if err := params.Cookie.Decode(d); err != nil {
+						return err
+					}
+					return nil
+				}(jx.DecodeStr(val)); err != nil {
+					return err
+				}
+				return nil
+			}); err != nil {
+				return err
+			}
+			if err := func() error {
+				if value, ok := params.Cookie.Get(); ok {
+					if err := func() error {
+						if err := value.Validate(); err != nil {
+							return err
+						}
+						return nil
+					}(); err != nil {
+						return err
+					}
+				}
+				return nil
+			}(); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "cookie",
+			In:   "cookie",
+			Err:  err,
+		}
+	}
+	return params, nil
+}
+
+// OptionalParametersParams is parameters of optionalParameters operation.
+type OptionalParametersParams struct {
+	Integer   OptInt                      `json:",omitempty,omitzero"`
+	String    OptString                   `json:",omitempty,omitzero"`
+	Boolean   OptBool                     `json:",omitempty,omitzero"`
+	Object    OptOptionalParametersObject `json:",omitempty,omitzero"`
+	Timestamp OptDateTime                 `json:",omitempty,omitzero"`
+	Array     []string                    `json:",omitempty"`
+}
+
+func unpackOptionalParametersParams(packed middleware.Parameters) (params OptionalParametersParams) {
+	{
+		key := middleware.ParameterKey{
+			Name: "integer",
+			In:   "query",
+		}
+		if v, ok := packed[key]; ok {
+			params.Integer = v.(OptInt)
+		}
+	}
+	{
+		key := middleware.ParameterKey{
+			Name: "string",
+			In:   "query",
+		}
+		if v, ok := packed[key]; ok {
+			params.String = v.(OptString)
+		}
+	}
+	{
+		key := middleware.ParameterKey{
+			Name: "boolean",
+			In:   "query",
+		}
+		if v, ok := packed[key]; ok {
+			params.Boolean = v.(OptBool)
+		}
+	}
+	{
+		key := middleware.ParameterKey{
+			Name: "object",
+			In:   "query",
+		}
+		if v, ok := packed[key]; ok {
+			params.Object = v.(OptOptionalParametersObject)
+		}
+	}
+	{
+		key := middleware.ParameterKey{
+			Name: "timestamp",
+			In:   "query",
+		}
+		if v, ok := packed[key]; ok {
+			params.Timestamp = v.(OptDateTime)
+		}
+	}
+	{
+		key := middleware.ParameterKey{
+			Name: "array",
+			In:   "query",
+		}
+		if v, ok := packed[key]; ok {
+			params.Array = v.([]string)
+		}
+	}
+	return params
+}
+
+func decodeOptionalParametersParams(args [0]string, argsEscaped bool, r *http.Request) (params OptionalParametersParams, _ error) {
+	q := uri.NewQueryDecoder(r.URL.Query())
+	// Decode query: integer.
+	if err := func() error {
+		cfg := uri.QueryParameterDecodingConfig{
+			Name:    "integer",
+			Style:   uri.QueryStyleForm,
+			Explode: true,
+		}
+
+		if err := q.HasParam(cfg); err == nil {
+			if err := q.DecodeParam(cfg, func(d uri.Decoder) error {
+				var paramsDotIntegerVal int
+				if err := func() error {
+					val, err := d.DecodeValue()
+					if err != nil {
+						return err
+					}
+
+					c, err := conv.ToInt(val)
+					if err != nil {
+						return err
+					}
+
+					paramsDotIntegerVal = c
+					return nil
+				}(); err != nil {
+					return err
+				}
+				params.Integer.SetTo(paramsDotIntegerVal)
+				return nil
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "integer",
+			In:   "query",
+			Err:  err,
+		}
+	}
+	// Decode query: string.
+	if err := func() error {
+		cfg := uri.QueryParameterDecodingConfig{
+			Name:    "string",
+			Style:   uri.QueryStyleForm,
+			Explode: true,
+		}
+
+		if err := q.HasParam(cfg); err == nil {
+			if err := q.DecodeParam(cfg, func(d uri.Decoder) error {
+				var paramsDotStringVal string
+				if err := func() error {
+					val, err := d.DecodeValue()
+					if err != nil {
+						return err
+					}
+
+					c, err := conv.ToString(val)
+					if err != nil {
+						return err
+					}
+
+					paramsDotStringVal = c
+					return nil
+				}(); err != nil {
+					return err
+				}
+				params.String.SetTo(paramsDotStringVal)
+				return nil
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "string",
+			In:   "query",
+			Err:  err,
+		}
+	}
+	// Decode query: boolean.
+	if err := func() error {
+		cfg := uri.QueryParameterDecodingConfig{
+			Name:    "boolean",
+			Style:   uri.QueryStyleForm,
+			Explode: true,
+		}
+
+		if err := q.HasParam(cfg); err == nil {
+			if err := q.DecodeParam(cfg, func(d uri.Decoder) error {
+				var paramsDotBooleanVal bool
+				if err := func() error {
+					val, err := d.DecodeValue()
+					if err != nil {
+						return err
+					}
+
+					c, err := conv.ToBool(val)
+					if err != nil {
+						return err
+					}
+
+					paramsDotBooleanVal = c
+					return nil
+				}(); err != nil {
+					return err
+				}
+				params.Boolean.SetTo(paramsDotBooleanVal)
+				return nil
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "boolean",
+			In:   "query",
+			Err:  err,
+		}
+	}
+	// Decode query: object.
+	if err := func() error {
+		cfg := uri.QueryParameterDecodingConfig{
+			Name:    "object",
+			Style:   uri.QueryStyleForm,
+			Explode: true,
+			Fields:  []uri.QueryParameterObjectField{{Name: "key", Required: false}},
+		}
+
+		if err := q.HasParam(cfg); err == nil {
+			if err := q.DecodeParam(cfg, func(d uri.Decoder) error {
+				var paramsDotObjectVal OptionalParametersObject
+				if err := func() error {
+					return paramsDotObjectVal.DecodeURI(d)
+				}(); err != nil {
+					return err
+				}
+				params.Object.SetTo(paramsDotObjectVal)
+				return nil
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "object",
+			In:   "query",
+			Err:  err,
+		}
+	}
+	// Decode query: timestamp.
+	if err := func() error {
+		cfg := uri.QueryParameterDecodingConfig{
+			Name:    "timestamp",
+			Style:   uri.QueryStyleForm,
+			Explode: true,
+		}
+
+		if err := q.HasParam(cfg); err == nil {
+			if err := q.DecodeParam(cfg, func(d uri.Decoder) error {
+				var paramsDotTimestampVal time.Time
+				if err := func() error {
+					val, err := d.DecodeValue()
+					if err != nil {
+						return err
+					}
+
+					c, err := conv.ToDateTime(val)
+					if err != nil {
+						return err
+					}
+
+					paramsDotTimestampVal = c
+					return nil
+				}(); err != nil {
+					return err
+				}
+				params.Timestamp.SetTo(paramsDotTimestampVal)
+				return nil
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "timestamp",
+			In:   "query",
+			Err:  err,
+		}
+	}
+	// Decode query: array.
+	if err := func() error {
+		cfg := uri.QueryParameterDecodingConfig{
+			Name:    "array",
+			Style:   uri.QueryStyleForm,
+			Explode: true,
+		}
+
+		if err := q.HasParam(cfg); err == nil {
+			if err := q.DecodeParam(cfg, func(d uri.Decoder) error {
+				params.Array = nil
+				return d.DecodeArray(func(d uri.Decoder) error {
+					var paramsDotArrayVal string
+					if err := func() error {
+						val, err := d.DecodeValue()
+						if err != nil {
+							return err
+						}
+
+						c, err := conv.ToString(val)
+						if err != nil {
+							return err
+						}
+
+						paramsDotArrayVal = c
+						return nil
+					}(); err != nil {
+						return err
+					}
+					params.Array = append(params.Array, paramsDotArrayVal)
+					return nil
+				})
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "array",
+			In:   "query",
+			Err:  err,
+		}
+	}
+	return params, nil
+}
+
 // PathParameterParams is parameters of pathParameter operation.
 type PathParameterParams struct {
-	Value string
+	Value string `customTag:"test"`
 }
 
 func unpackPathParameterParams(packed middleware.Parameters) (params PathParameterParams) {
@@ -892,7 +1518,7 @@ func decodeSameNameParams(args [1]string, argsEscaped bool, r *http.Request) (pa
 				return err
 			}
 		} else {
-			return validate.ErrFieldRequired
+			return err
 		}
 		return nil
 	}(); err != nil {
@@ -958,7 +1584,7 @@ func decodeSimilarNamesParams(args [0]string, argsEscaped bool, r *http.Request)
 				return err
 			}
 		} else {
-			return validate.ErrFieldRequired
+			return err
 		}
 		return nil
 	}(); err != nil {
@@ -992,13 +1618,150 @@ func decodeSimilarNamesParams(args [0]string, argsEscaped bool, r *http.Request)
 				return err
 			}
 		} else {
-			return validate.ErrFieldRequired
+			return err
 		}
 		return nil
 	}(); err != nil {
 		return params, &ogenerrors.DecodeParamError{
 			Name: "X-Param",
 			In:   "header",
+			Err:  err,
+		}
+	}
+	return params, nil
+}
+
+// SpaceDelimitedParameterParams is parameters of spaceDelimitedParameter operation.
+type SpaceDelimitedParameterParams struct {
+	Exploded []string `json:",omitempty"`
+	Joined   []string `json:",omitempty"`
+}
+
+func unpackSpaceDelimitedParameterParams(packed middleware.Parameters) (params SpaceDelimitedParameterParams) {
+	{
+		key := middleware.ParameterKey{
+			Name: "exploded",
+			In:   "query",
+		}
+		params.Exploded = packed[key].([]string)
+	}
+	{
+		key := middleware.ParameterKey{
+			Name: "joined",
+			In:   "query",
+		}
+		params.Joined = packed[key].([]string)
+	}
+	return params
+}
+
+func decodeSpaceDelimitedParameterParams(args [0]string, argsEscaped bool, r *http.Request) (params SpaceDelimitedParameterParams, _ error) {
+	q := uri.NewQueryDecoder(r.URL.Query())
+	// Decode query: exploded.
+	if err := func() error {
+		cfg := uri.QueryParameterDecodingConfig{
+			Name:    "exploded",
+			Style:   uri.QueryStyleSpaceDelimited,
+			Explode: true,
+		}
+
+		if err := q.HasParam(cfg); err == nil {
+			if err := q.DecodeParam(cfg, func(d uri.Decoder) error {
+				params.Exploded = nil
+				return d.DecodeArray(func(d uri.Decoder) error {
+					var paramsDotExplodedVal string
+					if err := func() error {
+						val, err := d.DecodeValue()
+						if err != nil {
+							return err
+						}
+
+						c, err := conv.ToString(val)
+						if err != nil {
+							return err
+						}
+
+						paramsDotExplodedVal = c
+						return nil
+					}(); err != nil {
+						return err
+					}
+					params.Exploded = append(params.Exploded, paramsDotExplodedVal)
+					return nil
+				})
+			}); err != nil {
+				return err
+			}
+			if err := func() error {
+				if params.Exploded == nil {
+					return errors.New("nil is invalid value")
+				}
+				return nil
+			}(); err != nil {
+				return err
+			}
+		} else {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "exploded",
+			In:   "query",
+			Err:  err,
+		}
+	}
+	// Decode query: joined.
+	if err := func() error {
+		cfg := uri.QueryParameterDecodingConfig{
+			Name:    "joined",
+			Style:   uri.QueryStyleSpaceDelimited,
+			Explode: false,
+		}
+
+		if err := q.HasParam(cfg); err == nil {
+			if err := q.DecodeParam(cfg, func(d uri.Decoder) error {
+				params.Joined = nil
+				return d.DecodeArray(func(d uri.Decoder) error {
+					var paramsDotJoinedVal string
+					if err := func() error {
+						val, err := d.DecodeValue()
+						if err != nil {
+							return err
+						}
+
+						c, err := conv.ToString(val)
+						if err != nil {
+							return err
+						}
+
+						paramsDotJoinedVal = c
+						return nil
+					}(); err != nil {
+						return err
+					}
+					params.Joined = append(params.Joined, paramsDotJoinedVal)
+					return nil
+				})
+			}); err != nil {
+				return err
+			}
+			if err := func() error {
+				if params.Joined == nil {
+					return errors.New("nil is invalid value")
+				}
+				return nil
+			}(); err != nil {
+				return err
+			}
+		} else {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "joined",
+			In:   "query",
 			Err:  err,
 		}
 	}

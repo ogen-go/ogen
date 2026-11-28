@@ -2,9 +2,8 @@ package ir
 
 import (
 	"fmt"
+	"slices"
 	"strings"
-
-	"golang.org/x/exp/slices"
 
 	"github.com/ogen-go/ogen/internal/naming"
 	"github.com/ogen-go/ogen/jsonschema"
@@ -22,8 +21,11 @@ func (t *Type) EncodeFn() string {
 		Float32, Float64,
 		String, Bool:
 		return naming.Capitalize(t.Primitive.String())
-	case UUID, Time, MAC, IP, Duration, URL:
+	case UUID, Time, MAC, IP, Duration, URL, Decimal:
 		return naming.AfterDot(t.Primitive.String())
+	case StdUUID:
+		// Generic helpers, see conv.UUIDOfToString and conv.ToUUIDOf.
+		return "UUIDOf"
 	default:
 		return ""
 	}
@@ -46,12 +48,15 @@ func (t *Type) IsBase64Stream() bool {
 }
 
 func (t Type) uriFormat() string {
-	if s := t.Schema; s != nil {
+	if s := t.Schema; s != nil && t.Primitive != String {
+		// Format is ignored for string types, like enums of formatted strings.
 		switch f := s.Format; f {
 		case "time", "date":
 			return naming.Capitalize(f)
 		case "date-time":
 			return "DateTime"
+		case "http-date":
+			return "HTTPDate"
 		case "mac":
 			return "MAC"
 		case "int8",
@@ -62,7 +67,8 @@ func (t Type) uriFormat() string {
 			"uint8",
 			"uint16",
 			"uint32",
-			"uint64":
+			"uint64",
+			"decimal":
 			if s.Type != jsonschema.String {
 				break
 			}
@@ -80,7 +86,34 @@ func (t Type) uriFormat() string {
 	return t.EncodeFn()
 }
 
+// externalType determines the most appropriate external encoding interface to use.
+func (t Type) externalType(e, prefer ExternalEncoding) ExternalEncoding {
+	switch {
+	case e.Has(ExternalNative):
+		return ExternalNative
+	case e.Has(ExternalBinary) && t.Schema.Type == jsonschema.String &&
+		(t.Schema.Format == "byte" || t.Schema.Format == "base64"):
+		return ExternalBinary
+	case e.Has(prefer):
+		return prefer
+	case e.Has(ExternalJSON):
+		return ExternalJSON
+	case e.Has(ExternalText):
+		return ExternalText
+	default:
+		return 0
+	}
+}
+
 func (t Type) ToString() string {
+	if t.IsExternal() {
+		external := t.externalType(t.External.Encode, ExternalText)
+		var prefix string
+		if t.Schema.Type == jsonschema.String && external != ExternalText && external != ExternalBinary {
+			prefix = "String"
+		}
+		return prefix + external.String() + "ToString"
+	}
 	encodeFn := t.uriFormat()
 	if encodeFn == "" {
 		panic(fmt.Sprintf("unexpected %+v", t))
@@ -89,11 +122,31 @@ func (t Type) ToString() string {
 }
 
 func (t Type) FromString() string {
+	if t.IsExternal() {
+		external := t.externalType(t.External.Decode, ExternalText)
+		var prefix string
+		if t.Schema.Type == jsonschema.String && external != ExternalText && external != ExternalBinary {
+			prefix = "String"
+		}
+		return "To" + prefix + external.String() + "[" + t.Primitive.String() + "]"
+	}
 	encodeFn := t.uriFormat()
 	if encodeFn == "" {
 		panic(fmt.Sprintf("unexpected %+v", t))
 	}
+	if t.isStdUUID() {
+		// Type argument of a generic decoder can't be inferred.
+		return "To" + encodeFn + "[" + StdUUID.String() + "]"
+	}
 	return "To" + encodeFn
+}
+
+// isStdUUID reports whether t or its array item is the standard library uuid.UUID.
+func (t Type) isStdUUID() bool {
+	if t.Is(KindArray) && t.Item != nil {
+		return t.Item.isStdUUID()
+	}
+	return t.Primitive == StdUUID
 }
 
 func (t *Type) IsInteger() bool {
@@ -115,6 +168,24 @@ func (t *Type) IsFloat() bool {
 	}
 }
 
+func (t *Type) IsDecimal() bool {
+	return t.Primitive == Decimal
+}
+
+// IsMAC reports whether t is a MAC address, including aliases and generic wrappers.
+func (t *Type) IsMAC() bool {
+	switch t.Kind {
+	case KindAlias:
+		return t.AliasTo.IsMAC()
+	case KindGeneric:
+		return t.GenericOf.IsMAC()
+	case KindPrimitive:
+		return t.Primitive == MAC
+	default:
+		return false
+	}
+}
+
 func (t *Type) IsStringifiedFloat() bool {
 	s := t.Schema
 	return t.IsFloat() &&
@@ -130,6 +201,7 @@ func (t *Type) IsNull() bool {
 func (t *Type) IsArray() bool     { return t.Is(KindArray) }
 func (t *Type) IsMap() bool       { return t.Is(KindMap) }
 func (t *Type) IsPrimitive() bool { return t.Is(KindPrimitive) }
+func (t *Type) IsString() bool    { return t.Is(KindPrimitive) && t.Primitive == String }
 func (t *Type) IsStruct() bool    { return t.Is(KindStruct) }
 func (t *Type) IsPointer() bool   { return t.Is(KindPointer) }
 func (t *Type) IsEnum() bool      { return t.Is(KindEnum) }
@@ -139,7 +211,107 @@ func (t *Type) IsInterface() bool { return t.Is(KindInterface) }
 func (t *Type) IsSum() bool       { return t.Is(KindSum) }
 func (t *Type) IsAny() bool       { return t.Is(KindAny) }
 func (t *Type) IsStream() bool    { return t.Is(KindStream) }
-func (t *Type) IsNumeric() bool   { return t.IsInteger() || t.IsFloat() }
+func (t *Type) IsSSEStream() bool { return t.SSEStream() != nil }
+func (t *Type) IsNumeric() bool   { return t.IsInteger() || t.IsFloat() || t.IsDecimal() }
+func (t *Type) IsExternal() bool  { return t.Schema != nil && t.Schema.XOgenType != "" }
+
+// SSEStream returns the SSE stream type of t, unwrapping the pointer.
+//
+// Returns nil if t is not an SSE stream.
+func (t *Type) SSEStream() *Type {
+	switch {
+	case t == nil:
+		return nil
+	case t.SSE != nil:
+		return t
+	case t.IsPointer():
+		return t.PointerTo.SSEStream()
+	default:
+		return nil
+	}
+}
+
+// SetSSESide sets the sides of the SSE stream to generate.
+//
+// Both sides are generated independently: the client reads the stream, the
+// server writes it.
+func (t *Type) SetSSESide(client, server bool) {
+	if s := t.SSEStream(); s != nil {
+		s.SSE.Client = client
+		s.SSE.Server = server
+	}
+}
+
+// AcceptsJSONString reports whether t can be decoded as a JSON string token.
+func (t *Type) AcceptsJSONString() bool {
+	if t == nil {
+		return false
+	}
+	switch {
+	case t.IsAny():
+		return true
+	case t.JSON().Type() == "String":
+		return true
+	case t.IsAlias():
+		return t.AliasTo.AcceptsJSONString()
+	case t.IsGeneric():
+		return t.GenericOf.AcceptsJSONString()
+	case t.IsSum():
+		for _, s := range t.SumOf {
+			if s.AcceptsJSONString() {
+				return true
+			}
+		}
+	}
+	return false
+}
+
+// IsJSONString reports whether t is always encoded as a JSON string token.
+//
+// Unlike [Type.AcceptsJSONString], it is false for types that may be encoded
+// as any other JSON value, like `any`.
+func (t *Type) IsJSONString() bool {
+	if t == nil {
+		return false
+	}
+	switch {
+	case t.IsAny():
+		return false
+	case t.JSON().Type() == "String":
+		return true
+	case t.IsAlias():
+		return t.AliasTo.IsJSONString()
+	case t.IsGeneric():
+		return t.GenericOf.IsJSONString()
+	case t.IsPointer():
+		return t.PointerTo.IsJSONString()
+	case t.IsSum():
+		if len(t.SumOf) == 0 {
+			return false
+		}
+		for _, s := range t.SumOf {
+			if !s.IsJSONString() {
+				return false
+			}
+		}
+		return true
+	}
+	return false
+}
+
+// HasGeneratedReservedField reports whether a generated sum type has a
+// reserved field name.
+func (t *Type) HasGeneratedReservedField() bool {
+	if t == nil || !t.IsSum() {
+		return false
+	}
+	for _, s := range t.SumOf {
+		if s.Name == "TypeValue" {
+			return true
+		}
+	}
+	return false
+}
 
 func (t *Type) MustField(name string) *Field {
 	if t.IsAlias() {

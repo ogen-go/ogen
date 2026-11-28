@@ -1,9 +1,15 @@
 package gen
 
 import (
+	"maps"
+	"sort"
+	"strings"
+
 	"github.com/go-faster/errors"
+
 	"github.com/ogen-go/ogen/gen/ir"
 	"github.com/ogen-go/ogen/jsonschema"
+	"github.com/ogen-go/ogen/openapi"
 )
 
 type schemaKey struct {
@@ -33,22 +39,26 @@ type tstorage struct {
 	//                         in the map because
 	//                         the type is anonymous.
 	//
-	types     map[string]*ir.Type             // Key: type name
-	responses map[jsonschema.Ref]*ir.Response // Key: ref
+	types      map[string]*ir.Type              // Key: type name
+	responses  map[jsonschema.Ref]*ir.Response  // Key: ref
+	parameters map[jsonschema.Ref]*ir.Parameter // Key: ref
+	headers    map[string][]*ir.Parameter       // Key: header name
 
 	// wtypes stores references to wrapped types:
 	//  * [T]StatusCode
 	//  * [T]Headers
 	//  * [T]StatusCodeWithHeaders
-	wtypes map[[2]jsonschema.Ref]*ir.Type // Key: parent ref + ref
+	wtypes map[[3]jsonschema.Ref]*ir.Type // Key: parent ref + ref + headers ref (interned)
 }
 
 func newTStorage() *tstorage {
 	return &tstorage{
-		refs:      map[schemaKey]*ir.Type{},
-		types:     map[string]*ir.Type{},
-		responses: map[jsonschema.Ref]*ir.Response{},
-		wtypes:    map[[2]jsonschema.Ref]*ir.Type{},
+		refs:       map[schemaKey]*ir.Type{},
+		types:      map[string]*ir.Type{},
+		responses:  map[jsonschema.Ref]*ir.Response{},
+		parameters: map[jsonschema.Ref]*ir.Parameter{},
+		headers:    map[string][]*ir.Parameter{},
+		wtypes:     map[[3]jsonschema.Ref]*ir.Type{},
 	}
 }
 
@@ -58,7 +68,7 @@ func (s *tstorage) saveType(t *ir.Type) error {
 	}
 
 	if confT, ok := s.types[t.Name]; ok {
-		if t.IsGeneric() {
+		if t.IsGeneric() && t.GenericOf.External == confT.GenericOf.External {
 			// HACK:
 			// Currently generator can overwrite same generic type
 			// multiple times during IR generation.
@@ -106,8 +116,17 @@ func (s *tstorage) saveResponse(ref jsonschema.Ref, r *ir.Response) error {
 	return nil
 }
 
-func (s *tstorage) saveWType(parent, ref jsonschema.Ref, t *ir.Type) error {
-	key := [2]jsonschema.Ref{parent, ref}
+func headersRef(headers map[string]*ir.Parameter) jsonschema.Ref {
+	names := make([]string, 0, len(headers))
+	for k := range headers {
+		names = append(names, k)
+	}
+	sort.Strings(names)
+	return jsonschema.Ref{Ptr: strings.Join(names, ",")}
+}
+
+func (s *tstorage) saveWType(parent, ref jsonschema.Ref, headers map[string]*ir.Parameter, t *ir.Type) error {
+	key := [3]jsonschema.Ref{parent, ref, headersRef(headers)}
 	if _, ok := s.wtypes[key]; ok {
 		return errors.Errorf("reference conflict: %q", ref)
 	}
@@ -118,6 +137,28 @@ func (s *tstorage) saveWType(parent, ref jsonschema.Ref, t *ir.Type) error {
 	s.wtypes[key] = t
 	s.types[t.Name] = t
 	return nil
+}
+
+func (s *tstorage) saveParameter(ref jsonschema.Ref, p *ir.Parameter) error {
+	if _, ok := s.parameters[ref]; ok {
+		return errors.Errorf("reference conflict: %q", ref)
+	}
+
+	s.parameters[ref] = p
+	return nil
+}
+
+func (s *tstorage) lookupHeader(name string, header *openapi.Header) *ir.Parameter {
+	for _, p := range s.headers[name] {
+		if (&responseComparator{}).compareHeader(p.Spec, header) {
+			return p
+		}
+	}
+	return nil
+}
+
+func (s *tstorage) saveHeader(name string, p *ir.Parameter) {
+	s.headers[name] = append(s.headers[name], p)
 }
 
 func sameBase(t, tt *ir.Type) bool {
@@ -178,7 +219,13 @@ func (s *tstorage) merge(other *tstorage) error {
 
 	for ref := range other.wtypes {
 		if _, ok := s.wtypes[ref]; ok {
-			return errors.Errorf("wrapped type reference conflict: %q", ref)
+			return errors.Errorf("wrapped type reference conflict: %q/%s", ref[1], ref[2].Ptr)
+		}
+	}
+
+	for ref := range other.parameters {
+		if _, ok := s.parameters[ref]; ok {
+			return errors.Errorf("parameter reference conflict: %q", ref)
 		}
 	}
 
@@ -188,16 +235,12 @@ func (s *tstorage) merge(other *tstorage) error {
 		s.types[t.Name] = t
 	}
 
-	for name, t := range other.types {
-		s.types[name] = t
-	}
-
-	for name, t := range other.responses {
-		s.responses[name] = t
-	}
-
-	for name, t := range other.wtypes {
-		s.wtypes[name] = t
+	maps.Copy(s.types, other.types)
+	maps.Copy(s.responses, other.responses)
+	maps.Copy(s.wtypes, other.wtypes)
+	maps.Copy(s.parameters, other.parameters)
+	for name, headers := range other.headers {
+		s.headers[name] = append(s.headers[name], headers...)
 	}
 
 	return nil

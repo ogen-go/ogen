@@ -8,28 +8,18 @@ import (
 	"go.uber.org/zap"
 
 	"github.com/ogen-go/ogen/gen/ir"
+	"github.com/ogen-go/ogen/internal/xmaps"
 	"github.com/ogen-go/ogen/jsonschema"
 )
 
 func saveSchemaTypes(ctx *genctx, gen *schemaGen, refEncoding map[jsonschema.Ref]ir.Encoding) error {
 	for _, t := range gen.side {
-		if t.IsStruct() {
-			if err := checkStructRecursions(ctx, t); err != nil {
-				return errors.Wrap(err, t.Name)
-			}
-		}
-
 		if err := ctx.saveType(t); err != nil {
 			return errors.Wrap(err, "save inlined type")
 		}
 	}
 
 	for ref, t := range gen.localRefs {
-		if t.IsStruct() {
-			if err := checkStructRecursions(ctx, t); err != nil {
-				return errors.Wrap(err, ref.String())
-			}
-		}
 		encoding := ir.EncodingJSON
 		if e, ok := refEncoding[ref]; ok {
 			encoding = e
@@ -45,6 +35,9 @@ type generateSchemaOverride struct {
 	refEncoding map[jsonschema.Ref]ir.Encoding
 	nameRef     func(ref jsonschema.Ref, def refNamer) (string, error)
 	fieldMut    func(*ir.Field) error
+	// request indicates this schema is for a request body (not response).
+	// Used to decide how to handle empty schemas.
+	request bool
 }
 
 func (g *Generator) generateSchema(
@@ -67,6 +60,9 @@ func (g *Generator) generateSchema(
 	}
 
 	gen := newSchemaGen(lookup)
+	gen.initialisms = g.initialisms
+	gen.rules = g.rules
+	gen.stdUUID = g.stdUUID
 	if o := override; o != nil {
 		if n := o.nameRef; n != nil {
 			prev := gen.nameRef
@@ -77,10 +73,12 @@ func (g *Generator) generateSchema(
 		if m := o.fieldMut; m != nil {
 			gen.fieldMut = m
 		}
+		gen.request = o.request
 	}
 	gen.log = g.log.Named("schemagen")
 	gen.fail = g.fail
 	gen.depthLimit = g.parseOpts.SchemaDepthLimit
+	gen.imports = g.imports
 
 	t, err := gen.generate(name, schema, optional)
 	if err != nil {
@@ -179,6 +177,17 @@ func GenerateSchema(schema *jsonschema.Schema, fs FileSystem, opts GenerateSchem
 		return errors.Wrap(err, "save schema types")
 	}
 
+	types := ctx.local.types
+	for _, final := range []bool{false, true} {
+		for _, key := range xmaps.SortedKeys(types) {
+			if t := types[key]; t.IsStruct() {
+				if err := checkStructRecursions(t, final); err != nil {
+					return errors.Wrap(err, t.Name)
+				}
+			}
+		}
+	}
+
 	w := &writer{
 		fs: fs,
 		t:  vendoredTemplates(),
@@ -186,6 +195,7 @@ func GenerateSchema(schema *jsonschema.Schema, fs FileSystem, opts GenerateSchem
 	if err := w.Generate("jsonschema", opts.FileName, TemplateConfig{
 		Package: opts.PkgName,
 		Types:   ctx.local.types,
+		Imports: gen.imports,
 	}); err != nil {
 		return errors.Wrap(err, "write")
 	}

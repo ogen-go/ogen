@@ -59,6 +59,27 @@ func (UnimplementedHandler) ObjectQueryParameter(ctx context.Context, params Obj
 	return r, ht.ErrNotImplemented
 }
 
+// OptionalArrayParameter implements optionalArrayParameter operation.
+//
+// GET /optionalArrayParameter
+func (UnimplementedHandler) OptionalArrayParameter(ctx context.Context, params OptionalArrayParameterParams) (r string, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
+// OptionalContentParameters implements optionalContentParameters operation.
+//
+// GET /optionalContentParameters
+func (UnimplementedHandler) OptionalContentParameters(ctx context.Context, params OptionalContentParametersParams) (r *OptionalContentParametersOK, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
+// OptionalParameters implements optionalParameters operation.
+//
+// GET /optionalParameters
+func (UnimplementedHandler) OptionalParameters(ctx context.Context, params OptionalParametersParams) (r *OptionalQueryParametersResponse, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
 // PathParameter implements pathParameter operation.
 //
 // Test for path param.
@@ -84,4 +105,13 @@ func (UnimplementedHandler) SameName(ctx context.Context, params SameNameParams)
 // GET /similarNames
 func (UnimplementedHandler) SimilarNames(ctx context.Context, params SimilarNamesParams) error {
 	return ht.ErrNotImplemented
+}
+
+// SpaceDelimitedParameter implements spaceDelimitedParameter operation.
+//
+// Test for spaceDelimited style query array parameters.
+//
+// GET /spaceDelimitedParameter
+func (UnimplementedHandler) SpaceDelimitedParameter(ctx context.Context, params SpaceDelimitedParameterParams) (r *SpaceDelimitedParameterOK, _ error) {
+	return r, ht.ErrNotImplemented
 }

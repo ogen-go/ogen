@@ -6,10 +6,11 @@ import (
 	"fmt"
 	"go/token"
 	"math/big"
+	"slices"
 	"strings"
 
 	"github.com/go-faster/errors"
-	"golang.org/x/exp/slices"
+	"github.com/go-faster/yaml"
 
 	ogenjson "github.com/ogen-go/ogen/json"
 	"github.com/ogen-go/ogen/jsonpointer"
@@ -20,7 +21,10 @@ import (
 const (
 	xOgenName       = "x-ogen-name"
 	xOgenProperties = "x-ogen-properties"
+	xOgenType       = "x-ogen-type"
+	xOgenTimeFormat = "x-ogen-time-format"
 	xOapiExtraTags  = "x-oapi-codegen-extra-tags"
+	xOgenValidate   = "x-ogen-validate"
 )
 
 // Parser parses JSON schemas.
@@ -31,7 +35,8 @@ type Parser struct {
 
 	rootFile location.File // optional, used for error messages
 
-	inferTypes bool
+	inferTypes                bool
+	allowCrossTypeConstraints bool
 }
 
 // NewParser creates new Parser.
@@ -45,9 +50,10 @@ func NewParser(s Settings) *Parser {
 				file:              s.File,
 			},
 		},
-		refcache:   map[jsonpointer.RefKey]*Schema{},
-		rootFile:   s.File,
-		inferTypes: s.InferTypes,
+		refcache:                  map[jsonpointer.RefKey]*Schema{},
+		rootFile:                  s.File,
+		inferTypes:                s.InferTypes,
+		allowCrossTypeConstraints: s.AllowCrossTypeConstraints,
 	}
 }
 
@@ -82,7 +88,17 @@ func (p *Parser) parse1(schema *RawSchema, ctx *jsonpointer.ResolveCtx, hook fun
 		return s, nil
 	}
 
+	var copied bool
+	makeShallowCopy := func() {
+		if schema.Ref != "" && !copied {
+			cp := *s
+			s = &cp
+			copied = true
+		}
+	}
+
 	if rd := schema.Discriminator; rd != nil {
+		makeShallowCopy()
 		d, err := p.parseDiscriminator(rd, ctx)
 		if err != nil {
 			return nil, errors.Wrap(err, "parse discriminator")
@@ -91,7 +107,8 @@ func (p *Parser) parse1(schema *RawSchema, ctx *jsonpointer.ResolveCtx, hook fun
 	}
 
 	if enum := schema.Enum; len(enum) > 0 {
-		loc := schema.Common.Locator.Field("enum")
+		makeShallowCopy()
+		loc := schema.Common.Field("enum")
 		for i, a := range enum {
 			for j, b := range enum {
 				if i == j {
@@ -115,6 +132,7 @@ func (p *Parser) parse1(schema *RawSchema, ctx *jsonpointer.ResolveCtx, hook fun
 		handleNullableEnum(s)
 	}
 	if d := schema.Default; len(d) > 0 {
+		makeShallowCopy()
 		if err := func() error {
 			v, err := parseJSONValue(nil, json.RawMessage(d))
 			if err != nil {
@@ -129,67 +147,111 @@ func (p *Parser) parse1(schema *RawSchema, ctx *jsonpointer.ResolveCtx, hook fun
 			return nil, p.wrapField("default", p.file(ctx), schema.Common.Locator, err)
 		}
 	}
-
-	for key, val := range schema.Common.Extensions {
+	if len(schema.Const) > 0 {
+		makeShallowCopy()
 		if err := func() error {
-			locator := schema.Common.Locator.Field(key)
-
-			switch key {
-			case xOgenName:
-				if err := val.Decode(&s.XOgenName); err != nil {
-					return err
-				}
-
-				if err := validateGoIdent(s.XOgenName); err != nil {
-					return p.wrapLocation(p.file(ctx), locator, err)
-				}
-			case xOgenProperties:
-				props := map[string]XProperty{}
-				if err := val.Decode(&props); err != nil {
-					return err
-				}
-
-				fieldNames := map[string]location.Pointer{}
-				for propName, x := range props {
-					// FIXME(tdakkota): linear search
-					idx := slices.IndexFunc(s.Properties, func(p Property) bool { return p.Name == propName })
-					if idx < 0 {
-						err := errors.Errorf("unknown property %q", propName)
-						return p.wrapLocation(p.file(ctx), locator.Key(propName), err)
-					}
-
-					if n := x.Name; n != nil {
-						locator := locator.Field(propName).Field("name")
-						if err := validateGoIdent(*n); err != nil {
-							return p.wrapLocation(p.file(ctx), locator, err)
-						}
-
-						ptr := locator.Pointer(p.file(ctx))
-						if existing, ok := fieldNames[*n]; ok {
-							me := new(location.MultiError)
-							me.ReportPtr(existing, fmt.Sprintf("duplicate field name %q", *n))
-							me.ReportPtr(ptr, "")
-							return me
-						}
-						fieldNames[*n] = ptr
-					}
-
-					x.Pointer = locator.Field(propName).Pointer(p.file(ctx))
-					s.Properties[idx].X = x
-				}
-
-			case xOapiExtraTags:
-				if err := val.Decode(&s.ExtraTags); err != nil {
-					return err
-				}
+			v, err := parseJSONValue(nil, json.RawMessage(schema.Const))
+			if err != nil {
+				return err
 			}
+
+			s.Const = v
+			s.ConstSet = true
 			return nil
 		}(); err != nil {
-			return nil, errors.Wrapf(err, "parse %q", key)
+			err := errors.Wrap(err, "parse const")
+			return nil, p.wrapField("const", p.file(ctx), schema.Common.Locator, err)
+		}
+	}
+
+	if len(schema.Common.Extensions) > 0 {
+		makeShallowCopy()
+		for key, val := range schema.Common.Extensions {
+			err := p.parseExtension(schema.Common, ctx, key, val, s)
+			if err != nil {
+				return nil, errors.Wrapf(err, "parse %q", key)
+			}
 		}
 	}
 
 	return s, nil
+}
+
+func (p *Parser) parseExtension(
+	common OpenAPICommon,
+	ctx *jsonpointer.ResolveCtx,
+	key string,
+	val yaml.Node,
+	out *Schema,
+) error {
+	locator := common.Field(key)
+
+	switch key {
+	case xOgenName:
+		if err := val.Decode(&out.XOgenName); err != nil {
+			return err
+		}
+		if err := validateGoIdent(out.XOgenName); err != nil {
+			return p.wrapLocation(p.file(ctx), locator, err)
+		}
+
+	case xOgenProperties:
+		props := map[string]XProperty{}
+		if err := val.Decode(&props); err != nil {
+			return err
+		}
+
+		fieldNames := map[string]location.Pointer{}
+		for propName, x := range props {
+			// FIXME(tdakkota): linear search
+			idx := slices.IndexFunc(out.Properties, func(p Property) bool { return p.Name == propName })
+			if idx < 0 {
+				err := errors.Errorf("unknown property %q", propName)
+				return p.wrapLocation(p.file(ctx), locator.Key(propName), err)
+			}
+
+			if n := x.Name; n != nil {
+				locator := locator.Field(propName).Field("name")
+				if err := validateGoIdent(*n); err != nil {
+					return p.wrapLocation(p.file(ctx), locator, err)
+				}
+
+				ptr := locator.Pointer(p.file(ctx))
+				if existing, ok := fieldNames[*n]; ok {
+					me := new(location.MultiError)
+					me.ReportPtr(existing, fmt.Sprintf("duplicate field name %q", *n))
+					me.ReportPtr(ptr, "")
+					return me
+				}
+				fieldNames[*n] = ptr
+			}
+
+			x.Pointer = locator.Field(propName).Pointer(p.file(ctx))
+			out.Properties[idx].X = x
+		}
+
+	case xOgenType:
+		if err := val.Decode(&out.XOgenType); err != nil {
+			return err
+		}
+
+	case xOgenTimeFormat:
+		if err := val.Decode(&out.XOgenTimeFormat); err != nil {
+			return err
+		}
+
+	case xOapiExtraTags:
+		if err := val.Decode(&out.ExtraTags); err != nil {
+			return err
+		}
+
+	case xOgenValidate:
+		if err := val.Decode(&out.OgenValidate); err != nil {
+			return err
+		}
+	}
+
+	return nil
 }
 
 // validateGoIdent checks that given ident is valid and is exported.
@@ -211,6 +273,7 @@ func (p *Parser) parseSchema(schema *RawSchema, ctx *jsonpointer.ResolveCtx, hoo
 	if schema == nil {
 		return nil, nil
 	}
+
 	wrapField := func(field string, err error) error {
 		if err != nil {
 			err = errors.Wrap(err, field)
@@ -218,17 +281,17 @@ func (p *Parser) parseSchema(schema *RawSchema, ctx *jsonpointer.ResolveCtx, hoo
 		return p.wrapField(field, p.file(ctx), schema.Common.Locator, err)
 	}
 
-	validateMinMax := func(prop string, min, max *uint64) (rerr error) {
-		if min == nil || max == nil {
+	validateMinMax := func(minField, maxField string, minVal *uint64, maxVal *uint64) (rerr error) {
+		if minVal == nil || maxVal == nil {
 			return nil
 		}
-		if *min > *max {
-			msg := fmt.Sprintf("min%s (%d) is greater than max%s (%d)", prop, *min, prop, *max)
-			ptr := schema.Common.Locator.Pointer(p.file(ctx))
+		if *minVal > *maxVal {
+			msg := fmt.Sprintf("%s (%d) is greater than %s (%d)", minField, *minVal, maxField, *maxVal)
+			ptr := schema.Common.Pointer(p.file(ctx))
 
 			me := new(location.MultiError)
-			me.ReportPtr(ptr.Field("min"+prop), msg)
-			me.ReportPtr(ptr.Field("max"+prop), "")
+			me.ReportPtr(ptr.Field(minField), msg)
+			me.ReportPtr(ptr.Field(maxField), "")
 			return me
 		}
 		return nil
@@ -309,6 +372,8 @@ func (p *Parser) parseSchema(schema *RawSchema, ctx *jsonpointer.ResolveCtx, hoo
 				"patternProperties": {},
 				"minProperties":     {},
 				"maxProperties":     {},
+				"minLength":         {},
+				"maxLength":         {},
 			},
 			"array": {
 				"items":       {},
@@ -342,7 +407,7 @@ func (p *Parser) parseSchema(schema *RawSchema, ctx *jsonpointer.ResolveCtx, hoo
 		for _, fset := range allowed {
 			// Generic fields.
 			for _, f := range []string{
-				"type", "enum", "nullable", "format", "default",
+				"type", "enum", "const", "nullable", "format", "default",
 				"oneOf", "anyOf", "allOf", "discriminator",
 				"description", "example", "examples", "deprecated",
 				"additionalProperties", "xml",
@@ -364,6 +429,11 @@ func (p *Parser) parseSchema(schema *RawSchema, ctx *jsonpointer.ResolveCtx, hoo
 				}
 
 				if _, ok := allowedFields[field]; !ok {
+					if p.allowCrossTypeConstraints {
+						// Allow cross-type constraints.
+						// They will be interpreted during validation code generation.
+						continue
+					}
 					return nil, wrapField(field, errors.Errorf("unexpected field for type %q", schema.Type))
 				}
 			}
@@ -415,7 +485,8 @@ func (p *Parser) parseSchema(schema *RawSchema, ctx *jsonpointer.ResolveCtx, hoo
 	// Object properties
 	{
 		if err := validateMinMax(
-			"Properties",
+			"minProperties",
+			"maxProperties",
 			schema.MinProperties,
 			schema.MaxProperties,
 		); err != nil {
@@ -429,7 +500,7 @@ func (p *Parser) parseSchema(schema *RawSchema, ctx *jsonpointer.ResolveCtx, hoo
 			} else {
 				additional = true
 				if schema.Items != nil {
-					ptr := schema.Common.Locator.Pointer(p.file(ctx))
+					ptr := schema.Common.Pointer(p.file(ctx))
 					me := new(location.MultiError)
 					me.ReportPtr(ptr.Field("additionalProperties"), "both additionalProperties and items fields are set")
 					me.ReportPtr(ptr.Field("items"), "")
@@ -445,7 +516,7 @@ func (p *Parser) parseSchema(schema *RawSchema, ctx *jsonpointer.ResolveCtx, hoo
 		}
 
 		if pp := schema.PatternProperties; len(pp) > 0 {
-			ppLoc := schema.Common.Locator.Field("patternProperties")
+			ppLoc := schema.Common.Field("patternProperties")
 
 			patterns := make([]PatternProperty, len(pp))
 			for idx, prop := range pp {
@@ -469,7 +540,7 @@ func (p *Parser) parseSchema(schema *RawSchema, ctx *jsonpointer.ResolveCtx, hoo
 			s.PatternProperties = patterns
 		}
 
-		propsLoc := schema.Common.Locator.Field("properties")
+		propsLoc := schema.Common.Field("properties")
 		for _, propSpec := range schema.Properties {
 			prop, err := p.parse(propSpec.Schema, ctx)
 			if err != nil {
@@ -495,7 +566,8 @@ func (p *Parser) parseSchema(schema *RawSchema, ctx *jsonpointer.ResolveCtx, hoo
 	// Array properties
 	{
 		if err := validateMinMax(
-			"Items",
+			"minItems",
+			"maxItems",
 			schema.MinItems,
 			schema.MaxItems,
 		); err != nil {
@@ -544,7 +616,8 @@ func (p *Parser) parseSchema(schema *RawSchema, ctx *jsonpointer.ResolveCtx, hoo
 	// String properties
 	{
 		if err := validateMinMax(
-			"Length",
+			"minLength",
+			"maxLength",
 			schema.MinLength,
 			schema.MaxLength,
 		); err != nil {
@@ -590,7 +663,7 @@ func (p *Parser) extendInfo(schema *RawSchema, s *Schema, file location.File) *S
 		}
 	}
 
-	s.Pointer = schema.Common.Locator.Pointer(file)
+	s.Pointer = schema.Common.Pointer(file)
 	return s
 }
 

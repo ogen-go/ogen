@@ -9,7 +9,11 @@
 		return err
 	}
 
-	c, err := conv.{{ $t.FromString }}(val)
+	{{ if $t.JSON.TimeFormat -}}
+		c, err := time.Parse({{ $t.JSON.TimeFormat }}, val)
+	{{- else -}}
+		c, err := conv.{{ $t.FromString }}(val)
+	{{- end }}
 	if err != nil {
 		return err
 	}
@@ -30,6 +34,7 @@
 	{{ $var }} = {{ $t.Go }}(c)
 	return nil
 {{- else if $t.IsArray }}
+	{{ $var }} = nil
 	return d.DecodeArray(func(d uri.Decoder) error {
 		var {{ $tmpVar }} {{ $t.Item.Go }}
 		if err := func() error {
@@ -47,7 +52,11 @@
 	}(); err != nil {
 		return err
 	}
+	{{- if $t.AliasEmbed }}
+	{{ $var }} = {{ $t.Go }}{ {{- $tmpVar -}} }
+	{{- else }}
 	{{ $var }} = {{ $t.Go }}({{ $tmpVar }})
+	{{- end }}
 	return nil
 {{- else if $t.IsGeneric }}
 	var {{ $tmpVar }} {{ $t.GenericOf.Go }}
@@ -69,6 +78,35 @@
 	return nil
 {{- else if $t.IsStruct }}
 	return {{ $var }}.DecodeURI(d)
+{{- else if $t.IsMap }}
+	return {{ $var }}.DecodeURI(d)
+{{- else if $t.IsAny }}
+	val, err := d.DecodeValue()
+	if err != nil {
+		return err
+	}
+	{{ $var }} = val
+	return nil
+{{- else if $t.IsSum }}
+	var failures []error
+	{{- range $t.SumOf }}
+	// Try to decode as {{ .Name }}
+	if err := func() error {
+		var variant {{ .Go }}
+		if err := func() error {
+			{{- template "uri/decode" elem . "variant" }}
+		}(); err != nil {
+			return err
+		}
+		{{ $var }}.Set{{ .Name }}(variant)
+		return nil
+	}(); err == nil {
+		return nil
+	} else {
+		failures = append(failures, errors.Wrap(err, {{ printf "%q" .Name }}))
+	}
+	{{- end }}
+	return errors.Wrap(errors.Join(failures...), "failed to decode {{ $t.Go }}")
 {{- else }}
     {{ errorf "unexpected kind" $t.Kind }}
 {{- end }}

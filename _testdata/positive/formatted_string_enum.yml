@@ -1,0 +1,74 @@
+openapi: 3.0.3
+info:
+  title: Enums of formatted strings
+  version: 1.0.0
+paths:
+  /enums/{id}:
+    post:
+      operationId: postEnums
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            $ref: '#/components/schemas/UUIDEnum'
+        - name: mac
+          in: query
+          required: true
+          schema:
+            $ref: '#/components/schemas/MACEnum'
+        - name: num
+          in: header
+          required: true
+          schema:
+            $ref: '#/components/schemas/Int32Enum'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Enums'
+      responses:
+        '200':
+          description: Echo of the request.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Enums'
+components:
+  schemas:
+    UUIDEnum:
+      type: string
+      format: uuid
+      enum:
+        - 0b8e3c4e-7f0a-4a8e-9a2b-3c1d2e4f5a6b
+        - 6ba7b810-9dad-11d1-80b4-00c04fd430c8
+    MACEnum:
+      type: string
+      format: mac
+      enum:
+        - '11:22:33:44:55:66'
+    Int32Enum:
+      type: string
+      format: int32
+      enum:
+        - '1'
+        - '2'
+    Enums:
+      type: object
+      required: [uuid]
+      properties:
+        uuid:
+          $ref: '#/components/schemas/UUIDEnum'
+        ip:
+          type: string
+          format: ip
+          enum: ['127.0.0.1', '::1']
+        uri:
+          type: string
+          format: uri
+          enum: ['https://example.com/']
+        byte:
+          type: string
+          format: byte
+          enum: ['aGVsbG8=']

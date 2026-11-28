@@ -3,6 +3,7 @@ package gen
 import (
 	"github.com/ogen-go/ogen/gen/ir"
 	"github.com/ogen-go/ogen/jsonschema"
+	"github.com/ogen-go/ogen/openapi"
 )
 
 // genctx is a generation context.
@@ -34,8 +35,12 @@ func (g *genctx) saveResponse(ref jsonschema.Ref, r *ir.Response) error {
 	return g.local.saveResponse(ref, r)
 }
 
-func (g *genctx) saveWType(parent, ref jsonschema.Ref, t *ir.Type) error {
-	return g.local.saveWType(parent, ref, t)
+func (g *genctx) saveWType(parent, ref jsonschema.Ref, headers map[string]*ir.Parameter, t *ir.Type) error {
+	return g.local.saveWType(parent, ref, headers, t)
+}
+
+func (g *genctx) saveParameter(ref jsonschema.Ref, r *ir.Parameter) error {
+	return g.local.saveParameter(ref, r)
 }
 
 func (g *genctx) lookupResponse(ref jsonschema.Ref) (*ir.Response, bool) {
@@ -48,8 +53,8 @@ func (g *genctx) lookupResponse(ref jsonschema.Ref) (*ir.Response, bool) {
 	return nil, false
 }
 
-func (g *genctx) lookupWType(parent, ref jsonschema.Ref) (*ir.Type, bool) {
-	key := [2]jsonschema.Ref{parent, ref}
+func (g *genctx) lookupWType(parent, ref jsonschema.Ref, headers map[string]*ir.Parameter) (*ir.Type, bool) {
+	key := [3]jsonschema.Ref{parent, ref, headersRef(headers)}
 	if t, ok := g.global.wtypes[key]; ok {
 		return t, true
 	}
@@ -57,4 +62,35 @@ func (g *genctx) lookupWType(parent, ref jsonschema.Ref) (*ir.Type, bool) {
 		return t, true
 	}
 	return nil, false
+}
+
+func (g *genctx) lookupType(name string) (*ir.Type, bool) {
+	if t, ok := g.global.types[name]; ok {
+		return t, true
+	}
+	if t, ok := g.local.types[name]; ok {
+		return t, true
+	}
+	return nil, false
+}
+
+func (g *genctx) lookupParameter(ref jsonschema.Ref) (*ir.Parameter, bool) {
+	if r, ok := g.global.parameters[ref]; ok {
+		return r, true
+	}
+	if r, ok := g.local.parameters[ref]; ok {
+		return r, true
+	}
+	return nil, false
+}
+
+func (g *genctx) lookupHeader(name string, header *openapi.Header) *ir.Parameter {
+	if p := g.global.lookupHeader(name, header); p != nil {
+		return p
+	}
+	return g.local.lookupHeader(name, header)
+}
+
+func (g *genctx) saveHeader(name string, p *ir.Parameter) {
+	g.local.saveHeader(name, p)
 }

@@ -3,6 +3,7 @@ package ogen
 import (
 	"encoding/json"
 
+	"github.com/go-faster/jx"
 	"github.com/go-faster/yaml"
 
 	"github.com/ogen-go/ogen/jsonschema"
@@ -14,6 +15,8 @@ type (
 	Num = jsonschema.Num
 	// Enum is JSON Schema enum validator description.
 	Enum = jsonschema.Enum
+	// Const is JSON Schema const validator description.
+	Const = jsonschema.Const
 	// Default is a default value.
 	Default = jsonschema.Default
 	// ExampleValue is an example value.
@@ -314,6 +317,15 @@ type PathItem struct {
 	Patch *Operation `json:"patch,omitempty" yaml:"patch,omitempty"`
 	// A definition of a TRACE operation on this path.
 	Trace *Operation `json:"trace,omitempty" yaml:"trace,omitempty"`
+	// A definition of a QUERY operation on this path.
+	Query *Operation `json:"query,omitempty" yaml:"query,omitempty"`
+	// A map of additional operations on this path.
+	//
+	// The map key is the HTTP method with the same capitalization that is to be sent in the request.
+	//
+	// This map MUST NOT contain any entry for the methods that can be defined by other fixed fields
+	// with Operation Object values (e.g. no POST entry, as the post field is used for this method).
+	AdditionalOperations map[string]*Operation `json:"additionalOperations,omitempty" yaml:"additionalOperations,omitempty"`
 	// An alternative server array to service all operations in this path.
 	Servers []Server `json:"servers,omitempty" yaml:"servers,omitempty"`
 	// A list of parameters that are applicable for all the operations described under this path.
@@ -325,6 +337,41 @@ type PathItem struct {
 	Parameters []*Parameter `json:"parameters,omitempty" yaml:"parameters,omitempty"`
 
 	Common OpenAPICommon `json:"-" yaml:",inline"`
+}
+
+// MarshalJSON implements [json.Marshaler].
+func (p *PathItem) MarshalJSON() ([]byte, error) {
+	type Alias PathItem
+	originalJSON, err := json.Marshal(Alias(*p))
+	if err != nil {
+		return nil, err
+	}
+
+	d := jx.DecodeBytes(originalJSON)
+	e := jx.Encoder{}
+
+	e.ObjStart()
+	if err := d.Obj(func(d *jx.Decoder, key string) error {
+		e.FieldStart(key)
+		raw, err := d.Raw()
+		if err != nil {
+			return err
+		}
+
+		e.Raw(raw)
+		return nil
+	}); err != nil {
+		return nil, err
+	}
+
+	for extK, extV := range p.Common.Extensions {
+		e.FieldStart(extK)
+		e.Str(extV.Value)
+	}
+
+	e.ObjEnd()
+
+	return e.Bytes(), nil
 }
 
 // Operation describes a single API operation on a path.
@@ -379,6 +426,40 @@ type Operation struct {
 	Servers []Server `json:"servers,omitempty" yaml:"servers,omitempty"`
 
 	Common OpenAPICommon `json:"-" yaml:",inline"`
+}
+
+// MarshalJSON implements [json.Marshaler].
+func (o *Operation) MarshalJSON() ([]byte, error) {
+	type Alias Operation
+	originalJSON, err := json.Marshal(Alias(*o))
+	if err != nil {
+		return nil, err
+	}
+
+	d := jx.DecodeBytes(originalJSON)
+	e := jx.Encoder{}
+
+	e.ObjStart()
+	if err := d.Obj(func(d *jx.Decoder, key string) error {
+		e.FieldStart(key)
+		raw, err := d.Raw()
+		if err != nil {
+			return err
+		}
+		e.Raw(raw)
+		return nil
+	}); err != nil {
+		return nil, err
+	}
+
+	for extK, extV := range o.Common.Extensions {
+		e.FieldStart(extK)
+		e.Str(extV.Value)
+	}
+
+	e.ObjEnd()
+
+	return e.Bytes(), nil
 }
 
 // ExternalDocumentation describes a reference to external resource for extended documentation.

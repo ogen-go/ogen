@@ -1,13 +1,21 @@
 package conv
 
 import (
+	"encoding"
+	"encoding/base64"
+	stdjson "encoding/json"
 	"net"
 	"net/netip"
 	"net/url"
 	"strconv"
 	"time"
+	"unsafe"
 
+	"github.com/go-faster/jx"
 	"github.com/google/uuid"
+	"github.com/shopspring/decimal"
+
+	"github.com/ogen-go/ogen/json"
 )
 
 func IntToString(v int) string     { return strconv.Itoa(v) }
@@ -25,14 +33,19 @@ func Uint64ToString(v uint64) string { return strconv.FormatUint(v, 10) }
 func Float32ToString(v float32) string { return strconv.FormatFloat(float64(v), 'f', 10, 64) }
 func Float64ToString(v float64) string { return strconv.FormatFloat(v, 'f', 10, 64) }
 
+func DecimalToString(v decimal.Decimal) string { return v.String() }
+
 func BoolToString(v bool) string { return strconv.FormatBool(v) }
 
 func StringToString(v string) string { return v }
-func BytesToString(v []byte) string  { return string(v) }
+func BytesToString(v []byte) string {
+	return unsafe.String(unsafe.SliceData(v), len(v)) //nolint:gosec // Unsafe conversion is intended for performance.
+}
 
 func TimeToString(v time.Time) string     { return v.Format(timeLayout) }
 func DateToString(v time.Time) string     { return v.Format(dateLayout) }
 func DateTimeToString(v time.Time) string { return v.Format(time.RFC3339) }
+func HTTPDateToString(v time.Time) string { return v.UTC().Format(httpDateLayout) }
 
 func UnixSecondsToString(v time.Time) string { return StringInt64ToString(v.Unix()) }
 func UnixNanoToString(v time.Time) string    { return StringInt64ToString(v.UnixNano()) }
@@ -42,6 +55,9 @@ func UnixMilliToString(v time.Time) string   { return StringInt64ToString(v.Unix
 func DurationToString(v time.Duration) string { return v.String() }
 
 func UUIDToString(v uuid.UUID) string { return v.String() }
+
+// UUIDOfToString formats UUID of type T, e.g. the standard library uuid.UUID.
+func UUIDOfToString[T ~[16]byte](v T) string { return uuid.UUID(v).String() }
 
 func MACToString(v net.HardwareAddr) string { return v.String() }
 
@@ -63,6 +79,68 @@ func StringUint64ToString(v uint64) string { return strconv.FormatUint(v, 10) }
 
 func StringFloat32ToString(v float32) string { return strconv.FormatFloat(float64(v), 'g', 10, 32) }
 func StringFloat64ToString(v float64) string { return strconv.FormatFloat(v, 'g', 10, 64) }
+
+func StringDecimalToString(v decimal.Decimal) string { return v.String() }
+
+type (
+	marshaler[T any] interface {
+		json.Marshaler
+		*T
+	}
+	textMarshaler[T any] interface {
+		encoding.TextMarshaler
+		*T
+	}
+	binaryMarshaler[T any] interface {
+		encoding.BinaryMarshaler
+		*T
+	}
+	jsonMarshaler[T any] interface {
+		stdjson.Marshaler
+		*T
+	}
+)
+
+func NativeToString[T any, P marshaler[T]](v T) string {
+	e := &jx.Encoder{}
+	P(&v).Encode(e)
+	return BytesToString(e.Bytes())
+}
+
+func StringNativeToString[T any, P marshaler[T]](v T) string {
+	s, _ := strconv.Unquote(NativeToString[T, P](v))
+	return s
+}
+
+func TextToString[T any, P textMarshaler[T]](v T) string {
+	b, _ := P(&v).MarshalText()
+	return BytesToString(b)
+}
+
+func BinaryToString[T any, P binaryMarshaler[T]](v T) string {
+	b, _ := P(&v).MarshalBinary()
+	return base64.URLEncoding.EncodeToString(b)
+}
+
+func JSONToString[T any, P jsonMarshaler[T]](v T) string {
+	b, _ := P(&v).MarshalJSON()
+	return BytesToString(b)
+}
+
+func StringJSONToString[T any, P jsonMarshaler[T]](v T) string {
+	s, _ := strconv.Unquote(JSONToString[T, P](v))
+	return s
+}
+
+func ExternalToString[T any](v T) string {
+	b, _ := stdjson.Marshal(v)
+	return BytesToString(b)
+}
+
+func StringExternalToString[T any](v T) string {
+	s, _ := strconv.Unquote(ExternalToString(v))
+	return s
+}
 
 func encodeArray[T any](vs []T, encode func(T) string) []string {
 	strs := make([]string, len(vs))
@@ -106,6 +184,11 @@ func BoolArrayToString(vs []bool) []string {
 
 func UUIDArrayToString(vs []uuid.UUID) []string {
 	return encodeArray(vs, UUIDToString)
+}
+
+// UUIDOfArrayToString formats an array of UUIDs of type T, e.g. the standard library uuid.UUID.
+func UUIDOfArrayToString[T ~[16]byte](vs []T) []string {
+	return encodeArray(vs, UUIDOfToString[T])
 }
 
 func MACArrayToString(vs []net.HardwareAddr) []string {

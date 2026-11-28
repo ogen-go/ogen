@@ -5,6 +5,193 @@
     "version": "0.1.0"
   },
   "paths": {
+    "/optionalParameters": {
+      "get": {
+        "operationId": "optionalParameters",
+        "parameters": [
+          {
+            "name": "integer",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "string",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "boolean",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "object",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "key": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          {
+            "name": "timestamp",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "array",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Ok",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OptionalQueryParametersResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/optionalArrayParameter": {
+      "get": {
+        "operationId": "optionalArrayParameter",
+        "parameters": [
+          {
+            "name": "query",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "x-oapi-codegen-extra-tags": {
+                "customTag": "test"
+              }
+            }
+          },
+          {
+            "name": "header",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "x-oapi-codegen-extra-tags": {
+                "customTag": "test"
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Ok",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/spaceDelimitedParameter": {
+      "get": {
+        "operationId": "spaceDelimitedParameter",
+        "summary": "Test for spaceDelimited style query array parameters",
+        "parameters": [
+          {
+            "name": "exploded",
+            "in": "query",
+            "required": true,
+            "style": "spaceDelimited",
+            "explode": true,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "joined",
+            "in": "query",
+            "required": true,
+            "style": "spaceDelimited",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Ok",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "exploded",
+                    "joined"
+                  ],
+                  "properties": {
+                    "exploded": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "joined": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/objectQueryParameter": {
       "get": {
         "operationId": "objectQueryParameter",
@@ -141,6 +328,72 @@
         }
       }
     },
+    "/optionalContentParameters": {
+      "get": {
+        "operationId": "optionalContentParameters",
+        "parameters": [
+          {
+            "name": "query",
+            "in": "query",
+            "required": false,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/User"
+                }
+              }
+            }
+          },
+          {
+            "name": "X-Header",
+            "in": "header",
+            "required": false,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/User"
+                }
+              }
+            }
+          },
+          {
+            "name": "cookie",
+            "in": "cookie",
+            "required": false,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/User"
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Ok",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "query": {
+                      "$ref": "#/components/schemas/User"
+                    },
+                    "header": {
+                      "$ref": "#/components/schemas/User"
+                    },
+                    "cookie": {
+                      "$ref": "#/components/schemas/User"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/pathParameter/{value}": {
       "get": {
         "description": "Test for path param",
@@ -151,7 +404,10 @@
             "in": "path",
             "required": true,
             "schema": {
-              "type": "string"
+              "type": "string",
+              "x-oapi-codegen-extra-tags": {
+                "customTag": "test"
+              }
             }
           }
         ],
@@ -179,7 +435,10 @@
             "in": "header",
             "required": true,
             "schema": {
-              "type": "string"
+              "type": "string",
+              "x-oapi-codegen-extra-tags": {
+                "customTag": "test"
+              }
             }
           }
         ],
@@ -207,7 +466,10 @@
             "in": "cookie",
             "required": true,
             "schema": {
-              "type": "string"
+              "type": "string",
+              "x-oapi-codegen-extra-tags": {
+                "customTag": "test"
+              }
             }
           }
         ],
@@ -337,6 +599,39 @@
   },
   "components": {
     "schemas": {
+      "OptionalQueryParametersResponse": {
+        "type": "object",
+        "required": [],
+        "properties": {
+          "integer": {
+            "type": "integer"
+          },
+          "string": {
+            "type": "string"
+          },
+          "boolean": {
+            "type": "boolean"
+          },
+          "object": {
+            "type": "object",
+            "properties": {
+              "key": {
+                "type": "string"
+              }
+            }
+          },
+          "timestamp": {
+              "type": "string",
+              "format": "date-time"
+          },
+          "array": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
       "Value": {
         "type": "object",
         "required": [
@@ -346,6 +641,9 @@
           "value": {
             "type": "string"
           }
+        },
+        "x-oapi-codegen-extra-tags": {
+          "customTag": "test"
         }
       },
       "User": {
@@ -355,6 +653,9 @@
           "username",
           "role"
         ],
+        "x-oapi-codegen-extra-tags": {
+          "customTag": "test"
+        },
         "properties": {
           "id": {
             "type": "integer"
@@ -395,6 +696,9 @@
           "filter": {
             "type": "string"
           }
+        },
+        "x-oapi-codegen-extra-tags": {
+          "customTag": "test"
         }
       }
     },

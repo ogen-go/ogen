@@ -9,10 +9,13 @@ on:
 jobs:
   test:
     runs-on: ${{ matrix.runner }}
+    env:
+      GOEXPERIMENT: ${{ matrix.experiment || '' }}
     strategy:
       fail-fast: false
       matrix:
         flags: [""]
+        go: ["oldstable"]
         arch:
           - amd64
         runner:
@@ -25,14 +28,21 @@ jobs:
           - arch: amd64
             runner: ubuntu-latest
             flags: "-race"
+          - arch: amd64
+            runner: ubuntu-latest
+            go: "stable"
+          - arch: amd64
+            runner: ubuntu-latest
+            go: "stable"
+            experiment: "nojsonv2"
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Install Go
-        uses: actions/setup-go@v5
+        uses: actions/setup-go@v7
         with:
-          go-version: "1.21"
+          go-version: ${{ matrix.go || 'oldstable' }}
           cache: false
 
       - name: Get Go environment
@@ -47,13 +57,13 @@ jobs:
         id: cache-prefix
         shell: bash
         env:
-          RUNNER_PREFIX: ${{ runner.os }}-${{ runner.arch }}-go
+          RUNNER_PREFIX: ${{ runner.os }}-${{ runner.arch }}-go-${{ matrix.go || 'oldstable' }}-${{ matrix.experiment || 'default' }}
           ARCH_PREFIX: ${{ matrix.arch != 'amd64' && format('-{0}', matrix.arch) || '' }}
           RACE_PREFIX: ${{ contains(matrix.flags, '-race') && '-race' || '' }}
         run: echo "cache_prefix=$RUNNER_PREFIX$ARCH_PREFIX$RACE_PREFIX" >> $GITHUB_ENV
 
       - name: Set up cache
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: |
             ${{ env.cache }}
@@ -81,12 +91,12 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Install Go
-        uses: actions/setup-go@v5
+        uses: actions/setup-go@v7
         with:
-          go-version: "1.21"
+          go-version: "oldstable"
           cache: false
 
       - name: Get Go environment
@@ -96,7 +106,7 @@ jobs:
           echo "modcache=$(go env GOMODCACHE)" >> $GITHUB_ENV
 
       - name: Set up cache
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: |
             ${{ env.cache }}
@@ -107,3 +117,28 @@ jobs:
 
       - name: Run tests
         run: cd examples && go test ./...
+
+  ensure-docker:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Build image
+        run: |
+          docker build . \
+          --tag ghcr.io/$GITHUB_REPOSITORY:$GITHUB_SHA
+
+      - name: Check image
+        run: |
+          docker run \
+          -v ./_testdata/examples/petstore.yml:/petstore.yml \
+          --rm \
+          ghcr.io/$GITHUB_REPOSITORY:$GITHUB_SHA /petstore.yml
+
+      - name: Check image certs
+        run: |
+          docker run \
+          --rm \
+          ghcr.io/$GITHUB_REPOSITORY:$GITHUB_SHA \
+          https://raw.githubusercontent.com/ogen-go/ogen/refs/heads/main/_testdata/examples/petstore.yml

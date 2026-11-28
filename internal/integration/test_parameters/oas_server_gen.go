@@ -36,6 +36,18 @@ type Handler interface {
 	//
 	// GET /objectQueryParameter
 	ObjectQueryParameter(ctx context.Context, params ObjectQueryParameterParams) (*ObjectQueryParameterOK, error)
+	// OptionalArrayParameter implements optionalArrayParameter operation.
+	//
+	// GET /optionalArrayParameter
+	OptionalArrayParameter(ctx context.Context, params OptionalArrayParameterParams) (string, error)
+	// OptionalContentParameters implements optionalContentParameters operation.
+	//
+	// GET /optionalContentParameters
+	OptionalContentParameters(ctx context.Context, params OptionalContentParametersParams) (*OptionalContentParametersOK, error)
+	// OptionalParameters implements optionalParameters operation.
+	//
+	// GET /optionalParameters
+	OptionalParameters(ctx context.Context, params OptionalParametersParams) (*OptionalQueryParametersResponse, error)
 	// PathParameter implements pathParameter operation.
 	//
 	// Test for path param.
@@ -54,6 +66,12 @@ type Handler interface {
 	//
 	// GET /similarNames
 	SimilarNames(ctx context.Context, params SimilarNamesParams) error
+	// SpaceDelimitedParameter implements spaceDelimitedParameter operation.
+	//
+	// Test for spaceDelimited style query array parameters.
+	//
+	// GET /spaceDelimitedParameter
+	SpaceDelimitedParameter(ctx context.Context, params SpaceDelimitedParameterParams) (*SpaceDelimitedParameterOK, error)
 }
 
 // Server implements http server based on OpenAPI v3 specification and

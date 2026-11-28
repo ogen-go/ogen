@@ -8,11 +8,11 @@ import (
 	"regexp"
 	"runtime"
 	"runtime/pprof"
+	"slices"
 	"sync"
 	"text/template"
 
 	"github.com/go-faster/errors"
-	"golang.org/x/exp/slices"
 	"golang.org/x/sync/errgroup"
 	"golang.org/x/tools/imports"
 
@@ -35,6 +35,7 @@ type TemplateConfig struct {
 	Securities        map[string]*ir.Security
 	Router            Router
 	WebhookRouter     WebhookRouter
+	Imports           map[string]string
 
 	PathsClientEnabled        bool
 	PathsServerEnabled        bool
@@ -42,10 +43,26 @@ type TemplateConfig struct {
 	WebhookServerEnabled      bool
 	OpenTelemetryEnabled      bool
 	SecurityReentrantEnabled  bool
+	RequestOptionsEnabled     bool
 	RequestValidationEnabled  bool
 	ResponseValidationEnabled bool
+	EditorsEnabled            bool
+	SwaggerUIEnabled          bool
+
+	// Spec is the embedded OpenAPI document, nil if "server/spec" feature is disabled.
+	Spec *EmbeddedSpec
 
 	skipTestRegex *regexp.Regexp
+}
+
+// SpecEnabled returns true, if OpenAPI document embedding is enabled.
+func (t TemplateConfig) SpecEnabled() bool {
+	return t.Spec != nil
+}
+
+// DocsOptionEnabled returns true, if WithDocs server option should be generated.
+func (t TemplateConfig) DocsOptionEnabled() bool {
+	return t.SpecEnabled() && t.PathsServerEnabled && len(t.Operations) > 0
 }
 
 // AnyClientEnabled returns true, if webhooks or paths client is enabled.
@@ -58,9 +75,43 @@ func (t TemplateConfig) AnyServerEnabled() bool {
 	return t.PathsServerEnabled || t.WebhookServerEnabled
 }
 
+// WebhookServerSecurity returns true, if webhooks server is enabled and some webhook requires security.
+func (t TemplateConfig) WebhookServerSecurity() bool {
+	return t.WebhookServerEnabled && t.webhooksHaveSecurity()
+}
+
+// WebhookClientSecurity returns true, if webhooks client is enabled and some webhook requires security.
+func (t TemplateConfig) WebhookClientSecurity() bool {
+	return t.WebhookClientEnabled && t.webhooksHaveSecurity()
+}
+
+func (t TemplateConfig) webhooksHaveSecurity() bool {
+	for _, op := range t.Webhooks {
+		if len(op.Security.Securities) > 0 {
+			return true
+		}
+	}
+	return false
+}
+
 // AnyInstrumentable returns true, if OpenTelemetry integration enabled and there is client/server to instrument.
 func (t TemplateConfig) AnyInstrumentable() bool {
 	return t.OpenTelemetryEnabled && (t.AnyClientEnabled() || t.AnyServerEnabled())
+}
+
+// AnyClientSSEEnabled returns true if any generated client operation may return SSE.
+func (t TemplateConfig) AnyClientSSEEnabled() bool {
+	for _, op := range t.Operations {
+		if op.HasSSEStreamResponse() {
+			return true
+		}
+	}
+	for _, op := range t.Webhooks {
+		if op.HasSSEStreamResponse() {
+			return true
+		}
+	}
+	return false
 }
 
 // ErrorGoType returns Go type of error.
@@ -136,6 +187,8 @@ func (t TemplateConfig) RegexStrings() []string {
 	return t.collectStrings(func(typ *ir.Type) (r []string) {
 		for _, exp := range []ogenregex.Regexp{
 			typ.Validators.String.Regex,
+			typ.Validators.Int.Pattern,
+			typ.Validators.Float.Pattern,
 			typ.MapPattern,
 		} {
 			if exp == nil {
@@ -175,7 +228,7 @@ type writer struct {
 const generatorBufSize = 1024 * 1024
 
 var bufPool = sync.Pool{
-	New: func() interface{} {
+	New: func() any {
 		var b bytes.Buffer
 		b.Grow(generatorBufSize)
 		b.Reset()
@@ -246,9 +299,16 @@ func (g *Generator) WriteSource(fs FileSystem, pkgName string) error {
 		types[name] = t
 	}
 
-	features, err := g.opt.Features.Build()
-	if err != nil {
-		return errors.Wrap(err, "build feature set")
+	// NewGenerator resolves the feature set once and stores it on g. Fall back to
+	// building it here for Generators constructed directly (e.g. in tests), so
+	// g.opt.Features is still honored when g.features was never populated.
+	features := g.features
+	if features == nil {
+		var err error
+		features, err = g.opt.Features.Build()
+		if err != nil {
+			return errors.Wrap(err, "build feature set")
+		}
 	}
 	cfg := TemplateConfig{
 		Package:                   pkgName,
@@ -264,14 +324,19 @@ func (g *Generator) WriteSource(fs FileSystem, pkgName string) error {
 		Securities:                g.securities,
 		Router:                    g.router,
 		WebhookRouter:             g.webhookRouter,
+		Imports:                   g.imports,
 		PathsClientEnabled:        features.Has(PathsClient),
 		PathsServerEnabled:        features.Has(PathsServer),
 		WebhookClientEnabled:      features.Has(WebhooksClient) && len(g.webhooks) > 0,
 		WebhookServerEnabled:      features.Has(WebhooksServer) && len(g.webhooks) > 0,
 		OpenTelemetryEnabled:      features.Has(OgenOtel),
 		SecurityReentrantEnabled:  features.Has(ClientSecurityReentrant),
+		RequestOptionsEnabled:     features.Has(ClientRequestOptions),
 		RequestValidationEnabled:  features.Has(ClientRequestValidation),
 		ResponseValidationEnabled: features.Has(ServerResponseValidation),
+		EditorsEnabled:            features.Has(ClientEditors),
+		SwaggerUIEnabled:          features.Has(ServerSwaggerUI) && g.spec != nil,
+		Spec:                      g.spec,
 		// Unused for now.
 		skipTestRegex: nil,
 	}
@@ -280,10 +345,27 @@ func (g *Generator) WriteSource(fs FileSystem, pkgName string) error {
 			panic(unreachable("error type must have exactly one content type"))
 		}
 		for _, media := range cfg.Error.Contents {
-			if media.Encoding.JSON() {
+			if isJSONLikeEncoding(media.Encoding) {
 				cfg.ErrorType = media.Type
 				break
 			}
+		}
+		if cfg.ErrorType == nil {
+			panic(unreachable("error type must have JSON-like content type"))
+		}
+	}
+
+	// SSE stream types are shared between the client and the server, but their
+	// sides are generated independently. Resolve the sides here, where the
+	// enabled features are already known.
+	for _, t := range g.tstorage.types {
+		t.SetSSESide(cfg.AnyClientEnabled(), cfg.AnyServerEnabled())
+	}
+	if !cfg.AnyClientEnabled() {
+		// initSSEStream is a part of the generated client, so response
+		// interfaces must not require it.
+		for _, t := range interfaces {
+			delete(t.InterfaceMethods, "initSSEStream")
 		}
 	}
 
@@ -312,7 +394,7 @@ func (g *Generator) WriteSource(fs FileSystem, pkgName string) error {
 		{"schemas", true},
 		{"uri", g.hasURIObjectParams()},
 		{"json", g.hasJSON()},
-		{"interfaces", (genClient || genServer) && len(interfaces) > 0},
+		{"interfaces", len(interfaces) > 0},
 		{"parameters", g.hasParams()},
 		{"handlers", genServer},
 		{"request_encoders", genClient},
@@ -332,8 +414,9 @@ func (g *Generator) WriteSource(fs FileSystem, pkgName string) error {
 		{"faker", features.Has(DebugExampleTests)},
 		{"unimplemented", features.Has(OgenUnimplemented) && genServer},
 		{"labeler", features.Has(OgenOtel) && genServer},
+		{"operations", (genClient || genServer)},
+		{"spec", cfg.SpecEnabled()},
 	} {
-		t := t
 		if !t.enabled {
 			continue
 		}
@@ -344,6 +427,17 @@ func (g *Generator) WriteSource(fs FileSystem, pkgName string) error {
 		}
 
 		generate(fileName, t.name)
+	}
+
+	// Generate Equal() and Hash() methods for complex uniqueItems validation
+	if len(g.equalitySpecs) > 0 {
+		grp.Go(func() error {
+			return g.generateEqualityMethodsWithFS(fs, pkgName)
+		})
+		// Generate validateUnique[TypeName]() functions for runtime validation
+		grp.Go(func() error {
+			return g.generateUniqueValidators(fs, pkgName)
+		})
 	}
 
 	return grp.Wait()
@@ -382,6 +476,6 @@ func (g *Generator) hasParams() bool {
 
 func (g *Generator) hasURIObjectParams() bool {
 	return g.hasAnyType(func(t *ir.Type) bool {
-		return t.IsStruct() && t.HasFeature("uri")
+		return (t.IsStruct() || t.IsMap()) && t.HasFeature("uri")
 	})
 }

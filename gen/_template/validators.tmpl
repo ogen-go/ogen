@@ -26,9 +26,11 @@
 
 {{- if and ($t.IsPointer) ($t.PointerTo.NeedValidation) -}}
 	{{- $validated = true }}
+	{{- if not $t.NilSemantic.Invalid }}
 	if {{ $.Var }} == nil {
 		return nil // {{ $t.NilSemantic }}
 	}
+	{{- end }}
 	if err := func() error {
 		{{- template "validate" elem $t.PointerTo $.Var }}
 	}(); err != nil {
@@ -45,6 +47,11 @@
 	{{- if $va.Array.Set }}
 	{{- $validated = true }}
 		{{- $v := $va.Array }}
+		{{- if or $t.NilSemantic.Optional $t.NilSemantic.Null }}
+		if {{ $.Var }} == nil {
+			return nil // {{ $t.NilSemantic }}
+		}
+		{{- end }}
 		if err := (validate.Array{
 			MinLength:	{{ $v.MinLength }},
 			MinLengthSet: {{ $v.MinLengthSet }},
@@ -54,9 +61,21 @@
 			return errors.Wrap(err, "array")
 		}
 		{{- if $v.UniqueItems }}
+			{{- if $t.Item.IsStruct }}
+		if err := validateUnique{{ $t.Item.Name }}({{ $.Var }}); err != nil {
+			return errors.Wrap(err, "array")
+		}
+			{{- else if $t.Item.IsMAC }}
+		if err := validate.UniqueItemsFunc({{ $.Var }}, func(a, b {{ $t.Item.Go }}) bool {
+			{{- template "validate/mac_equal" $t.Item }}
+		}); err != nil {
+			return errors.Wrap(err, "array")
+		}
+			{{- else }}
 		if err := validate.UniqueItems({{ $.Var }}); err != nil {
 			return errors.Wrap(err, "array")
 		}
+			{{- end }}
 		{{- end }}
 	{{- end }}
 
@@ -90,9 +109,13 @@
 			Hostname:       {{ $v.Hostname }},
 			{{- if $v.Regex }}
 			Regex:          regexMap[{{ quote $v.Regex }}],
-            {{- else }}
+			{{- else }}
 			Regex:          nil,
 			{{- end }}
+			MinNumeric:     {{ $v.MinNumeric }},
+			MinNumericSet:  {{ $v.MinNumericSet }},
+			MaxNumeric:     {{ $v.MaxNumeric }},
+			MaxNumericSet:  {{ $v.MaxNumericSet }},
 		}).Validate(string({{ $.Var }})); err != nil {
 			return errors.Wrap(err, "string")
 		}
@@ -110,13 +133,18 @@
 			MaxExclusive: {{ $v.MaxExclusive }},
 			MultipleOfSet:{{ $v.MultipleOfSet }},
 			MultipleOf:   {{ $v.MultipleOf }},
+			{{- if $v.Pattern }}
+			Pattern:      regexMap[{{ quote $v.Pattern }}],
+			{{- else }}
+			Pattern:      nil,
+			{{- end }}
 		}).Validate(int64({{ $.Var }})); err != nil {
 			return errors.Wrap(err, "int")
 		}
 	{{- end }}
 
-    {{- if $t.IsFloat }}
-    	{{- $validated = true }}
+	{{- if $t.IsFloat }}
+		{{- $validated = true }}
 		{{- $v := $va.Float }}
 		if err := (validate.Float{ {{ if $v.Set }}
 			MinSet:       {{ $v.MinSet }},
@@ -128,13 +156,49 @@
 			MultipleOfSet:{{ $v.MultipleOfSet }},
 			{{- if $v.MultipleOf }}
 			MultipleOf: ratMap[{{ quote $v.MultipleOf.RatString }}],
-            {{- else }}
+			{{- else }}
 			MultipleOf: nil,
+			{{- end }}
+			{{- if $v.Pattern }}
+			Pattern:      regexMap[{{ quote $v.Pattern }}],
+			{{- else }}
+			Pattern:      nil,
 			{{- end }}
 		{{ end }} }).Validate{{- if $t.IsStringifiedFloat -}}Stringified{{- end }}(float64({{ $.Var }})); err != nil {
 			return errors.Wrap(err, "float")
 		}
-    {{- end }}
+	{{- end }}
+
+	{{- if $t.IsDecimal }}
+		{{- $validated = true }}
+		{{- $v := $va.Decimal }}
+		if err := (validate.Decimal{ {{ if $v.Set }}
+			MinSet:       {{ $v.MinSet }},
+			Min:          decimal.RequireFromString({{ quote $v.Min.String }}),
+			MaxSet:       {{ $v.MaxSet }},
+			Max:          decimal.RequireFromString({{ quote $v.Max.String }}),
+			MinExclusive: {{ $v.MinExclusive }},
+			MaxExclusive: {{ $v.MaxExclusive }},
+			MultipleOfSet:{{ $v.MultipleOfSet }},
+			{{- if $v.MultipleOfSet }}
+			MultipleOf: decimal.RequireFromString({{ quote $v.MultipleOf.String }}),
+			{{- else }}
+			MultipleOf: decimal.Zero,
+			{{- end }}
+		{{ end }} }).Validate({{ $.Var }}); err != nil {
+			return errors.Wrap(err, "decimal")
+		}
+	{{- end }}
+{{- end }}
+
+{{- /* Struct runs its object-level validators in its own Validate method. */}}
+{{- if and (gt (len $va.Ogen) 0) (not $t.IsStruct) }}
+	{{- $validated = true }}
+	{{- range $name, $params := $va.Ogen }}
+	if err := validate.Ogen({{ quote $name }}, {{ $.Var }}, {{ print_go $params }}); err != nil {
+		return errors.Wrap(err, {{ quote $name }})
+	}
+	{{- end }}
 {{- end }}
 
 {{- if not $validated }}
@@ -146,6 +210,30 @@
 {{- end }}
 {{- end }}
 
+{{- define "validate/mac_equal" }}
+{{- /*gotype: github.com/ogen-go/ogen/gen/ir.Type*/ -}}
+{{- if $.IsAlias }}
+	{{- template "validate/mac_equal" $.AliasTo }}
+{{- else if $.IsGeneric }}
+	{{- if $.GenericVariant.Optional }}
+	if !a.Set || !b.Set {
+		return a.Set == b.Set
+	}
+	{{- end }}
+	{{- if $.GenericVariant.Nullable }}
+	if a.Null || b.Null {
+		return a.Null == b.Null
+	}
+	{{- end }}
+	{
+		a, b := a.Value, b.Value
+		{{- template "validate/mac_equal" $.GenericOf }}
+	}
+{{- else }}
+	return bytes.Equal(a, b)
+{{- end }}
+{{- end }}
+
 {{ define "validators/body" }}
 {{- /*gotype: github.com/ogen-go/ogen/gen.TemplateConfig*/ -}}
 
@@ -153,11 +241,27 @@
 {{- if $t.NeedValidation }}{{/*Need validation*/}}
 {{ if $t.IsStruct }}{{/*If struct*/}}
 func (s {{ $t.ReadOnlyReceiver }}) Validate() error {
-    if s == nil {
-        return validate.ErrNilPointer
-    }
+	if s == nil {
+		return validate.ErrNilPointer
+	}
 
 	var failures []validate.FieldError
+	{{- if gt (len $t.Validators.Ogen) 0 }}
+	// Object-level pluggable validation
+	{{- range $name, $params := $t.Validators.Ogen }}
+	if err := func() error {
+		if err := validate.Ogen({{ quote $name }}, *s, {{ print_go $params }}); err != nil {
+			return errors.Wrap(err, {{ quote $name }})
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "{{ $name }}",
+			Error: err,
+		})
+	}
+	{{- end }}
+	{{- end }}
 	{{- range $f := $t.Fields }}{{/*Range fields*/}}
 	{{- if $f.Type.NeedValidation }}
 		if err := func() error {
@@ -199,7 +303,11 @@ func (s {{ $t.ReadOnlyReceiver }}) Validate() error {
 }
 {{- else if $t.IsAlias }}
 func (s {{ $t.ReadOnlyReceiver }}) Validate() error {
-	{{- if $t.DoPassByPointer }}
+	{{- if and $t.AliasEmbed $t.DoPassByPointer }}
+	alias := &s.{{ $t.AliasTo.Go }}
+	{{- else if $t.AliasEmbed }}
+	alias := s.{{ $t.AliasTo.Go }}
+	{{- else if $t.DoPassByPointer }}
 	alias := ({{ $t.AliasTo.ReadOnlyReceiver }})(s)
 	{{- else }}
 	alias := ({{ $t.AliasTo.Go }})(s)
@@ -210,12 +318,13 @@ func (s {{ $t.ReadOnlyReceiver }}) Validate() error {
 func (s {{ $t.ReadOnlyReceiver }}) Validate() error {
 	switch s.Type {
 	{{- range $s := $t.SumOf }}
-		case {{ $s.Name }}{{ $t.Name }}:
-		{{- if $s.NeedValidation }}
-		{{- template "validate" elem $s (printf "s.%s" $s.Name) -}}
-		{{- else }}
-		return nil // no validation needed
-		{{- end }}
+		{{- $entries := $t.SumSpec.PickMappingEntriesFor $t $s }}
+		case {{ $entries.JoinConstNames }}:
+			{{- if $s.NeedValidation }}
+			{{- template "validate" elem $s (printf "s.%s" $s.Name) -}}
+			{{- else }}
+			return nil // no validation needed
+			{{- end }}
 	{{- end }}
 	default:
 		return errors.Errorf("invalid type %q", s.Type)
