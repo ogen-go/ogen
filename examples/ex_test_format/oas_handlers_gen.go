@@ -15135,6 +15135,7 @@ func (s *Server) handleTestRequestIntegerUnixtimeRequest(args [0]string, argsEsc
 			Body:             request,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -15279,6 +15280,7 @@ func (s *Server) handleTestRequestIntegerUnixtimeArrayRequest(args [0]string, ar
 			Body:             request,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -15423,6 +15425,7 @@ func (s *Server) handleTestRequestIntegerUnixtimeArrayArrayRequest(args [0]strin
 			Body:             request,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -15567,6 +15570,7 @@ func (s *Server) handleTestRequestIntegerUnixtimeNullableRequest(args [0]string,
 			Body:             request,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -15711,6 +15715,7 @@ func (s *Server) handleTestRequestIntegerUnixtimeNullableArrayRequest(args [0]st
 			Body:             request,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -15855,6 +15860,7 @@ func (s *Server) handleTestRequestIntegerUnixtimeNullableArrayArrayRequest(args 
 			Body:             request,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -36444,6 +36450,7 @@ func (s *Server) handleTestRequestRequiredIntegerUnixtimeRequest(args [0]string,
 			Body:             request,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -36588,6 +36595,7 @@ func (s *Server) handleTestRequestRequiredIntegerUnixtimeArrayRequest(args [0]st
 			Body:             request,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -36732,6 +36740,7 @@ func (s *Server) handleTestRequestRequiredIntegerUnixtimeArrayArrayRequest(args 
 			Body:             request,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -36876,6 +36885,7 @@ func (s *Server) handleTestRequestRequiredIntegerUnixtimeNullableRequest(args [0
 			Body:             request,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -37020,6 +37030,7 @@ func (s *Server) handleTestRequestRequiredIntegerUnixtimeNullableArrayRequest(ar
 			Body:             request,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -37164,6 +37175,7 @@ func (s *Server) handleTestRequestRequiredIntegerUnixtimeNullableArrayArrayReque
 			Body:             request,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -74718,6 +74730,7 @@ func (s *Server) handleTestRequestRequiredStringUnixtimeRequest(args [0]string, 
 			Body:             request,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -74862,6 +74875,7 @@ func (s *Server) handleTestRequestRequiredStringUnixtimeArrayRequest(args [0]str
 			Body:             request,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -75006,6 +75020,7 @@ func (s *Server) handleTestRequestRequiredStringUnixtimeArrayArrayRequest(args [
 			Body:             request,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -75150,6 +75165,7 @@ func (s *Server) handleTestRequestRequiredStringUnixtimeNullableRequest(args [0]
 			Body:             request,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -75294,6 +75310,7 @@ func (s *Server) handleTestRequestRequiredStringUnixtimeNullableArrayRequest(arg
 			Body:             request,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -75438,6 +75455,7 @@ func (s *Server) handleTestRequestRequiredStringUnixtimeNullableArrayArrayReques
 			Body:             request,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -106902,6 +106920,7 @@ func (s *Server) handleTestRequestStringUnixtimeRequest(args [0]string, argsEsca
 			Body:             request,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -107046,6 +107065,7 @@ func (s *Server) handleTestRequestStringUnixtimeArrayRequest(args [0]string, arg
 			Body:             request,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -107190,6 +107210,7 @@ func (s *Server) handleTestRequestStringUnixtimeArrayArrayRequest(args [0]string
 			Body:             request,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -107334,6 +107355,7 @@ func (s *Server) handleTestRequestStringUnixtimeNullableRequest(args [0]string, 
 			Body:             request,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -107478,6 +107500,7 @@ func (s *Server) handleTestRequestStringUnixtimeNullableArrayRequest(args [0]str
 			Body:             request,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -107622,6 +107645,7 @@ func (s *Server) handleTestRequestStringUnixtimeNullableArrayArrayRequest(args [
 			Body:             request,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -122121,6 +122145,7 @@ func (s *Server) handleTestResponseIntegerUnixtimeRequest(args [0]string, argsEs
 			Body:             request,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -122265,6 +122290,7 @@ func (s *Server) handleTestResponseIntegerUnixtimeArrayRequest(args [0]string, a
 			Body:             request,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -122409,6 +122435,7 @@ func (s *Server) handleTestResponseIntegerUnixtimeArrayArrayRequest(args [0]stri
 			Body:             request,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -122553,6 +122580,7 @@ func (s *Server) handleTestResponseIntegerUnixtimeNullableRequest(args [0]string
 			Body:             request,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -122697,6 +122725,7 @@ func (s *Server) handleTestResponseIntegerUnixtimeNullableArrayRequest(args [0]s
 			Body:             request,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -122841,6 +122870,7 @@ func (s *Server) handleTestResponseIntegerUnixtimeNullableArrayArrayRequest(args
 			Body:             request,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -160395,6 +160425,7 @@ func (s *Server) handleTestResponseStringUnixtimeRequest(args [0]string, argsEsc
 			Body:             request,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -160539,6 +160570,7 @@ func (s *Server) handleTestResponseStringUnixtimeArrayRequest(args [0]string, ar
 			Body:             request,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -160683,6 +160715,7 @@ func (s *Server) handleTestResponseStringUnixtimeArrayArrayRequest(args [0]strin
 			Body:             request,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -160827,6 +160860,7 @@ func (s *Server) handleTestResponseStringUnixtimeNullableRequest(args [0]string,
 			Body:             request,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -160971,6 +161005,7 @@ func (s *Server) handleTestResponseStringUnixtimeNullableArrayRequest(args [0]st
 			Body:             request,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -161115,6 +161150,7 @@ func (s *Server) handleTestResponseStringUnixtimeNullableArrayArrayRequest(args 
 			Body:             request,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
