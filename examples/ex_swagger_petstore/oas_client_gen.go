@@ -34,19 +34,19 @@ type Invoker interface {
 	// Add a new pet to the store.
 	//
 	// POST /pet
-	AddPet(ctx context.Context, request *Pet) (AddPetRes, error)
+	AddPet(ctx context.Context, request *Pet, params AddPetParams) (AddPetRes, error)
 	// CreateUser invokes createUser operation.
 	//
 	// This can only be done by the logged in user.
 	//
 	// POST /user
-	CreateUser(ctx context.Context, request CreateUserReq) (CreateUserRes, error)
+	CreateUser(ctx context.Context, request CreateUserReq, params CreateUserParams) (CreateUserRes, error)
 	// CreateUsersWithListInput invokes createUsersWithListInput operation.
 	//
 	// Creates list of users with given input array.
 	//
 	// POST /user/createWithList
-	CreateUsersWithListInput(ctx context.Context, request []User) (CreateUsersWithListInputRes, error)
+	CreateUsersWithListInput(ctx context.Context, request []User, params CreateUsersWithListInputParams) (CreateUsersWithListInputRes, error)
 	// DeleteOrder invokes deleteOrder operation.
 	//
 	// For valid response try integer IDs with value < 1000. Anything above 1000 or non-integers will
@@ -125,7 +125,7 @@ type Invoker interface {
 	// Update an existing pet by Id.
 	//
 	// PUT /pet
-	UpdatePet(ctx context.Context, request *Pet) (UpdatePetRes, error)
+	UpdatePet(ctx context.Context, request *Pet, params UpdatePetParams) (UpdatePetRes, error)
 	// UpdatePetWithForm invokes updatePetWithForm operation.
 	//
 	// Updates a pet resource based on the form data.
@@ -192,12 +192,12 @@ func (c *Client) requestURL(ctx context.Context) *url.URL {
 // Add a new pet to the store.
 //
 // POST /pet
-func (c *Client) AddPet(ctx context.Context, request *Pet) (AddPetRes, error) {
-	res, err := c.sendAddPet(ctx, request)
+func (c *Client) AddPet(ctx context.Context, request *Pet, params AddPetParams) (AddPetRes, error) {
+	res, err := c.sendAddPet(ctx, request, params)
 	return res, err
 }
 
-func (c *Client) sendAddPet(ctx context.Context, request *Pet) (res AddPetRes, err error) {
+func (c *Client) sendAddPet(ctx context.Context, request *Pet, params AddPetParams) (res AddPetRes, err error) {
 	otelAttrs := []attribute.KeyValue{
 		otelogen.OperationID("addPet"),
 		semconv.HTTPRequestMethodKey.String("POST"),
@@ -245,6 +245,20 @@ func (c *Client) sendAddPet(ctx context.Context, request *Pet) (res AddPetRes, e
 	}
 	if err := encodeAddPetRequest(request, r); err != nil {
 		return res, errors.Wrap(err, "encode request")
+	}
+
+	stage = "EncodeHeaderParams"
+	h := uri.NewHeaderEncoder(r.Header)
+	{
+		cfg := uri.HeaderParameterEncodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.EncodeParam(cfg, func(e uri.Encoder) error {
+			return params.Accept.EncodeURI(e)
+		}); err != nil {
+			return res, errors.Wrap(err, "encode header")
+		}
 	}
 
 	{
@@ -308,12 +322,12 @@ func (c *Client) sendAddPet(ctx context.Context, request *Pet) (res AddPetRes, e
 // This can only be done by the logged in user.
 //
 // POST /user
-func (c *Client) CreateUser(ctx context.Context, request CreateUserReq) (CreateUserRes, error) {
-	res, err := c.sendCreateUser(ctx, request)
+func (c *Client) CreateUser(ctx context.Context, request CreateUserReq, params CreateUserParams) (CreateUserRes, error) {
+	res, err := c.sendCreateUser(ctx, request, params)
 	return res, err
 }
 
-func (c *Client) sendCreateUser(ctx context.Context, request CreateUserReq) (res CreateUserRes, err error) {
+func (c *Client) sendCreateUser(ctx context.Context, request CreateUserReq, params CreateUserParams) (res CreateUserRes, err error) {
 	otelAttrs := []attribute.KeyValue{
 		otelogen.OperationID("createUser"),
 		semconv.HTTPRequestMethodKey.String("POST"),
@@ -363,6 +377,20 @@ func (c *Client) sendCreateUser(ctx context.Context, request CreateUserReq) (res
 		return res, errors.Wrap(err, "encode request")
 	}
 
+	stage = "EncodeHeaderParams"
+	h := uri.NewHeaderEncoder(r.Header)
+	{
+		cfg := uri.HeaderParameterEncodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.EncodeParam(cfg, func(e uri.Encoder) error {
+			return params.Accept.EncodeURI(e)
+		}); err != nil {
+			return res, errors.Wrap(err, "encode header")
+		}
+	}
+
 	stage = "SendRequest"
 	resp, err := c.cfg.Client.Do(r)
 	if err != nil {
@@ -391,12 +419,12 @@ func (c *Client) sendCreateUser(ctx context.Context, request CreateUserReq) (res
 // Creates list of users with given input array.
 //
 // POST /user/createWithList
-func (c *Client) CreateUsersWithListInput(ctx context.Context, request []User) (CreateUsersWithListInputRes, error) {
-	res, err := c.sendCreateUsersWithListInput(ctx, request)
+func (c *Client) CreateUsersWithListInput(ctx context.Context, request []User, params CreateUsersWithListInputParams) (CreateUsersWithListInputRes, error) {
+	res, err := c.sendCreateUsersWithListInput(ctx, request, params)
 	return res, err
 }
 
-func (c *Client) sendCreateUsersWithListInput(ctx context.Context, request []User) (res CreateUsersWithListInputRes, err error) {
+func (c *Client) sendCreateUsersWithListInput(ctx context.Context, request []User, params CreateUsersWithListInputParams) (res CreateUsersWithListInputRes, err error) {
 	otelAttrs := []attribute.KeyValue{
 		otelogen.OperationID("createUsersWithListInput"),
 		semconv.HTTPRequestMethodKey.String("POST"),
@@ -444,6 +472,20 @@ func (c *Client) sendCreateUsersWithListInput(ctx context.Context, request []Use
 	}
 	if err := encodeCreateUsersWithListInputRequest(request, r); err != nil {
 		return res, errors.Wrap(err, "encode request")
+	}
+
+	stage = "EncodeHeaderParams"
+	h := uri.NewHeaderEncoder(r.Header)
+	{
+		cfg := uri.HeaderParameterEncodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.EncodeParam(cfg, func(e uri.Encoder) error {
+			return params.Accept.EncodeURI(e)
+		}); err != nil {
+			return res, errors.Wrap(err, "encode header")
+		}
 	}
 
 	stage = "SendRequest"
@@ -889,6 +931,20 @@ func (c *Client) sendFindPetsByStatus(ctx context.Context, params FindPetsByStat
 		return res, errors.Wrap(err, "create request")
 	}
 
+	stage = "EncodeHeaderParams"
+	h := uri.NewHeaderEncoder(r.Header)
+	{
+		cfg := uri.HeaderParameterEncodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.EncodeParam(cfg, func(e uri.Encoder) error {
+			return params.Accept.EncodeURI(e)
+		}); err != nil {
+			return res, errors.Wrap(err, "encode header")
+		}
+	}
+
 	{
 		type bitset = [1]uint8
 		var satisfied bitset
@@ -1027,6 +1083,20 @@ func (c *Client) sendFindPetsByTags(ctx context.Context, params FindPetsByTagsPa
 	r, err := ht.NewRequest(ctx, "GET", u)
 	if err != nil {
 		return res, errors.Wrap(err, "create request")
+	}
+
+	stage = "EncodeHeaderParams"
+	h := uri.NewHeaderEncoder(r.Header)
+	{
+		cfg := uri.HeaderParameterEncodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.EncodeParam(cfg, func(e uri.Encoder) error {
+			return params.Accept.EncodeURI(e)
+		}); err != nil {
+			return res, errors.Wrap(err, "encode header")
+		}
 	}
 
 	{
@@ -1273,6 +1343,20 @@ func (c *Client) sendGetOrderById(ctx context.Context, params GetOrderByIdParams
 		return res, errors.Wrap(err, "create request")
 	}
 
+	stage = "EncodeHeaderParams"
+	h := uri.NewHeaderEncoder(r.Header)
+	{
+		cfg := uri.HeaderParameterEncodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.EncodeParam(cfg, func(e uri.Encoder) error {
+			return params.Accept.EncodeURI(e)
+		}); err != nil {
+			return res, errors.Wrap(err, "encode header")
+		}
+	}
+
 	stage = "SendRequest"
 	resp, err := c.cfg.Client.Do(r)
 	if err != nil {
@@ -1369,6 +1453,20 @@ func (c *Client) sendGetPetById(ctx context.Context, params GetPetByIdParams) (r
 	r, err := ht.NewRequest(ctx, "GET", u)
 	if err != nil {
 		return res, errors.Wrap(err, "create request")
+	}
+
+	stage = "EncodeHeaderParams"
+	h := uri.NewHeaderEncoder(r.Header)
+	{
+		cfg := uri.HeaderParameterEncodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.EncodeParam(cfg, func(e uri.Encoder) error {
+			return params.Accept.EncodeURI(e)
+		}); err != nil {
+			return res, errors.Wrap(err, "encode header")
+		}
 	}
 
 	{
@@ -1514,6 +1612,20 @@ func (c *Client) sendGetUserByName(ctx context.Context, params GetUserByNamePara
 		return res, errors.Wrap(err, "create request")
 	}
 
+	stage = "EncodeHeaderParams"
+	h := uri.NewHeaderEncoder(r.Header)
+	{
+		cfg := uri.HeaderParameterEncodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.EncodeParam(cfg, func(e uri.Encoder) error {
+			return params.Accept.EncodeURI(e)
+		}); err != nil {
+			return res, errors.Wrap(err, "encode header")
+		}
+	}
+
 	stage = "SendRequest"
 	resp, err := c.cfg.Client.Do(r)
 	if err != nil {
@@ -1630,6 +1742,20 @@ func (c *Client) sendLoginUser(ctx context.Context, params LoginUserParams) (res
 	r, err := ht.NewRequest(ctx, "GET", u)
 	if err != nil {
 		return res, errors.Wrap(err, "create request")
+	}
+
+	stage = "EncodeHeaderParams"
+	h := uri.NewHeaderEncoder(r.Header)
+	{
+		cfg := uri.HeaderParameterEncodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.EncodeParam(cfg, func(e uri.Encoder) error {
+			return params.Accept.EncodeURI(e)
+		}); err != nil {
+			return res, errors.Wrap(err, "encode header")
+		}
 	}
 
 	stage = "SendRequest"
@@ -1823,12 +1949,12 @@ func (c *Client) sendPlaceOrder(ctx context.Context, request PlaceOrderReq) (res
 // Update an existing pet by Id.
 //
 // PUT /pet
-func (c *Client) UpdatePet(ctx context.Context, request *Pet) (UpdatePetRes, error) {
-	res, err := c.sendUpdatePet(ctx, request)
+func (c *Client) UpdatePet(ctx context.Context, request *Pet, params UpdatePetParams) (UpdatePetRes, error) {
+	res, err := c.sendUpdatePet(ctx, request, params)
 	return res, err
 }
 
-func (c *Client) sendUpdatePet(ctx context.Context, request *Pet) (res UpdatePetRes, err error) {
+func (c *Client) sendUpdatePet(ctx context.Context, request *Pet, params UpdatePetParams) (res UpdatePetRes, err error) {
 	otelAttrs := []attribute.KeyValue{
 		otelogen.OperationID("updatePet"),
 		semconv.HTTPRequestMethodKey.String("PUT"),
@@ -1876,6 +2002,20 @@ func (c *Client) sendUpdatePet(ctx context.Context, request *Pet) (res UpdatePet
 	}
 	if err := encodeUpdatePetRequest(request, r); err != nil {
 		return res, errors.Wrap(err, "encode request")
+	}
+
+	stage = "EncodeHeaderParams"
+	h := uri.NewHeaderEncoder(r.Header)
+	{
+		cfg := uri.HeaderParameterEncodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.EncodeParam(cfg, func(e uri.Encoder) error {
+			return params.Accept.EncodeURI(e)
+		}); err != nil {
+			return res, errors.Wrap(err, "encode header")
+		}
 	}
 
 	{
@@ -2045,6 +2185,20 @@ func (c *Client) sendUpdatePetWithForm(ctx context.Context, params UpdatePetWith
 	r, err := ht.NewRequest(ctx, "POST", u)
 	if err != nil {
 		return res, errors.Wrap(err, "create request")
+	}
+
+	stage = "EncodeHeaderParams"
+	h := uri.NewHeaderEncoder(r.Header)
+	{
+		cfg := uri.HeaderParameterEncodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.EncodeParam(cfg, func(e uri.Encoder) error {
+			return params.Accept.EncodeURI(e)
+		}); err != nil {
+			return res, errors.Wrap(err, "encode header")
+		}
 	}
 
 	{

@@ -5,4 +5,5 @@ package api
 const (
 	MediaTypeApplicationJSON        string = "application/json"
 	MediaTypeApplicationOctetStream string = "application/octet-stream"
+	MediaTypeTextPlain              string = "text/plain"
 )

@@ -16608,6 +16608,10 @@ func (s *Server) handleActivityListReposStarredByAuthenticatedUserRequest(args [
 					Name: "page",
 					In:   "query",
 				}: params.Page,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -20417,6 +20421,10 @@ func (s *Server) handleAppsGetWebhookDeliveryRequest(args [1]string, argsEscaped
 					Name: "delivery_id",
 					In:   "path",
 				}: params.DeliveryID,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -21863,6 +21871,10 @@ func (s *Server) handleAppsListWebhookDeliveriesRequest(args [0]string, argsEsca
 					Name: "cursor",
 					In:   "query",
 				}: params.Cursor,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -22014,6 +22026,10 @@ func (s *Server) handleAppsRedeliverWebhookDeliveryRequest(args [1]string, argsE
 					Name: "delivery_id",
 					In:   "path",
 				}: params.DeliveryID,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -26432,6 +26448,10 @@ func (s *Server) handleCodeScanningDeleteAnalysisRequest(args [3]string, argsEsc
 					Name: "confirm_delete",
 					In:   "query",
 				}: params.ConfirmDelete,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -26765,6 +26785,10 @@ func (s *Server) handleCodeScanningGetAnalysisRequest(args [3]string, argsEscape
 					Name: "analysis_id",
 					In:   "path",
 				}: params.AnalysisID,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -56029,6 +56053,10 @@ func (s *Server) handleOrgsGetWebhookDeliveryRequest(args [3]string, argsEscaped
 					Name: "delivery_id",
 					In:   "path",
 				}: params.DeliveryID,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -58074,6 +58102,10 @@ func (s *Server) handleOrgsListWebhookDeliveriesRequest(args [2]string, argsEsca
 					Name: "cursor",
 					In:   "query",
 				}: params.Cursor,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -58537,6 +58569,10 @@ func (s *Server) handleOrgsRedeliverWebhookDeliveryRequest(args [3]string, argsE
 					Name: "delivery_id",
 					In:   "path",
 				}: params.DeliveryID,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -79873,6 +79909,16 @@ func (s *Server) handleReposCreateForAuthenticatedUserRequest(args [0]string, ar
 			ID:   "repos/create-for-authenticated-user",
 		}
 	)
+	params, err := decodeReposCreateForAuthenticatedUserParams(args, argsEscaped, r)
+	if err != nil {
+		err = &ogenerrors.DecodeParamsError{
+			OperationContext: opErrContext,
+			Err:              err,
+		}
+		defer recordError("DecodeParams", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
 
 	var rawBody []byte
 	request, rawBody, close, err := s.decodeReposCreateForAuthenticatedUserRequest(r)
@@ -79900,14 +79946,19 @@ func (s *Server) handleReposCreateForAuthenticatedUserRequest(args [0]string, ar
 			OperationID:      "repos/create-for-authenticated-user",
 			Body:             request,
 			RawBody:          rawBody,
-			Params:           middleware.Parameters{},
-			ParamsStruct:     nil,
-			Raw:              r,
+			Params: middleware.Parameters{
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
+			},
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
 			Request  = *ReposCreateForAuthenticatedUserReq
-			Params   = struct{}
+			Params   = ReposCreateForAuthenticatedUserParams
 			Response = ReposCreateForAuthenticatedUserRes
 		)
 		response, err = middleware.HookMiddleware[
@@ -79917,14 +79968,14 @@ func (s *Server) handleReposCreateForAuthenticatedUserRequest(args [0]string, ar
 		](
 			m,
 			mreq,
-			nil,
+			unpackReposCreateForAuthenticatedUserParams,
 			func(ctx context.Context, request Request, params Params) (response Response, err error) {
-				response, err = s.h.ReposCreateForAuthenticatedUser(ctx, request)
+				response, err = s.h.ReposCreateForAuthenticatedUser(ctx, request, params)
 				return response, err
 			},
 		)
 	} else {
-		response, err = s.h.ReposCreateForAuthenticatedUser(ctx, request)
+		response, err = s.h.ReposCreateForAuthenticatedUser(ctx, request, params)
 	}
 	if err != nil {
 		defer recordError("Internal", err)
@@ -80072,6 +80123,10 @@ func (s *Server) handleReposCreateForkRequest(args [2]string, argsEscaped bool, 
 					Name: "repo",
 					In:   "path",
 				}: params.Repo,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -92189,6 +92244,10 @@ func (s *Server) handleReposGetWebhookDeliveryRequest(args [4]string, argsEscape
 					Name: "delivery_id",
 					In:   "path",
 				}: params.DeliveryID,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -93541,6 +93600,10 @@ func (s *Server) handleReposListCommitsRequest(args [2]string, argsEscaped bool,
 					Name: "page",
 					In:   "query",
 				}: params.Page,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -94889,6 +94952,10 @@ func (s *Server) handleReposListForksRequest(args [2]string, argsEscaped bool, w
 					Name: "page",
 					In:   "query",
 				}: params.Page,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -96647,6 +96714,10 @@ func (s *Server) handleReposListWebhookDeliveriesRequest(args [3]string, argsEsc
 					Name: "cursor",
 					In:   "query",
 				}: params.Cursor,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -97456,6 +97527,10 @@ func (s *Server) handleReposRedeliverWebhookDeliveryRequest(args [4]string, args
 					Name: "delivery_id",
 					In:   "path",
 				}: params.DeliveryID,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -102319,6 +102394,10 @@ func (s *Server) handleScimDeleteUserFromOrgRequest(args [2]string, argsEscaped 
 					Name: "scim_user_id",
 					In:   "path",
 				}: params.ScimUserID,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -102470,6 +102549,10 @@ func (s *Server) handleScimGetProvisioningInformationForUserRequest(args [2]stri
 					Name: "scim_user_id",
 					In:   "path",
 				}: params.ScimUserID,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -102662,6 +102745,10 @@ func (s *Server) handleScimListProvisionedIdentitiesRequest(args [1]string, args
 					Name: "filter",
 					In:   "query",
 				}: params.Filter,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -102824,6 +102911,10 @@ func (s *Server) handleScimProvisionAndInviteUserRequest(args [1]string, argsEsc
 					Name: "org",
 					In:   "path",
 				}: params.Org,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -103000,6 +103091,10 @@ func (s *Server) handleScimSetInformationForProvisionedUserRequest(args [2]strin
 					Name: "scim_user_id",
 					In:   "path",
 				}: params.ScimUserID,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -103187,6 +103282,10 @@ func (s *Server) handleScimUpdateAttributeForUserRequest(args [2]string, argsEsc
 					Name: "scim_user_id",
 					In:   "path",
 				}: params.ScimUserID,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,

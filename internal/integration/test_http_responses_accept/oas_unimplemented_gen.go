@@ -13,6 +13,20 @@ type UnimplementedHandler struct{}
 
 var _ Handler = UnimplementedHandler{}
 
+// AcceptQueryParameter implements acceptQueryParameter operation.
+//
+// GET /acceptQueryParameter
+func (UnimplementedHandler) AcceptQueryParameter(ctx context.Context, params AcceptQueryParameterParams) (r AcceptQueryParameterRes, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
+// ExplicitAcceptHeader implements explicitAcceptHeader operation.
+//
+// GET /explicitAcceptHeader
+func (UnimplementedHandler) ExplicitAcceptHeader(ctx context.Context, params ExplicitAcceptHeaderParams) (r ExplicitAcceptHeaderRes, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
 // MultipleContentTypesWithParameters implements multipleContentTypesWithParameters operation.
 //
 // GET /multipleContentTypesWithParameters

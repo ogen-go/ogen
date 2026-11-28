@@ -6,6 +6,8 @@ package api
 type OperationName = string
 
 const (
+	AcceptQueryParameterOperation                  OperationName = "AcceptQueryParameter"
+	ExplicitAcceptHeaderOperation                  OperationName = "ExplicitAcceptHeader"
 	MultipleContentTypesWithParametersOperation    OperationName = "MultipleContentTypesWithParameters"
 	MultipleContentTypesWithoutParametersOperation OperationName = "MultipleContentTypesWithoutParameters"
 )

@@ -8,11 +8,147 @@ import (
 
 	"github.com/go-faster/errors"
 	"github.com/ogen-go/ogen/conv"
+	ht "github.com/ogen-go/ogen/http"
 	"github.com/ogen-go/ogen/middleware"
 	"github.com/ogen-go/ogen/ogenerrors"
 	"github.com/ogen-go/ogen/uri"
 	"github.com/ogen-go/ogen/validate"
 )
+
+// AddPetParams is parameters of addPet operation.
+type AddPetParams struct {
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
+}
+
+func unpackAddPetParams(packed middleware.Parameters) (params AddPetParams) {
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
+	return params
+}
+
+func decodeAddPetParams(args [0]string, argsEscaped bool, r *http.Request) (params AddPetParams, _ error) {
+	h := uri.NewHeaderDecoder(r.Header)
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
+	return params, nil
+}
+
+// CreateUserParams is parameters of createUser operation.
+type CreateUserParams struct {
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
+}
+
+func unpackCreateUserParams(packed middleware.Parameters) (params CreateUserParams) {
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
+	return params
+}
+
+func decodeCreateUserParams(args [0]string, argsEscaped bool, r *http.Request) (params CreateUserParams, _ error) {
+	h := uri.NewHeaderDecoder(r.Header)
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
+	return params, nil
+}
+
+// CreateUsersWithListInputParams is parameters of createUsersWithListInput operation.
+type CreateUsersWithListInputParams struct {
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
+}
+
+func unpackCreateUsersWithListInputParams(packed middleware.Parameters) (params CreateUsersWithListInputParams) {
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
+	return params
+}
+
+func decodeCreateUsersWithListInputParams(args [0]string, argsEscaped bool, r *http.Request) (params CreateUsersWithListInputParams, _ error) {
+	h := uri.NewHeaderDecoder(r.Header)
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
+	return params, nil
+}
 
 // DeleteOrderParams is parameters of deleteOrder operation.
 type DeleteOrderParams struct {
@@ -266,6 +402,8 @@ func decodeDeleteUserParams(args [1]string, argsEscaped bool, r *http.Request) (
 type FindPetsByStatusParams struct {
 	// Status values that need to be considered for filter.
 	Status FindPetsByStatusStatus
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackFindPetsByStatusParams(packed middleware.Parameters) (params FindPetsByStatusParams) {
@@ -276,11 +414,21 @@ func unpackFindPetsByStatusParams(packed middleware.Parameters) (params FindPets
 		}
 		params.Status = packed[key].(FindPetsByStatusStatus)
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeFindPetsByStatusParams(args [0]string, argsEscaped bool, r *http.Request) (params FindPetsByStatusParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Set default value for query: status.
 	{
 		val := FindPetsByStatusStatus("available")
@@ -330,6 +478,27 @@ func decodeFindPetsByStatusParams(args [0]string, argsEscaped bool, r *http.Requ
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -337,6 +506,8 @@ func decodeFindPetsByStatusParams(args [0]string, argsEscaped bool, r *http.Requ
 type FindPetsByTagsParams struct {
 	// Tags to filter by.
 	Tags []string `json:",omitempty"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackFindPetsByTagsParams(packed middleware.Parameters) (params FindPetsByTagsParams) {
@@ -347,11 +518,21 @@ func unpackFindPetsByTagsParams(packed middleware.Parameters) (params FindPetsBy
 		}
 		params.Tags = packed[key].([]string)
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeFindPetsByTagsParams(args [0]string, argsEscaped bool, r *http.Request) (params FindPetsByTagsParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: tags.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -406,6 +587,27 @@ func decodeFindPetsByTagsParams(args [0]string, argsEscaped bool, r *http.Reques
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -413,6 +615,8 @@ func decodeFindPetsByTagsParams(args [0]string, argsEscaped bool, r *http.Reques
 type GetOrderByIdParams struct {
 	// ID of order that needs to be fetched.
 	OrderId int64
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackGetOrderByIdParams(packed middleware.Parameters) (params GetOrderByIdParams) {
@@ -423,10 +627,20 @@ func unpackGetOrderByIdParams(packed middleware.Parameters) (params GetOrderById
 		}
 		params.OrderId = packed[key].(int64)
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeGetOrderByIdParams(args [1]string, argsEscaped bool, r *http.Request) (params GetOrderByIdParams, _ error) {
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: orderId.
 	if err := func() error {
 		param := args[0]
@@ -472,6 +686,27 @@ func decodeGetOrderByIdParams(args [1]string, argsEscaped bool, r *http.Request)
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -479,6 +714,8 @@ func decodeGetOrderByIdParams(args [1]string, argsEscaped bool, r *http.Request)
 type GetPetByIdParams struct {
 	// ID of pet to return.
 	PetId int64
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackGetPetByIdParams(packed middleware.Parameters) (params GetPetByIdParams) {
@@ -489,10 +726,20 @@ func unpackGetPetByIdParams(packed middleware.Parameters) (params GetPetByIdPara
 		}
 		params.PetId = packed[key].(int64)
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeGetPetByIdParams(args [1]string, argsEscaped bool, r *http.Request) (params GetPetByIdParams, _ error) {
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: petId.
 	if err := func() error {
 		param := args[0]
@@ -538,6 +785,27 @@ func decodeGetPetByIdParams(args [1]string, argsEscaped bool, r *http.Request) (
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -545,6 +813,8 @@ func decodeGetPetByIdParams(args [1]string, argsEscaped bool, r *http.Request) (
 type GetUserByNameParams struct {
 	// The name that needs to be fetched. Use user1 for testing.
 	Username string
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackGetUserByNameParams(packed middleware.Parameters) (params GetUserByNameParams) {
@@ -555,10 +825,20 @@ func unpackGetUserByNameParams(packed middleware.Parameters) (params GetUserByNa
 		}
 		params.Username = packed[key].(string)
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeGetUserByNameParams(args [1]string, argsEscaped bool, r *http.Request) (params GetUserByNameParams, _ error) {
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: username.
 	if err := func() error {
 		param := args[0]
@@ -604,6 +884,27 @@ func decodeGetUserByNameParams(args [1]string, argsEscaped bool, r *http.Request
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -613,6 +914,8 @@ type LoginUserParams struct {
 	Username OptString `json:",omitempty,omitzero"`
 	// The password for login in clear text.
 	Password OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackLoginUserParams(packed middleware.Parameters) (params LoginUserParams) {
@@ -634,11 +937,21 @@ func unpackLoginUserParams(packed middleware.Parameters) (params LoginUserParams
 			params.Password = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeLoginUserParams(args [0]string, argsEscaped bool, r *http.Request) (params LoginUserParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: username.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -721,6 +1034,72 @@ func decodeLoginUserParams(args [0]string, argsEscaped bool, r *http.Request) (p
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
+	return params, nil
+}
+
+// UpdatePetParams is parameters of updatePet operation.
+type UpdatePetParams struct {
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
+}
+
+func unpackUpdatePetParams(packed middleware.Parameters) (params UpdatePetParams) {
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
+	return params
+}
+
+func decodeUpdatePetParams(args [0]string, argsEscaped bool, r *http.Request) (params UpdatePetParams, _ error) {
+	h := uri.NewHeaderDecoder(r.Header)
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -732,6 +1111,8 @@ type UpdatePetWithFormParams struct {
 	Name OptString `json:",omitempty,omitzero"`
 	// Status of pet that needs to be updated.
 	Status OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackUpdatePetWithFormParams(packed middleware.Parameters) (params UpdatePetWithFormParams) {
@@ -760,11 +1141,21 @@ func unpackUpdatePetWithFormParams(packed middleware.Parameters) (params UpdateP
 			params.Status = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeUpdatePetWithFormParams(args [1]string, argsEscaped bool, r *http.Request) (params UpdatePetWithFormParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: petId.
 	if err := func() error {
 		param := args[0]
@@ -889,6 +1280,27 @@ func decodeUpdatePetWithFormParams(args [1]string, argsEscaped bool, r *http.Req
 		return params, &ogenerrors.DecodeParamError{
 			Name: "status",
 			In:   "query",
+			Err:  err,
+		}
+	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
 			Err:  err,
 		}
 	}

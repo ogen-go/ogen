@@ -413,6 +413,17 @@ func (c *Client) sendV2StreamRecentchangeGet(ctx context.Context, params V2Strea
 			return res, errors.Wrap(err, "encode header")
 		}
 	}
+	{
+		cfg := uri.HeaderParameterEncodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.EncodeParam(cfg, func(e uri.Encoder) error {
+			return params.Accept.EncodeURI(e)
+		}); err != nil {
+			return res, errors.Wrap(err, "encode header")
+		}
+	}
 
 	sseOptions := reqCfg.sseCfg
 	r.Header.Set("Cache-Control", "no-cache")

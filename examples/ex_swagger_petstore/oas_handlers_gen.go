@@ -156,6 +156,16 @@ func (s *Server) handleAddPetRequest(args [0]string, argsEscaped bool, w http.Re
 			return
 		}
 	}
+	params, err := decodeAddPetParams(args, argsEscaped, r)
+	if err != nil {
+		err = &ogenerrors.DecodeParamsError{
+			OperationContext: opErrContext,
+			Err:              err,
+		}
+		defer recordError("DecodeParams", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
 
 	var rawBody []byte
 	request, rawBody, close, err := s.decodeAddPetRequest(r)
@@ -183,14 +193,19 @@ func (s *Server) handleAddPetRequest(args [0]string, argsEscaped bool, w http.Re
 			OperationID:      "addPet",
 			Body:             request,
 			RawBody:          rawBody,
-			Params:           middleware.Parameters{},
-			ParamsStruct:     nil,
-			Raw:              r,
+			Params: middleware.Parameters{
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
+			},
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
 			Request  = *Pet
-			Params   = struct{}
+			Params   = AddPetParams
 			Response = AddPetRes
 		)
 		response, err = middleware.HookMiddleware[
@@ -200,14 +215,14 @@ func (s *Server) handleAddPetRequest(args [0]string, argsEscaped bool, w http.Re
 		](
 			m,
 			mreq,
-			nil,
+			unpackAddPetParams,
 			func(ctx context.Context, request Request, params Params) (response Response, err error) {
-				response, err = s.h.AddPet(ctx, request)
+				response, err = s.h.AddPet(ctx, request, params)
 				return response, err
 			},
 		)
 	} else {
-		response, err = s.h.AddPet(ctx, request)
+		response, err = s.h.AddPet(ctx, request, params)
 	}
 	if err != nil {
 		defer recordError("Internal", err)
@@ -303,6 +318,16 @@ func (s *Server) handleCreateUserRequest(args [0]string, argsEscaped bool, w htt
 			ID:   "createUser",
 		}
 	)
+	params, err := decodeCreateUserParams(args, argsEscaped, r)
+	if err != nil {
+		err = &ogenerrors.DecodeParamsError{
+			OperationContext: opErrContext,
+			Err:              err,
+		}
+		defer recordError("DecodeParams", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
 
 	var rawBody []byte
 	request, rawBody, close, err := s.decodeCreateUserRequest(r)
@@ -330,14 +355,19 @@ func (s *Server) handleCreateUserRequest(args [0]string, argsEscaped bool, w htt
 			OperationID:      "createUser",
 			Body:             request,
 			RawBody:          rawBody,
-			Params:           middleware.Parameters{},
-			ParamsStruct:     nil,
-			Raw:              r,
+			Params: middleware.Parameters{
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
+			},
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
 			Request  = CreateUserReq
-			Params   = struct{}
+			Params   = CreateUserParams
 			Response = CreateUserRes
 		)
 		response, err = middleware.HookMiddleware[
@@ -347,14 +377,14 @@ func (s *Server) handleCreateUserRequest(args [0]string, argsEscaped bool, w htt
 		](
 			m,
 			mreq,
-			nil,
+			unpackCreateUserParams,
 			func(ctx context.Context, request Request, params Params) (response Response, err error) {
-				response, err = s.h.CreateUser(ctx, request)
+				response, err = s.h.CreateUser(ctx, request, params)
 				return response, err
 			},
 		)
 	} else {
-		response, err = s.h.CreateUser(ctx, request)
+		response, err = s.h.CreateUser(ctx, request, params)
 	}
 	if err != nil {
 		defer recordError("Internal", err)
@@ -450,6 +480,16 @@ func (s *Server) handleCreateUsersWithListInputRequest(args [0]string, argsEscap
 			ID:   "createUsersWithListInput",
 		}
 	)
+	params, err := decodeCreateUsersWithListInputParams(args, argsEscaped, r)
+	if err != nil {
+		err = &ogenerrors.DecodeParamsError{
+			OperationContext: opErrContext,
+			Err:              err,
+		}
+		defer recordError("DecodeParams", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
 
 	var rawBody []byte
 	request, rawBody, close, err := s.decodeCreateUsersWithListInputRequest(r)
@@ -477,14 +517,19 @@ func (s *Server) handleCreateUsersWithListInputRequest(args [0]string, argsEscap
 			OperationID:      "createUsersWithListInput",
 			Body:             request,
 			RawBody:          rawBody,
-			Params:           middleware.Parameters{},
-			ParamsStruct:     nil,
-			Raw:              r,
+			Params: middleware.Parameters{
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
+			},
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
 			Request  = []User
-			Params   = struct{}
+			Params   = CreateUsersWithListInputParams
 			Response = CreateUsersWithListInputRes
 		)
 		response, err = middleware.HookMiddleware[
@@ -494,14 +539,14 @@ func (s *Server) handleCreateUsersWithListInputRequest(args [0]string, argsEscap
 		](
 			m,
 			mreq,
-			nil,
+			unpackCreateUsersWithListInputParams,
 			func(ctx context.Context, request Request, params Params) (response Response, err error) {
-				response, err = s.h.CreateUsersWithListInput(ctx, request)
+				response, err = s.h.CreateUsersWithListInput(ctx, request, params)
 				return response, err
 			},
 		)
 	} else {
-		response, err = s.h.CreateUsersWithListInput(ctx, request)
+		response, err = s.h.CreateUsersWithListInput(ctx, request, params)
 	}
 	if err != nil {
 		defer recordError("Internal", err)
@@ -1158,6 +1203,10 @@ func (s *Server) handleFindPetsByStatusRequest(args [0]string, argsEscaped bool,
 					Name: "status",
 					In:   "query",
 				}: params.Status,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -1349,6 +1398,10 @@ func (s *Server) handleFindPetsByTagsRequest(args [0]string, argsEscaped bool, w
 					Name: "tags",
 					In:   "query",
 				}: params.Tags,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -1672,6 +1725,10 @@ func (s *Server) handleGetOrderByIdRequest(args [1]string, argsEscaped bool, w h
 					Name: "orderId",
 					In:   "path",
 				}: params.OrderId,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -1881,6 +1938,10 @@ func (s *Server) handleGetPetByIdRequest(args [1]string, argsEscaped bool, w htt
 					Name: "petId",
 					In:   "path",
 				}: params.PetId,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -2028,6 +2089,10 @@ func (s *Server) handleGetUserByNameRequest(args [1]string, argsEscaped bool, w 
 					Name: "username",
 					In:   "path",
 				}: params.Username,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -2179,6 +2244,10 @@ func (s *Server) handleLoginUserRequest(args [0]string, argsEscaped bool, w http
 					Name: "password",
 					In:   "query",
 				}: params.Password,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -2618,6 +2687,16 @@ func (s *Server) handleUpdatePetRequest(args [0]string, argsEscaped bool, w http
 			return
 		}
 	}
+	params, err := decodeUpdatePetParams(args, argsEscaped, r)
+	if err != nil {
+		err = &ogenerrors.DecodeParamsError{
+			OperationContext: opErrContext,
+			Err:              err,
+		}
+		defer recordError("DecodeParams", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
 
 	var rawBody []byte
 	request, rawBody, close, err := s.decodeUpdatePetRequest(r)
@@ -2645,14 +2724,19 @@ func (s *Server) handleUpdatePetRequest(args [0]string, argsEscaped bool, w http
 			OperationID:      "updatePet",
 			Body:             request,
 			RawBody:          rawBody,
-			Params:           middleware.Parameters{},
-			ParamsStruct:     nil,
-			Raw:              r,
+			Params: middleware.Parameters{
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
+			},
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
 			Request  = *Pet
-			Params   = struct{}
+			Params   = UpdatePetParams
 			Response = UpdatePetRes
 		)
 		response, err = middleware.HookMiddleware[
@@ -2662,14 +2746,14 @@ func (s *Server) handleUpdatePetRequest(args [0]string, argsEscaped bool, w http
 		](
 			m,
 			mreq,
-			nil,
+			unpackUpdatePetParams,
 			func(ctx context.Context, request Request, params Params) (response Response, err error) {
-				response, err = s.h.UpdatePet(ctx, request)
+				response, err = s.h.UpdatePet(ctx, request, params)
 				return response, err
 			},
 		)
 	} else {
-		response, err = s.h.UpdatePet(ctx, request)
+		response, err = s.h.UpdatePet(ctx, request, params)
 	}
 	if err != nil {
 		defer recordError("Internal", err)
@@ -2844,6 +2928,10 @@ func (s *Server) handleUpdatePetWithFormRequest(args [1]string, argsEscaped bool
 					Name: "status",
 					In:   "query",
 				}: params.Status,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,

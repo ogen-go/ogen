@@ -5794,7 +5794,7 @@ type Handler interface {
 	// [OAuth]: https://docs.github.com/apps/building-oauth-apps/understanding-scopes-for-oauth-apps/
 	//
 	// POST /user/repos
-	ReposCreateForAuthenticatedUser(ctx context.Context, req *ReposCreateForAuthenticatedUserReq) (ReposCreateForAuthenticatedUserRes, error)
+	ReposCreateForAuthenticatedUser(ctx context.Context, req *ReposCreateForAuthenticatedUserReq, params ReposCreateForAuthenticatedUserParams) (ReposCreateForAuthenticatedUserRes, error)
 	// ReposCreateFork implements repos/create-fork operation.
 	//
 	// Create a fork for the authenticated user.

@@ -7270,7 +7270,7 @@ func (UnimplementedHandler) ReposCreateDispatchEvent(ctx context.Context, req *R
 // POST /user/repos
 //
 // [OAuth]: https://docs.github.com/apps/building-oauth-apps/understanding-scopes-for-oauth-apps/
-func (UnimplementedHandler) ReposCreateForAuthenticatedUser(ctx context.Context, req *ReposCreateForAuthenticatedUserReq) (r ReposCreateForAuthenticatedUserRes, _ error) {
+func (UnimplementedHandler) ReposCreateForAuthenticatedUser(ctx context.Context, req *ReposCreateForAuthenticatedUserReq, params ReposCreateForAuthenticatedUserParams) (r ReposCreateForAuthenticatedUserRes, _ error) {
 	return r, ht.ErrNotImplemented
 }
 

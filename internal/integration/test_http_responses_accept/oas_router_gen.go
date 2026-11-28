@@ -11,10 +11,13 @@ import (
 )
 
 var (
-	rn1AllowedHeaders = map[string]string{
+	rn3AllowedHeaders = map[string]string{
 		"GET": "Accept",
 	}
-	rn3AllowedHeaders = map[string]string{
+	rn4AllowedHeaders = map[string]string{
+		"GET": "Accept",
+	}
+	rn6AllowedHeaders = map[string]string{
 		"GET": "Accept",
 	}
 )
@@ -57,9 +60,9 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 			break
 		}
 		switch elem[0] {
-		case '/': // Prefix: "/multipleContentTypesWith"
+		case '/': // Prefix: "/"
 
-			if l := len("/multipleContentTypesWith"); len(elem) >= l && elem[0:l] == "/multipleContentTypesWith" {
+			if l := len("/"); len(elem) >= l && elem[0:l] == "/" {
 				elem = elem[l:]
 			} else {
 				break
@@ -69,9 +72,9 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 				break
 			}
 			switch elem[0] {
-			case 'P': // Prefix: "Parameters"
+			case 'a': // Prefix: "acceptQueryParameter"
 
-				if l := len("Parameters"); len(elem) >= l && elem[0:l] == "Parameters" {
+				if l := len("acceptQueryParameter"); len(elem) >= l && elem[0:l] == "acceptQueryParameter" {
 					elem = elem[l:]
 				} else {
 					break
@@ -81,11 +84,11 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 					// Leaf node.
 					switch r.Method {
 					case "GET":
-						s.handleMultipleContentTypesWithParametersRequest([0]string{}, elemIsEscaped, w, r)
+						s.handleAcceptQueryParameterRequest([0]string{}, elemIsEscaped, w, r)
 					default:
 						s.notAllowed(w, r, notAllowedParams{
 							allowedMethods: "GET",
-							allowedHeaders: rn1AllowedHeaders,
+							allowedHeaders: nil,
 							acceptPost:     "",
 							acceptPatch:    "",
 						})
@@ -94,9 +97,9 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 					return
 				}
 
-			case 'o': // Prefix: "outParameters"
+			case 'e': // Prefix: "explicitAcceptHeader"
 
-				if l := len("outParameters"); len(elem) >= l && elem[0:l] == "outParameters" {
+				if l := len("explicitAcceptHeader"); len(elem) >= l && elem[0:l] == "explicitAcceptHeader" {
 					elem = elem[l:]
 				} else {
 					break
@@ -106,7 +109,7 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 					// Leaf node.
 					switch r.Method {
 					case "GET":
-						s.handleMultipleContentTypesWithoutParametersRequest([0]string{}, elemIsEscaped, w, r)
+						s.handleExplicitAcceptHeaderRequest([0]string{}, elemIsEscaped, w, r)
 					default:
 						s.notAllowed(w, r, notAllowedParams{
 							allowedMethods: "GET",
@@ -117,6 +120,70 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 					}
 
 					return
+				}
+
+			case 'm': // Prefix: "multipleContentTypesWith"
+
+				if l := len("multipleContentTypesWith"); len(elem) >= l && elem[0:l] == "multipleContentTypesWith" {
+					elem = elem[l:]
+				} else {
+					break
+				}
+
+				if len(elem) == 0 {
+					break
+				}
+				switch elem[0] {
+				case 'P': // Prefix: "Parameters"
+
+					if l := len("Parameters"); len(elem) >= l && elem[0:l] == "Parameters" {
+						elem = elem[l:]
+					} else {
+						break
+					}
+
+					if len(elem) == 0 {
+						// Leaf node.
+						switch r.Method {
+						case "GET":
+							s.handleMultipleContentTypesWithParametersRequest([0]string{}, elemIsEscaped, w, r)
+						default:
+							s.notAllowed(w, r, notAllowedParams{
+								allowedMethods: "GET",
+								allowedHeaders: rn4AllowedHeaders,
+								acceptPost:     "",
+								acceptPatch:    "",
+							})
+						}
+
+						return
+					}
+
+				case 'o': // Prefix: "outParameters"
+
+					if l := len("outParameters"); len(elem) >= l && elem[0:l] == "outParameters" {
+						elem = elem[l:]
+					} else {
+						break
+					}
+
+					if len(elem) == 0 {
+						// Leaf node.
+						switch r.Method {
+						case "GET":
+							s.handleMultipleContentTypesWithoutParametersRequest([0]string{}, elemIsEscaped, w, r)
+						default:
+							s.notAllowed(w, r, notAllowedParams{
+								allowedMethods: "GET",
+								allowedHeaders: rn6AllowedHeaders,
+								acceptPost:     "",
+								acceptPatch:    "",
+							})
+						}
+
+						return
+					}
+
 				}
 
 			}
@@ -207,9 +274,9 @@ func (s *Server) FindPath(method string, u *url.URL) (r Route, _ bool) {
 			break
 		}
 		switch elem[0] {
-		case '/': // Prefix: "/multipleContentTypesWith"
+		case '/': // Prefix: "/"
 
-			if l := len("/multipleContentTypesWith"); len(elem) >= l && elem[0:l] == "/multipleContentTypesWith" {
+			if l := len("/"); len(elem) >= l && elem[0:l] == "/" {
 				elem = elem[l:]
 			} else {
 				break
@@ -219,9 +286,9 @@ func (s *Server) FindPath(method string, u *url.URL) (r Route, _ bool) {
 				break
 			}
 			switch elem[0] {
-			case 'P': // Prefix: "Parameters"
+			case 'a': // Prefix: "acceptQueryParameter"
 
-				if l := len("Parameters"); len(elem) >= l && elem[0:l] == "Parameters" {
+				if l := len("acceptQueryParameter"); len(elem) >= l && elem[0:l] == "acceptQueryParameter" {
 					elem = elem[l:]
 				} else {
 					break
@@ -231,11 +298,11 @@ func (s *Server) FindPath(method string, u *url.URL) (r Route, _ bool) {
 					// Leaf node.
 					switch method {
 					case "GET":
-						r.name = MultipleContentTypesWithParametersOperation
+						r.name = AcceptQueryParameterOperation
 						r.summary = ""
-						r.operationID = "multipleContentTypesWithParameters"
+						r.operationID = "acceptQueryParameter"
 						r.operationGroup = ""
-						r.pathPattern = "/multipleContentTypesWithParameters"
+						r.pathPattern = "/acceptQueryParameter"
 						r.args = args
 						r.count = 0
 						return r, true
@@ -244,9 +311,9 @@ func (s *Server) FindPath(method string, u *url.URL) (r Route, _ bool) {
 					}
 				}
 
-			case 'o': // Prefix: "outParameters"
+			case 'e': // Prefix: "explicitAcceptHeader"
 
-				if l := len("outParameters"); len(elem) >= l && elem[0:l] == "outParameters" {
+				if l := len("explicitAcceptHeader"); len(elem) >= l && elem[0:l] == "explicitAcceptHeader" {
 					elem = elem[l:]
 				} else {
 					break
@@ -256,17 +323,81 @@ func (s *Server) FindPath(method string, u *url.URL) (r Route, _ bool) {
 					// Leaf node.
 					switch method {
 					case "GET":
-						r.name = MultipleContentTypesWithoutParametersOperation
+						r.name = ExplicitAcceptHeaderOperation
 						r.summary = ""
-						r.operationID = "multipleContentTypesWithoutParameters"
+						r.operationID = "explicitAcceptHeader"
 						r.operationGroup = ""
-						r.pathPattern = "/multipleContentTypesWithoutParameters"
+						r.pathPattern = "/explicitAcceptHeader"
 						r.args = args
 						r.count = 0
 						return r, true
 					default:
 						return
 					}
+				}
+
+			case 'm': // Prefix: "multipleContentTypesWith"
+
+				if l := len("multipleContentTypesWith"); len(elem) >= l && elem[0:l] == "multipleContentTypesWith" {
+					elem = elem[l:]
+				} else {
+					break
+				}
+
+				if len(elem) == 0 {
+					break
+				}
+				switch elem[0] {
+				case 'P': // Prefix: "Parameters"
+
+					if l := len("Parameters"); len(elem) >= l && elem[0:l] == "Parameters" {
+						elem = elem[l:]
+					} else {
+						break
+					}
+
+					if len(elem) == 0 {
+						// Leaf node.
+						switch method {
+						case "GET":
+							r.name = MultipleContentTypesWithParametersOperation
+							r.summary = ""
+							r.operationID = "multipleContentTypesWithParameters"
+							r.operationGroup = ""
+							r.pathPattern = "/multipleContentTypesWithParameters"
+							r.args = args
+							r.count = 0
+							return r, true
+						default:
+							return
+						}
+					}
+
+				case 'o': // Prefix: "outParameters"
+
+					if l := len("outParameters"); len(elem) >= l && elem[0:l] == "outParameters" {
+						elem = elem[l:]
+					} else {
+						break
+					}
+
+					if len(elem) == 0 {
+						// Leaf node.
+						switch method {
+						case "GET":
+							r.name = MultipleContentTypesWithoutParametersOperation
+							r.summary = ""
+							r.operationID = "multipleContentTypesWithoutParameters"
+							r.operationGroup = ""
+							r.pathPattern = "/multipleContentTypesWithoutParameters"
+							r.args = args
+							r.count = 0
+							return r, true
+						default:
+							return
+						}
+					}
+
 				}
 
 			}

@@ -2,6 +2,10 @@
 
 package api
 
+import (
+	ht "github.com/ogen-go/ogen/http"
+)
+
 // V2StreamRecentchangeGetParams is parameters of GET /v2/stream/recentchange operation.
 type V2StreamRecentchangeGetParams struct {
 	// Specifies the Kafka topics, partitions and offsets from which to begin streaming. You may not
@@ -17,4 +21,6 @@ type V2StreamRecentchangeGetParams struct {
 	// timestamp assignment is not supported indefinitely. Depending on backend stream configuration, will
 	// likely be only one or a few weeks.
 	Since OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }

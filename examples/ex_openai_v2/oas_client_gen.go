@@ -274,7 +274,7 @@ type Invoker interface {
 	// [refer to the reasoning guide]: /docs/guides/reasoning
 	//
 	// POST /chat/completions
-	CreateChatCompletion(ctx context.Context, request *CreateChatCompletionRequest, options ...RequestOption) (CreateChatCompletionRes, error)
+	CreateChatCompletion(ctx context.Context, request *CreateChatCompletionRequest, params CreateChatCompletionParams, options ...RequestOption) (CreateChatCompletionRes, error)
 	// CreateResponse invokes createResponse operation.
 	//
 	// Creates a model response. Provide [text] or [image] inputs to generate [text] or [JSON] outputs.
@@ -290,7 +290,7 @@ type Invoker interface {
 	// [file search]: /docs/guides/tools-file-search
 	//
 	// POST /responses
-	CreateResponse(ctx context.Context, request *CreateResponse, options ...RequestOption) (CreateResponseRes, error)
+	CreateResponse(ctx context.Context, request *CreateResponse, params CreateResponseParams, options ...RequestOption) (CreateResponseRes, error)
 }
 
 // Client implements OAS client.
@@ -356,12 +356,12 @@ func (c *Client) onResponse(ctx context.Context, resp *http.Response) error {
 // [refer to the reasoning guide]: /docs/guides/reasoning
 //
 // POST /chat/completions
-func (c *Client) CreateChatCompletion(ctx context.Context, request *CreateChatCompletionRequest, options ...RequestOption) (CreateChatCompletionRes, error) {
-	res, err := c.sendCreateChatCompletion(ctx, request, options...)
+func (c *Client) CreateChatCompletion(ctx context.Context, request *CreateChatCompletionRequest, params CreateChatCompletionParams, options ...RequestOption) (CreateChatCompletionRes, error) {
+	res, err := c.sendCreateChatCompletion(ctx, request, params, options...)
 	return res, err
 }
 
-func (c *Client) sendCreateChatCompletion(ctx context.Context, request *CreateChatCompletionRequest, requestOptions ...RequestOption) (res CreateChatCompletionRes, err error) {
+func (c *Client) sendCreateChatCompletion(ctx context.Context, request *CreateChatCompletionRequest, params CreateChatCompletionParams, requestOptions ...RequestOption) (res CreateChatCompletionRes, err error) {
 	otelAttrs := []attribute.KeyValue{
 		otelogen.OperationID("createChatCompletion"),
 		semconv.HTTPRequestMethodKey.String("POST"),
@@ -419,6 +419,20 @@ func (c *Client) sendCreateChatCompletion(ctx context.Context, request *CreateCh
 	}
 	if err := encodeCreateChatCompletionRequest(request, r); err != nil {
 		return res, errors.Wrap(err, "encode request")
+	}
+
+	stage = "EncodeHeaderParams"
+	h := uri.NewHeaderEncoder(r.Header)
+	{
+		cfg := uri.HeaderParameterEncodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.EncodeParam(cfg, func(e uri.Encoder) error {
+			return params.Accept.EncodeURI(e)
+		}); err != nil {
+			return res, errors.Wrap(err, "encode header")
+		}
 	}
 
 	sseOptions := reqCfg.sseCfg
@@ -583,12 +597,12 @@ func (c *Client) sendCreateChatCompletion(ctx context.Context, request *CreateCh
 // [file search]: /docs/guides/tools-file-search
 //
 // POST /responses
-func (c *Client) CreateResponse(ctx context.Context, request *CreateResponse, options ...RequestOption) (CreateResponseRes, error) {
-	res, err := c.sendCreateResponse(ctx, request, options...)
+func (c *Client) CreateResponse(ctx context.Context, request *CreateResponse, params CreateResponseParams, options ...RequestOption) (CreateResponseRes, error) {
+	res, err := c.sendCreateResponse(ctx, request, params, options...)
 	return res, err
 }
 
-func (c *Client) sendCreateResponse(ctx context.Context, request *CreateResponse, requestOptions ...RequestOption) (res CreateResponseRes, err error) {
+func (c *Client) sendCreateResponse(ctx context.Context, request *CreateResponse, params CreateResponseParams, requestOptions ...RequestOption) (res CreateResponseRes, err error) {
 	otelAttrs := []attribute.KeyValue{
 		otelogen.OperationID("createResponse"),
 		semconv.HTTPRequestMethodKey.String("POST"),
@@ -646,6 +660,20 @@ func (c *Client) sendCreateResponse(ctx context.Context, request *CreateResponse
 	}
 	if err := encodeCreateResponseRequest(request, r); err != nil {
 		return res, errors.Wrap(err, "encode request")
+	}
+
+	stage = "EncodeHeaderParams"
+	h := uri.NewHeaderEncoder(r.Header)
+	{
+		cfg := uri.HeaderParameterEncodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.EncodeParam(cfg, func(e uri.Encoder) error {
+			return params.Accept.EncodeURI(e)
+		}); err != nil {
+			return res, errors.Wrap(err, "encode header")
+		}
 	}
 
 	sseOptions := reqCfg.sseCfg

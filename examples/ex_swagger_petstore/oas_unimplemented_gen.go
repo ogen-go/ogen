@@ -18,7 +18,7 @@ var _ Handler = UnimplementedHandler{}
 // Add a new pet to the store.
 //
 // POST /pet
-func (UnimplementedHandler) AddPet(ctx context.Context, req *Pet) (r AddPetRes, _ error) {
+func (UnimplementedHandler) AddPet(ctx context.Context, req *Pet, params AddPetParams) (r AddPetRes, _ error) {
 	return r, ht.ErrNotImplemented
 }
 
@@ -27,7 +27,7 @@ func (UnimplementedHandler) AddPet(ctx context.Context, req *Pet) (r AddPetRes, 
 // This can only be done by the logged in user.
 //
 // POST /user
-func (UnimplementedHandler) CreateUser(ctx context.Context, req CreateUserReq) (r CreateUserRes, _ error) {
+func (UnimplementedHandler) CreateUser(ctx context.Context, req CreateUserReq, params CreateUserParams) (r CreateUserRes, _ error) {
 	return r, ht.ErrNotImplemented
 }
 
@@ -36,7 +36,7 @@ func (UnimplementedHandler) CreateUser(ctx context.Context, req CreateUserReq) (
 // Creates list of users with given input array.
 //
 // POST /user/createWithList
-func (UnimplementedHandler) CreateUsersWithListInput(ctx context.Context, req []User) (r CreateUsersWithListInputRes, _ error) {
+func (UnimplementedHandler) CreateUsersWithListInput(ctx context.Context, req []User, params CreateUsersWithListInputParams) (r CreateUsersWithListInputRes, _ error) {
 	return r, ht.ErrNotImplemented
 }
 
@@ -154,7 +154,7 @@ func (UnimplementedHandler) PlaceOrder(ctx context.Context, req PlaceOrderReq) (
 // Update an existing pet by Id.
 //
 // PUT /pet
-func (UnimplementedHandler) UpdatePet(ctx context.Context, req *Pet) (r UpdatePetRes, _ error) {
+func (UnimplementedHandler) UpdatePet(ctx context.Context, req *Pet, params UpdatePetParams) (r UpdatePetRes, _ error) {
 	return r, ht.ErrNotImplemented
 }
 

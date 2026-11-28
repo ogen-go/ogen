@@ -12,6 +12,132 @@ import (
 	"github.com/ogen-go/ogen/uri"
 )
 
+// AcceptQueryParameterParams is parameters of acceptQueryParameter operation.
+type AcceptQueryParameterParams struct {
+	Accept OptString `json:",omitempty,omitzero"`
+}
+
+func unpackAcceptQueryParameterParams(packed middleware.Parameters) (params AcceptQueryParameterParams) {
+	{
+		key := middleware.ParameterKey{
+			Name: "accept",
+			In:   "query",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(OptString)
+		}
+	}
+	return params
+}
+
+func decodeAcceptQueryParameterParams(args [0]string, argsEscaped bool, r *http.Request) (params AcceptQueryParameterParams, _ error) {
+	q := uri.NewQueryDecoder(r.URL.Query())
+	// Decode query: accept.
+	if err := func() error {
+		cfg := uri.QueryParameterDecodingConfig{
+			Name:    "accept",
+			Style:   uri.QueryStyleForm,
+			Explode: true,
+		}
+
+		if err := q.HasParam(cfg); err == nil {
+			if err := q.DecodeParam(cfg, func(d uri.Decoder) error {
+				var paramsDotAcceptVal string
+				if err := func() error {
+					val, err := d.DecodeValue()
+					if err != nil {
+						return err
+					}
+
+					c, err := conv.ToString(val)
+					if err != nil {
+						return err
+					}
+
+					paramsDotAcceptVal = c
+					return nil
+				}(); err != nil {
+					return err
+				}
+				params.Accept.SetTo(paramsDotAcceptVal)
+				return nil
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "accept",
+			In:   "query",
+			Err:  err,
+		}
+	}
+	return params, nil
+}
+
+// ExplicitAcceptHeaderParams is parameters of explicitAcceptHeader operation.
+type ExplicitAcceptHeaderParams struct {
+	Accept OptString `json:",omitempty,omitzero"`
+}
+
+func unpackExplicitAcceptHeaderParams(packed middleware.Parameters) (params ExplicitAcceptHeaderParams) {
+	{
+		key := middleware.ParameterKey{
+			Name: "accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(OptString)
+		}
+	}
+	return params
+}
+
+func decodeExplicitAcceptHeaderParams(args [0]string, argsEscaped bool, r *http.Request) (params ExplicitAcceptHeaderParams, _ error) {
+	h := uri.NewHeaderDecoder(r.Header)
+	// Decode header: accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				var paramsDotAcceptVal string
+				if err := func() error {
+					val, err := d.DecodeValue()
+					if err != nil {
+						return err
+					}
+
+					c, err := conv.ToString(val)
+					if err != nil {
+						return err
+					}
+
+					paramsDotAcceptVal = c
+					return nil
+				}(); err != nil {
+					return err
+				}
+				params.Accept.SetTo(paramsDotAcceptVal)
+				return nil
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
+	return params, nil
+}
+
 // MultipleContentTypesWithParametersParams is parameters of multipleContentTypesWithParameters operation.
 type MultipleContentTypesWithParametersParams struct {
 	Q string

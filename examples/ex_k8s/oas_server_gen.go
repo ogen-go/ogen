@@ -301,133 +301,133 @@ type Handler interface {
 	// Get available API versions.
 	//
 	// GET /apis/
-	GetAPIVersions(ctx context.Context) (GetAPIVersionsRes, error)
+	GetAPIVersions(ctx context.Context, params GetAPIVersionsParams) (GetAPIVersionsRes, error)
 	// GetAdmissionregistrationAPIGroup implements getAdmissionregistrationAPIGroup operation.
 	//
 	// Get information of a group.
 	//
 	// GET /apis/admissionregistration.k8s.io/
-	GetAdmissionregistrationAPIGroup(ctx context.Context) (GetAdmissionregistrationAPIGroupRes, error)
+	GetAdmissionregistrationAPIGroup(ctx context.Context, params GetAdmissionregistrationAPIGroupParams) (GetAdmissionregistrationAPIGroupRes, error)
 	// GetAdmissionregistrationV1APIResources implements getAdmissionregistrationV1APIResources operation.
 	//
 	// Get available resources.
 	//
 	// GET /apis/admissionregistration.k8s.io/v1/
-	GetAdmissionregistrationV1APIResources(ctx context.Context) (GetAdmissionregistrationV1APIResourcesRes, error)
+	GetAdmissionregistrationV1APIResources(ctx context.Context, params GetAdmissionregistrationV1APIResourcesParams) (GetAdmissionregistrationV1APIResourcesRes, error)
 	// GetApiextensionsAPIGroup implements getApiextensionsAPIGroup operation.
 	//
 	// Get information of a group.
 	//
 	// GET /apis/apiextensions.k8s.io/
-	GetApiextensionsAPIGroup(ctx context.Context) (GetApiextensionsAPIGroupRes, error)
+	GetApiextensionsAPIGroup(ctx context.Context, params GetApiextensionsAPIGroupParams) (GetApiextensionsAPIGroupRes, error)
 	// GetApiextensionsV1APIResources implements getApiextensionsV1APIResources operation.
 	//
 	// Get available resources.
 	//
 	// GET /apis/apiextensions.k8s.io/v1/
-	GetApiextensionsV1APIResources(ctx context.Context) (GetApiextensionsV1APIResourcesRes, error)
+	GetApiextensionsV1APIResources(ctx context.Context, params GetApiextensionsV1APIResourcesParams) (GetApiextensionsV1APIResourcesRes, error)
 	// GetApiregistrationAPIGroup implements getApiregistrationAPIGroup operation.
 	//
 	// Get information of a group.
 	//
 	// GET /apis/apiregistration.k8s.io/
-	GetApiregistrationAPIGroup(ctx context.Context) (GetApiregistrationAPIGroupRes, error)
+	GetApiregistrationAPIGroup(ctx context.Context, params GetApiregistrationAPIGroupParams) (GetApiregistrationAPIGroupRes, error)
 	// GetApiregistrationV1APIResources implements getApiregistrationV1APIResources operation.
 	//
 	// Get available resources.
 	//
 	// GET /apis/apiregistration.k8s.io/v1/
-	GetApiregistrationV1APIResources(ctx context.Context) (GetApiregistrationV1APIResourcesRes, error)
+	GetApiregistrationV1APIResources(ctx context.Context, params GetApiregistrationV1APIResourcesParams) (GetApiregistrationV1APIResourcesRes, error)
 	// GetAppsAPIGroup implements getAppsAPIGroup operation.
 	//
 	// Get information of a group.
 	//
 	// GET /apis/apps/
-	GetAppsAPIGroup(ctx context.Context) (GetAppsAPIGroupRes, error)
+	GetAppsAPIGroup(ctx context.Context, params GetAppsAPIGroupParams) (GetAppsAPIGroupRes, error)
 	// GetAppsV1APIResources implements getAppsV1APIResources operation.
 	//
 	// Get available resources.
 	//
 	// GET /apis/apps/v1/
-	GetAppsV1APIResources(ctx context.Context) (GetAppsV1APIResourcesRes, error)
+	GetAppsV1APIResources(ctx context.Context, params GetAppsV1APIResourcesParams) (GetAppsV1APIResourcesRes, error)
 	// GetAuthenticationAPIGroup implements getAuthenticationAPIGroup operation.
 	//
 	// Get information of a group.
 	//
 	// GET /apis/authentication.k8s.io/
-	GetAuthenticationAPIGroup(ctx context.Context) (GetAuthenticationAPIGroupRes, error)
+	GetAuthenticationAPIGroup(ctx context.Context, params GetAuthenticationAPIGroupParams) (GetAuthenticationAPIGroupRes, error)
 	// GetAuthenticationV1APIResources implements getAuthenticationV1APIResources operation.
 	//
 	// Get available resources.
 	//
 	// GET /apis/authentication.k8s.io/v1/
-	GetAuthenticationV1APIResources(ctx context.Context) (GetAuthenticationV1APIResourcesRes, error)
+	GetAuthenticationV1APIResources(ctx context.Context, params GetAuthenticationV1APIResourcesParams) (GetAuthenticationV1APIResourcesRes, error)
 	// GetAuthorizationAPIGroup implements getAuthorizationAPIGroup operation.
 	//
 	// Get information of a group.
 	//
 	// GET /apis/authorization.k8s.io/
-	GetAuthorizationAPIGroup(ctx context.Context) (GetAuthorizationAPIGroupRes, error)
+	GetAuthorizationAPIGroup(ctx context.Context, params GetAuthorizationAPIGroupParams) (GetAuthorizationAPIGroupRes, error)
 	// GetAuthorizationV1APIResources implements getAuthorizationV1APIResources operation.
 	//
 	// Get available resources.
 	//
 	// GET /apis/authorization.k8s.io/v1/
-	GetAuthorizationV1APIResources(ctx context.Context) (GetAuthorizationV1APIResourcesRes, error)
+	GetAuthorizationV1APIResources(ctx context.Context, params GetAuthorizationV1APIResourcesParams) (GetAuthorizationV1APIResourcesRes, error)
 	// GetAutoscalingAPIGroup implements getAutoscalingAPIGroup operation.
 	//
 	// Get information of a group.
 	//
 	// GET /apis/autoscaling/
-	GetAutoscalingAPIGroup(ctx context.Context) (GetAutoscalingAPIGroupRes, error)
+	GetAutoscalingAPIGroup(ctx context.Context, params GetAutoscalingAPIGroupParams) (GetAutoscalingAPIGroupRes, error)
 	// GetAutoscalingV1APIResources implements getAutoscalingV1APIResources operation.
 	//
 	// Get available resources.
 	//
 	// GET /apis/autoscaling/v1/
-	GetAutoscalingV1APIResources(ctx context.Context) (GetAutoscalingV1APIResourcesRes, error)
+	GetAutoscalingV1APIResources(ctx context.Context, params GetAutoscalingV1APIResourcesParams) (GetAutoscalingV1APIResourcesRes, error)
 	// GetAutoscalingV2beta1APIResources implements getAutoscalingV2beta1APIResources operation.
 	//
 	// Get available resources.
 	//
 	// GET /apis/autoscaling/v2beta1/
-	GetAutoscalingV2beta1APIResources(ctx context.Context) (GetAutoscalingV2beta1APIResourcesRes, error)
+	GetAutoscalingV2beta1APIResources(ctx context.Context, params GetAutoscalingV2beta1APIResourcesParams) (GetAutoscalingV2beta1APIResourcesRes, error)
 	// GetAutoscalingV2beta2APIResources implements getAutoscalingV2beta2APIResources operation.
 	//
 	// Get available resources.
 	//
 	// GET /apis/autoscaling/v2beta2/
-	GetAutoscalingV2beta2APIResources(ctx context.Context) (GetAutoscalingV2beta2APIResourcesRes, error)
+	GetAutoscalingV2beta2APIResources(ctx context.Context, params GetAutoscalingV2beta2APIResourcesParams) (GetAutoscalingV2beta2APIResourcesRes, error)
 	// GetBatchAPIGroup implements getBatchAPIGroup operation.
 	//
 	// Get information of a group.
 	//
 	// GET /apis/batch/
-	GetBatchAPIGroup(ctx context.Context) (GetBatchAPIGroupRes, error)
+	GetBatchAPIGroup(ctx context.Context, params GetBatchAPIGroupParams) (GetBatchAPIGroupRes, error)
 	// GetBatchV1APIResources implements getBatchV1APIResources operation.
 	//
 	// Get available resources.
 	//
 	// GET /apis/batch/v1/
-	GetBatchV1APIResources(ctx context.Context) (GetBatchV1APIResourcesRes, error)
+	GetBatchV1APIResources(ctx context.Context, params GetBatchV1APIResourcesParams) (GetBatchV1APIResourcesRes, error)
 	// GetBatchV1beta1APIResources implements getBatchV1beta1APIResources operation.
 	//
 	// Get available resources.
 	//
 	// GET /apis/batch/v1beta1/
-	GetBatchV1beta1APIResources(ctx context.Context) (GetBatchV1beta1APIResourcesRes, error)
+	GetBatchV1beta1APIResources(ctx context.Context, params GetBatchV1beta1APIResourcesParams) (GetBatchV1beta1APIResourcesRes, error)
 	// GetCertificatesAPIGroup implements getCertificatesAPIGroup operation.
 	//
 	// Get information of a group.
 	//
 	// GET /apis/certificates.k8s.io/
-	GetCertificatesAPIGroup(ctx context.Context) (GetCertificatesAPIGroupRes, error)
+	GetCertificatesAPIGroup(ctx context.Context, params GetCertificatesAPIGroupParams) (GetCertificatesAPIGroupRes, error)
 	// GetCertificatesV1APIResources implements getCertificatesV1APIResources operation.
 	//
 	// Get available resources.
 	//
 	// GET /apis/certificates.k8s.io/v1/
-	GetCertificatesV1APIResources(ctx context.Context) (GetCertificatesV1APIResourcesRes, error)
+	GetCertificatesV1APIResources(ctx context.Context, params GetCertificatesV1APIResourcesParams) (GetCertificatesV1APIResourcesRes, error)
 	// GetCodeVersion implements getCodeVersion operation.
 	//
 	// Get the code version.
@@ -439,169 +439,169 @@ type Handler interface {
 	// Get information of a group.
 	//
 	// GET /apis/coordination.k8s.io/
-	GetCoordinationAPIGroup(ctx context.Context) (GetCoordinationAPIGroupRes, error)
+	GetCoordinationAPIGroup(ctx context.Context, params GetCoordinationAPIGroupParams) (GetCoordinationAPIGroupRes, error)
 	// GetCoordinationV1APIResources implements getCoordinationV1APIResources operation.
 	//
 	// Get available resources.
 	//
 	// GET /apis/coordination.k8s.io/v1/
-	GetCoordinationV1APIResources(ctx context.Context) (GetCoordinationV1APIResourcesRes, error)
+	GetCoordinationV1APIResources(ctx context.Context, params GetCoordinationV1APIResourcesParams) (GetCoordinationV1APIResourcesRes, error)
 	// GetCoreAPIVersions implements getCoreAPIVersions operation.
 	//
 	// Get available API versions.
 	//
 	// GET /api/
-	GetCoreAPIVersions(ctx context.Context) (GetCoreAPIVersionsRes, error)
+	GetCoreAPIVersions(ctx context.Context, params GetCoreAPIVersionsParams) (GetCoreAPIVersionsRes, error)
 	// GetCoreV1APIResources implements getCoreV1APIResources operation.
 	//
 	// Get available resources.
 	//
 	// GET /api/v1/
-	GetCoreV1APIResources(ctx context.Context) (GetCoreV1APIResourcesRes, error)
+	GetCoreV1APIResources(ctx context.Context, params GetCoreV1APIResourcesParams) (GetCoreV1APIResourcesRes, error)
 	// GetDiscoveryAPIGroup implements getDiscoveryAPIGroup operation.
 	//
 	// Get information of a group.
 	//
 	// GET /apis/discovery.k8s.io/
-	GetDiscoveryAPIGroup(ctx context.Context) (GetDiscoveryAPIGroupRes, error)
+	GetDiscoveryAPIGroup(ctx context.Context, params GetDiscoveryAPIGroupParams) (GetDiscoveryAPIGroupRes, error)
 	// GetDiscoveryV1APIResources implements getDiscoveryV1APIResources operation.
 	//
 	// Get available resources.
 	//
 	// GET /apis/discovery.k8s.io/v1/
-	GetDiscoveryV1APIResources(ctx context.Context) (GetDiscoveryV1APIResourcesRes, error)
+	GetDiscoveryV1APIResources(ctx context.Context, params GetDiscoveryV1APIResourcesParams) (GetDiscoveryV1APIResourcesRes, error)
 	// GetDiscoveryV1beta1APIResources implements getDiscoveryV1beta1APIResources operation.
 	//
 	// Get available resources.
 	//
 	// GET /apis/discovery.k8s.io/v1beta1/
-	GetDiscoveryV1beta1APIResources(ctx context.Context) (GetDiscoveryV1beta1APIResourcesRes, error)
+	GetDiscoveryV1beta1APIResources(ctx context.Context, params GetDiscoveryV1beta1APIResourcesParams) (GetDiscoveryV1beta1APIResourcesRes, error)
 	// GetEventsAPIGroup implements getEventsAPIGroup operation.
 	//
 	// Get information of a group.
 	//
 	// GET /apis/events.k8s.io/
-	GetEventsAPIGroup(ctx context.Context) (GetEventsAPIGroupRes, error)
+	GetEventsAPIGroup(ctx context.Context, params GetEventsAPIGroupParams) (GetEventsAPIGroupRes, error)
 	// GetEventsV1APIResources implements getEventsV1APIResources operation.
 	//
 	// Get available resources.
 	//
 	// GET /apis/events.k8s.io/v1/
-	GetEventsV1APIResources(ctx context.Context) (GetEventsV1APIResourcesRes, error)
+	GetEventsV1APIResources(ctx context.Context, params GetEventsV1APIResourcesParams) (GetEventsV1APIResourcesRes, error)
 	// GetEventsV1beta1APIResources implements getEventsV1beta1APIResources operation.
 	//
 	// Get available resources.
 	//
 	// GET /apis/events.k8s.io/v1beta1/
-	GetEventsV1beta1APIResources(ctx context.Context) (GetEventsV1beta1APIResourcesRes, error)
+	GetEventsV1beta1APIResources(ctx context.Context, params GetEventsV1beta1APIResourcesParams) (GetEventsV1beta1APIResourcesRes, error)
 	// GetFlowcontrolApiserverAPIGroup implements getFlowcontrolApiserverAPIGroup operation.
 	//
 	// Get information of a group.
 	//
 	// GET /apis/flowcontrol.apiserver.k8s.io/
-	GetFlowcontrolApiserverAPIGroup(ctx context.Context) (GetFlowcontrolApiserverAPIGroupRes, error)
+	GetFlowcontrolApiserverAPIGroup(ctx context.Context, params GetFlowcontrolApiserverAPIGroupParams) (GetFlowcontrolApiserverAPIGroupRes, error)
 	// GetFlowcontrolApiserverV1beta1APIResources implements getFlowcontrolApiserverV1beta1APIResources operation.
 	//
 	// Get available resources.
 	//
 	// GET /apis/flowcontrol.apiserver.k8s.io/v1beta1/
-	GetFlowcontrolApiserverV1beta1APIResources(ctx context.Context) (GetFlowcontrolApiserverV1beta1APIResourcesRes, error)
+	GetFlowcontrolApiserverV1beta1APIResources(ctx context.Context, params GetFlowcontrolApiserverV1beta1APIResourcesParams) (GetFlowcontrolApiserverV1beta1APIResourcesRes, error)
 	// GetFlowcontrolApiserverV1beta2APIResources implements getFlowcontrolApiserverV1beta2APIResources operation.
 	//
 	// Get available resources.
 	//
 	// GET /apis/flowcontrol.apiserver.k8s.io/v1beta2/
-	GetFlowcontrolApiserverV1beta2APIResources(ctx context.Context) (GetFlowcontrolApiserverV1beta2APIResourcesRes, error)
+	GetFlowcontrolApiserverV1beta2APIResources(ctx context.Context, params GetFlowcontrolApiserverV1beta2APIResourcesParams) (GetFlowcontrolApiserverV1beta2APIResourcesRes, error)
 	// GetInternalApiserverAPIGroup implements getInternalApiserverAPIGroup operation.
 	//
 	// Get information of a group.
 	//
 	// GET /apis/internal.apiserver.k8s.io/
-	GetInternalApiserverAPIGroup(ctx context.Context) (GetInternalApiserverAPIGroupRes, error)
+	GetInternalApiserverAPIGroup(ctx context.Context, params GetInternalApiserverAPIGroupParams) (GetInternalApiserverAPIGroupRes, error)
 	// GetInternalApiserverV1alpha1APIResources implements getInternalApiserverV1alpha1APIResources operation.
 	//
 	// Get available resources.
 	//
 	// GET /apis/internal.apiserver.k8s.io/v1alpha1/
-	GetInternalApiserverV1alpha1APIResources(ctx context.Context) (GetInternalApiserverV1alpha1APIResourcesRes, error)
+	GetInternalApiserverV1alpha1APIResources(ctx context.Context, params GetInternalApiserverV1alpha1APIResourcesParams) (GetInternalApiserverV1alpha1APIResourcesRes, error)
 	// GetNetworkingAPIGroup implements getNetworkingAPIGroup operation.
 	//
 	// Get information of a group.
 	//
 	// GET /apis/networking.k8s.io/
-	GetNetworkingAPIGroup(ctx context.Context) (GetNetworkingAPIGroupRes, error)
+	GetNetworkingAPIGroup(ctx context.Context, params GetNetworkingAPIGroupParams) (GetNetworkingAPIGroupRes, error)
 	// GetNetworkingV1APIResources implements getNetworkingV1APIResources operation.
 	//
 	// Get available resources.
 	//
 	// GET /apis/networking.k8s.io/v1/
-	GetNetworkingV1APIResources(ctx context.Context) (GetNetworkingV1APIResourcesRes, error)
+	GetNetworkingV1APIResources(ctx context.Context, params GetNetworkingV1APIResourcesParams) (GetNetworkingV1APIResourcesRes, error)
 	// GetNodeAPIGroup implements getNodeAPIGroup operation.
 	//
 	// Get information of a group.
 	//
 	// GET /apis/node.k8s.io/
-	GetNodeAPIGroup(ctx context.Context) (GetNodeAPIGroupRes, error)
+	GetNodeAPIGroup(ctx context.Context, params GetNodeAPIGroupParams) (GetNodeAPIGroupRes, error)
 	// GetNodeV1APIResources implements getNodeV1APIResources operation.
 	//
 	// Get available resources.
 	//
 	// GET /apis/node.k8s.io/v1/
-	GetNodeV1APIResources(ctx context.Context) (GetNodeV1APIResourcesRes, error)
+	GetNodeV1APIResources(ctx context.Context, params GetNodeV1APIResourcesParams) (GetNodeV1APIResourcesRes, error)
 	// GetNodeV1alpha1APIResources implements getNodeV1alpha1APIResources operation.
 	//
 	// Get available resources.
 	//
 	// GET /apis/node.k8s.io/v1alpha1/
-	GetNodeV1alpha1APIResources(ctx context.Context) (GetNodeV1alpha1APIResourcesRes, error)
+	GetNodeV1alpha1APIResources(ctx context.Context, params GetNodeV1alpha1APIResourcesParams) (GetNodeV1alpha1APIResourcesRes, error)
 	// GetNodeV1beta1APIResources implements getNodeV1beta1APIResources operation.
 	//
 	// Get available resources.
 	//
 	// GET /apis/node.k8s.io/v1beta1/
-	GetNodeV1beta1APIResources(ctx context.Context) (GetNodeV1beta1APIResourcesRes, error)
+	GetNodeV1beta1APIResources(ctx context.Context, params GetNodeV1beta1APIResourcesParams) (GetNodeV1beta1APIResourcesRes, error)
 	// GetPolicyAPIGroup implements getPolicyAPIGroup operation.
 	//
 	// Get information of a group.
 	//
 	// GET /apis/policy/
-	GetPolicyAPIGroup(ctx context.Context) (GetPolicyAPIGroupRes, error)
+	GetPolicyAPIGroup(ctx context.Context, params GetPolicyAPIGroupParams) (GetPolicyAPIGroupRes, error)
 	// GetPolicyV1APIResources implements getPolicyV1APIResources operation.
 	//
 	// Get available resources.
 	//
 	// GET /apis/policy/v1/
-	GetPolicyV1APIResources(ctx context.Context) (GetPolicyV1APIResourcesRes, error)
+	GetPolicyV1APIResources(ctx context.Context, params GetPolicyV1APIResourcesParams) (GetPolicyV1APIResourcesRes, error)
 	// GetPolicyV1beta1APIResources implements getPolicyV1beta1APIResources operation.
 	//
 	// Get available resources.
 	//
 	// GET /apis/policy/v1beta1/
-	GetPolicyV1beta1APIResources(ctx context.Context) (GetPolicyV1beta1APIResourcesRes, error)
+	GetPolicyV1beta1APIResources(ctx context.Context, params GetPolicyV1beta1APIResourcesParams) (GetPolicyV1beta1APIResourcesRes, error)
 	// GetRbacAuthorizationAPIGroup implements getRbacAuthorizationAPIGroup operation.
 	//
 	// Get information of a group.
 	//
 	// GET /apis/rbac.authorization.k8s.io/
-	GetRbacAuthorizationAPIGroup(ctx context.Context) (GetRbacAuthorizationAPIGroupRes, error)
+	GetRbacAuthorizationAPIGroup(ctx context.Context, params GetRbacAuthorizationAPIGroupParams) (GetRbacAuthorizationAPIGroupRes, error)
 	// GetRbacAuthorizationV1APIResources implements getRbacAuthorizationV1APIResources operation.
 	//
 	// Get available resources.
 	//
 	// GET /apis/rbac.authorization.k8s.io/v1/
-	GetRbacAuthorizationV1APIResources(ctx context.Context) (GetRbacAuthorizationV1APIResourcesRes, error)
+	GetRbacAuthorizationV1APIResources(ctx context.Context, params GetRbacAuthorizationV1APIResourcesParams) (GetRbacAuthorizationV1APIResourcesRes, error)
 	// GetSchedulingAPIGroup implements getSchedulingAPIGroup operation.
 	//
 	// Get information of a group.
 	//
 	// GET /apis/scheduling.k8s.io/
-	GetSchedulingAPIGroup(ctx context.Context) (GetSchedulingAPIGroupRes, error)
+	GetSchedulingAPIGroup(ctx context.Context, params GetSchedulingAPIGroupParams) (GetSchedulingAPIGroupRes, error)
 	// GetSchedulingV1APIResources implements getSchedulingV1APIResources operation.
 	//
 	// Get available resources.
 	//
 	// GET /apis/scheduling.k8s.io/v1/
-	GetSchedulingV1APIResources(ctx context.Context) (GetSchedulingV1APIResourcesRes, error)
+	GetSchedulingV1APIResources(ctx context.Context, params GetSchedulingV1APIResourcesParams) (GetSchedulingV1APIResourcesRes, error)
 	// GetServiceAccountIssuerOpenIDConfiguration implements getServiceAccountIssuerOpenIDConfiguration operation.
 	//
 	// Get service account issuer OpenID configuration, also known as the 'OIDC discovery doc'.
@@ -619,25 +619,25 @@ type Handler interface {
 	// Get information of a group.
 	//
 	// GET /apis/storage.k8s.io/
-	GetStorageAPIGroup(ctx context.Context) (GetStorageAPIGroupRes, error)
+	GetStorageAPIGroup(ctx context.Context, params GetStorageAPIGroupParams) (GetStorageAPIGroupRes, error)
 	// GetStorageV1APIResources implements getStorageV1APIResources operation.
 	//
 	// Get available resources.
 	//
 	// GET /apis/storage.k8s.io/v1/
-	GetStorageV1APIResources(ctx context.Context) (GetStorageV1APIResourcesRes, error)
+	GetStorageV1APIResources(ctx context.Context, params GetStorageV1APIResourcesParams) (GetStorageV1APIResourcesRes, error)
 	// GetStorageV1alpha1APIResources implements getStorageV1alpha1APIResources operation.
 	//
 	// Get available resources.
 	//
 	// GET /apis/storage.k8s.io/v1alpha1/
-	GetStorageV1alpha1APIResources(ctx context.Context) (GetStorageV1alpha1APIResourcesRes, error)
+	GetStorageV1alpha1APIResources(ctx context.Context, params GetStorageV1alpha1APIResourcesParams) (GetStorageV1alpha1APIResourcesRes, error)
 	// GetStorageV1beta1APIResources implements getStorageV1beta1APIResources operation.
 	//
 	// Get available resources.
 	//
 	// GET /apis/storage.k8s.io/v1beta1/
-	GetStorageV1beta1APIResources(ctx context.Context) (GetStorageV1beta1APIResourcesRes, error)
+	GetStorageV1beta1APIResources(ctx context.Context, params GetStorageV1beta1APIResourcesParams) (GetStorageV1beta1APIResourcesRes, error)
 	// ListAdmissionregistrationV1MutatingWebhookConfiguration implements listAdmissionregistrationV1MutatingWebhookConfiguration operation.
 	//
 	// List or watch objects of kind MutatingWebhookConfiguration.

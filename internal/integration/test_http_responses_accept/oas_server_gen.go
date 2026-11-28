@@ -8,6 +8,14 @@ import (
 
 // Handler handles operations described by OpenAPI v3 specification.
 type Handler interface {
+	// AcceptQueryParameter implements acceptQueryParameter operation.
+	//
+	// GET /acceptQueryParameter
+	AcceptQueryParameter(ctx context.Context, params AcceptQueryParameterParams) (AcceptQueryParameterRes, error)
+	// ExplicitAcceptHeader implements explicitAcceptHeader operation.
+	//
+	// GET /explicitAcceptHeader
+	ExplicitAcceptHeader(ctx context.Context, params ExplicitAcceptHeaderParams) (ExplicitAcceptHeaderRes, error)
 	// MultipleContentTypesWithParameters implements multipleContentTypesWithParameters operation.
 	//
 	// GET /multipleContentTypesWithParameters

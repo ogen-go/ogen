@@ -10,6 +10,7 @@ import (
 
 	"github.com/go-faster/errors"
 	"github.com/ogen-go/ogen/conv"
+	ht "github.com/ogen-go/ogen/http"
 	"github.com/ogen-go/ogen/middleware"
 	"github.com/ogen-go/ogen/ogenerrors"
 	"github.com/ogen-go/ogen/uri"
@@ -17022,6 +17023,8 @@ type ActivityListReposStarredByAuthenticatedUserParams struct {
 	PerPage OptInt `json:",omitempty,omitzero"`
 	// Page number of the results to fetch.
 	Page OptInt `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackActivityListReposStarredByAuthenticatedUserParams(packed middleware.Parameters) (params ActivityListReposStarredByAuthenticatedUserParams) {
@@ -17061,11 +17064,21 @@ func unpackActivityListReposStarredByAuthenticatedUserParams(packed middleware.P
 			params.Page = v.(OptInt)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeActivityListReposStarredByAuthenticatedUserParams(args [0]string, argsEscaped bool, r *http.Request) (params ActivityListReposStarredByAuthenticatedUserParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Set default value for query: sort.
 	{
 		val := Sort("created")
@@ -17277,6 +17290,27 @@ func decodeActivityListReposStarredByAuthenticatedUserParams(args [0]string, arg
 		return params, &ogenerrors.DecodeParamError{
 			Name: "page",
 			In:   "query",
+			Err:  err,
+		}
+	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
 			Err:  err,
 		}
 	}
@@ -19317,6 +19351,8 @@ func decodeAppsGetSubscriptionPlanForAccountStubbedParams(args [1]string, argsEs
 // AppsGetWebhookDeliveryParams is parameters of apps/get-webhook-delivery operation.
 type AppsGetWebhookDeliveryParams struct {
 	DeliveryID int
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackAppsGetWebhookDeliveryParams(packed middleware.Parameters) (params AppsGetWebhookDeliveryParams) {
@@ -19327,10 +19363,20 @@ func unpackAppsGetWebhookDeliveryParams(packed middleware.Parameters) (params Ap
 		}
 		params.DeliveryID = packed[key].(int)
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeAppsGetWebhookDeliveryParams(args [1]string, argsEscaped bool, r *http.Request) (params AppsGetWebhookDeliveryParams, _ error) {
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: delivery_id.
 	if err := func() error {
 		param := args[0]
@@ -19373,6 +19419,27 @@ func decodeAppsGetWebhookDeliveryParams(args [1]string, argsEscaped bool, r *htt
 		return params, &ogenerrors.DecodeParamError{
 			Name: "delivery_id",
 			In:   "path",
+			Err:  err,
+		}
+	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
 			Err:  err,
 		}
 	}
@@ -20844,6 +20911,8 @@ type AppsListWebhookDeliveriesParams struct {
 	// Used for pagination: the starting delivery from which the page of deliveries is fetched. Refer to
 	// the `link` header for the next and previous page cursors.
 	Cursor OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackAppsListWebhookDeliveriesParams(packed middleware.Parameters) (params AppsListWebhookDeliveriesParams) {
@@ -20865,11 +20934,21 @@ func unpackAppsListWebhookDeliveriesParams(packed middleware.Parameters) (params
 			params.Cursor = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeAppsListWebhookDeliveriesParams(args [0]string, argsEscaped bool, r *http.Request) (params AppsListWebhookDeliveriesParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Set default value for query: per_page.
 	{
 		val := int(30)
@@ -20957,12 +21036,35 @@ func decodeAppsListWebhookDeliveriesParams(args [0]string, argsEscaped bool, r *
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
 // AppsRedeliverWebhookDeliveryParams is parameters of apps/redeliver-webhook-delivery operation.
 type AppsRedeliverWebhookDeliveryParams struct {
 	DeliveryID int
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackAppsRedeliverWebhookDeliveryParams(packed middleware.Parameters) (params AppsRedeliverWebhookDeliveryParams) {
@@ -20973,10 +21075,20 @@ func unpackAppsRedeliverWebhookDeliveryParams(packed middleware.Parameters) (par
 		}
 		params.DeliveryID = packed[key].(int)
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeAppsRedeliverWebhookDeliveryParams(args [1]string, argsEscaped bool, r *http.Request) (params AppsRedeliverWebhookDeliveryParams, _ error) {
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: delivery_id.
 	if err := func() error {
 		param := args[0]
@@ -21019,6 +21131,27 @@ func decodeAppsRedeliverWebhookDeliveryParams(args [1]string, argsEscaped bool, 
 		return params, &ogenerrors.DecodeParamError{
 			Name: "delivery_id",
 			In:   "path",
+			Err:  err,
+		}
+	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
 			Err:  err,
 		}
 	}
@@ -24567,6 +24700,8 @@ type CodeScanningDeleteAnalysisParams struct {
 	// message:
 	// `Analysis is last of its type and deletion may result in the loss of historical alert data. Please specify confirm_delete.`.
 	ConfirmDelete OptNilString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackCodeScanningDeleteAnalysisParams(packed middleware.Parameters) (params CodeScanningDeleteAnalysisParams) {
@@ -24600,11 +24735,21 @@ func unpackCodeScanningDeleteAnalysisParams(packed middleware.Parameters) (param
 			params.ConfirmDelete = v.(OptNilString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeCodeScanningDeleteAnalysisParams(args [3]string, argsEscaped bool, r *http.Request) (params CodeScanningDeleteAnalysisParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: owner.
 	if err := func() error {
 		param := args[0]
@@ -24778,6 +24923,27 @@ func decodeCodeScanningDeleteAnalysisParams(args [3]string, argsEscaped bool, r 
 		return params, &ogenerrors.DecodeParamError{
 			Name: "confirm_delete",
 			In:   "query",
+			Err:  err,
+		}
+	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
 			Err:  err,
 		}
 	}
@@ -24972,6 +25138,8 @@ type CodeScanningGetAnalysisParams struct {
 	// The ID of the analysis, as returned from the `GET /repos/{owner}/{repo}/code-scanning/analyses`
 	// operation.
 	AnalysisID int
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackCodeScanningGetAnalysisParams(packed middleware.Parameters) (params CodeScanningGetAnalysisParams) {
@@ -24996,10 +25164,20 @@ func unpackCodeScanningGetAnalysisParams(packed middleware.Parameters) (params C
 		}
 		params.AnalysisID = packed[key].(int)
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeCodeScanningGetAnalysisParams(args [3]string, argsEscaped bool, r *http.Request) (params CodeScanningGetAnalysisParams, _ error) {
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: owner.
 	if err := func() error {
 		param := args[0]
@@ -25132,6 +25310,27 @@ func decodeCodeScanningGetAnalysisParams(args [3]string, argsEscaped bool, r *ht
 		return params, &ogenerrors.DecodeParamError{
 			Name: "analysis_id",
 			In:   "path",
+			Err:  err,
+		}
+	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
 			Err:  err,
 		}
 	}
@@ -52390,6 +52589,8 @@ type OrgsGetWebhookDeliveryParams struct {
 	Org        string
 	HookID     int
 	DeliveryID int
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackOrgsGetWebhookDeliveryParams(packed middleware.Parameters) (params OrgsGetWebhookDeliveryParams) {
@@ -52414,10 +52615,20 @@ func unpackOrgsGetWebhookDeliveryParams(packed middleware.Parameters) (params Or
 		}
 		params.DeliveryID = packed[key].(int)
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeOrgsGetWebhookDeliveryParams(args [3]string, argsEscaped bool, r *http.Request) (params OrgsGetWebhookDeliveryParams, _ error) {
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: org.
 	if err := func() error {
 		param := args[0]
@@ -52550,6 +52761,27 @@ func decodeOrgsGetWebhookDeliveryParams(args [3]string, argsEscaped bool, r *htt
 		return params, &ogenerrors.DecodeParamError{
 			Name: "delivery_id",
 			In:   "path",
+			Err:  err,
+		}
+	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
 			Err:  err,
 		}
 	}
@@ -54677,6 +54909,8 @@ type OrgsListWebhookDeliveriesParams struct {
 	// Used for pagination: the starting delivery from which the page of deliveries is fetched. Refer to
 	// the `link` header for the next and previous page cursors.
 	Cursor OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackOrgsListWebhookDeliveriesParams(packed middleware.Parameters) (params OrgsListWebhookDeliveriesParams) {
@@ -54712,11 +54946,21 @@ func unpackOrgsListWebhookDeliveriesParams(packed middleware.Parameters) (params
 			params.Cursor = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeOrgsListWebhookDeliveriesParams(args [2]string, argsEscaped bool, r *http.Request) (params OrgsListWebhookDeliveriesParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: org.
 	if err := func() error {
 		param := args[0]
@@ -54891,6 +55135,27 @@ func decodeOrgsListWebhookDeliveriesParams(args [2]string, argsEscaped bool, r *
 		return params, &ogenerrors.DecodeParamError{
 			Name: "cursor",
 			In:   "query",
+			Err:  err,
+		}
+	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
 			Err:  err,
 		}
 	}
@@ -55200,6 +55465,8 @@ type OrgsRedeliverWebhookDeliveryParams struct {
 	Org        string
 	HookID     int
 	DeliveryID int
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackOrgsRedeliverWebhookDeliveryParams(packed middleware.Parameters) (params OrgsRedeliverWebhookDeliveryParams) {
@@ -55224,10 +55491,20 @@ func unpackOrgsRedeliverWebhookDeliveryParams(packed middleware.Parameters) (par
 		}
 		params.DeliveryID = packed[key].(int)
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeOrgsRedeliverWebhookDeliveryParams(args [3]string, argsEscaped bool, r *http.Request) (params OrgsRedeliverWebhookDeliveryParams, _ error) {
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: org.
 	if err := func() error {
 		param := args[0]
@@ -55360,6 +55637,27 @@ func decodeOrgsRedeliverWebhookDeliveryParams(args [3]string, argsEscaped bool, 
 		return params, &ogenerrors.DecodeParamError{
 			Name: "delivery_id",
 			In:   "path",
+			Err:  err,
+		}
+	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
 			Err:  err,
 		}
 	}
@@ -79304,10 +79602,57 @@ func decodeReposCreateDispatchEventParams(args [2]string, argsEscaped bool, r *h
 	return params, nil
 }
 
+// ReposCreateForAuthenticatedUserParams is parameters of repos/create-for-authenticated-user operation.
+type ReposCreateForAuthenticatedUserParams struct {
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
+}
+
+func unpackReposCreateForAuthenticatedUserParams(packed middleware.Parameters) (params ReposCreateForAuthenticatedUserParams) {
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
+	return params
+}
+
+func decodeReposCreateForAuthenticatedUserParams(args [0]string, argsEscaped bool, r *http.Request) (params ReposCreateForAuthenticatedUserParams, _ error) {
+	h := uri.NewHeaderDecoder(r.Header)
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
+	return params, nil
+}
+
 // ReposCreateForkParams is parameters of repos/create-fork operation.
 type ReposCreateForkParams struct {
 	Owner string
 	Repo  string
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackReposCreateForkParams(packed middleware.Parameters) (params ReposCreateForkParams) {
@@ -79325,10 +79670,20 @@ func unpackReposCreateForkParams(packed middleware.Parameters) (params ReposCrea
 		}
 		params.Repo = packed[key].(string)
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeReposCreateForkParams(args [2]string, argsEscaped bool, r *http.Request) (params ReposCreateForkParams, _ error) {
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: owner.
 	if err := func() error {
 		param := args[0]
@@ -79416,6 +79771,27 @@ func decodeReposCreateForkParams(args [2]string, argsEscaped bool, r *http.Reque
 		return params, &ogenerrors.DecodeParamError{
 			Name: "repo",
 			In:   "path",
+			Err:  err,
+		}
+	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
 			Err:  err,
 		}
 	}
@@ -91192,6 +91568,8 @@ type ReposGetWebhookDeliveryParams struct {
 	Repo       string
 	HookID     int
 	DeliveryID int
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackReposGetWebhookDeliveryParams(packed middleware.Parameters) (params ReposGetWebhookDeliveryParams) {
@@ -91223,10 +91601,20 @@ func unpackReposGetWebhookDeliveryParams(packed middleware.Parameters) (params R
 		}
 		params.DeliveryID = packed[key].(int)
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeReposGetWebhookDeliveryParams(args [4]string, argsEscaped bool, r *http.Request) (params ReposGetWebhookDeliveryParams, _ error) {
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: owner.
 	if err := func() error {
 		param := args[0]
@@ -91404,6 +91792,27 @@ func decodeReposGetWebhookDeliveryParams(args [4]string, argsEscaped bool, r *ht
 		return params, &ogenerrors.DecodeParamError{
 			Name: "delivery_id",
 			In:   "path",
+			Err:  err,
+		}
+	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
 			Err:  err,
 		}
 	}
@@ -93184,6 +93593,8 @@ type ReposListCommitsParams struct {
 	PerPage OptInt `json:",omitempty,omitzero"`
 	// Page number of the results to fetch.
 	Page OptInt `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackReposListCommitsParams(packed middleware.Parameters) (params ReposListCommitsParams) {
@@ -93264,11 +93675,21 @@ func unpackReposListCommitsParams(packed middleware.Parameters) (params ReposLis
 			params.Page = v.(OptInt)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeReposListCommitsParams(args [2]string, argsEscaped bool, r *http.Request) (params ReposListCommitsParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: owner.
 	if err := func() error {
 		param := args[0]
@@ -93653,6 +94074,27 @@ func decodeReposListCommitsParams(args [2]string, argsEscaped bool, r *http.Requ
 		return params, &ogenerrors.DecodeParamError{
 			Name: "page",
 			In:   "query",
+			Err:  err,
+		}
+	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
 			Err:  err,
 		}
 	}
@@ -96302,6 +96744,8 @@ type ReposListForksParams struct {
 	PerPage OptInt `json:",omitempty,omitzero"`
 	// Page number of the results to fetch.
 	Page OptInt `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackReposListForksParams(packed middleware.Parameters) (params ReposListForksParams) {
@@ -96346,11 +96790,21 @@ func unpackReposListForksParams(packed middleware.Parameters) (params ReposListF
 			params.Page = v.(OptInt)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeReposListForksParams(args [2]string, argsEscaped bool, r *http.Request) (params ReposListForksParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: owner.
 	if err := func() error {
 		param := args[0]
@@ -96591,6 +97045,27 @@ func decodeReposListForksParams(args [2]string, argsEscaped bool, r *http.Reques
 		return params, &ogenerrors.DecodeParamError{
 			Name: "page",
 			In:   "query",
+			Err:  err,
+		}
+	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
 			Err:  err,
 		}
 	}
@@ -98656,6 +99131,8 @@ type ReposListWebhookDeliveriesParams struct {
 	// Used for pagination: the starting delivery from which the page of deliveries is fetched. Refer to
 	// the `link` header for the next and previous page cursors.
 	Cursor OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackReposListWebhookDeliveriesParams(packed middleware.Parameters) (params ReposListWebhookDeliveriesParams) {
@@ -98698,11 +99175,21 @@ func unpackReposListWebhookDeliveriesParams(packed middleware.Parameters) (param
 			params.Cursor = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeReposListWebhookDeliveriesParams(args [3]string, argsEscaped bool, r *http.Request) (params ReposListWebhookDeliveriesParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: owner.
 	if err := func() error {
 		param := args[0]
@@ -98922,6 +99409,27 @@ func decodeReposListWebhookDeliveriesParams(args [3]string, argsEscaped bool, r 
 		return params, &ogenerrors.DecodeParamError{
 			Name: "cursor",
 			In:   "query",
+			Err:  err,
+		}
+	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
 			Err:  err,
 		}
 	}
@@ -99574,6 +100082,8 @@ type ReposRedeliverWebhookDeliveryParams struct {
 	Repo       string
 	HookID     int
 	DeliveryID int
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackReposRedeliverWebhookDeliveryParams(packed middleware.Parameters) (params ReposRedeliverWebhookDeliveryParams) {
@@ -99605,10 +100115,20 @@ func unpackReposRedeliverWebhookDeliveryParams(packed middleware.Parameters) (pa
 		}
 		params.DeliveryID = packed[key].(int)
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeReposRedeliverWebhookDeliveryParams(args [4]string, argsEscaped bool, r *http.Request) (params ReposRedeliverWebhookDeliveryParams, _ error) {
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: owner.
 	if err := func() error {
 		param := args[0]
@@ -99786,6 +100306,27 @@ func decodeReposRedeliverWebhookDeliveryParams(args [4]string, argsEscaped bool,
 		return params, &ogenerrors.DecodeParamError{
 			Name: "delivery_id",
 			In:   "path",
+			Err:  err,
+		}
+	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
 			Err:  err,
 		}
 	}
@@ -104317,6 +104858,8 @@ type ScimDeleteUserFromOrgParams struct {
 	Org string
 	// Scim_user_id parameter.
 	ScimUserID string
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackScimDeleteUserFromOrgParams(packed middleware.Parameters) (params ScimDeleteUserFromOrgParams) {
@@ -104334,10 +104877,20 @@ func unpackScimDeleteUserFromOrgParams(packed middleware.Parameters) (params Sci
 		}
 		params.ScimUserID = packed[key].(string)
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeScimDeleteUserFromOrgParams(args [2]string, argsEscaped bool, r *http.Request) (params ScimDeleteUserFromOrgParams, _ error) {
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: org.
 	if err := func() error {
 		param := args[0]
@@ -104428,6 +104981,27 @@ func decodeScimDeleteUserFromOrgParams(args [2]string, argsEscaped bool, r *http
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -104436,6 +105010,8 @@ type ScimGetProvisioningInformationForUserParams struct {
 	Org string
 	// Scim_user_id parameter.
 	ScimUserID string
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackScimGetProvisioningInformationForUserParams(packed middleware.Parameters) (params ScimGetProvisioningInformationForUserParams) {
@@ -104453,10 +105029,20 @@ func unpackScimGetProvisioningInformationForUserParams(packed middleware.Paramet
 		}
 		params.ScimUserID = packed[key].(string)
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeScimGetProvisioningInformationForUserParams(args [2]string, argsEscaped bool, r *http.Request) (params ScimGetProvisioningInformationForUserParams, _ error) {
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: org.
 	if err := func() error {
 		param := args[0]
@@ -104544,6 +105130,27 @@ func decodeScimGetProvisioningInformationForUserParams(args [2]string, argsEscap
 		return params, &ogenerrors.DecodeParamError{
 			Name: "scim_user_id",
 			In:   "path",
+			Err:  err,
+		}
+	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
 			Err:  err,
 		}
 	}
@@ -104567,6 +105174,8 @@ type ScimListProvisionedIdentitiesParams struct {
 	//
 	// `?filter=emails%20eq%20\"octocat@github.com\"`.
 	Filter OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackScimListProvisionedIdentitiesParams(packed middleware.Parameters) (params ScimListProvisionedIdentitiesParams) {
@@ -104604,11 +105213,21 @@ func unpackScimListProvisionedIdentitiesParams(packed middleware.Parameters) (pa
 			params.Filter = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeScimListProvisionedIdentitiesParams(args [1]string, argsEscaped bool, r *http.Request) (params ScimListProvisionedIdentitiesParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: org.
 	if err := func() error {
 		param := args[0]
@@ -104777,12 +105396,35 @@ func decodeScimListProvisionedIdentitiesParams(args [1]string, argsEscaped bool,
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
 // ScimProvisionAndInviteUserParams is parameters of scim/provision-and-invite-user operation.
 type ScimProvisionAndInviteUserParams struct {
 	Org string
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackScimProvisionAndInviteUserParams(packed middleware.Parameters) (params ScimProvisionAndInviteUserParams) {
@@ -104793,10 +105435,20 @@ func unpackScimProvisionAndInviteUserParams(packed middleware.Parameters) (param
 		}
 		params.Org = packed[key].(string)
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeScimProvisionAndInviteUserParams(args [1]string, argsEscaped bool, r *http.Request) (params ScimProvisionAndInviteUserParams, _ error) {
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: org.
 	if err := func() error {
 		param := args[0]
@@ -104842,6 +105494,27 @@ func decodeScimProvisionAndInviteUserParams(args [1]string, argsEscaped bool, r 
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -104850,6 +105523,8 @@ type ScimSetInformationForProvisionedUserParams struct {
 	Org string
 	// Scim_user_id parameter.
 	ScimUserID string
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackScimSetInformationForProvisionedUserParams(packed middleware.Parameters) (params ScimSetInformationForProvisionedUserParams) {
@@ -104867,10 +105542,20 @@ func unpackScimSetInformationForProvisionedUserParams(packed middleware.Paramete
 		}
 		params.ScimUserID = packed[key].(string)
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeScimSetInformationForProvisionedUserParams(args [2]string, argsEscaped bool, r *http.Request) (params ScimSetInformationForProvisionedUserParams, _ error) {
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: org.
 	if err := func() error {
 		param := args[0]
@@ -104961,6 +105646,27 @@ func decodeScimSetInformationForProvisionedUserParams(args [2]string, argsEscape
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -104969,6 +105675,8 @@ type ScimUpdateAttributeForUserParams struct {
 	Org string
 	// Scim_user_id parameter.
 	ScimUserID string
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackScimUpdateAttributeForUserParams(packed middleware.Parameters) (params ScimUpdateAttributeForUserParams) {
@@ -104986,10 +105694,20 @@ func unpackScimUpdateAttributeForUserParams(packed middleware.Parameters) (param
 		}
 		params.ScimUserID = packed[key].(string)
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeScimUpdateAttributeForUserParams(args [2]string, argsEscaped bool, r *http.Request) (params ScimUpdateAttributeForUserParams, _ error) {
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: org.
 	if err := func() error {
 		param := args[0]
@@ -105077,6 +105795,27 @@ func decodeScimUpdateAttributeForUserParams(args [2]string, argsEscaped bool, r 
 		return params, &ogenerrors.DecodeParamError{
 			Name: "scim_user_id",
 			In:   "path",
+			Err:  err,
+		}
+	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
 			Err:  err,
 		}
 	}
