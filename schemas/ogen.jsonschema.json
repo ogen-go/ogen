@@ -111,7 +111,8 @@
                   "debug/example_tests",
                   "schema/embed_struct_aliases",
                   "format/stdlib_uuid",
-                  "naming/camel_initialisms"
+                  "naming/camel_initialisms",
+                  "schema/optional_pointers"
                 ],
                 "enumDescriptions": [
                   "Generate client code for API paths.",
@@ -130,7 +131,8 @@
                   "Generate debug example tests.",
                   "Generate aliases of object schemas as structs embedding the original type, so its methods are promoted.",
                   "Use the standard library uuid.UUID (Go 1.27+) for format: uuid. Enabled automatically if the target Go version is 1.27 or newer.",
-                  "Apply initialism rules (ID, URL, HTTP, ...) to camelCase identifiers, e.g. userId -> UserID."
+                  "Apply initialism rules (ID, URL, HTTP, ...) to camelCase identifiers, e.g. userId -> UserID.",
+                  "Generate New<Type>FromPtr constructors and Ptr methods for Opt*, Nil* and OptNil* wrappers."
                 ]
               },
               "default": [
@@ -164,7 +166,8 @@
                   "debug/example_tests",
                   "schema/embed_struct_aliases",
                   "format/stdlib_uuid",
-                  "naming/camel_initialisms"
+                  "naming/camel_initialisms",
+                  "schema/optional_pointers"
                 ],
                 "enumDescriptions": [
                   "Disable client code generation for API paths.",
@@ -183,7 +186,8 @@
                   "Disable debug example tests.",
                   "Disable generating aliases of object schemas as embedding structs.",
                   "Keep github.com/google/uuid for format: uuid even if the target Go version is 1.27 or newer.",
-                  "Disable applying initialism rules to camelCase identifiers."
+                  "Disable applying initialism rules to camelCase identifiers.",
+                  "Disable New<Type>FromPtr constructors and Ptr methods for optional wrappers."
                 ]
               },
               "default": []
