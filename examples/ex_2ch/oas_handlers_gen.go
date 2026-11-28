@@ -142,7 +142,8 @@ func (s *Server) handleAPICaptcha2chcaptchaIDGetRequest(args [0]string, argsEsca
 					In:   "query",
 				}: params.Thread,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -287,7 +288,8 @@ func (s *Server) handleAPICaptcha2chcaptchaShowGetRequest(args [0]string, argsEs
 					In:   "query",
 				}: params.ID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -442,7 +444,8 @@ func (s *Server) handleAPICaptchaAppIDPublicKeyGetRequest(args [1]string, argsEs
 					In:   "query",
 				}: params.Thread,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -591,7 +594,8 @@ func (s *Server) handleAPICaptchaInvisibleRecaptchaIDGetRequest(args [0]string, 
 					In:   "query",
 				}: params.Thread,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -717,6 +721,7 @@ func (s *Server) handleAPICaptchaInvisibleRecaptchaMobileGetRequest(args [0]stri
 			Body:             nil,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -866,7 +871,8 @@ func (s *Server) handleAPICaptchaRecaptchaIDGetRequest(args [0]string, argsEscap
 					In:   "query",
 				}: params.Thread,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -992,6 +998,7 @@ func (s *Server) handleAPICaptchaRecaptchaMobileGetRequest(args [0]string, argsE
 			Body:             nil,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -1141,7 +1148,8 @@ func (s *Server) handleAPIDislikeGetRequest(args [0]string, argsEscaped bool, w 
 					In:   "query",
 				}: params.Num,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -1290,7 +1298,8 @@ func (s *Server) handleAPILikeGetRequest(args [0]string, argsEscaped bool, w htt
 					In:   "query",
 				}: params.Num,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -1445,7 +1454,8 @@ func (s *Server) handleAPIMobileV2AfterBoardThreadNumGetRequest(args [3]string, 
 					In:   "path",
 				}: params.Num,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -1571,6 +1581,7 @@ func (s *Server) handleAPIMobileV2BoardsGetRequest(args [0]string, argsEscaped b
 			Body:             nil,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -1720,7 +1731,8 @@ func (s *Server) handleAPIMobileV2InfoBoardThreadGetRequest(args [2]string, args
 					In:   "path",
 				}: params.Thread,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -1869,7 +1881,8 @@ func (s *Server) handleAPIMobileV2PostBoardNumGetRequest(args [2]string, argsEsc
 					In:   "path",
 				}: params.Num,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -2029,7 +2042,8 @@ func (s *Server) handleUserPassloginPostRequest(args [0]string, argsEscaped bool
 					In:   "query",
 				}: params.JSON,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -2174,6 +2188,7 @@ func (s *Server) handleUserPostingPostRequest(args [0]string, argsEscaped bool, 
 			Body:             request,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -2319,6 +2334,7 @@ func (s *Server) handleUserReportPostRequest(args [0]string, argsEscaped bool, w
 			Body:             request,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 

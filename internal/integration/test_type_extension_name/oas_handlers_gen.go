@@ -119,6 +119,7 @@ func (s *Server) handleComponentRequest(args [0]string, argsEscaped bool, w http
 			Body:             nil,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -267,7 +268,8 @@ func (s *Server) handleOptionalRequest(args [0]string, argsEscaped bool, w http.
 					In:   "query",
 				}: params.Bar,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -415,7 +417,8 @@ func (s *Server) handleRequiredRequest(args [0]string, argsEscaped bool, w http.
 					In:   "query",
 				}: params.Bar,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (

@@ -167,6 +167,7 @@ func (s *Server) handleCustomSecurityRequest(args [0]string, argsEscaped bool, w
 			Body:             nil,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -392,6 +393,7 @@ func (s *Server) handleDisjointSecurityRequest(args [0]string, argsEscaped bool,
 			Body:             nil,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -600,6 +602,7 @@ func (s *Server) handleIntersectSecurityRequest(args [0]string, argsEscaped bool
 			Body:             nil,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -774,6 +777,7 @@ func (s *Server) handleOptionalSecurityRequest(args [0]string, argsEscaped bool,
 			Body:             nil,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 

@@ -186,6 +186,7 @@ func (s *Server) handleAddPetRequest(args [0]string, argsEscaped bool, w http.Re
 			Body:             request,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -389,7 +390,8 @@ func (s *Server) handleDeletePetRequest(args [1]string, argsEscaped bool, w http
 					In:   "path",
 				}: params.ID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -592,7 +594,8 @@ func (s *Server) handleFindPetByIDRequest(args [1]string, argsEscaped bool, w ht
 					In:   "path",
 				}: params.ID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -816,7 +819,8 @@ func (s *Server) handleFindPetsRequest(args [0]string, argsEscaped bool, w http.
 					In:   "query",
 				}: params.Limit,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (

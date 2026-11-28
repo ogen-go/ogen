@@ -119,6 +119,7 @@ func (s *Server) handleSpanStatusBodyRequest(args [0]string, argsEscaped bool, w
 			Body:             nil,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -244,6 +245,7 @@ func (s *Server) handleSpanStatusNoBodyRequest(args [0]string, argsEscaped bool,
 			Body:             nil,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -447,7 +449,8 @@ func (s *Server) handleSpanStatusRequestChecksRequest(args [0]string, argsEscape
 					In:   "query",
 				}: params.ID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (

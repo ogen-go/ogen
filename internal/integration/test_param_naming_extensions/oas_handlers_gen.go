@@ -146,7 +146,8 @@ func (s *Server) handleGetItemRequest(args [1]string, argsEscaped bool, w http.R
 					In:   "header",
 				}: params.CustomHeader,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (

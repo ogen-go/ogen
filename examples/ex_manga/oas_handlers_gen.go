@@ -140,7 +140,8 @@ func (s *Server) handleGetBookRequest(args [1]string, argsEscaped bool, w http.R
 					In:   "path",
 				}: params.BookID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -290,7 +291,8 @@ func (s *Server) handleGetPageCoverImageRequest(args [2]string, argsEscaped bool
 					In:   "path",
 				}: params.Format,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -444,7 +446,8 @@ func (s *Server) handleGetPageImageRequest(args [3]string, argsEscaped bool, w h
 					In:   "path",
 				}: params.Format,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -598,7 +601,8 @@ func (s *Server) handleGetPageThumbnailImageRequest(args [3]string, argsEscaped 
 					In:   "path",
 				}: params.Format,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -748,7 +752,8 @@ func (s *Server) handleSearchRequest(args [0]string, argsEscaped bool, w http.Re
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -898,7 +903,8 @@ func (s *Server) handleSearchByTagIDRequest(args [0]string, argsEscaped bool, w 
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (

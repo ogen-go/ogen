@@ -121,6 +121,7 @@ func (s *Server) handleCreatePetsRequest(args [0]string, argsEscaped bool, w htt
 			Body:             nil,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -278,7 +279,8 @@ func (s *Server) handleListPetsRequest(args [0]string, argsEscaped bool, w http.
 					In:   "query",
 				}: params.Limit,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -435,7 +437,8 @@ func (s *Server) handleShowPetByIdRequest(args [1]string, argsEscaped bool, w ht
 					In:   "path",
 				}: params.PetId,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (

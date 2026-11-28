@@ -150,7 +150,8 @@ func (s *Server) handleOptionalRequest(args [0]string, argsEscaped bool, w http.
 					In:   "query",
 				}: params.Alias,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -306,7 +307,8 @@ func (s *Server) handleRequiredRequest(args [0]string, argsEscaped bool, w http.
 					In:   "query",
 				}: params.Alias,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (

@@ -158,7 +158,8 @@ func (s *Server) handleActionsAddRepoAccessToSelfHostedRunnerGroupInOrgRequest(a
 					In:   "path",
 				}: params.RepositoryID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -317,7 +318,8 @@ func (s *Server) handleActionsAddSelectedRepoToOrgSecretRequest(args [3]string, 
 					In:   "path",
 				}: params.RepositoryID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -478,7 +480,8 @@ func (s *Server) handleActionsAddSelfHostedRunnerToGroupForOrgRequest(args [3]st
 					In:   "path",
 				}: params.RunnerID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -638,7 +641,8 @@ func (s *Server) handleActionsApproveWorkflowRunRequest(args [3]string, argsEsca
 					In:   "path",
 				}: params.RunID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -794,7 +798,8 @@ func (s *Server) handleActionsCancelWorkflowRunRequest(args [3]string, argsEscap
 					In:   "path",
 				}: params.RunID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -1033,7 +1038,8 @@ func (s *Server) handleActionsCreateOrUpdateEnvironmentSecretRequest(args [3]str
 					In:   "path",
 				}: params.SecretName,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -1268,7 +1274,8 @@ func (s *Server) handleActionsCreateOrUpdateOrgSecretRequest(args [2]string, arg
 					In:   "path",
 				}: params.SecretName,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -1507,7 +1514,8 @@ func (s *Server) handleActionsCreateOrUpdateRepoSecretRequest(args [3]string, ar
 					In:   "path",
 				}: params.SecretName,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -1662,7 +1670,8 @@ func (s *Server) handleActionsCreateRegistrationTokenForOrgRequest(args [1]strin
 					In:   "path",
 				}: params.Org,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -1820,7 +1829,8 @@ func (s *Server) handleActionsCreateRegistrationTokenForRepoRequest(args [2]stri
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -1976,7 +1986,8 @@ func (s *Server) handleActionsCreateRemoveTokenForOrgRequest(args [1]string, arg
 					In:   "path",
 				}: params.Org,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -2135,7 +2146,8 @@ func (s *Server) handleActionsCreateRemoveTokenForRepoRequest(args [2]string, ar
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -2303,7 +2315,8 @@ func (s *Server) handleActionsCreateSelfHostedRunnerGroupForOrgRequest(args [1]s
 					In:   "path",
 				}: params.Org,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -2485,7 +2498,8 @@ func (s *Server) handleActionsCreateWorkflowDispatchRequest(args [3]string, args
 					In:   "path",
 				}: params.WorkflowID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -2641,7 +2655,8 @@ func (s *Server) handleActionsDeleteArtifactRequest(args [3]string, argsEscaped 
 					In:   "path",
 				}: params.ArtifactID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -2797,7 +2812,8 @@ func (s *Server) handleActionsDeleteEnvironmentSecretRequest(args [3]string, arg
 					In:   "path",
 				}: params.SecretName,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -2949,7 +2965,8 @@ func (s *Server) handleActionsDeleteOrgSecretRequest(args [2]string, argsEscaped
 					In:   "path",
 				}: params.SecretName,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -3105,7 +3122,8 @@ func (s *Server) handleActionsDeleteRepoSecretRequest(args [3]string, argsEscape
 					In:   "path",
 				}: params.SecretName,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -3258,7 +3276,8 @@ func (s *Server) handleActionsDeleteSelfHostedRunnerFromOrgRequest(args [2]strin
 					In:   "path",
 				}: params.RunnerID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -3415,7 +3434,8 @@ func (s *Server) handleActionsDeleteSelfHostedRunnerFromRepoRequest(args [3]stri
 					In:   "path",
 				}: params.RunnerID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -3572,7 +3592,8 @@ func (s *Server) handleActionsDeleteSelfHostedRunnerGroupFromOrgRequest(args [2]
 					In:   "path",
 				}: params.RunnerGroupID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -3728,7 +3749,8 @@ func (s *Server) handleActionsDeleteWorkflowRunRequest(args [3]string, argsEscap
 					In:   "path",
 				}: params.RunID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -3884,7 +3906,8 @@ func (s *Server) handleActionsDeleteWorkflowRunLogsRequest(args [3]string, argsE
 					In:   "path",
 				}: params.RunID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -4042,7 +4065,8 @@ func (s *Server) handleActionsDisableSelectedRepositoryGithubActionsOrganization
 					In:   "path",
 				}: params.RepositoryID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -4200,7 +4224,8 @@ func (s *Server) handleActionsDisableWorkflowRequest(args [3]string, argsEscaped
 					In:   "path",
 				}: params.WorkflowID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -4362,7 +4387,8 @@ func (s *Server) handleActionsDownloadArtifactRequest(args [4]string, argsEscape
 					In:   "path",
 				}: params.ArchiveFormat,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -4520,7 +4546,8 @@ func (s *Server) handleActionsDownloadJobLogsForWorkflowRunRequest(args [3]strin
 					In:   "path",
 				}: params.JobID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -4678,7 +4705,8 @@ func (s *Server) handleActionsDownloadWorkflowRunLogsRequest(args [3]string, arg
 					In:   "path",
 				}: params.RunID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -4836,7 +4864,8 @@ func (s *Server) handleActionsEnableSelectedRepositoryGithubActionsOrganizationR
 					In:   "path",
 				}: params.RepositoryID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -4994,7 +5023,8 @@ func (s *Server) handleActionsEnableWorkflowRequest(args [3]string, argsEscaped 
 					In:   "path",
 				}: params.WorkflowID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -5147,7 +5177,8 @@ func (s *Server) handleActionsGetAllowedActionsOrganizationRequest(args [1]strin
 					In:   "path",
 				}: params.Org,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -5304,7 +5335,8 @@ func (s *Server) handleActionsGetAllowedActionsRepositoryRequest(args [2]string,
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -5460,7 +5492,8 @@ func (s *Server) handleActionsGetArtifactRequest(args [3]string, argsEscaped boo
 					In:   "path",
 				}: params.ArtifactID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -5613,7 +5646,8 @@ func (s *Server) handleActionsGetEnvironmentPublicKeyRequest(args [2]string, arg
 					In:   "path",
 				}: params.EnvironmentName,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -5769,7 +5803,8 @@ func (s *Server) handleActionsGetEnvironmentSecretRequest(args [3]string, argsEs
 					In:   "path",
 				}: params.SecretName,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -5918,7 +5953,8 @@ func (s *Server) handleActionsGetGithubActionsPermissionsOrganizationRequest(arg
 					In:   "path",
 				}: params.Org,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -6072,7 +6108,8 @@ func (s *Server) handleActionsGetGithubActionsPermissionsRepositoryRequest(args 
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -6228,7 +6265,8 @@ func (s *Server) handleActionsGetJobForWorkflowRunRequest(args [3]string, argsEs
 					In:   "path",
 				}: params.JobID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -6376,7 +6414,8 @@ func (s *Server) handleActionsGetOrgPublicKeyRequest(args [1]string, argsEscaped
 					In:   "path",
 				}: params.Org,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -6528,7 +6567,8 @@ func (s *Server) handleActionsGetOrgSecretRequest(args [2]string, argsEscaped bo
 					In:   "path",
 				}: params.SecretName,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -6681,7 +6721,8 @@ func (s *Server) handleActionsGetRepoPublicKeyRequest(args [2]string, argsEscape
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -6837,7 +6878,8 @@ func (s *Server) handleActionsGetRepoSecretRequest(args [3]string, argsEscaped b
 					In:   "path",
 				}: params.SecretName,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -6993,7 +7035,8 @@ func (s *Server) handleActionsGetReviewsForRunRequest(args [3]string, argsEscape
 					In:   "path",
 				}: params.RunID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -7145,7 +7188,8 @@ func (s *Server) handleActionsGetSelfHostedRunnerForOrgRequest(args [2]string, a
 					In:   "path",
 				}: params.RunnerID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -7301,7 +7345,8 @@ func (s *Server) handleActionsGetSelfHostedRunnerForRepoRequest(args [3]string, 
 					In:   "path",
 				}: params.RunnerID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -7458,7 +7503,8 @@ func (s *Server) handleActionsGetSelfHostedRunnerGroupForOrgRequest(args [2]stri
 					In:   "path",
 				}: params.RunnerGroupID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -7615,7 +7661,8 @@ func (s *Server) handleActionsGetWorkflowRequest(args [3]string, argsEscaped boo
 					In:   "path",
 				}: params.WorkflowID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -7771,7 +7818,8 @@ func (s *Server) handleActionsGetWorkflowRunRequest(args [3]string, argsEscaped 
 					In:   "path",
 				}: params.RunID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -7935,7 +7983,8 @@ func (s *Server) handleActionsGetWorkflowRunUsageRequest(args [3]string, argsEsc
 					In:   "path",
 				}: params.RunID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -8101,7 +8150,8 @@ func (s *Server) handleActionsGetWorkflowUsageRequest(args [3]string, argsEscape
 					In:   "path",
 				}: params.WorkflowID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -8261,7 +8311,8 @@ func (s *Server) handleActionsListArtifactsForRepoRequest(args [2]string, argsEs
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -8421,7 +8472,8 @@ func (s *Server) handleActionsListEnvironmentSecretsRequest(args [2]string, args
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -8592,7 +8644,8 @@ func (s *Server) handleActionsListJobsForWorkflowRunRequest(args [3]string, args
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -8748,7 +8801,8 @@ func (s *Server) handleActionsListOrgSecretsRequest(args [1]string, argsEscaped 
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -8913,7 +8967,8 @@ func (s *Server) handleActionsListRepoAccessToSelfHostedRunnerGroupInOrgRequest(
 					In:   "query",
 				}: params.PerPage,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -9073,7 +9128,8 @@ func (s *Server) handleActionsListRepoSecretsRequest(args [2]string, argsEscaped
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -9233,7 +9289,8 @@ func (s *Server) handleActionsListRepoWorkflowsRequest(args [2]string, argsEscap
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -9381,7 +9438,8 @@ func (s *Server) handleActionsListRunnerApplicationsForOrgRequest(args [1]string
 					In:   "path",
 				}: params.Org,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -9533,7 +9591,8 @@ func (s *Server) handleActionsListRunnerApplicationsForRepoRequest(args [2]strin
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -9694,7 +9753,8 @@ func (s *Server) handleActionsListSelectedReposForOrgSecretRequest(args [2]strin
 					In:   "query",
 				}: params.PerPage,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -9855,7 +9915,8 @@ func (s *Server) handleActionsListSelectedRepositoriesEnabledGithubActionsOrgani
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -10016,7 +10077,8 @@ func (s *Server) handleActionsListSelfHostedRunnerGroupsForOrgRequest(args [1]st
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -10172,7 +10234,8 @@ func (s *Server) handleActionsListSelfHostedRunnersForOrgRequest(args [1]string,
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -10331,7 +10394,8 @@ func (s *Server) handleActionsListSelfHostedRunnersForRepoRequest(args [2]string
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -10496,7 +10560,8 @@ func (s *Server) handleActionsListSelfHostedRunnersInGroupForOrgRequest(args [2]
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -10660,7 +10725,8 @@ func (s *Server) handleActionsListWorkflowRunArtifactsRequest(args [3]string, ar
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -10849,7 +10915,8 @@ func (s *Server) handleActionsListWorkflowRunsRequest(args [3]string, argsEscape
 					In:   "query",
 				}: params.Created,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -11034,7 +11101,8 @@ func (s *Server) handleActionsListWorkflowRunsForRepoRequest(args [2]string, arg
 					In:   "query",
 				}: params.Created,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -11197,7 +11265,8 @@ func (s *Server) handleActionsReRunWorkflowRequest(args [3]string, argsEscaped b
 					In:   "path",
 				}: params.RunID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -11361,7 +11430,8 @@ func (s *Server) handleActionsRemoveRepoAccessToSelfHostedRunnerGroupInOrgReques
 					In:   "path",
 				}: params.RepositoryID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -11520,7 +11590,8 @@ func (s *Server) handleActionsRemoveSelectedRepoFromOrgSecretRequest(args [3]str
 					In:   "path",
 				}: params.RepositoryID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -11682,7 +11753,8 @@ func (s *Server) handleActionsRemoveSelfHostedRunnerFromGroupForOrgRequest(args 
 					In:   "path",
 				}: params.RunnerID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -11838,7 +11910,8 @@ func (s *Server) handleActionsRetryWorkflowRequest(args [3]string, argsEscaped b
 					In:   "path",
 				}: params.RunID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -12009,7 +12082,8 @@ func (s *Server) handleActionsReviewPendingDeploymentsForRunRequest(args [3]stri
 					In:   "path",
 				}: params.RunID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -12184,7 +12258,8 @@ func (s *Server) handleActionsSetAllowedActionsOrganizationRequest(args [1]strin
 					In:   "path",
 				}: params.Org,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -12363,7 +12438,8 @@ func (s *Server) handleActionsSetAllowedActionsRepositoryRequest(args [2]string,
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -12531,7 +12607,8 @@ func (s *Server) handleActionsSetGithubActionsPermissionsOrganizationRequest(arg
 					In:   "path",
 				}: params.Org,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -12704,7 +12781,8 @@ func (s *Server) handleActionsSetGithubActionsPermissionsRepositoryRequest(args 
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -12877,7 +12955,8 @@ func (s *Server) handleActionsSetRepoAccessToSelfHostedRunnerGroupInOrgRequest(a
 					In:   "path",
 				}: params.RunnerGroupID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -13047,7 +13126,8 @@ func (s *Server) handleActionsSetSelectedReposForOrgSecretRequest(args [2]string
 					In:   "path",
 				}: params.SecretName,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -13216,7 +13296,8 @@ func (s *Server) handleActionsSetSelectedRepositoriesEnabledGithubActionsOrganiz
 					In:   "path",
 				}: params.Org,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -13388,7 +13469,8 @@ func (s *Server) handleActionsSetSelfHostedRunnersInGroupForOrgRequest(args [2]s
 					In:   "path",
 				}: params.RunnerGroupID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -13560,7 +13642,8 @@ func (s *Server) handleActionsUpdateSelfHostedRunnerGroupForOrgRequest(args [2]s
 					In:   "path",
 				}: params.RunnerGroupID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -13710,7 +13793,8 @@ func (s *Server) handleActivityCheckRepoIsStarredByAuthenticatedUserRequest(args
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -13863,7 +13947,8 @@ func (s *Server) handleActivityDeleteRepoSubscriptionRequest(args [2]string, arg
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -14014,7 +14099,8 @@ func (s *Server) handleActivityDeleteThreadSubscriptionRequest(args [1]string, a
 					In:   "path",
 				}: params.ThreadID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -14159,6 +14245,7 @@ func (s *Server) handleActivityGetFeedsRequest(args [0]string, argsEscaped bool,
 			Body:             nil,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -14309,7 +14396,8 @@ func (s *Server) handleActivityGetRepoSubscriptionRequest(args [2]string, argsEs
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -14455,7 +14543,8 @@ func (s *Server) handleActivityGetThreadRequest(args [1]string, argsEscaped bool
 					In:   "path",
 				}: params.ThreadID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -14607,7 +14696,8 @@ func (s *Server) handleActivityGetThreadSubscriptionForAuthenticatedUserRequest(
 					In:   "path",
 				}: params.ThreadID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -14762,7 +14852,8 @@ func (s *Server) handleActivityListEventsForAuthenticatedUserRequest(args [1]str
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -14928,7 +15019,8 @@ func (s *Server) handleActivityListNotificationsForAuthenticatedUserRequest(args
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -15086,7 +15178,8 @@ func (s *Server) handleActivityListOrgEventsForAuthenticatedUserRequest(args [2]
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -15237,7 +15330,8 @@ func (s *Server) handleActivityListPublicEventsRequest(args [0]string, argsEscap
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -15395,7 +15489,8 @@ func (s *Server) handleActivityListPublicEventsForRepoNetworkRequest(args [2]str
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -15549,7 +15644,8 @@ func (s *Server) handleActivityListPublicEventsForUserRequest(args [1]string, ar
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -15703,7 +15799,8 @@ func (s *Server) handleActivityListPublicOrgEventsRequest(args [1]string, argsEs
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -15859,7 +15956,8 @@ func (s *Server) handleActivityListReceivedEventsForUserRequest(args [1]string, 
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -16013,7 +16111,8 @@ func (s *Server) handleActivityListReceivedPublicEventsForUserRequest(args [1]st
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -16171,7 +16270,8 @@ func (s *Server) handleActivityListRepoEventsRequest(args [2]string, argsEscaped
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -16345,7 +16445,8 @@ func (s *Server) handleActivityListRepoNotificationsForAuthenticatedUserRequest(
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -16508,7 +16609,8 @@ func (s *Server) handleActivityListReposStarredByAuthenticatedUserRequest(args [
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -16662,7 +16764,8 @@ func (s *Server) handleActivityListReposWatchedByUserRequest(args [1]string, arg
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -16812,7 +16915,8 @@ func (s *Server) handleActivityListWatchedReposForAuthenticatedUserRequest(args 
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -16970,7 +17074,8 @@ func (s *Server) handleActivityListWatchersForRepoRequest(args [2]string, argsEs
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -17123,6 +17228,7 @@ func (s *Server) handleActivityMarkNotificationsAsReadRequest(args [0]string, ar
 			Body:             request,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -17296,7 +17402,8 @@ func (s *Server) handleActivityMarkRepoNotificationsAsReadRequest(args [2]string
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -17442,7 +17549,8 @@ func (s *Server) handleActivityMarkThreadAsReadRequest(args [1]string, argsEscap
 					In:   "path",
 				}: params.ThreadID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -17611,7 +17719,8 @@ func (s *Server) handleActivitySetRepoSubscriptionRequest(args [2]string, argsEs
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -17782,7 +17891,8 @@ func (s *Server) handleActivitySetThreadSubscriptionRequest(args [1]string, args
 					In:   "path",
 				}: params.ThreadID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -17935,7 +18045,8 @@ func (s *Server) handleActivityStarRepoForAuthenticatedUserRequest(args [2]strin
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -18085,7 +18196,8 @@ func (s *Server) handleActivityUnstarRepoForAuthenticatedUserRequest(args [2]str
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -18242,7 +18354,8 @@ func (s *Server) handleAppsAddRepoToInstallationRequest(args [2]string, argsEsca
 					In:   "path",
 				}: params.RepositoryID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -18409,7 +18522,8 @@ func (s *Server) handleAppsCheckTokenRequest(args [1]string, argsEscaped bool, w
 					In:   "path",
 				}: params.ClientID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -18589,7 +18703,8 @@ func (s *Server) handleAppsCreateContentAttachmentRequest(args [3]string, argsEs
 					In:   "path",
 				}: params.ContentReferenceID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -18754,7 +18869,8 @@ func (s *Server) handleAppsCreateFromManifestRequest(args [1]string, argsEscaped
 					In:   "path",
 				}: params.Code,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -18925,7 +19041,8 @@ func (s *Server) handleAppsCreateInstallationAccessTokenRequest(args [1]string, 
 					In:   "path",
 				}: params.InstallationID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -19095,7 +19212,8 @@ func (s *Server) handleAppsDeleteAuthorizationRequest(args [1]string, argsEscape
 					In:   "path",
 				}: params.ClientID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -19248,7 +19366,8 @@ func (s *Server) handleAppsDeleteInstallationRequest(args [1]string, argsEscaped
 					In:   "path",
 				}: params.InstallationID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -19413,7 +19532,8 @@ func (s *Server) handleAppsDeleteTokenRequest(args [1]string, argsEscaped bool, 
 					In:   "path",
 				}: params.ClientID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -19548,6 +19668,7 @@ func (s *Server) handleAppsGetAuthenticatedRequest(args [0]string, argsEscaped b
 			Body:             nil,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -19702,7 +19823,8 @@ func (s *Server) handleAppsGetBySlugRequest(args [1]string, argsEscaped bool, w 
 					In:   "path",
 				}: params.AppSlug,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -19856,7 +19978,8 @@ func (s *Server) handleAppsGetSubscriptionPlanForAccountRequest(args [1]string, 
 					In:   "path",
 				}: params.AccountID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -20010,7 +20133,8 @@ func (s *Server) handleAppsGetSubscriptionPlanForAccountStubbedRequest(args [1]s
 					In:   "path",
 				}: params.AccountID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -20143,6 +20267,7 @@ func (s *Server) handleAppsGetWebhookConfigForAppRequest(args [0]string, argsEsc
 			Body:             nil,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -20293,7 +20418,8 @@ func (s *Server) handleAppsGetWebhookDeliveryRequest(args [1]string, argsEscaped
 					In:   "path",
 				}: params.DeliveryID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -20464,7 +20590,8 @@ func (s *Server) handleAppsListAccountsForPlanRequest(args [1]string, argsEscape
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -20635,7 +20762,8 @@ func (s *Server) handleAppsListAccountsForPlanStubbedRequest(args [1]string, arg
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -20800,7 +20928,8 @@ func (s *Server) handleAppsListInstallationReposForAuthenticatedUserRequest(args
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -20956,7 +21085,8 @@ func (s *Server) handleAppsListPlansRequest(args [0]string, argsEscaped bool, w 
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -21112,7 +21242,8 @@ func (s *Server) handleAppsListPlansStubbedRequest(args [0]string, argsEscaped b
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -21266,7 +21397,8 @@ func (s *Server) handleAppsListReposAccessibleToInstallationRequest(args [0]stri
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -21421,7 +21553,8 @@ func (s *Server) handleAppsListSubscriptionsForAuthenticatedUserRequest(args [0]
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -21576,7 +21709,8 @@ func (s *Server) handleAppsListSubscriptionsForAuthenticatedUserStubbedRequest(a
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -21730,7 +21864,8 @@ func (s *Server) handleAppsListWebhookDeliveriesRequest(args [0]string, argsEsca
 					In:   "query",
 				}: params.Cursor,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -21880,7 +22015,8 @@ func (s *Server) handleAppsRedeliverWebhookDeliveryRequest(args [1]string, argsE
 					In:   "path",
 				}: params.DeliveryID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -22037,7 +22173,8 @@ func (s *Server) handleAppsRemoveRepoFromInstallationRequest(args [2]string, arg
 					In:   "path",
 				}: params.RepositoryID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -22204,7 +22341,8 @@ func (s *Server) handleAppsResetTokenRequest(args [1]string, argsEscaped bool, w
 					In:   "path",
 				}: params.ClientID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -22341,6 +22479,7 @@ func (s *Server) handleAppsRevokeInstallationAccessTokenRequest(args [0]string, 
 			Body:             nil,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -22508,7 +22647,8 @@ func (s *Server) handleAppsScopeTokenRequest(args [1]string, argsEscaped bool, w
 					In:   "path",
 				}: params.ClientID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -22660,7 +22800,8 @@ func (s *Server) handleAppsSuspendInstallationRequest(args [1]string, argsEscape
 					In:   "path",
 				}: params.InstallationID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -22810,7 +22951,8 @@ func (s *Server) handleAppsUnsuspendInstallationRequest(args [1]string, argsEsca
 					In:   "path",
 				}: params.InstallationID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -22962,6 +23104,7 @@ func (s *Server) handleAppsUpdateWebhookConfigForAppRequest(args [0]string, args
 			Body:             request,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -23118,7 +23261,8 @@ func (s *Server) handleBillingGetGithubActionsBillingGheRequest(args [1]string, 
 					In:   "path",
 				}: params.Enterprise,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -23274,7 +23418,8 @@ func (s *Server) handleBillingGetGithubActionsBillingOrgRequest(args [1]string, 
 					In:   "path",
 				}: params.Org,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -23430,7 +23575,8 @@ func (s *Server) handleBillingGetGithubActionsBillingUserRequest(args [1]string,
 					In:   "path",
 				}: params.Username,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -23583,7 +23729,8 @@ func (s *Server) handleBillingGetGithubPackagesBillingGheRequest(args [1]string,
 					In:   "path",
 				}: params.Enterprise,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -23736,7 +23883,8 @@ func (s *Server) handleBillingGetGithubPackagesBillingOrgRequest(args [1]string,
 					In:   "path",
 				}: params.Org,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -23889,7 +24037,8 @@ func (s *Server) handleBillingGetGithubPackagesBillingUserRequest(args [1]string
 					In:   "path",
 				}: params.Username,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -24042,7 +24191,8 @@ func (s *Server) handleBillingGetSharedStorageBillingGheRequest(args [1]string, 
 					In:   "path",
 				}: params.Enterprise,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -24195,7 +24345,8 @@ func (s *Server) handleBillingGetSharedStorageBillingOrgRequest(args [1]string, 
 					In:   "path",
 				}: params.Org,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -24348,7 +24499,8 @@ func (s *Server) handleBillingGetSharedStorageBillingUserRequest(args [1]string,
 					In:   "path",
 				}: params.Username,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -24521,7 +24673,8 @@ func (s *Server) handleChecksCreateRequest(args [2]string, argsEscaped bool, w h
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -24696,7 +24849,8 @@ func (s *Server) handleChecksCreateSuiteRequest(args [2]string, argsEscaped bool
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -24856,7 +25010,8 @@ func (s *Server) handleChecksGetRequest(args [3]string, argsEscaped bool, w http
 					In:   "path",
 				}: params.CheckRunID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -25016,7 +25171,8 @@ func (s *Server) handleChecksGetSuiteRequest(args [3]string, argsEscaped bool, w
 					In:   "path",
 				}: params.CheckSuiteID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -25181,7 +25337,8 @@ func (s *Server) handleChecksListAnnotationsRequest(args [3]string, argsEscaped 
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -25366,7 +25523,8 @@ func (s *Server) handleChecksListForRefRequest(args [3]string, argsEscaped bool,
 					In:   "query",
 				}: params.AppID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -25546,7 +25704,8 @@ func (s *Server) handleChecksListForSuiteRequest(args [3]string, argsEscaped boo
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -25723,7 +25882,8 @@ func (s *Server) handleChecksListSuitesForRefRequest(args [3]string, argsEscaped
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -25884,7 +26044,8 @@ func (s *Server) handleChecksRerequestSuiteRequest(args [3]string, argsEscaped b
 					In:   "path",
 				}: params.CheckSuiteID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -26054,7 +26215,8 @@ func (s *Server) handleChecksSetSuitesPreferencesRequest(args [2]string, argsEsc
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -26271,7 +26433,8 @@ func (s *Server) handleCodeScanningDeleteAnalysisRequest(args [3]string, argsEsc
 					In:   "query",
 				}: params.ConfirmDelete,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -26430,7 +26593,8 @@ func (s *Server) handleCodeScanningGetAlertRequest(args [3]string, argsEscaped b
 					In:   "path",
 				}: params.AlertNumber,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -26602,7 +26766,8 @@ func (s *Server) handleCodeScanningGetAnalysisRequest(args [3]string, argsEscape
 					In:   "path",
 				}: params.AnalysisID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -26762,7 +26927,8 @@ func (s *Server) handleCodeScanningGetSarifRequest(args [3]string, argsEscaped b
 					In:   "path",
 				}: params.SarifID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -26930,7 +27096,8 @@ func (s *Server) handleCodeScanningListAlertInstancesRequest(args [3]string, arg
 					In:   "query",
 				}: params.Ref,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -27110,7 +27277,8 @@ func (s *Server) handleCodeScanningListAlertsForRepoRequest(args [2]string, args
 					In:   "query",
 				}: params.State,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -27296,7 +27464,8 @@ func (s *Server) handleCodeScanningListRecentAnalysesRequest(args [2]string, arg
 					In:   "query",
 				}: params.SarifID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -27467,7 +27636,8 @@ func (s *Server) handleCodeScanningUpdateAlertRequest(args [3]string, argsEscape
 					In:   "path",
 				}: params.AlertNumber,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -27662,7 +27832,8 @@ func (s *Server) handleCodeScanningUploadSarifRequest(args [2]string, argsEscape
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -27789,6 +27960,7 @@ func (s *Server) handleCodesOfConductGetAllCodesOfConductRequest(args [0]string,
 			Body:             nil,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -27935,7 +28107,8 @@ func (s *Server) handleCodesOfConductGetConductCodeRequest(args [1]string, argsE
 					In:   "path",
 				}: params.Key,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -28062,6 +28235,7 @@ func (s *Server) handleEmojisGetRequest(args [0]string, argsEscaped bool, w http
 			Body:             nil,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -28222,7 +28396,8 @@ func (s *Server) handleEnterpriseAdminAddOrgAccessToSelfHostedRunnerGroupInEnter
 					In:   "path",
 				}: params.OrgID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -28378,7 +28553,8 @@ func (s *Server) handleEnterpriseAdminAddSelfHostedRunnerToGroupForEnterpriseReq
 					In:   "path",
 				}: params.RunnerID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -28533,7 +28709,8 @@ func (s *Server) handleEnterpriseAdminCreateRegistrationTokenForEnterpriseReques
 					In:   "path",
 				}: params.Enterprise,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -28689,7 +28866,8 @@ func (s *Server) handleEnterpriseAdminCreateRemoveTokenForEnterpriseRequest(args
 					In:   "path",
 				}: params.Enterprise,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -28852,7 +29030,8 @@ func (s *Server) handleEnterpriseAdminCreateSelfHostedRunnerGroupForEnterpriseRe
 					In:   "path",
 				}: params.Enterprise,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -29003,7 +29182,8 @@ func (s *Server) handleEnterpriseAdminDeleteScimGroupFromEnterpriseRequest(args 
 					In:   "path",
 				}: params.ScimGroupID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -29156,7 +29336,8 @@ func (s *Server) handleEnterpriseAdminDeleteSelfHostedRunnerFromEnterpriseReques
 					In:   "path",
 				}: params.RunnerID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -29308,7 +29489,8 @@ func (s *Server) handleEnterpriseAdminDeleteSelfHostedRunnerGroupFromEnterpriseR
 					In:   "path",
 				}: params.RunnerGroupID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -29459,7 +29641,8 @@ func (s *Server) handleEnterpriseAdminDeleteUserFromEnterpriseRequest(args [2]st
 					In:   "path",
 				}: params.ScimUserID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -29616,7 +29799,8 @@ func (s *Server) handleEnterpriseAdminDisableSelectedOrganizationGithubActionsEn
 					In:   "path",
 				}: params.OrgID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -29773,7 +29957,8 @@ func (s *Server) handleEnterpriseAdminEnableSelectedOrganizationGithubActionsEnt
 					In:   "path",
 				}: params.OrgID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -29925,7 +30110,8 @@ func (s *Server) handleEnterpriseAdminGetAllowedActionsEnterpriseRequest(args [1
 					In:   "path",
 				}: params.Enterprise,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -30100,7 +30286,8 @@ func (s *Server) handleEnterpriseAdminGetAuditLogRequest(args [1]string, argsEsc
 					In:   "query",
 				}: params.PerPage,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -30248,7 +30435,8 @@ func (s *Server) handleEnterpriseAdminGetGithubActionsPermissionsEnterpriseReque
 					In:   "path",
 				}: params.Enterprise,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -30403,7 +30591,8 @@ func (s *Server) handleEnterpriseAdminGetProvisioningInformationForEnterpriseGro
 					In:   "query",
 				}: params.ExcludedAttributes,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -30554,7 +30743,8 @@ func (s *Server) handleEnterpriseAdminGetProvisioningInformationForEnterpriseUse
 					In:   "path",
 				}: params.ScimUserID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -30706,7 +30896,8 @@ func (s *Server) handleEnterpriseAdminGetSelfHostedRunnerForEnterpriseRequest(ar
 					In:   "path",
 				}: params.RunnerID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -30858,7 +31049,8 @@ func (s *Server) handleEnterpriseAdminGetSelfHostedRunnerGroupForEnterpriseReque
 					In:   "path",
 				}: params.RunnerGroupID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -31018,7 +31210,8 @@ func (s *Server) handleEnterpriseAdminListOrgAccessToSelfHostedRunnerGroupInEnte
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -31181,7 +31374,8 @@ func (s *Server) handleEnterpriseAdminListProvisionedGroupsEnterpriseRequest(arg
 					In:   "query",
 				}: params.ExcludedAttributes,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -31373,7 +31567,8 @@ func (s *Server) handleEnterpriseAdminListProvisionedIdentitiesEnterpriseRequest
 					In:   "query",
 				}: params.Filter,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -31521,7 +31716,8 @@ func (s *Server) handleEnterpriseAdminListRunnerApplicationsForEnterpriseRequest
 					In:   "path",
 				}: params.Enterprise,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -31681,7 +31877,8 @@ func (s *Server) handleEnterpriseAdminListSelectedOrganizationsEnabledGithubActi
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -31837,7 +32034,8 @@ func (s *Server) handleEnterpriseAdminListSelfHostedRunnerGroupsForEnterpriseReq
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -31993,7 +32191,8 @@ func (s *Server) handleEnterpriseAdminListSelfHostedRunnersForEnterpriseRequest(
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -32153,7 +32352,8 @@ func (s *Server) handleEnterpriseAdminListSelfHostedRunnersInGroupForEnterpriseR
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -32319,7 +32519,8 @@ func (s *Server) handleEnterpriseAdminProvisionAndInviteEnterpriseGroupRequest(a
 					In:   "path",
 				}: params.Enterprise,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -32488,7 +32689,8 @@ func (s *Server) handleEnterpriseAdminProvisionAndInviteEnterpriseUserRequest(ar
 					In:   "path",
 				}: params.Enterprise,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -32648,7 +32850,8 @@ func (s *Server) handleEnterpriseAdminRemoveOrgAccessToSelfHostedRunnerGroupInEn
 					In:   "path",
 				}: params.OrgID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -32805,7 +33008,8 @@ func (s *Server) handleEnterpriseAdminRemoveSelfHostedRunnerFromGroupForEnterpri
 					In:   "path",
 				}: params.RunnerID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -32972,7 +33176,8 @@ func (s *Server) handleEnterpriseAdminSetAllowedActionsEnterpriseRequest(args [1
 					In:   "path",
 				}: params.Enterprise,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -33135,7 +33340,8 @@ func (s *Server) handleEnterpriseAdminSetGithubActionsPermissionsEnterpriseReque
 					In:   "path",
 				}: params.Enterprise,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -33309,7 +33515,8 @@ func (s *Server) handleEnterpriseAdminSetInformationForProvisionedEnterpriseGrou
 					In:   "path",
 				}: params.ScimGroupID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -33487,7 +33694,8 @@ func (s *Server) handleEnterpriseAdminSetInformationForProvisionedEnterpriseUser
 					In:   "path",
 				}: params.ScimUserID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -33655,7 +33863,8 @@ func (s *Server) handleEnterpriseAdminSetOrgAccessToSelfHostedRunnerGroupInEnter
 					In:   "path",
 				}: params.RunnerGroupID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -33822,7 +34031,8 @@ func (s *Server) handleEnterpriseAdminSetSelectedOrganizationsEnabledGithubActio
 					In:   "path",
 				}: params.Enterprise,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -33989,7 +34199,8 @@ func (s *Server) handleEnterpriseAdminSetSelfHostedRunnersInGroupForEnterpriseRe
 					In:   "path",
 				}: params.RunnerGroupID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -34162,7 +34373,8 @@ func (s *Server) handleEnterpriseAdminUpdateAttributeForEnterpriseGroupRequest(a
 					In:   "path",
 				}: params.ScimGroupID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -34351,7 +34563,8 @@ func (s *Server) handleEnterpriseAdminUpdateAttributeForEnterpriseUserRequest(ar
 					In:   "path",
 				}: params.ScimUserID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -34518,7 +34731,8 @@ func (s *Server) handleEnterpriseAdminUpdateSelfHostedRunnerGroupForEnterpriseRe
 					In:   "path",
 				}: params.RunnerGroupID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -34664,7 +34878,8 @@ func (s *Server) handleGistsCheckIsStarredRequest(args [1]string, argsEscaped bo
 					In:   "path",
 				}: params.GistID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -34813,6 +35028,7 @@ func (s *Server) handleGistsCreateRequest(args [0]string, argsEscaped bool, w ht
 			Body:             request,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -34974,7 +35190,8 @@ func (s *Server) handleGistsCreateCommentRequest(args [1]string, argsEscaped boo
 					In:   "path",
 				}: params.GistID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -35120,7 +35337,8 @@ func (s *Server) handleGistsDeleteRequest(args [1]string, argsEscaped bool, w ht
 					In:   "path",
 				}: params.GistID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -35270,7 +35488,8 @@ func (s *Server) handleGistsDeleteCommentRequest(args [2]string, argsEscaped boo
 					In:   "path",
 				}: params.CommentID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -35416,7 +35635,8 @@ func (s *Server) handleGistsForkRequest(args [1]string, argsEscaped bool, w http
 					In:   "path",
 				}: params.GistID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -35562,7 +35782,8 @@ func (s *Server) handleGistsGetRequest(args [1]string, argsEscaped bool, w http.
 					In:   "path",
 				}: params.GistID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -35712,7 +35933,8 @@ func (s *Server) handleGistsGetCommentRequest(args [2]string, argsEscaped bool, 
 					In:   "path",
 				}: params.CommentID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -35862,7 +36084,8 @@ func (s *Server) handleGistsGetRevisionRequest(args [2]string, argsEscaped bool,
 					In:   "path",
 				}: params.Sha,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -36017,7 +36240,8 @@ func (s *Server) handleGistsListRequest(args [0]string, argsEscaped bool, w http
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -36171,7 +36395,8 @@ func (s *Server) handleGistsListCommentsRequest(args [1]string, argsEscaped bool
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -36325,7 +36550,8 @@ func (s *Server) handleGistsListCommitsRequest(args [1]string, argsEscaped bool,
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -36483,7 +36709,8 @@ func (s *Server) handleGistsListForUserRequest(args [1]string, argsEscaped bool,
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -36637,7 +36864,8 @@ func (s *Server) handleGistsListForksRequest(args [1]string, argsEscaped bool, w
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -36796,7 +37024,8 @@ func (s *Server) handleGistsListPublicRequest(args [0]string, argsEscaped bool, 
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -36950,7 +37179,8 @@ func (s *Server) handleGistsListStarredRequest(args [0]string, argsEscaped bool,
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -37099,7 +37329,8 @@ func (s *Server) handleGistsStarRequest(args [1]string, argsEscaped bool, w http
 					In:   "path",
 				}: params.GistID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -37245,7 +37476,8 @@ func (s *Server) handleGistsUnstarRequest(args [1]string, argsEscaped bool, w ht
 					In:   "path",
 				}: params.GistID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -37410,7 +37642,8 @@ func (s *Server) handleGistsUpdateCommentRequest(args [2]string, argsEscaped boo
 					In:   "path",
 				}: params.CommentID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -37575,7 +37808,8 @@ func (s *Server) handleGitCreateBlobRequest(args [2]string, argsEscaped bool, w 
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -37772,7 +38006,8 @@ func (s *Server) handleGitCreateCommitRequest(args [2]string, argsEscaped bool, 
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -37939,7 +38174,8 @@ func (s *Server) handleGitCreateRefRequest(args [2]string, argsEscaped bool, w h
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -38139,7 +38375,8 @@ func (s *Server) handleGitCreateTagRequest(args [2]string, argsEscaped bool, w h
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -38313,7 +38550,8 @@ func (s *Server) handleGitCreateTreeRequest(args [2]string, argsEscaped bool, w 
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -38467,7 +38705,8 @@ func (s *Server) handleGitDeleteRefRequest(args [3]string, argsEscaped bool, w h
 					In:   "path",
 				}: params.Ref,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -38623,7 +38862,8 @@ func (s *Server) handleGitGetBlobRequest(args [3]string, argsEscaped bool, w htt
 					In:   "path",
 				}: params.FileSha,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -38809,7 +39049,8 @@ func (s *Server) handleGitGetCommitRequest(args [3]string, argsEscaped bool, w h
 					In:   "path",
 				}: params.CommitSha,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -38972,7 +39213,8 @@ func (s *Server) handleGitGetRefRequest(args [3]string, argsEscaped bool, w http
 					In:   "path",
 				}: params.Ref,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -39154,7 +39396,8 @@ func (s *Server) handleGitGetTagRequest(args [3]string, argsEscaped bool, w http
 					In:   "path",
 				}: params.TagSha,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -39316,7 +39559,8 @@ func (s *Server) handleGitGetTreeRequest(args [3]string, argsEscaped bool, w htt
 					In:   "query",
 				}: params.Recursive,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -39496,7 +39740,8 @@ func (s *Server) handleGitListMatchingRefsRequest(args [3]string, argsEscaped bo
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -39665,7 +39910,8 @@ func (s *Server) handleGitUpdateRefRequest(args [3]string, argsEscaped bool, w h
 					In:   "path",
 				}: params.Ref,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -39794,6 +40040,7 @@ func (s *Server) handleGitignoreGetAllTemplatesRequest(args [0]string, argsEscap
 			Body:             nil,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -39943,7 +40190,8 @@ func (s *Server) handleGitignoreGetTemplateRequest(args [1]string, argsEscaped b
 					In:   "path",
 				}: params.Name,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -40070,6 +40318,7 @@ func (s *Server) handleInteractionsRemoveRestrictionsForAuthenticatedUserRequest
 			Body:             nil,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -40217,7 +40466,8 @@ func (s *Server) handleInteractionsRemoveRestrictionsForOrgRequest(args [1]strin
 					In:   "path",
 				}: params.Org,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -40370,7 +40620,8 @@ func (s *Server) handleInteractionsRemoveRestrictionsForRepoRequest(args [2]stri
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -40518,6 +40769,7 @@ func (s *Server) handleInteractionsSetRestrictionsForAuthenticatedUserRequest(ar
 			Body:             request,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -40682,7 +40934,8 @@ func (s *Server) handleInteractionsSetRestrictionsForOrgRequest(args [1]string, 
 					In:   "path",
 				}: params.Org,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -40850,7 +41103,8 @@ func (s *Server) handleInteractionsSetRestrictionsForRepoRequest(args [2]string,
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -41019,7 +41273,8 @@ func (s *Server) handleIssuesAddAssigneesRequest(args [3]string, argsEscaped boo
 					In:   "path",
 				}: params.IssueNumber,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -41178,7 +41433,8 @@ func (s *Server) handleIssuesCheckUserCanBeAssignedRequest(args [3]string, argsE
 					In:   "path",
 				}: params.Assignee,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -41353,7 +41609,8 @@ func (s *Server) handleIssuesCreateRequest(args [2]string, argsEscaped bool, w h
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -41528,7 +41785,8 @@ func (s *Server) handleIssuesCreateCommentRequest(args [3]string, argsEscaped bo
 					In:   "path",
 				}: params.IssueNumber,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -41693,7 +41951,8 @@ func (s *Server) handleIssuesCreateLabelRequest(args [2]string, argsEscaped bool
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -41858,7 +42117,8 @@ func (s *Server) handleIssuesCreateMilestoneRequest(args [2]string, argsEscaped 
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -42012,7 +42272,8 @@ func (s *Server) handleIssuesDeleteCommentRequest(args [3]string, argsEscaped bo
 					In:   "path",
 				}: params.CommentID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -42166,7 +42427,8 @@ func (s *Server) handleIssuesDeleteLabelRequest(args [3]string, argsEscaped bool
 					In:   "path",
 				}: params.Name,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -42320,7 +42582,8 @@ func (s *Server) handleIssuesDeleteMilestoneRequest(args [3]string, argsEscaped 
 					In:   "path",
 				}: params.MilestoneNumber,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -42489,7 +42752,8 @@ func (s *Server) handleIssuesGetRequest(args [3]string, argsEscaped bool, w http
 					In:   "path",
 				}: params.IssueNumber,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -42643,7 +42907,8 @@ func (s *Server) handleIssuesGetCommentRequest(args [3]string, argsEscaped bool,
 					In:   "path",
 				}: params.CommentID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -42797,7 +43062,8 @@ func (s *Server) handleIssuesGetEventRequest(args [3]string, argsEscaped bool, w
 					In:   "path",
 				}: params.EventID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -42951,7 +43217,8 @@ func (s *Server) handleIssuesGetLabelRequest(args [3]string, argsEscaped bool, w
 					In:   "path",
 				}: params.Name,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -43105,7 +43372,8 @@ func (s *Server) handleIssuesGetMilestoneRequest(args [3]string, argsEscaped boo
 					In:   "path",
 				}: params.MilestoneNumber,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -43305,7 +43573,8 @@ func (s *Server) handleIssuesListRequest(args [0]string, argsEscaped bool, w htt
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -43465,7 +43734,8 @@ func (s *Server) handleIssuesListAssigneesRequest(args [2]string, argsEscaped bo
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -43631,7 +43901,8 @@ func (s *Server) handleIssuesListCommentsRequest(args [3]string, argsEscaped boo
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -43801,7 +44072,8 @@ func (s *Server) handleIssuesListCommentsForRepoRequest(args [2]string, argsEsca
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -43959,7 +44231,8 @@ func (s *Server) handleIssuesListEventsForRepoRequest(args [2]string, argsEscape
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -44141,7 +44414,8 @@ func (s *Server) handleIssuesListForAuthenticatedUserRequest(args [0]string, arg
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -44327,7 +44601,8 @@ func (s *Server) handleIssuesListForOrgRequest(args [1]string, argsEscaped bool,
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -44529,7 +44804,8 @@ func (s *Server) handleIssuesListForRepoRequest(args [2]string, argsEscaped bool
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -44691,7 +44967,8 @@ func (s *Server) handleIssuesListLabelsForMilestoneRequest(args [3]string, argsE
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -44849,7 +45126,8 @@ func (s *Server) handleIssuesListLabelsForRepoRequest(args [2]string, argsEscape
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -45011,7 +45289,8 @@ func (s *Server) handleIssuesListLabelsOnIssueRequest(args [3]string, argsEscape
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -45181,7 +45460,8 @@ func (s *Server) handleIssuesListMilestonesRequest(args [2]string, argsEscaped b
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -45355,7 +45635,8 @@ func (s *Server) handleIssuesLockRequest(args [3]string, argsEscaped bool, w htt
 					In:   "path",
 				}: params.IssueNumber,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -45509,7 +45790,8 @@ func (s *Server) handleIssuesRemoveAllLabelsRequest(args [3]string, argsEscaped 
 					In:   "path",
 				}: params.IssueNumber,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -45678,7 +45960,8 @@ func (s *Server) handleIssuesRemoveAssigneesRequest(args [3]string, argsEscaped 
 					In:   "path",
 				}: params.IssueNumber,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -45837,7 +46120,8 @@ func (s *Server) handleIssuesRemoveLabelRequest(args [4]string, argsEscaped bool
 					In:   "path",
 				}: params.Name,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -45991,7 +46275,8 @@ func (s *Server) handleIssuesUnlockRequest(args [3]string, argsEscaped bool, w h
 					In:   "path",
 				}: params.IssueNumber,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -46160,7 +46445,8 @@ func (s *Server) handleIssuesUpdateRequest(args [3]string, argsEscaped bool, w h
 					In:   "path",
 				}: params.IssueNumber,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -46329,7 +46615,8 @@ func (s *Server) handleIssuesUpdateCommentRequest(args [3]string, argsEscaped bo
 					In:   "path",
 				}: params.CommentID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -46498,7 +46785,8 @@ func (s *Server) handleIssuesUpdateLabelRequest(args [3]string, argsEscaped bool
 					In:   "path",
 				}: params.Name,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -46667,7 +46955,8 @@ func (s *Server) handleIssuesUpdateMilestoneRequest(args [3]string, argsEscaped 
 					In:   "path",
 				}: params.MilestoneNumber,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -46813,7 +47102,8 @@ func (s *Server) handleLicensesGetRequest(args [1]string, argsEscaped bool, w ht
 					In:   "path",
 				}: params.License,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -46967,7 +47257,8 @@ func (s *Server) handleLicensesGetAllCommonlyUsedRequest(args [0]string, argsEsc
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -47123,7 +47414,8 @@ func (s *Server) handleLicensesGetForRepoRequest(args [2]string, argsEscaped boo
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -47269,6 +47561,7 @@ func (s *Server) handleMarkdownRenderRequest(args [0]string, argsEscaped bool, w
 			Body:             request,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -47420,6 +47713,7 @@ func (s *Server) handleMarkdownRenderRawRequest(args [0]string, argsEscaped bool
 			Body:             request,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -47553,6 +47847,7 @@ func (s *Server) handleMetaGetRequest(args [0]string, argsEscaped bool, w http.R
 			Body:             nil,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -47699,7 +47994,8 @@ func (s *Server) handleMetaGetOctocatRequest(args [0]string, argsEscaped bool, w
 					In:   "query",
 				}: params.S,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -47826,6 +48122,7 @@ func (s *Server) handleMetaGetZenRequest(args [0]string, argsEscaped bool, w htt
 			Body:             nil,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -47953,6 +48250,7 @@ func (s *Server) handleMetaRootRequest(args [0]string, argsEscaped bool, w http.
 			Body:             nil,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -48103,7 +48401,8 @@ func (s *Server) handleMigrationsCancelImportRequest(args [2]string, argsEscaped
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -48255,7 +48554,8 @@ func (s *Server) handleMigrationsDeleteArchiveForAuthenticatedUserRequest(args [
 					In:   "path",
 				}: params.MigrationID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -48405,7 +48705,8 @@ func (s *Server) handleMigrationsDeleteArchiveForOrgRequest(args [2]string, args
 					In:   "path",
 				}: params.MigrationID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -48555,7 +48856,8 @@ func (s *Server) handleMigrationsDownloadArchiveForOrgRequest(args [2]string, ar
 					In:   "path",
 				}: params.MigrationID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -48723,7 +49025,8 @@ func (s *Server) handleMigrationsGetArchiveForAuthenticatedUserRequest(args [1]s
 					In:   "path",
 				}: params.MigrationID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -48886,7 +49189,8 @@ func (s *Server) handleMigrationsGetCommitAuthorsRequest(args [2]string, argsEsc
 					In:   "query",
 				}: params.Since,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -49100,7 +49404,8 @@ func (s *Server) handleMigrationsGetImportStatusRequest(args [2]string, argsEsca
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -49250,7 +49555,8 @@ func (s *Server) handleMigrationsGetLargeFilesRequest(args [2]string, argsEscape
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -49410,7 +49716,8 @@ func (s *Server) handleMigrationsGetStatusForAuthenticatedUserRequest(args [1]st
 					In:   "query",
 				}: params.Exclude,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -49571,7 +49878,8 @@ func (s *Server) handleMigrationsGetStatusForOrgRequest(args [2]string, argsEsca
 					In:   "query",
 				}: params.Exclude,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -49721,7 +50029,8 @@ func (s *Server) handleMigrationsListForAuthenticatedUserRequest(args [0]string,
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -49879,7 +50188,8 @@ func (s *Server) handleMigrationsListForOrgRequest(args [1]string, argsEscaped b
 					In:   "query",
 				}: params.Exclude,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -50037,7 +50347,8 @@ func (s *Server) handleMigrationsListReposForOrgRequest(args [2]string, argsEsca
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -50191,7 +50502,8 @@ func (s *Server) handleMigrationsListReposForUserRequest(args [1]string, argsEsc
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -50361,7 +50673,8 @@ func (s *Server) handleMigrationsMapCommitAuthorRequest(args [3]string, argsEsca
 					In:   "path",
 				}: params.AuthorID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -50531,7 +50844,8 @@ func (s *Server) handleMigrationsSetLfsPreferenceRequest(args [2]string, argsEsc
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -50677,6 +50991,7 @@ func (s *Server) handleMigrationsStartForAuthenticatedUserRequest(args [0]string
 			Body:             request,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -50838,7 +51153,8 @@ func (s *Server) handleMigrationsStartForOrgRequest(args [1]string, argsEscaped 
 					In:   "path",
 				}: params.Org,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -51003,7 +51319,8 @@ func (s *Server) handleMigrationsStartImportRequest(args [2]string, argsEscaped 
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -51159,7 +51476,8 @@ func (s *Server) handleMigrationsUnlockRepoForAuthenticatedUserRequest(args [2]s
 					In:   "path",
 				}: params.RepoName,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -51316,7 +51634,8 @@ func (s *Server) handleMigrationsUnlockRepoForOrgRequest(args [3]string, argsEsc
 					In:   "path",
 				}: params.RepoName,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -51482,7 +51801,8 @@ func (s *Server) handleMigrationsUpdateImportRequest(args [2]string, argsEscaped
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -51664,6 +51984,7 @@ func (s *Server) handleOAuthAuthorizationsCreateAuthorizationRequest(args [0]str
 			Body:             request,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -51819,7 +52140,8 @@ func (s *Server) handleOAuthAuthorizationsDeleteAuthorizationRequest(args [1]str
 					In:   "path",
 				}: params.AuthorizationID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -51979,7 +52301,8 @@ func (s *Server) handleOAuthAuthorizationsDeleteGrantRequest(args [1]string, arg
 					In:   "path",
 				}: params.GrantID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -52134,7 +52457,8 @@ func (s *Server) handleOAuthAuthorizationsGetAuthorizationRequest(args [1]string
 					In:   "path",
 				}: params.AuthorizationID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -52289,7 +52613,8 @@ func (s *Server) handleOAuthAuthorizationsGetGrantRequest(args [1]string, argsEs
 					In:   "path",
 				}: params.GrantID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -52484,7 +52809,8 @@ func (s *Server) handleOAuthAuthorizationsGetOrCreateAuthorizationForAppRequest(
 					In:   "path",
 				}: params.ClientID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -52678,7 +53004,8 @@ func (s *Server) handleOAuthAuthorizationsGetOrCreateAuthorizationForAppAndFinge
 					In:   "path",
 				}: params.Fingerprint,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -52841,7 +53168,8 @@ func (s *Server) handleOAuthAuthorizationsListAuthorizationsRequest(args [0]stri
 					In:   "query",
 				}: params.ClientID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -53017,7 +53345,8 @@ func (s *Server) handleOAuthAuthorizationsListGrantsRequest(args [0]string, args
 					In:   "query",
 				}: params.ClientID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -53196,7 +53525,8 @@ func (s *Server) handleOAuthAuthorizationsUpdateAuthorizationRequest(args [1]str
 					In:   "path",
 				}: params.AuthorizationID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -53346,7 +53676,8 @@ func (s *Server) handleOrgsBlockUserRequest(args [2]string, argsEscaped bool, w 
 					In:   "path",
 				}: params.Username,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -53501,7 +53832,8 @@ func (s *Server) handleOrgsCancelInvitationRequest(args [2]string, argsEscaped b
 					In:   "path",
 				}: params.InvitationID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -53651,7 +53983,8 @@ func (s *Server) handleOrgsCheckBlockedUserRequest(args [2]string, argsEscaped b
 					In:   "path",
 				}: params.Username,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -53801,7 +54134,8 @@ func (s *Server) handleOrgsCheckMembershipForUserRequest(args [2]string, argsEsc
 					In:   "path",
 				}: params.Username,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -53951,7 +54285,8 @@ func (s *Server) handleOrgsCheckPublicMembershipForUserRequest(args [2]string, a
 					In:   "path",
 				}: params.Username,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -54106,7 +54441,8 @@ func (s *Server) handleOrgsConvertMemberToOutsideCollaboratorRequest(args [2]str
 					In:   "path",
 				}: params.Username,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -54276,7 +54612,8 @@ func (s *Server) handleOrgsCreateInvitationRequest(args [1]string, argsEscaped b
 					In:   "path",
 				}: params.Org,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -54437,7 +54774,8 @@ func (s *Server) handleOrgsCreateWebhookRequest(args [1]string, argsEscaped bool
 					In:   "path",
 				}: params.Org,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -54587,7 +54925,8 @@ func (s *Server) handleOrgsDeleteWebhookRequest(args [2]string, argsEscaped bool
 					In:   "path",
 				}: params.HookID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -54743,7 +55082,8 @@ func (s *Server) handleOrgsGetRequest(args [1]string, argsEscaped bool, w http.R
 					In:   "path",
 				}: params.Org,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -54924,7 +55264,8 @@ func (s *Server) handleOrgsGetAuditLogRequest(args [1]string, argsEscaped bool, 
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -55070,7 +55411,8 @@ func (s *Server) handleOrgsGetMembershipForAuthenticatedUserRequest(args [1]stri
 					In:   "path",
 				}: params.Org,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -55222,7 +55564,8 @@ func (s *Server) handleOrgsGetMembershipForUserRequest(args [2]string, argsEscap
 					In:   "path",
 				}: params.Username,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -55375,7 +55718,8 @@ func (s *Server) handleOrgsGetWebhookRequest(args [2]string, argsEscaped bool, w
 					In:   "path",
 				}: params.HookID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -55531,7 +55875,8 @@ func (s *Server) handleOrgsGetWebhookConfigForOrgRequest(args [2]string, argsEsc
 					In:   "path",
 				}: params.HookID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -55685,7 +56030,8 @@ func (s *Server) handleOrgsGetWebhookDeliveryRequest(args [3]string, argsEscaped
 					In:   "path",
 				}: params.DeliveryID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -55840,7 +56186,8 @@ func (s *Server) handleOrgsListRequest(args [0]string, argsEscaped bool, w http.
 					In:   "query",
 				}: params.PerPage,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -55986,7 +56333,8 @@ func (s *Server) handleOrgsListBlockedUsersRequest(args [1]string, argsEscaped b
 					In:   "path",
 				}: params.Org,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -56141,7 +56489,8 @@ func (s *Server) handleOrgsListFailedInvitationsRequest(args [1]string, argsEsca
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -56298,7 +56647,8 @@ func (s *Server) handleOrgsListForAuthenticatedUserRequest(args [0]string, argsE
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -56459,7 +56809,8 @@ func (s *Server) handleOrgsListForUserRequest(args [1]string, argsEscaped bool, 
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -56618,7 +56969,8 @@ func (s *Server) handleOrgsListInvitationTeamsRequest(args [2]string, argsEscape
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -56781,7 +57133,8 @@ func (s *Server) handleOrgsListMembersRequest(args [1]string, argsEscaped bool, 
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -56935,7 +57288,8 @@ func (s *Server) handleOrgsListMembershipsForAuthenticatedUserRequest(args [0]st
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -57093,7 +57447,8 @@ func (s *Server) handleOrgsListOutsideCollaboratorsRequest(args [1]string, argsE
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -57250,7 +57605,8 @@ func (s *Server) handleOrgsListPendingInvitationsRequest(args [1]string, argsEsc
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -57404,7 +57760,8 @@ func (s *Server) handleOrgsListPublicMembersRequest(args [1]string, argsEscaped 
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -57559,7 +57916,8 @@ func (s *Server) handleOrgsListSamlSSOAuthorizationsRequest(args [1]string, args
 					In:   "path",
 				}: params.Org,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -57717,7 +58075,8 @@ func (s *Server) handleOrgsListWebhookDeliveriesRequest(args [2]string, argsEsca
 					In:   "query",
 				}: params.Cursor,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -57871,7 +58230,8 @@ func (s *Server) handleOrgsListWebhooksRequest(args [1]string, argsEscaped bool,
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -58023,7 +58383,8 @@ func (s *Server) handleOrgsPingWebhookRequest(args [2]string, argsEscaped bool, 
 					In:   "path",
 				}: params.HookID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -58177,7 +58538,8 @@ func (s *Server) handleOrgsRedeliverWebhookDeliveryRequest(args [3]string, argsE
 					In:   "path",
 				}: params.DeliveryID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -58328,7 +58690,8 @@ func (s *Server) handleOrgsRemoveMemberRequest(args [2]string, argsEscaped bool,
 					In:   "path",
 				}: params.Username,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -58483,7 +58846,8 @@ func (s *Server) handleOrgsRemoveMembershipForUserRequest(args [2]string, argsEs
 					In:   "path",
 				}: params.Username,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -58633,7 +58997,8 @@ func (s *Server) handleOrgsRemoveOutsideCollaboratorRequest(args [2]string, args
 					In:   "path",
 				}: params.Username,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -58783,7 +59148,8 @@ func (s *Server) handleOrgsRemovePublicMembershipForAuthenticatedUserRequest(arg
 					In:   "path",
 				}: params.Username,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -58941,7 +59307,8 @@ func (s *Server) handleOrgsRemoveSamlSSOAuthorizationRequest(args [2]string, arg
 					In:   "path",
 				}: params.CredentialID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -59123,7 +59490,8 @@ func (s *Server) handleOrgsSetMembershipForUserRequest(args [2]string, argsEscap
 					In:   "path",
 				}: params.Username,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -59279,7 +59647,8 @@ func (s *Server) handleOrgsSetPublicMembershipForAuthenticatedUserRequest(args [
 					In:   "path",
 				}: params.Username,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -59429,7 +59798,8 @@ func (s *Server) handleOrgsUnblockUserRequest(args [2]string, argsEscaped bool, 
 					In:   "path",
 				}: params.Username,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -59590,7 +59960,8 @@ func (s *Server) handleOrgsUpdateMembershipForAuthenticatedUserRequest(args [1]s
 					In:   "path",
 				}: params.Org,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -59760,7 +60131,8 @@ func (s *Server) handleOrgsUpdateWebhookRequest(args [2]string, argsEscaped bool
 					In:   "path",
 				}: params.HookID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -59931,7 +60303,8 @@ func (s *Server) handleOrgsUpdateWebhookConfigForOrgRequest(args [2]string, args
 					In:   "path",
 				}: params.HookID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -60087,7 +60460,8 @@ func (s *Server) handlePackagesDeletePackageForAuthenticatedUserRequest(args [2]
 					In:   "path",
 				}: params.PackageName,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -60250,7 +60624,8 @@ func (s *Server) handlePackagesDeletePackageForOrgRequest(args [3]string, argsEs
 					In:   "path",
 				}: params.Org,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -60413,7 +60788,8 @@ func (s *Server) handlePackagesDeletePackageForUserRequest(args [3]string, argsE
 					In:   "path",
 				}: params.Username,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -60573,7 +60949,8 @@ func (s *Server) handlePackagesDeletePackageVersionForAuthenticatedUserRequest(a
 					In:   "path",
 				}: params.PackageVersionID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -60740,7 +61117,8 @@ func (s *Server) handlePackagesDeletePackageVersionForOrgRequest(args [4]string,
 					In:   "path",
 				}: params.PackageVersionID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -60907,7 +61285,8 @@ func (s *Server) handlePackagesDeletePackageVersionForUserRequest(args [4]string
 					In:   "path",
 				}: params.PackageVersionID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -61072,7 +61451,8 @@ func (s *Server) handlePackagesGetAllPackageVersionsForPackageOwnedByAuthenticat
 					In:   "query",
 				}: params.State,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -61241,7 +61621,8 @@ func (s *Server) handlePackagesGetAllPackageVersionsForPackageOwnedByOrgRequest(
 					In:   "query",
 				}: params.State,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -61398,7 +61779,8 @@ func (s *Server) handlePackagesGetAllPackageVersionsForPackageOwnedByUserRequest
 					In:   "path",
 				}: params.Username,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -61551,7 +61933,8 @@ func (s *Server) handlePackagesGetPackageForAuthenticatedUserRequest(args [2]str
 					In:   "path",
 				}: params.PackageName,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -61708,7 +62091,8 @@ func (s *Server) handlePackagesGetPackageForOrganizationRequest(args [3]string, 
 					In:   "path",
 				}: params.Org,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -61865,7 +62249,8 @@ func (s *Server) handlePackagesGetPackageForUserRequest(args [3]string, argsEsca
 					In:   "path",
 				}: params.Username,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -62022,7 +62407,8 @@ func (s *Server) handlePackagesGetPackageVersionForAuthenticatedUserRequest(args
 					In:   "path",
 				}: params.PackageVersionID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -62183,7 +62569,8 @@ func (s *Server) handlePackagesGetPackageVersionForOrganizationRequest(args [4]s
 					In:   "path",
 				}: params.PackageVersionID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -62345,7 +62732,8 @@ func (s *Server) handlePackagesGetPackageVersionForUserRequest(args [4]string, a
 					In:   "path",
 				}: params.Username,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -62498,7 +62886,8 @@ func (s *Server) handlePackagesListPackagesForAuthenticatedUserRequest(args [0]s
 					In:   "query",
 				}: params.Visibility,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -62655,7 +63044,8 @@ func (s *Server) handlePackagesListPackagesForOrganizationRequest(args [1]string
 					In:   "query",
 				}: params.Visibility,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -62812,7 +63202,8 @@ func (s *Server) handlePackagesListPackagesForUserRequest(args [1]string, argsEs
 					In:   "path",
 				}: params.Username,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -62978,7 +63369,8 @@ func (s *Server) handlePackagesRestorePackageForAuthenticatedUserRequest(args [2
 					In:   "query",
 				}: params.Token,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -63151,7 +63543,8 @@ func (s *Server) handlePackagesRestorePackageForOrgRequest(args [3]string, argsE
 					In:   "query",
 				}: params.Token,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -63324,7 +63717,8 @@ func (s *Server) handlePackagesRestorePackageForUserRequest(args [3]string, args
 					In:   "query",
 				}: params.Token,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -63490,7 +63884,8 @@ func (s *Server) handlePackagesRestorePackageVersionForAuthenticatedUserRequest(
 					In:   "path",
 				}: params.PackageVersionID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -63663,7 +64058,8 @@ func (s *Server) handlePackagesRestorePackageVersionForOrgRequest(args [4]string
 					In:   "path",
 				}: params.PackageVersionID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -63836,7 +64232,8 @@ func (s *Server) handlePackagesRestorePackageVersionForUserRequest(args [4]strin
 					In:   "path",
 				}: params.PackageVersionID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -64002,7 +64399,8 @@ func (s *Server) handleProjectsAddCollaboratorRequest(args [2]string, argsEscape
 					In:   "path",
 				}: params.Username,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -64163,7 +64561,8 @@ func (s *Server) handleProjectsCreateColumnRequest(args [1]string, argsEscaped b
 					In:   "path",
 				}: params.ProjectID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -64309,6 +64708,7 @@ func (s *Server) handleProjectsCreateForAuthenticatedUserRequest(args [0]string,
 			Body:             request,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -64472,7 +64872,8 @@ func (s *Server) handleProjectsCreateForOrgRequest(args [1]string, argsEscaped b
 					In:   "path",
 				}: params.Org,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -64639,7 +65040,8 @@ func (s *Server) handleProjectsCreateForRepoRequest(args [2]string, argsEscaped 
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -64785,7 +65187,8 @@ func (s *Server) handleProjectsDeleteRequest(args [1]string, argsEscaped bool, w
 					In:   "path",
 				}: params.ProjectID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -64931,7 +65334,8 @@ func (s *Server) handleProjectsDeleteCardRequest(args [1]string, argsEscaped boo
 					In:   "path",
 				}: params.CardID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -65077,7 +65481,8 @@ func (s *Server) handleProjectsDeleteColumnRequest(args [1]string, argsEscaped b
 					In:   "path",
 				}: params.ColumnID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -65225,7 +65630,8 @@ func (s *Server) handleProjectsGetRequest(args [1]string, argsEscaped bool, w ht
 					In:   "path",
 				}: params.ProjectID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -65371,7 +65777,8 @@ func (s *Server) handleProjectsGetCardRequest(args [1]string, argsEscaped bool, 
 					In:   "path",
 				}: params.CardID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -65517,7 +65924,8 @@ func (s *Server) handleProjectsGetColumnRequest(args [1]string, argsEscaped bool
 					In:   "path",
 				}: params.ColumnID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -65669,7 +66077,8 @@ func (s *Server) handleProjectsGetPermissionForUserRequest(args [2]string, argsE
 					In:   "path",
 				}: params.Username,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -65827,7 +66236,8 @@ func (s *Server) handleProjectsListCardsRequest(args [1]string, argsEscaped bool
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -65989,7 +66399,8 @@ func (s *Server) handleProjectsListCollaboratorsRequest(args [1]string, argsEsca
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -66143,7 +66554,8 @@ func (s *Server) handleProjectsListColumnsRequest(args [1]string, argsEscaped bo
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -66303,7 +66715,8 @@ func (s *Server) handleProjectsListForOrgRequest(args [1]string, argsEscaped boo
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -66467,7 +66880,8 @@ func (s *Server) handleProjectsListForRepoRequest(args [2]string, argsEscaped bo
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -66625,7 +67039,8 @@ func (s *Server) handleProjectsListForUserRequest(args [1]string, argsEscaped bo
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -66786,7 +67201,8 @@ func (s *Server) handleProjectsMoveCardRequest(args [1]string, argsEscaped bool,
 					In:   "path",
 				}: params.CardID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -66947,7 +67363,8 @@ func (s *Server) handleProjectsMoveColumnRequest(args [1]string, argsEscaped boo
 					In:   "path",
 				}: params.ColumnID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -67098,7 +67515,8 @@ func (s *Server) handleProjectsRemoveCollaboratorRequest(args [2]string, argsEsc
 					In:   "path",
 				}: params.Username,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -67261,7 +67679,8 @@ func (s *Server) handleProjectsUpdateRequest(args [1]string, argsEscaped bool, w
 					In:   "path",
 				}: params.ProjectID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -67422,7 +67841,8 @@ func (s *Server) handleProjectsUpdateCardRequest(args [1]string, argsEscaped boo
 					In:   "path",
 				}: params.CardID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -67583,7 +68003,8 @@ func (s *Server) handleProjectsUpdateColumnRequest(args [1]string, argsEscaped b
 					In:   "path",
 				}: params.ColumnID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -67737,7 +68158,8 @@ func (s *Server) handlePullsCheckIfMergedRequest(args [3]string, argsEscaped boo
 					In:   "path",
 				}: params.PullNumber,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -67920,7 +68342,8 @@ func (s *Server) handlePullsCreateRequest(args [2]string, argsEscaped bool, w ht
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -68103,7 +68526,8 @@ func (s *Server) handlePullsCreateReplyForReviewCommentRequest(args [4]string, a
 					In:   "path",
 				}: params.CommentID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -68293,7 +68717,8 @@ func (s *Server) handlePullsCreateReviewRequest(args [3]string, argsEscaped bool
 					In:   "path",
 				}: params.PullNumber,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -68484,7 +68909,8 @@ func (s *Server) handlePullsCreateReviewCommentRequest(args [3]string, argsEscap
 					In:   "path",
 				}: params.PullNumber,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -68642,7 +69068,8 @@ func (s *Server) handlePullsDeletePendingReviewRequest(args [4]string, argsEscap
 					In:   "path",
 				}: params.ReviewID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -68796,7 +69223,8 @@ func (s *Server) handlePullsDeleteReviewCommentRequest(args [3]string, argsEscap
 					In:   "path",
 				}: params.CommentID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -68972,7 +69400,8 @@ func (s *Server) handlePullsDismissReviewRequest(args [4]string, argsEscaped boo
 					In:   "path",
 				}: params.ReviewID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -69163,7 +69592,8 @@ func (s *Server) handlePullsGetRequest(args [3]string, argsEscaped bool, w http.
 					In:   "path",
 				}: params.PullNumber,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -69321,7 +69751,8 @@ func (s *Server) handlePullsGetReviewRequest(args [4]string, argsEscaped bool, w
 					In:   "path",
 				}: params.ReviewID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -69475,7 +69906,8 @@ func (s *Server) handlePullsGetReviewCommentRequest(args [3]string, argsEscaped 
 					In:   "path",
 				}: params.CommentID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -69658,7 +70090,8 @@ func (s *Server) handlePullsListRequest(args [2]string, argsEscaped bool, w http
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -69824,7 +70257,8 @@ func (s *Server) handlePullsListCommentsForReviewRequest(args [4]string, argsEsc
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -69989,7 +70423,8 @@ func (s *Server) handlePullsListCommitsRequest(args [3]string, argsEscaped bool,
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -70152,7 +70587,8 @@ func (s *Server) handlePullsListFilesRequest(args [3]string, argsEscaped bool, w
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -70314,7 +70750,8 @@ func (s *Server) handlePullsListRequestedReviewersRequest(args [3]string, argsEs
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -70489,7 +70926,8 @@ func (s *Server) handlePullsListReviewCommentsRequest(args [3]string, argsEscape
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -70660,7 +71098,8 @@ func (s *Server) handlePullsListReviewCommentsForRepoRequest(args [2]string, arg
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -70822,7 +71261,8 @@ func (s *Server) handlePullsListReviewsRequest(args [3]string, argsEscaped bool,
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -70997,7 +71437,8 @@ func (s *Server) handlePullsMergeRequest(args [3]string, argsEscaped bool, w htt
 					In:   "path",
 				}: params.PullNumber,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -71166,7 +71607,8 @@ func (s *Server) handlePullsRemoveRequestedReviewersRequest(args [3]string, args
 					In:   "path",
 				}: params.PullNumber,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -71339,7 +71781,8 @@ func (s *Server) handlePullsSubmitReviewRequest(args [4]string, argsEscaped bool
 					In:   "path",
 				}: params.ReviewID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -71517,7 +71960,8 @@ func (s *Server) handlePullsUpdateRequest(args [3]string, argsEscaped bool, w ht
 					In:   "path",
 				}: params.PullNumber,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -71687,7 +72131,8 @@ func (s *Server) handlePullsUpdateBranchRequest(args [3]string, argsEscaped bool
 					In:   "path",
 				}: params.PullNumber,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -71860,7 +72305,8 @@ func (s *Server) handlePullsUpdateReviewRequest(args [4]string, argsEscaped bool
 					In:   "path",
 				}: params.ReviewID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -72029,7 +72475,8 @@ func (s *Server) handlePullsUpdateReviewCommentRequest(args [3]string, argsEscap
 					In:   "path",
 				}: params.CommentID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -72160,6 +72607,7 @@ func (s *Server) handleRateLimitGetRequest(args [0]string, argsEscaped bool, w h
 			Body:             nil,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -72332,7 +72780,8 @@ func (s *Server) handleReactionsCreateForCommitCommentRequest(args [3]string, ar
 					In:   "path",
 				}: params.CommentID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -72504,7 +72953,8 @@ func (s *Server) handleReactionsCreateForIssueRequest(args [3]string, argsEscape
 					In:   "path",
 				}: params.IssueNumber,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -72676,7 +73126,8 @@ func (s *Server) handleReactionsCreateForIssueCommentRequest(args [3]string, arg
 					In:   "path",
 				}: params.CommentID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -72848,7 +73299,8 @@ func (s *Server) handleReactionsCreateForPullRequestReviewCommentRequest(args [3
 					In:   "path",
 				}: params.CommentID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -73020,7 +73472,8 @@ func (s *Server) handleReactionsCreateForReleaseRequest(args [3]string, argsEsca
 					In:   "path",
 				}: params.ReleaseID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -73201,7 +73654,8 @@ func (s *Server) handleReactionsCreateForTeamDiscussionCommentInOrgRequest(args 
 					In:   "path",
 				}: params.CommentNumber,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -73382,7 +73836,8 @@ func (s *Server) handleReactionsCreateForTeamDiscussionCommentLegacyRequest(args
 					In:   "path",
 				}: params.CommentNumber,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -73559,7 +74014,8 @@ func (s *Server) handleReactionsCreateForTeamDiscussionInOrgRequest(args [3]stri
 					In:   "path",
 				}: params.DiscussionNumber,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -73736,7 +74192,8 @@ func (s *Server) handleReactionsCreateForTeamDiscussionLegacyRequest(args [2]str
 					In:   "path",
 				}: params.DiscussionNumber,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -73899,7 +74356,8 @@ func (s *Server) handleReactionsDeleteForCommitCommentRequest(args [4]string, ar
 					In:   "path",
 				}: params.ReactionID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -74062,7 +74520,8 @@ func (s *Server) handleReactionsDeleteForIssueRequest(args [4]string, argsEscape
 					In:   "path",
 				}: params.ReactionID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -74225,7 +74684,8 @@ func (s *Server) handleReactionsDeleteForIssueCommentRequest(args [4]string, arg
 					In:   "path",
 				}: params.ReactionID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -74388,7 +74848,8 @@ func (s *Server) handleReactionsDeleteForPullRequestCommentRequest(args [4]strin
 					In:   "path",
 				}: params.ReactionID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -74553,7 +75014,8 @@ func (s *Server) handleReactionsDeleteForTeamDiscussionRequest(args [4]string, a
 					In:   "path",
 				}: params.ReactionID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -74722,7 +75184,8 @@ func (s *Server) handleReactionsDeleteForTeamDiscussionCommentRequest(args [5]st
 					In:   "path",
 				}: params.ReactionID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -74880,7 +75343,8 @@ func (s *Server) handleReactionsDeleteLegacyRequest(args [1]string, argsEscaped 
 					In:   "path",
 				}: params.ReactionID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -75048,7 +75512,8 @@ func (s *Server) handleReactionsListForCommitCommentRequest(args [3]string, args
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -75216,7 +75681,8 @@ func (s *Server) handleReactionsListForIssueRequest(args [3]string, argsEscaped 
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -75384,7 +75850,8 @@ func (s *Server) handleReactionsListForIssueCommentRequest(args [3]string, argsE
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -75552,7 +76019,8 @@ func (s *Server) handleReactionsListForPullRequestReviewCommentRequest(args [3]s
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -75729,7 +76197,8 @@ func (s *Server) handleReactionsListForTeamDiscussionCommentInOrgRequest(args [4
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -75906,7 +76375,8 @@ func (s *Server) handleReactionsListForTeamDiscussionCommentLegacyRequest(args [
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -76079,7 +76549,8 @@ func (s *Server) handleReactionsListForTeamDiscussionInOrgRequest(args [3]string
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -76252,7 +76723,8 @@ func (s *Server) handleReactionsListForTeamDiscussionLegacyRequest(args [2]strin
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -76398,7 +76870,8 @@ func (s *Server) handleReposAcceptInvitationRequest(args [1]string, argsEscaped 
 					In:   "path",
 				}: params.InvitationID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -76579,7 +77052,8 @@ func (s *Server) handleReposAddAppAccessRestrictionsRequest(args [3]string, args
 					In:   "path",
 				}: params.Branch,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -76772,7 +77246,8 @@ func (s *Server) handleReposAddCollaboratorRequest(args [3]string, argsEscaped b
 					In:   "path",
 				}: params.Username,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -76946,7 +77421,8 @@ func (s *Server) handleReposAddStatusCheckContextsRequest(args [3]string, argsEs
 					In:   "path",
 				}: params.Branch,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -77127,7 +77603,8 @@ func (s *Server) handleReposAddTeamAccessRestrictionsRequest(args [3]string, arg
 					In:   "path",
 				}: params.Branch,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -77307,7 +77784,8 @@ func (s *Server) handleReposAddUserAccessRestrictionsRequest(args [3]string, arg
 					In:   "path",
 				}: params.Branch,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -77466,7 +77944,8 @@ func (s *Server) handleReposCheckCollaboratorRequest(args [3]string, argsEscaped
 					In:   "path",
 				}: params.Username,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -77620,7 +78099,8 @@ func (s *Server) handleReposCheckVulnerabilityAlertsRequest(args [2]string, args
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -77839,7 +78319,8 @@ func (s *Server) handleReposCompareCommitsRequest(args [3]string, argsEscaped bo
 					In:   "path",
 				}: params.Basehead,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -78004,7 +78485,8 @@ func (s *Server) handleReposCreateAutolinkRequest(args [2]string, argsEscaped bo
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -78181,7 +78663,8 @@ func (s *Server) handleReposCreateCommitCommentRequest(args [3]string, argsEscap
 					In:   "path",
 				}: params.CommitSha,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -78343,7 +78826,8 @@ func (s *Server) handleReposCreateCommitSignatureProtectionRequest(args [3]strin
 					In:   "path",
 				}: params.Branch,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -78515,7 +78999,8 @@ func (s *Server) handleReposCreateCommitStatusRequest(args [3]string, argsEscape
 					In:   "path",
 				}: params.Sha,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -78680,7 +79165,8 @@ func (s *Server) handleReposCreateDeployKeyRequest(args [2]string, argsEscaped b
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -78900,7 +79386,8 @@ func (s *Server) handleReposCreateDeploymentRequest(args [2]string, argsEscaped 
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -79072,7 +79559,8 @@ func (s *Server) handleReposCreateDeploymentStatusRequest(args [3]string, argsEs
 					In:   "path",
 				}: params.DeploymentID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -79256,7 +79744,8 @@ func (s *Server) handleReposCreateDispatchEventRequest(args [2]string, argsEscap
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -79412,6 +79901,7 @@ func (s *Server) handleReposCreateForAuthenticatedUserRequest(args [0]string, ar
 			Body:             request,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -79583,7 +80073,8 @@ func (s *Server) handleReposCreateForkRequest(args [2]string, argsEscaped bool, 
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -79755,7 +80246,8 @@ func (s *Server) handleReposCreateInOrgRequest(args [1]string, argsEscaped bool,
 					In:   "path",
 				}: params.Org,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -79924,7 +80416,8 @@ func (s *Server) handleReposCreateOrUpdateFileContentsRequest(args [3]string, ar
 					In:   "path",
 				}: params.Path,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -80091,7 +80584,8 @@ func (s *Server) handleReposCreatePagesSiteRequest(args [2]string, argsEscaped b
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -80264,7 +80758,8 @@ func (s *Server) handleReposCreateReleaseRequest(args [2]string, argsEscaped boo
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -80444,7 +80939,8 @@ func (s *Server) handleReposCreateUsingTemplateRequest(args [2]string, argsEscap
 					In:   "path",
 				}: params.TemplateRepo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -80611,7 +81107,8 @@ func (s *Server) handleReposCreateWebhookRequest(args [2]string, argsEscaped boo
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -80757,7 +81254,8 @@ func (s *Server) handleReposDeclineInvitationRequest(args [1]string, argsEscaped
 					In:   "path",
 				}: params.InvitationID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -80910,7 +81408,8 @@ func (s *Server) handleReposDeleteRequest(args [2]string, argsEscaped bool, w ht
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -81071,7 +81570,8 @@ func (s *Server) handleReposDeleteAccessRestrictionsRequest(args [3]string, args
 					In:   "path",
 				}: params.Branch,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -81233,7 +81733,8 @@ func (s *Server) handleReposDeleteAdminBranchProtectionRequest(args [3]string, a
 					In:   "path",
 				}: params.Branch,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -81387,7 +81888,8 @@ func (s *Server) handleReposDeleteAnEnvironmentRequest(args [3]string, argsEscap
 					In:   "path",
 				}: params.EnvironmentName,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -81543,7 +82045,8 @@ func (s *Server) handleReposDeleteAutolinkRequest(args [3]string, argsEscaped bo
 					In:   "path",
 				}: params.AutolinkID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -81702,7 +82205,8 @@ func (s *Server) handleReposDeleteBranchProtectionRequest(args [3]string, argsEs
 					In:   "path",
 				}: params.Branch,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -81856,7 +82360,8 @@ func (s *Server) handleReposDeleteCommitCommentRequest(args [3]string, argsEscap
 					In:   "path",
 				}: params.CommentID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -82019,7 +82524,8 @@ func (s *Server) handleReposDeleteCommitSignatureProtectionRequest(args [3]strin
 					In:   "path",
 				}: params.Branch,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -82173,7 +82679,8 @@ func (s *Server) handleReposDeleteDeployKeyRequest(args [3]string, argsEscaped b
 					In:   "path",
 				}: params.KeyID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -82339,7 +82846,8 @@ func (s *Server) handleReposDeleteDeploymentRequest(args [3]string, argsEscaped 
 					In:   "path",
 				}: params.DeploymentID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -82518,7 +83026,8 @@ func (s *Server) handleReposDeleteFileRequest(args [3]string, argsEscaped bool, 
 					In:   "path",
 				}: params.Path,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -82672,7 +83181,8 @@ func (s *Server) handleReposDeleteInvitationRequest(args [3]string, argsEscaped 
 					In:   "path",
 				}: params.InvitationID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -82822,7 +83332,8 @@ func (s *Server) handleReposDeletePagesSiteRequest(args [2]string, argsEscaped b
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -82981,7 +83492,8 @@ func (s *Server) handleReposDeletePullRequestReviewProtectionRequest(args [3]str
 					In:   "path",
 				}: params.Branch,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -83135,7 +83647,8 @@ func (s *Server) handleReposDeleteReleaseRequest(args [3]string, argsEscaped boo
 					In:   "path",
 				}: params.ReleaseID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -83289,7 +83802,8 @@ func (s *Server) handleReposDeleteReleaseAssetRequest(args [3]string, argsEscape
 					In:   "path",
 				}: params.AssetID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -83443,7 +83957,8 @@ func (s *Server) handleReposDeleteWebhookRequest(args [3]string, argsEscaped boo
 					In:   "path",
 				}: params.HookID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -83596,7 +84111,8 @@ func (s *Server) handleReposDisableAutomatedSecurityFixesRequest(args [2]string,
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -83746,7 +84262,8 @@ func (s *Server) handleReposDisableLfsForRepoRequest(args [2]string, argsEscaped
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -83900,7 +84417,8 @@ func (s *Server) handleReposDisableVulnerabilityAlertsRequest(args [2]string, ar
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -84058,7 +84576,8 @@ func (s *Server) handleReposDownloadTarballArchiveRequest(args [3]string, argsEs
 					In:   "path",
 				}: params.Ref,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -84216,7 +84735,8 @@ func (s *Server) handleReposDownloadZipballArchiveRequest(args [3]string, argsEs
 					In:   "path",
 				}: params.Ref,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -84369,7 +84889,8 @@ func (s *Server) handleReposEnableAutomatedSecurityFixesRequest(args [2]string, 
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -84519,7 +85040,8 @@ func (s *Server) handleReposEnableLfsForRepoRequest(args [2]string, argsEscaped 
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -84673,7 +85195,8 @@ func (s *Server) handleReposEnableVulnerabilityAlertsRequest(args [2]string, arg
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -84824,7 +85347,8 @@ func (s *Server) handleReposGetRequest(args [2]string, argsEscaped bool, w http.
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -84987,7 +85511,8 @@ func (s *Server) handleReposGetAccessRestrictionsRequest(args [3]string, argsEsc
 					In:   "path",
 				}: params.Branch,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -85146,7 +85671,8 @@ func (s *Server) handleReposGetAdminBranchProtectionRequest(args [3]string, args
 					In:   "path",
 				}: params.Branch,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -85305,7 +85831,8 @@ func (s *Server) handleReposGetAllStatusCheckContextsRequest(args [3]string, arg
 					In:   "path",
 				}: params.Branch,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -85463,7 +85990,8 @@ func (s *Server) handleReposGetAllTopicsRequest(args [2]string, argsEscaped bool
 					In:   "query",
 				}: params.PerPage,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -85625,7 +86153,8 @@ func (s *Server) handleReposGetAppsWithAccessToProtectedBranchRequest(args [3]st
 					In:   "path",
 				}: params.Branch,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -85781,7 +86310,8 @@ func (s *Server) handleReposGetAutolinkRequest(args [3]string, argsEscaped bool,
 					In:   "path",
 				}: params.AutolinkID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -85935,7 +86465,8 @@ func (s *Server) handleReposGetBranchRequest(args [3]string, argsEscaped bool, w
 					In:   "path",
 				}: params.Branch,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -86094,7 +86625,8 @@ func (s *Server) handleReposGetBranchProtectionRequest(args [3]string, argsEscap
 					In:   "path",
 				}: params.Branch,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -86249,7 +86781,8 @@ func (s *Server) handleReposGetClonesRequest(args [2]string, argsEscaped bool, w
 					In:   "query",
 				}: params.Per,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -86399,7 +86932,8 @@ func (s *Server) handleReposGetCodeFrequencyStatsRequest(args [2]string, argsEsc
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -86554,7 +87088,8 @@ func (s *Server) handleReposGetCollaboratorPermissionLevelRequest(args [3]string
 					In:   "path",
 				}: params.Username,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -86728,7 +87263,8 @@ func (s *Server) handleReposGetCombinedStatusForRefRequest(args [3]string, argsE
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -86934,7 +87470,8 @@ func (s *Server) handleReposGetCommitRequest(args [3]string, argsEscaped bool, w
 					In:   "path",
 				}: params.Ref,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -87085,7 +87622,8 @@ func (s *Server) handleReposGetCommitActivityStatsRequest(args [2]string, argsEs
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -87239,7 +87777,8 @@ func (s *Server) handleReposGetCommitCommentRequest(args [3]string, argsEscaped 
 					In:   "path",
 				}: params.CommentID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -87405,7 +87944,8 @@ func (s *Server) handleReposGetCommitSignatureProtectionRequest(args [3]string, 
 					In:   "path",
 				}: params.Branch,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -87564,7 +88104,8 @@ func (s *Server) handleReposGetCommunityProfileMetricsRequest(args [2]string, ar
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -87722,7 +88263,8 @@ func (s *Server) handleReposGetContributorsStatsRequest(args [2]string, argsEsca
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -87876,7 +88418,8 @@ func (s *Server) handleReposGetDeployKeyRequest(args [3]string, argsEscaped bool
 					In:   "path",
 				}: params.KeyID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -88030,7 +88573,8 @@ func (s *Server) handleReposGetDeploymentRequest(args [3]string, argsEscaped boo
 					In:   "path",
 				}: params.DeploymentID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -88188,7 +88732,8 @@ func (s *Server) handleReposGetDeploymentStatusRequest(args [4]string, argsEscap
 					In:   "path",
 				}: params.StatusID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -88338,7 +88883,8 @@ func (s *Server) handleReposGetLatestPagesBuildRequest(args [2]string, argsEscap
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -88492,7 +89038,8 @@ func (s *Server) handleReposGetLatestReleaseRequest(args [2]string, argsEscaped 
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -88642,7 +89189,8 @@ func (s *Server) handleReposGetPagesRequest(args [2]string, argsEscaped bool, w 
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -88796,7 +89344,8 @@ func (s *Server) handleReposGetPagesBuildRequest(args [3]string, argsEscaped boo
 					In:   "path",
 				}: params.BuildID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -88954,7 +89503,8 @@ func (s *Server) handleReposGetPagesHealthCheckRequest(args [2]string, argsEscap
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -89108,7 +89658,8 @@ func (s *Server) handleReposGetParticipationStatsRequest(args [2]string, argsEsc
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -89267,7 +89818,8 @@ func (s *Server) handleReposGetPullRequestReviewProtectionRequest(args [3]string
 					In:   "path",
 				}: params.Branch,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -89424,7 +89976,8 @@ func (s *Server) handleReposGetPunchCardStatsRequest(args [2]string, argsEscaped
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -89582,7 +90135,8 @@ func (s *Server) handleReposGetReadmeRequest(args [2]string, argsEscaped bool, w
 					In:   "query",
 				}: params.Ref,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -89744,7 +90298,8 @@ func (s *Server) handleReposGetReadmeInDirectoryRequest(args [3]string, argsEsca
 					In:   "query",
 				}: params.Ref,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -89901,7 +90456,8 @@ func (s *Server) handleReposGetReleaseRequest(args [3]string, argsEscaped bool, 
 					In:   "path",
 				}: params.ReleaseID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -90059,7 +90615,8 @@ func (s *Server) handleReposGetReleaseAssetRequest(args [3]string, argsEscaped b
 					In:   "path",
 				}: params.AssetID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -90213,7 +90770,8 @@ func (s *Server) handleReposGetReleaseByTagRequest(args [3]string, argsEscaped b
 					In:   "path",
 				}: params.Tag,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -90372,7 +90930,8 @@ func (s *Server) handleReposGetStatusChecksProtectionRequest(args [3]string, arg
 					In:   "path",
 				}: params.Branch,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -90533,7 +91092,8 @@ func (s *Server) handleReposGetTeamsWithAccessToProtectedBranchRequest(args [3]s
 					In:   "path",
 				}: params.Branch,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -90683,7 +91243,8 @@ func (s *Server) handleReposGetTopPathsRequest(args [2]string, argsEscaped bool,
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -90833,7 +91394,8 @@ func (s *Server) handleReposGetTopReferrersRequest(args [2]string, argsEscaped b
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -90994,7 +91556,8 @@ func (s *Server) handleReposGetUsersWithAccessToProtectedBranchRequest(args [3]s
 					In:   "path",
 				}: params.Branch,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -91149,7 +91712,8 @@ func (s *Server) handleReposGetViewsRequest(args [2]string, argsEscaped bool, w 
 					In:   "query",
 				}: params.Per,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -91306,7 +91870,8 @@ func (s *Server) handleReposGetWebhookRequest(args [3]string, argsEscaped bool, 
 					In:   "path",
 				}: params.HookID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -91466,7 +92031,8 @@ func (s *Server) handleReposGetWebhookConfigForRepoRequest(args [3]string, argsE
 					In:   "path",
 				}: params.HookID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -91624,7 +92190,8 @@ func (s *Server) handleReposGetWebhookDeliveryRequest(args [4]string, argsEscape
 					In:   "path",
 				}: params.DeliveryID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -91780,7 +92347,8 @@ func (s *Server) handleReposListAutolinksRequest(args [2]string, argsEscaped boo
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -91942,7 +92510,8 @@ func (s *Server) handleReposListBranchesRequest(args [2]string, argsEscaped bool
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -92103,7 +92672,8 @@ func (s *Server) handleReposListBranchesForHeadCommitRequest(args [3]string, arg
 					In:   "path",
 				}: params.CommitSha,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -92270,7 +92840,8 @@ func (s *Server) handleReposListCollaboratorsRequest(args [2]string, argsEscaped
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -92432,7 +93003,8 @@ func (s *Server) handleReposListCommentsForCommitRequest(args [3]string, argsEsc
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -92596,7 +93168,8 @@ func (s *Server) handleReposListCommitCommentsForRepoRequest(args [2]string, arg
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -92762,7 +93335,8 @@ func (s *Server) handleReposListCommitStatusesForRefRequest(args [3]string, args
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -92968,7 +93542,8 @@ func (s *Server) handleReposListCommitsRequest(args [2]string, argsEscaped bool,
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -93137,7 +93712,8 @@ func (s *Server) handleReposListContributorsRequest(args [2]string, argsEscaped 
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -93295,7 +93871,8 @@ func (s *Server) handleReposListDeployKeysRequest(args [2]string, argsEscaped bo
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -93457,7 +94034,8 @@ func (s *Server) handleReposListDeploymentStatusesRequest(args [3]string, argsEs
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -93631,7 +94209,8 @@ func (s *Server) handleReposListDeploymentsRequest(args [2]string, argsEscaped b
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -93813,7 +94392,8 @@ func (s *Server) handleReposListForAuthenticatedUserRequest(args [0]string, args
 					In:   "query",
 				}: params.Before,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -93979,7 +94559,8 @@ func (s *Server) handleReposListForOrgRequest(args [1]string, argsEscaped bool, 
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -94146,7 +94727,8 @@ func (s *Server) handleReposListForUserRequest(args [1]string, argsEscaped bool,
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -94308,7 +94890,8 @@ func (s *Server) handleReposListForksRequest(args [2]string, argsEscaped bool, w
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -94467,7 +95050,8 @@ func (s *Server) handleReposListInvitationsRequest(args [2]string, argsEscaped b
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -94618,7 +95202,8 @@ func (s *Server) handleReposListInvitationsForAuthenticatedUserRequest(args [0]s
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -94769,7 +95354,8 @@ func (s *Server) handleReposListLanguagesRequest(args [2]string, argsEscaped boo
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -94927,7 +95513,8 @@ func (s *Server) handleReposListPagesBuildsRequest(args [2]string, argsEscaped b
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -95082,7 +95669,8 @@ func (s *Server) handleReposListPublicRequest(args [0]string, argsEscaped bool, 
 					In:   "query",
 				}: params.Since,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -95251,7 +95839,8 @@ func (s *Server) handleReposListPullRequestsAssociatedWithCommitRequest(args [3]
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -95413,7 +96002,8 @@ func (s *Server) handleReposListReleaseAssetsRequest(args [3]string, argsEscaped
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -95577,7 +96167,8 @@ func (s *Server) handleReposListReleasesRequest(args [2]string, argsEscaped bool
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -95735,7 +96326,8 @@ func (s *Server) handleReposListTagsRequest(args [2]string, argsEscaped bool, w 
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -95893,7 +96485,8 @@ func (s *Server) handleReposListTeamsRequest(args [2]string, argsEscaped bool, w
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -96055,7 +96648,8 @@ func (s *Server) handleReposListWebhookDeliveriesRequest(args [3]string, argsEsc
 					In:   "query",
 				}: params.Cursor,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -96213,7 +96807,8 @@ func (s *Server) handleReposListWebhooksRequest(args [2]string, argsEscaped bool
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -96378,7 +96973,8 @@ func (s *Server) handleReposMergeRequest(args [2]string, argsEscaped bool, w htt
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -96545,7 +97141,8 @@ func (s *Server) handleReposMergeUpstreamRequest(args [2]string, argsEscaped boo
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -96701,7 +97298,8 @@ func (s *Server) handleReposPingWebhookRequest(args [3]string, argsEscaped bool,
 					In:   "path",
 				}: params.HookID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -96859,7 +97457,8 @@ func (s *Server) handleReposRedeliverWebhookDeliveryRequest(args [4]string, args
 					In:   "path",
 				}: params.DeliveryID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -97040,7 +97639,8 @@ func (s *Server) handleReposRemoveAppAccessRestrictionsRequest(args [3]string, a
 					In:   "path",
 				}: params.Branch,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -97194,7 +97794,8 @@ func (s *Server) handleReposRemoveCollaboratorRequest(args [3]string, argsEscape
 					In:   "path",
 				}: params.Username,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -97368,7 +97969,8 @@ func (s *Server) handleReposRemoveStatusCheckContextsRequest(args [3]string, arg
 					In:   "path",
 				}: params.Branch,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -97527,7 +98129,8 @@ func (s *Server) handleReposRemoveStatusCheckProtectionRequest(args [3]string, a
 					In:   "path",
 				}: params.Branch,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -97708,7 +98311,8 @@ func (s *Server) handleReposRemoveTeamAccessRestrictionsRequest(args [3]string, 
 					In:   "path",
 				}: params.Branch,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -97888,7 +98492,8 @@ func (s *Server) handleReposRemoveUserAccessRestrictionsRequest(args [3]string, 
 					In:   "path",
 				}: params.Branch,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -98076,7 +98681,8 @@ func (s *Server) handleReposRenameBranchRequest(args [3]string, argsEscaped bool
 					In:   "path",
 				}: params.Branch,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -98241,7 +98847,8 @@ func (s *Server) handleReposReplaceAllTopicsRequest(args [2]string, argsEscaped 
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -98397,7 +99004,8 @@ func (s *Server) handleReposRequestPagesBuildRequest(args [2]string, argsEscaped
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -98559,7 +99167,8 @@ func (s *Server) handleReposSetAdminBranchProtectionRequest(args [3]string, args
 					In:   "path",
 				}: params.Branch,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -98742,7 +99351,8 @@ func (s *Server) handleReposSetAppAccessRestrictionsRequest(args [3]string, args
 					In:   "path",
 				}: params.Branch,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -98916,7 +99526,8 @@ func (s *Server) handleReposSetStatusCheckContextsRequest(args [3]string, argsEs
 					In:   "path",
 				}: params.Branch,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -99098,7 +99709,8 @@ func (s *Server) handleReposSetTeamAccessRestrictionsRequest(args [3]string, arg
 					In:   "path",
 				}: params.Branch,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -99279,7 +99891,8 @@ func (s *Server) handleReposSetUserAccessRestrictionsRequest(args [3]string, arg
 					In:   "path",
 				}: params.Branch,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -99437,7 +100050,8 @@ func (s *Server) handleReposTestPushWebhookRequest(args [3]string, argsEscaped b
 					In:   "path",
 				}: params.HookID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -99607,7 +100221,8 @@ func (s *Server) handleReposTransferRequest(args [2]string, argsEscaped bool, w 
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -99774,7 +100389,8 @@ func (s *Server) handleReposUpdateRequest(args [2]string, argsEscaped bool, w ht
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -99954,7 +100570,8 @@ func (s *Server) handleReposUpdateBranchProtectionRequest(args [3]string, argsEs
 					In:   "path",
 				}: params.Branch,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -100123,7 +100740,8 @@ func (s *Server) handleReposUpdateCommitCommentRequest(args [3]string, argsEscap
 					In:   "path",
 				}: params.CommentID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -100292,7 +100910,8 @@ func (s *Server) handleReposUpdateInvitationRequest(args [3]string, argsEscaped 
 					In:   "path",
 				}: params.InvitationID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -100471,7 +101090,8 @@ func (s *Server) handleReposUpdatePullRequestReviewProtectionRequest(args [3]str
 					In:   "path",
 				}: params.Branch,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -100640,7 +101260,8 @@ func (s *Server) handleReposUpdateReleaseRequest(args [3]string, argsEscaped boo
 					In:   "path",
 				}: params.ReleaseID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -100809,7 +101430,8 @@ func (s *Server) handleReposUpdateReleaseAssetRequest(args [3]string, argsEscape
 					In:   "path",
 				}: params.AssetID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -100986,7 +101608,8 @@ func (s *Server) handleReposUpdateStatusCheckProtectionRequest(args [3]string, a
 					In:   "path",
 				}: params.Branch,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -101159,7 +101782,8 @@ func (s *Server) handleReposUpdateWebhookRequest(args [3]string, argsEscaped boo
 					In:   "path",
 				}: params.HookID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -101334,7 +101958,8 @@ func (s *Server) handleReposUpdateWebhookConfigForRepoRequest(args [3]string, ar
 					In:   "path",
 				}: params.HookID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -101544,7 +102169,8 @@ func (s *Server) handleReposUploadReleaseAssetRequest(args [3]string, argsEscape
 					In:   "query",
 				}: params.Label,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -101694,7 +102320,8 @@ func (s *Server) handleScimDeleteUserFromOrgRequest(args [2]string, argsEscaped 
 					In:   "path",
 				}: params.ScimUserID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -101844,7 +102471,8 @@ func (s *Server) handleScimGetProvisioningInformationForUserRequest(args [2]stri
 					In:   "path",
 				}: params.ScimUserID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -102035,7 +102663,8 @@ func (s *Server) handleScimListProvisionedIdentitiesRequest(args [1]string, args
 					In:   "query",
 				}: params.Filter,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -102196,7 +102825,8 @@ func (s *Server) handleScimProvisionAndInviteUserRequest(args [1]string, argsEsc
 					In:   "path",
 				}: params.Org,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -102371,7 +103001,8 @@ func (s *Server) handleScimSetInformationForProvisionedUserRequest(args [2]strin
 					In:   "path",
 				}: params.ScimUserID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -102557,7 +103188,8 @@ func (s *Server) handleScimUpdateAttributeForUserRequest(args [2]string, argsEsc
 					In:   "path",
 				}: params.ScimUserID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -102746,7 +103378,8 @@ func (s *Server) handleSearchCodeRequest(args [0]string, argsEscaped bool, w htt
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -102922,7 +103555,8 @@ func (s *Server) handleSearchCommitsRequest(args [0]string, argsEscaped bool, w 
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -103108,7 +103742,8 @@ func (s *Server) handleSearchIssuesAndPullRequestsRequest(args [0]string, argsEs
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -103289,7 +103924,8 @@ func (s *Server) handleSearchLabelsRequest(args [0]string, argsEscaped bool, w h
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -103473,7 +104109,8 @@ func (s *Server) handleSearchReposRequest(args [0]string, argsEscaped bool, w ht
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -103645,7 +104282,8 @@ func (s *Server) handleSearchTopicsRequest(args [0]string, argsEscaped bool, w h
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -103822,7 +104460,8 @@ func (s *Server) handleSearchUsersRequest(args [0]string, argsEscaped bool, w ht
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -103980,7 +104619,8 @@ func (s *Server) handleSecretScanningGetAlertRequest(args [3]string, argsEscaped
 					In:   "path",
 				}: params.AlertNumber,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -104146,7 +104786,8 @@ func (s *Server) handleSecretScanningListAlertsForOrgRequest(args [1]string, arg
 					In:   "query",
 				}: params.PerPage,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -104316,7 +104957,8 @@ func (s *Server) handleSecretScanningListAlertsForRepoRequest(args [2]string, ar
 					In:   "query",
 				}: params.PerPage,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -104489,7 +105131,8 @@ func (s *Server) handleSecretScanningUpdateAlertRequest(args [3]string, argsEsca
 					In:   "path",
 				}: params.AlertNumber,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -104666,7 +105309,8 @@ func (s *Server) handleTeamsAddMemberLegacyRequest(args [2]string, argsEscaped b
 					In:   "path",
 				}: params.Username,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -104862,7 +105506,8 @@ func (s *Server) handleTeamsAddOrUpdateMembershipForUserInOrgRequest(args [3]str
 					In:   "path",
 				}: params.Username,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -105059,7 +105704,8 @@ func (s *Server) handleTeamsAddOrUpdateMembershipForUserLegacyRequest(args [2]st
 					In:   "path",
 				}: params.Username,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -105233,7 +105879,8 @@ func (s *Server) handleTeamsAddOrUpdateProjectPermissionsInOrgRequest(args [3]st
 					In:   "path",
 				}: params.ProjectID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -105408,7 +106055,8 @@ func (s *Server) handleTeamsAddOrUpdateProjectPermissionsLegacyRequest(args [2]s
 					In:   "path",
 				}: params.ProjectID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -105596,7 +106244,8 @@ func (s *Server) handleTeamsAddOrUpdateRepoPermissionsInOrgRequest(args [4]strin
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -105781,7 +106430,8 @@ func (s *Server) handleTeamsAddOrUpdateRepoPermissionsLegacyRequest(args [3]stri
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -105939,7 +106589,8 @@ func (s *Server) handleTeamsCheckPermissionsForProjectInOrgRequest(args [3]strin
 					In:   "path",
 				}: params.ProjectID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -106098,7 +106749,8 @@ func (s *Server) handleTeamsCheckPermissionsForProjectLegacyRequest(args [2]stri
 					In:   "path",
 				}: params.ProjectID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -106269,7 +106921,8 @@ func (s *Server) handleTeamsCheckPermissionsForRepoInOrgRequest(args [4]string, 
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -106435,7 +107088,8 @@ func (s *Server) handleTeamsCheckPermissionsForRepoLegacyRequest(args [3]string,
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -106604,7 +107258,8 @@ func (s *Server) handleTeamsCreateRequest(args [1]string, argsEscaped bool, w ht
 					In:   "path",
 				}: params.Org,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -106786,7 +107441,8 @@ func (s *Server) handleTeamsCreateDiscussionCommentInOrgRequest(args [3]string, 
 					In:   "path",
 				}: params.DiscussionNumber,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -106967,7 +107623,8 @@ func (s *Server) handleTeamsCreateDiscussionCommentLegacyRequest(args [2]string,
 					In:   "path",
 				}: params.DiscussionNumber,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -107145,7 +107802,8 @@ func (s *Server) handleTeamsCreateDiscussionInOrgRequest(args [2]string, argsEsc
 					In:   "path",
 				}: params.TeamSlug,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -107322,7 +107980,8 @@ func (s *Server) handleTeamsCreateDiscussionLegacyRequest(args [1]string, argsEs
 					In:   "path",
 				}: params.TeamID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -107497,7 +108156,8 @@ func (s *Server) handleTeamsCreateOrUpdateIdpGroupConnectionsInOrgRequest(args [
 					In:   "path",
 				}: params.TeamSlug,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -107672,7 +108332,8 @@ func (s *Server) handleTeamsCreateOrUpdateIdpGroupConnectionsLegacyRequest(args 
 					In:   "path",
 				}: params.TeamID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -107835,7 +108496,8 @@ func (s *Server) handleTeamsDeleteDiscussionCommentInOrgRequest(args [4]string, 
 					In:   "path",
 				}: params.CommentNumber,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -107997,7 +108659,8 @@ func (s *Server) handleTeamsDeleteDiscussionCommentLegacyRequest(args [3]string,
 					In:   "path",
 				}: params.CommentNumber,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -108156,7 +108819,8 @@ func (s *Server) handleTeamsDeleteDiscussionInOrgRequest(args [3]string, argsEsc
 					In:   "path",
 				}: params.DiscussionNumber,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -108314,7 +108978,8 @@ func (s *Server) handleTeamsDeleteDiscussionLegacyRequest(args [2]string, argsEs
 					In:   "path",
 				}: params.DiscussionNumber,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -108469,7 +109134,8 @@ func (s *Server) handleTeamsDeleteInOrgRequest(args [2]string, argsEscaped bool,
 					In:   "path",
 				}: params.TeamSlug,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -108624,7 +109290,8 @@ func (s *Server) handleTeamsDeleteLegacyRequest(args [1]string, argsEscaped bool
 					In:   "path",
 				}: params.TeamID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -108777,7 +109444,8 @@ func (s *Server) handleTeamsGetByNameRequest(args [2]string, argsEscaped bool, w
 					In:   "path",
 				}: params.TeamSlug,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -108941,7 +109609,8 @@ func (s *Server) handleTeamsGetDiscussionCommentInOrgRequest(args [4]string, arg
 					In:   "path",
 				}: params.CommentNumber,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -109104,7 +109773,8 @@ func (s *Server) handleTeamsGetDiscussionCommentLegacyRequest(args [3]string, ar
 					In:   "path",
 				}: params.CommentNumber,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -109264,7 +109934,8 @@ func (s *Server) handleTeamsGetDiscussionInOrgRequest(args [3]string, argsEscape
 					In:   "path",
 				}: params.DiscussionNumber,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -109423,7 +110094,8 @@ func (s *Server) handleTeamsGetDiscussionLegacyRequest(args [2]string, argsEscap
 					In:   "path",
 				}: params.DiscussionNumber,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -109574,7 +110246,8 @@ func (s *Server) handleTeamsGetLegacyRequest(args [1]string, argsEscaped bool, w
 					In:   "path",
 				}: params.TeamID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -109733,7 +110406,8 @@ func (s *Server) handleTeamsGetMemberLegacyRequest(args [2]string, argsEscaped b
 					In:   "path",
 				}: params.Username,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -109899,7 +110573,8 @@ func (s *Server) handleTeamsGetMembershipForUserInOrgRequest(args [3]string, arg
 					In:   "path",
 				}: params.Username,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -110064,7 +110739,8 @@ func (s *Server) handleTeamsGetMembershipForUserLegacyRequest(args [2]string, ar
 					In:   "path",
 				}: params.Username,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -110218,7 +110894,8 @@ func (s *Server) handleTeamsListRequest(args [1]string, argsEscaped bool, w http
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -110379,7 +111056,8 @@ func (s *Server) handleTeamsListChildInOrgRequest(args [2]string, argsEscaped bo
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -110538,7 +111216,8 @@ func (s *Server) handleTeamsListChildLegacyRequest(args [1]string, argsEscaped b
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -110709,7 +111388,8 @@ func (s *Server) handleTeamsListDiscussionCommentsInOrgRequest(args [3]string, a
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -110879,7 +111559,8 @@ func (s *Server) handleTeamsListDiscussionCommentsLegacyRequest(args [2]string, 
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -111050,7 +111731,8 @@ func (s *Server) handleTeamsListDiscussionsInOrgRequest(args [2]string, argsEsca
 					In:   "query",
 				}: params.Pinned,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -111216,7 +111898,8 @@ func (s *Server) handleTeamsListDiscussionsLegacyRequest(args [1]string, argsEsc
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -111370,7 +112053,8 @@ func (s *Server) handleTeamsListForAuthenticatedUserRequest(args [0]string, args
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -111527,7 +112211,8 @@ func (s *Server) handleTeamsListIdpGroupsForLegacyRequest(args [1]string, argsEs
 					In:   "path",
 				}: params.TeamID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -111689,7 +112374,8 @@ func (s *Server) handleTeamsListIdpGroupsForOrgRequest(args [1]string, argsEscap
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -111847,7 +112533,8 @@ func (s *Server) handleTeamsListIdpGroupsInOrgRequest(args [2]string, argsEscape
 					In:   "path",
 				}: params.TeamSlug,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -112011,7 +112698,8 @@ func (s *Server) handleTeamsListMembersInOrgRequest(args [2]string, argsEscaped 
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -112176,7 +112864,8 @@ func (s *Server) handleTeamsListMembersLegacyRequest(args [1]string, argsEscaped
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -112340,7 +113029,8 @@ func (s *Server) handleTeamsListPendingInvitationsInOrgRequest(args [2]string, a
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -112504,7 +113194,8 @@ func (s *Server) handleTeamsListPendingInvitationsLegacyRequest(args [1]string, 
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -112665,7 +113356,8 @@ func (s *Server) handleTeamsListProjectsInOrgRequest(args [2]string, argsEscaped
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -112826,7 +113518,8 @@ func (s *Server) handleTeamsListProjectsLegacyRequest(args [1]string, argsEscape
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -112987,7 +113680,8 @@ func (s *Server) handleTeamsListReposInOrgRequest(args [2]string, argsEscaped bo
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -113146,7 +113840,8 @@ func (s *Server) handleTeamsListReposLegacyRequest(args [1]string, argsEscaped b
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -113319,7 +114014,8 @@ func (s *Server) handleTeamsRemoveMemberLegacyRequest(args [2]string, argsEscape
 					In:   "path",
 				}: params.Username,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -113491,7 +114187,8 @@ func (s *Server) handleTeamsRemoveMembershipForUserInOrgRequest(args [3]string, 
 					In:   "path",
 				}: params.Username,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -113662,7 +114359,8 @@ func (s *Server) handleTeamsRemoveMembershipForUserLegacyRequest(args [2]string,
 					In:   "path",
 				}: params.Username,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -113822,7 +114520,8 @@ func (s *Server) handleTeamsRemoveProjectInOrgRequest(args [3]string, argsEscape
 					In:   "path",
 				}: params.ProjectID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -113982,7 +114681,8 @@ func (s *Server) handleTeamsRemoveProjectLegacyRequest(args [2]string, argsEscap
 					In:   "path",
 				}: params.ProjectID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -114146,7 +114846,8 @@ func (s *Server) handleTeamsRemoveRepoInOrgRequest(args [4]string, argsEscaped b
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -114310,7 +115011,8 @@ func (s *Server) handleTeamsRemoveRepoLegacyRequest(args [3]string, argsEscaped 
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -114489,7 +115191,8 @@ func (s *Server) handleTeamsUpdateDiscussionCommentInOrgRequest(args [4]string, 
 					In:   "path",
 				}: params.CommentNumber,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -114667,7 +115370,8 @@ func (s *Server) handleTeamsUpdateDiscussionCommentLegacyRequest(args [3]string,
 					In:   "path",
 				}: params.CommentNumber,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -114842,7 +115546,8 @@ func (s *Server) handleTeamsUpdateDiscussionInOrgRequest(args [3]string, argsEsc
 					In:   "path",
 				}: params.DiscussionNumber,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -115016,7 +115721,8 @@ func (s *Server) handleTeamsUpdateDiscussionLegacyRequest(args [2]string, argsEs
 					In:   "path",
 				}: params.DiscussionNumber,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -115184,7 +115890,8 @@ func (s *Server) handleTeamsUpdateInOrgRequest(args [2]string, argsEscaped bool,
 					In:   "path",
 				}: params.TeamSlug,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -115354,7 +116061,8 @@ func (s *Server) handleTeamsUpdateLegacyRequest(args [1]string, argsEscaped bool
 					In:   "path",
 				}: params.TeamID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -115500,6 +116208,7 @@ func (s *Server) handleUsersAddEmailForAuthenticatedRequest(args [0]string, args
 			Body:             request,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -115646,7 +116355,8 @@ func (s *Server) handleUsersBlockRequest(args [1]string, argsEscaped bool, w htt
 					In:   "path",
 				}: params.Username,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -115792,7 +116502,8 @@ func (s *Server) handleUsersCheckBlockedRequest(args [1]string, argsEscaped bool
 					In:   "path",
 				}: params.Username,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -115942,7 +116653,8 @@ func (s *Server) handleUsersCheckFollowingForUserRequest(args [2]string, argsEsc
 					In:   "path",
 				}: params.TargetUser,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -116088,7 +116800,8 @@ func (s *Server) handleUsersCheckPersonIsFollowedByAuthenticatedRequest(args [1]
 					In:   "path",
 				}: params.Username,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -116237,6 +116950,7 @@ func (s *Server) handleUsersCreateGpgKeyForAuthenticatedRequest(args [0]string, 
 			Body:             request,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -116386,6 +117100,7 @@ func (s *Server) handleUsersCreatePublicSSHKeyForAuthenticatedRequest(args [0]st
 			Body:             request,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -116532,6 +117247,7 @@ func (s *Server) handleUsersDeleteEmailForAuthenticatedRequest(args [0]string, a
 			Body:             request,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -116681,7 +117397,8 @@ func (s *Server) handleUsersDeleteGpgKeyForAuthenticatedRequest(args [1]string, 
 					In:   "path",
 				}: params.GpgKeyID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -116830,7 +117547,8 @@ func (s *Server) handleUsersDeletePublicSSHKeyForAuthenticatedRequest(args [1]st
 					In:   "path",
 				}: params.KeyID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -116982,7 +117700,8 @@ func (s *Server) handleUsersFollowRequest(args [1]string, argsEscaped bool, w ht
 					In:   "path",
 				}: params.Username,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -117113,6 +117832,7 @@ func (s *Server) handleUsersGetAuthenticatedRequest(args [0]string, argsEscaped 
 			Body:             nil,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -117278,7 +117998,8 @@ func (s *Server) handleUsersGetByUsernameRequest(args [1]string, argsEscaped boo
 					In:   "path",
 				}: params.Username,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -117441,7 +118162,8 @@ func (s *Server) handleUsersGetContextForUserRequest(args [1]string, argsEscaped
 					In:   "query",
 				}: params.SubjectID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -117590,7 +118312,8 @@ func (s *Server) handleUsersGetGpgKeyForAuthenticatedRequest(args [1]string, arg
 					In:   "path",
 				}: params.GpgKeyID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -117739,7 +118462,8 @@ func (s *Server) handleUsersGetPublicSSHKeyForAuthenticatedRequest(args [1]strin
 					In:   "path",
 				}: params.KeyID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -117895,7 +118619,8 @@ func (s *Server) handleUsersListRequest(args [0]string, argsEscaped bool, w http
 					In:   "query",
 				}: params.PerPage,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -118022,6 +118747,7 @@ func (s *Server) handleUsersListBlockedByAuthenticatedRequest(args [0]string, ar
 			Body:             nil,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -118173,7 +118899,8 @@ func (s *Server) handleUsersListEmailsForAuthenticatedRequest(args [0]string, ar
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -118323,7 +119050,8 @@ func (s *Server) handleUsersListFollowedByAuthenticatedRequest(args [0]string, a
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -118473,7 +119201,8 @@ func (s *Server) handleUsersListFollowersForAuthenticatedUserRequest(args [0]str
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -118627,7 +119356,8 @@ func (s *Server) handleUsersListFollowersForUserRequest(args [1]string, argsEsca
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -118781,7 +119511,8 @@ func (s *Server) handleUsersListFollowingForUserRequest(args [1]string, argsEsca
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -118934,7 +119665,8 @@ func (s *Server) handleUsersListGpgKeysForAuthenticatedRequest(args [0]string, a
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -119088,7 +119820,8 @@ func (s *Server) handleUsersListGpgKeysForUserRequest(args [1]string, argsEscape
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -119242,7 +119975,8 @@ func (s *Server) handleUsersListPublicEmailsForAuthenticatedRequest(args [0]stri
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -119396,7 +120130,8 @@ func (s *Server) handleUsersListPublicKeysForUserRequest(args [1]string, argsEsc
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -119549,7 +120284,8 @@ func (s *Server) handleUsersListPublicSSHKeysForAuthenticatedRequest(args [0]str
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -119695,6 +120431,7 @@ func (s *Server) handleUsersSetPrimaryEmailVisibilityForAuthenticatedRequest(arg
 			Body:             request,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -119841,7 +120578,8 @@ func (s *Server) handleUsersUnblockRequest(args [1]string, argsEscaped bool, w h
 					In:   "path",
 				}: params.Username,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -119988,7 +120726,8 @@ func (s *Server) handleUsersUnfollowRequest(args [1]string, argsEscaped bool, w 
 					In:   "path",
 				}: params.Username,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -120136,6 +120875,7 @@ func (s *Server) handleUsersUpdateAuthenticatedRequest(args [0]string, argsEscap
 			Body:             request,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 

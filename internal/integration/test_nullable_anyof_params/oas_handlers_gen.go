@@ -146,7 +146,8 @@ func (s *Server) handleListDesktopsRequest(args [0]string, argsEscaped bool, w h
 					In:   "header",
 				}: params.XTraceID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (

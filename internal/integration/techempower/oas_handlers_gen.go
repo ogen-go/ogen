@@ -145,7 +145,8 @@ func (s *Server) handleCachingRequest(args [0]string, argsEscaped bool, w http.R
 					In:   "query",
 				}: params.Count,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -273,6 +274,7 @@ func (s *Server) handleDBRequest(args [0]string, argsEscaped bool, w http.Respon
 			Body:             nil,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -402,6 +404,7 @@ func (s *Server) handleJSONRequest(args [0]string, argsEscaped bool, w http.Resp
 			Body:             nil,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -551,7 +554,8 @@ func (s *Server) handleQueriesRequest(args [0]string, argsEscaped bool, w http.R
 					In:   "query",
 				}: params.Queries,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -699,7 +703,8 @@ func (s *Server) handleUpdatesRequest(args [0]string, argsEscaped bool, w http.R
 					In:   "query",
 				}: params.Queries,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
