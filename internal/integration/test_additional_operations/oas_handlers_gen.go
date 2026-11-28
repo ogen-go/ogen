@@ -37,6 +37,8 @@ func (c *codeRecorder) Unwrap() http.ResponseWriter {
 //
 // LINK /echo
 func (s *Server) handleEchoRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
 	r.Pattern = "/echo"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter

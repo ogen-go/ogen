@@ -37,6 +37,8 @@ func (c *codeRecorder) Unwrap() http.ResponseWriter {
 //
 // POST /onlyForm
 func (s *Server) handleOnlyFormRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
 	r.Pattern = "/onlyForm"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
@@ -179,6 +181,8 @@ func (s *Server) handleOnlyFormRequest(args [0]string, argsEscaped bool, w http.
 //
 // POST /onlyMultipartFile
 func (s *Server) handleOnlyMultipartFileRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
 	r.Pattern = "/onlyMultipartFile"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
@@ -321,6 +325,8 @@ func (s *Server) handleOnlyMultipartFileRequest(args [0]string, argsEscaped bool
 //
 // POST /onlyMultipartForm
 func (s *Server) handleOnlyMultipartFormRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
 	r.Pattern = "/onlyMultipartForm"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
@@ -463,6 +469,8 @@ func (s *Server) handleOnlyMultipartFormRequest(args [0]string, argsEscaped bool
 //
 // POST /testFormURLEncoded
 func (s *Server) handleTestFormURLEncodedRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
 	r.Pattern = "/testFormURLEncoded"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
@@ -605,6 +613,8 @@ func (s *Server) handleTestFormURLEncodedRequest(args [0]string, argsEscaped boo
 //
 // POST /testMultipart
 func (s *Server) handleTestMultipartRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
 	r.Pattern = "/testMultipart"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
@@ -747,6 +757,8 @@ func (s *Server) handleTestMultipartRequest(args [0]string, argsEscaped bool, w 
 //
 // POST /testMultipartUpload
 func (s *Server) handleTestMultipartUploadRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
 	r.Pattern = "/testMultipartUpload"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
@@ -889,6 +901,8 @@ func (s *Server) handleTestMultipartUploadRequest(args [0]string, argsEscaped bo
 //
 // POST /testReuseFormOptionalSchema
 func (s *Server) handleTestReuseFormOptionalSchemaRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
 	r.Pattern = "/testReuseFormOptionalSchema"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
@@ -1031,6 +1045,8 @@ func (s *Server) handleTestReuseFormOptionalSchemaRequest(args [0]string, argsEs
 //
 // POST /testReuseFormSchema
 func (s *Server) handleTestReuseFormSchemaRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
 	r.Pattern = "/testReuseFormSchema"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
@@ -1173,6 +1189,8 @@ func (s *Server) handleTestReuseFormSchemaRequest(args [0]string, argsEscaped bo
 //
 // POST /testShareFormSchema
 func (s *Server) handleTestShareFormSchemaRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
 	r.Pattern = "/testShareFormSchema"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter

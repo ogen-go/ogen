@@ -39,6 +39,8 @@ func (c *codeRecorder) Unwrap() http.ResponseWriter {
 //
 // POST /pets
 func (s *Server) handleCreatePetRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
 	r.Pattern = "/pets"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
@@ -183,6 +185,8 @@ func (s *Server) handleCreatePetRequest(args [0]string, argsEscaped bool, w http
 //
 // GET /notifications
 func (s *Server) handleListNotificationsRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
 	r.Pattern = "/notifications"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
@@ -308,6 +312,8 @@ func (s *Server) handleListNotificationsRequest(args [0]string, argsEscaped bool
 //
 // GET /pets
 func (s *Server) handleListPetsRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
 	r.Pattern = "/pets"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
@@ -433,6 +439,8 @@ func (s *Server) handleListPetsRequest(args [0]string, argsEscaped bool, w http.
 //
 // GET /vehicles
 func (s *Server) handleListVehiclesRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
 	r.Pattern = "/vehicles"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter

@@ -37,6 +37,8 @@ func (c *codeRecorder) Unwrap() http.ResponseWriter {
 //
 // POST /event
 func (s *Server) handlePublishEventRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
 	r.Pattern = "/event"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
@@ -188,6 +190,8 @@ func (s *Server) handlePublishEventRequest(args [0]string, argsEscaped bool, w h
 
 // handleStatusWebhookRequest handles statusWebhook operation.
 func (s *WebhookServer) handleStatusWebhookRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
 	r.Pattern = "/"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
@@ -308,6 +312,8 @@ func (s *WebhookServer) handleStatusWebhookRequest(args [0]string, argsEscaped b
 
 // handleUpdateDeleteRequest handles DELETE update operation.
 func (s *WebhookServer) handleUpdateDeleteRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
 	r.Pattern = "/"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
@@ -427,6 +433,8 @@ func (s *WebhookServer) handleUpdateDeleteRequest(args [0]string, argsEscaped bo
 
 // handleUpdateWebhookRequest handles updateWebhook operation.
 func (s *WebhookServer) handleUpdateWebhookRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
 	r.Pattern = "/"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter

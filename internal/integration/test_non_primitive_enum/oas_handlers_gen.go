@@ -36,6 +36,8 @@ func (c *codeRecorder) Unwrap() http.ResponseWriter {
 //
 // GET /test
 func (s *Server) handleGetTestRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
 	r.Pattern = "/test"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter

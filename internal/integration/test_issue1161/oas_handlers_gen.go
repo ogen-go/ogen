@@ -36,6 +36,8 @@ func (c *codeRecorder) Unwrap() http.ResponseWriter {
 //
 // GET /foo/bar/baz
 func (s *Server) handleFooBarBazGetRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
 	r.Pattern = "/foo/bar/baz"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
@@ -158,6 +160,8 @@ func (s *Server) handleFooBarBazGetRequest(args [0]string, argsEscaped bool, w h
 //
 // GET /foo/bar/qux
 func (s *Server) handleFooBarQuxGetRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
 	r.Pattern = "/foo/bar/qux"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
@@ -280,6 +284,8 @@ func (s *Server) handleFooBarQuxGetRequest(args [0]string, argsEscaped bool, w h
 //
 // GET /foo/{param}/xyz
 func (s *Server) handleFooParamXyzGetRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
 	r.Pattern = "/foo/{param}/xyz"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
