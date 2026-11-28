@@ -1,6 +1,8 @@
 package gen
 
 import (
+	"maps"
+	"slices"
 	"strings"
 
 	"github.com/go-faster/errors"
@@ -68,54 +70,8 @@ func (g *Generator) generateOperation(ctx *genctx, webhookName string, spec *ope
 		return nil, errors.Wrap(err, "security")
 	}
 
-	// If we are not generating RAW data (no parameter parsing means no parameter structure is available):
-	if !op.HasRawResponse() {
-		isAcceptHeader := func(param *ir.Parameter) bool {
-			return param.Spec.In.Header() && param.Spec.Name == "Accept"
-		}
-		// If there is no manual specification of the Accept parameter
-		if _, ok := xslices.FindFunc(op.Params, isAcceptHeader); !ok {
-			supportsMultipleMediaTypes := false
-			// And at least one operation defines multiple media types
-			for _, statusCode := range spec.Responses.StatusCode {
-				if len(statusCode.Content) > 1 {
-					supportsMultipleMediaTypes = true
-					break
-				}
-			}
-			if supportsMultipleMediaTypes {
-				mediaTypes := map[string]any{}
-				for _, statusCode := range spec.Responses.StatusCode {
-					for mediaType := range statusCode.Content {
-						mediaTypes[mediaType] = nil
-					}
-				}
-
-				mediaTypeType, ok := ctx.global.types["AcceptHeader"]
-				if !ok {
-					mediaTypeType = &ir.Type{
-						Doc:  "Auto-generated parameter for the Accept header",
-						Kind: ir.KindStruct,
-						Name: "ht.AcceptHeader",
-					}
-				}
-
-				acceptParam := &ir.Parameter{
-					Name: "Accept",
-					Type: mediaTypeType,
-					Spec: &openapi.Parameter{
-						Name:        "Accept",
-						Description: "Auto-generated parameter for the Accept header",
-						Schema: &jsonschema.Schema{
-							Type: jsonschema.String,
-						},
-						In: openapi.LocationHeader,
-					},
-				}
-
-				op.Params = append(op.Params, acceptParam)
-			}
-		}
+	if acceptParam := acceptHeaderParameter(op, spec); acceptParam != nil {
+		op.Params = append(op.Params, acceptParam)
 	}
 
 	return op, nil
@@ -166,4 +122,48 @@ func convertPathParts(parts openapi.Path, params []*ir.Parameter) []*ir.PathPart
 	}
 
 	return result
+}
+
+// acceptHeaderParameter returns the auto-generated parameter for the Accept
+// header, if some response of the operation has multiple content types.
+//
+// Returns nil if the parameter is not needed or can't be added.
+func acceptHeaderParameter(op *ir.Operation, spec *openapi.Operation) *ir.Parameter {
+	if op.HasRawResponse() {
+		// No parameter parsing means no parameter structure is available.
+		return nil
+	}
+
+	for _, p := range op.Params {
+		// Accept header is already defined, or the name is taken by other parameter.
+		if p.Name == "Accept" || (p.Spec.In.Header() && strings.EqualFold(p.Spec.Name, "Accept")) {
+			return nil
+		}
+	}
+
+	responses := slices.Collect(maps.Values(spec.Responses.StatusCode))
+	responses = append(responses, spec.Responses.Pattern[:]...)
+	responses = append(responses, spec.Responses.Default)
+	if !slices.ContainsFunc(responses, func(r *openapi.Response) bool {
+		return r != nil && len(r.Content) > 1
+	}) {
+		return nil
+	}
+
+	return &ir.Parameter{
+		Name: "Accept",
+		Type: &ir.Type{
+			Doc:  "Auto-generated parameter for the Accept header",
+			Kind: ir.KindStruct,
+			Name: "ht.AcceptHeader",
+		},
+		Spec: &openapi.Parameter{
+			Name:        "Accept",
+			Description: "Auto-generated parameter for the Accept header",
+			Schema: &jsonschema.Schema{
+				Type: jsonschema.String,
+			},
+			In: openapi.LocationHeader,
+		},
+	}
 }

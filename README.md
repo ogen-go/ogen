@@ -329,6 +329,10 @@ For responses with multiple possible content types, a parameter is automatically
 If desired, the generated server can use this parameter to pick a response format, and the generated client can use this parameter to set the Accept header.
 Existing parameters remain untouched, and if a parameter is explicitly defined for the Accept header, no automatic parameter is generated.
 
+`MatchesContentType` follows the Accept header semantics: a request without the header accepts any media type,
+wildcards like `text/*` are supported, and a media range without parameters matches a media type with any parameters.
+Quality weights (`q=`) are ignored, so the server decides the preferred format by the order of checks.
+
 Given the following OpenAPI spec:
 
 ```yaml

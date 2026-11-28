@@ -1,7 +1,6 @@
 package http
 
 import (
-	"slices"
 	"strings"
 
 	"github.com/go-faster/errors"
@@ -10,8 +9,12 @@ import (
 )
 
 // AcceptHeader represents the content of an HTTP Accept Header.
-// Supports multiple content types (comma separated) and wild cards.
-// Does NOT support q-factor weighting (these values are stripped and ignored).
+//
+// Supports multiple media ranges (comma separated), wildcards and media type
+// parameters, e.g. "application/vnd.api+json;version=2".
+//
+// Does NOT support q-factor weighting: the weight and any parameters after
+// it are stripped and ignored.
 type AcceptHeader []string
 
 // AcceptHeaderNew creates a new accept header from the given media types.
@@ -28,34 +31,73 @@ func (s AcceptHeader) MarshalText() ([]byte, error) {
 
 // UnmarshalText implements encoding.TextUnmarshaler.
 func (s *AcceptHeader) UnmarshalText(data []byte) error {
-	// Early bail for empty values
-	if len(data) == 0 {
-		*s = nil
-	}
-	*s = strings.Split(string(data), ",")
-	for i, segment := range *s {
-		// Remove q-factor weighting
-		if semicolonIndex := strings.IndexByte(segment, ';'); semicolonIndex >= 0 {
-			segment = segment[:semicolonIndex]
+	var result AcceptHeader
+	for segment := range strings.SplitSeq(string(data), ",") {
+		if mediaRange := parseMediaRange(segment); mediaRange != "" {
+			result = append(result, mediaRange)
 		}
-		// Trim spaces to clean up leftovers from comma separation above (spaces are optional there)
-		(*s)[i] = strings.TrimSpace(segment)
 	}
-	// Remove empty segments
-	*s = slices.DeleteFunc(*s, func(segment string) bool { return len(segment) == 0 })
-	// Fold an empty slice into nil (by definition the same)
-	if len(*s) == 0 {
-		*s = nil
-	}
+	*s = result
 	return nil
 }
 
+// parseMediaRange normalizes a single media range of the Accept header.
+//
+// The type and subtype are lowercased, whitespace around parameters is
+// removed. The q-factor weight and accept extensions after it are dropped.
+func parseMediaRange(segment string) string {
+	typ, params, _ := strings.Cut(segment, ";")
+	typ = strings.ToLower(strings.TrimSpace(typ))
+	if typ == "" {
+		return ""
+	}
+
+	var b strings.Builder
+	b.WriteString(typ)
+	for param := range strings.SplitSeq(params, ";") {
+		param = strings.TrimSpace(param)
+		if param == "" {
+			continue
+		}
+		key, value, _ := strings.Cut(param, "=")
+		key = strings.TrimSpace(key)
+		if strings.EqualFold(key, "q") {
+			// Weight separates media type parameters from accept extensions.
+			break
+		}
+		b.WriteByte(';')
+		b.WriteString(strings.ToLower(key))
+		b.WriteByte('=')
+		b.WriteString(strings.TrimSpace(value))
+	}
+	return b.String()
+}
+
 // MatchesContentType returns true if the given content type is
-// matching at least one of the content types in the accept header.
+// matching at least one of the media ranges in the accept header.
+//
+// Empty header matches any content type, since a request without the Accept
+// header means that the client accepts any media type.
+//
+// Media range without parameters matches content type with any parameters.
+// Media range with parameters matches only content type with the same
+// parameters.
 func (s AcceptHeader) MatchesContentType(contentType string) bool {
-	return slices.ContainsFunc(s, func(pattern string) bool {
-		return MatchContentType(pattern, contentType)
-	})
+	if len(s) == 0 {
+		return true
+	}
+
+	ctType, ctParams, _ := strings.Cut(parseMediaRange(contentType), ";")
+	for _, pattern := range s {
+		typ, params, hasParams := strings.Cut(parseMediaRange(pattern), ";")
+		if !MatchContentType(typ, ctType) {
+			continue
+		}
+		if !hasParams || params == ctParams {
+			return true
+		}
+	}
+	return false
 }
 
 // DecodeURI decodes AcceptHeader from HTTP Headers.
@@ -72,7 +114,12 @@ func (s *AcceptHeader) DecodeURI(d uri.Decoder) error {
 }
 
 // EncodeURI encodes AcceptHeader as HTTP Headers.
+//
+// Empty header is not sent.
 func (s *AcceptHeader) EncodeURI(e uri.Encoder) error {
+	if len(*s) == 0 {
+		return nil
+	}
 	val, err := s.MarshalText()
 	if err != nil {
 		return errors.Wrap(err, "encode accept header")

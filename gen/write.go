@@ -312,13 +312,17 @@ func (g *Generator) WriteSource(fs FileSystem, pkgName string) error {
 			return errors.Wrap(err, "build feature set")
 		}
 	}
+	mediaTypes, err := g.MediaTypes()
+	if err != nil {
+		return errors.Wrap(err, "media types")
+	}
 	cfg := TemplateConfig{
 		Package:                   pkgName,
 		Operations:                g.operations,
 		DefaultOperations:         g.defaultOperations,
 		OperationGroups:           g.operationGroups,
 		Webhooks:                  g.webhooks,
-		MediaTypes:                g.MediaTypes(),
+		MediaTypes:                mediaTypes,
 		Types:                     types,
 		Interfaces:                interfaces,
 		Error:                     g.errType,

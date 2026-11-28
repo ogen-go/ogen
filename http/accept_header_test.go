@@ -83,6 +83,12 @@ func TestUnmarshalText(t *testing.T) {
 		require.NoError(t, err)
 		require.Equal(t, http.AcceptHeader([]string{"application/json", "text/*"}), actual)
 	})
+	t.Run("media type parameters are kept", func(t *testing.T) {
+		actual := http.AcceptHeaderNew()
+		err := actual.UnmarshalText([]byte("application/vnd.x+json; Version=3.0.0 ;q=0.5;ext=1, Text/HTML"))
+		require.NoError(t, err)
+		require.Equal(t, http.AcceptHeader([]string{"application/vnd.x+json;version=3.0.0", "text/html"}), actual)
+	})
 }
 
 type testEncoderDecoder struct {
@@ -163,10 +169,10 @@ func TestEncodeURI(t *testing.T) {
 }
 
 func TestMatchesContentType(t *testing.T) {
-	t.Run("empty matches nothing", func(t *testing.T) {
+	t.Run("empty matches any", func(t *testing.T) {
 		in := http.AcceptHeaderNew()
 		actual := in.MatchesContentType("application/json")
-		require.False(t, actual)
+		require.True(t, actual)
 	})
 	t.Run("single match", func(t *testing.T) {
 		in := http.AcceptHeaderNew("application/json")
@@ -188,4 +194,32 @@ func TestMatchesContentType(t *testing.T) {
 		actual := in.MatchesContentType("application/json")
 		require.False(t, actual)
 	})
+	t.Run("parameters", func(t *testing.T) {
+		for _, tt := range []struct {
+			accept      string
+			contentType string
+			want        bool
+		}{
+			{"application/vnd.x;version=3.0.0", "application/vnd.x;version=3.0.0", true},
+			{"application/vnd.x; version=3.0.0", "application/vnd.x;version=3.0.0", true},
+			{"application/vnd.x;version=3.0.0", "application/vnd.x;version=2.0.4", false},
+			{"application/vnd.x", "application/vnd.x;version=2.0.4", true},
+			{"application/*;q=0.8", "application/vnd.x;version=2.0.4", true},
+			{"*/*", "application/json", true},
+			{"Application/JSON", "application/json", true},
+			{"text/html, application/xml;q=0.9", "application/json", false},
+		} {
+			var in http.AcceptHeader
+			require.NoError(t, in.UnmarshalText([]byte(tt.accept)))
+			require.Equal(t, tt.want, in.MatchesContentType(tt.contentType), "%q matches %q", tt.accept, tt.contentType)
+		}
+	})
+}
+
+func TestEncodeURIEmpty(t *testing.T) {
+	encoder := &testEncoderDecoder{value: "unchanged", err: nil}
+
+	var in http.AcceptHeader
+	require.NoError(t, in.EncodeURI(encoder))
+	require.Equal(t, "unchanged", encoder.value)
 }
