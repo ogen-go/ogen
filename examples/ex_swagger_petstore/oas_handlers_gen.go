@@ -181,6 +181,7 @@ func (s *Server) handleAddPetRequest(args [0]string, argsEscaped bool, w http.Re
 			Body:             request,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -324,6 +325,7 @@ func (s *Server) handleCreateUserRequest(args [0]string, argsEscaped bool, w htt
 			Body:             request,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -467,6 +469,7 @@ func (s *Server) handleCreateUsersWithListInputRequest(args [0]string, argsEscap
 			Body:             request,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -611,7 +614,8 @@ func (s *Server) handleDeleteOrderRequest(args [1]string, argsEscaped bool, w ht
 					In:   "path",
 				}: params.OrderId,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -802,7 +806,8 @@ func (s *Server) handleDeletePetRequest(args [1]string, argsEscaped bool, w http
 					In:   "path",
 				}: params.PetId,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -945,7 +950,8 @@ func (s *Server) handleDeleteUserRequest(args [1]string, argsEscaped bool, w htt
 					In:   "path",
 				}: params.Username,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -1132,7 +1138,8 @@ func (s *Server) handleFindPetsByStatusRequest(args [0]string, argsEscaped bool,
 					In:   "query",
 				}: params.Status,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -1319,7 +1326,8 @@ func (s *Server) handleFindPetsByTagsRequest(args [0]string, argsEscaped bool, w
 					In:   "query",
 				}: params.Tags,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -1491,6 +1499,7 @@ func (s *Server) handleGetInventoryRequest(args [0]string, argsEscaped bool, w h
 			Body:             nil,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -1634,7 +1643,8 @@ func (s *Server) handleGetOrderByIdRequest(args [1]string, argsEscaped bool, w h
 					In:   "path",
 				}: params.OrderId,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -1839,7 +1849,8 @@ func (s *Server) handleGetPetByIdRequest(args [1]string, argsEscaped bool, w htt
 					In:   "path",
 				}: params.PetId,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -1982,7 +1993,8 @@ func (s *Server) handleGetUserByNameRequest(args [1]string, argsEscaped bool, w 
 					In:   "path",
 				}: params.Username,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -2129,7 +2141,8 @@ func (s *Server) handleLoginUserRequest(args [0]string, argsEscaped bool, w http
 					In:   "query",
 				}: params.Password,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -2253,6 +2266,7 @@ func (s *Server) handleLogoutUserRequest(args [0]string, argsEscaped bool, w htt
 			Body:             nil,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -2396,6 +2410,7 @@ func (s *Server) handlePlaceOrderRequest(args [0]string, argsEscaped bool, w htt
 			Body:             request,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -2583,6 +2598,7 @@ func (s *Server) handleUpdatePetRequest(args [0]string, argsEscaped bool, w http
 			Body:             request,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -2778,7 +2794,8 @@ func (s *Server) handleUpdatePetWithFormRequest(args [1]string, argsEscaped bool
 					In:   "query",
 				}: params.Status,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -2936,7 +2953,8 @@ func (s *Server) handleUpdateUserRequest(args [1]string, argsEscaped bool, w htt
 					In:   "path",
 				}: params.Username,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -3142,7 +3160,8 @@ func (s *Server) handleUploadFileRequest(args [1]string, argsEscaped bool, w htt
 					In:   "query",
 				}: params.AdditionalMetadata,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (

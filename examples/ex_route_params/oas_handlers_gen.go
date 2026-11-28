@@ -141,7 +141,8 @@ func (s *Server) handleDataGetRequest(args [2]string, argsEscaped bool, w http.R
 					In:   "path",
 				}: params.Key,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -265,6 +266,7 @@ func (s *Server) handleDataGetAnyRequest(args [0]string, argsEscaped bool, w htt
 			Body:             nil,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -408,7 +410,8 @@ func (s *Server) handleDataGetIDRequest(args [1]string, argsEscaped bool, w http
 					In:   "path",
 				}: params.ID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (

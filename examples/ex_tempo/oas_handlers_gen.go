@@ -119,6 +119,7 @@ func (s *Server) handleBuildInfoRequest(args [0]string, argsEscaped bool, w http
 			Body:             nil,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -254,6 +255,7 @@ func (s *Server) handleEchoRequest(args [0]string, argsEscaped bool, w http.Resp
 			Body:             nil,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -436,7 +438,8 @@ func (s *Server) handleSearchRequest(args [0]string, argsEscaped bool, w http.Re
 					In:   "query",
 				}: params.Spss,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -602,7 +605,8 @@ func (s *Server) handleSearchTagValuesRequest(args [1]string, argsEscaped bool, 
 					In:   "query",
 				}: params.End,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -768,7 +772,8 @@ func (s *Server) handleSearchTagValuesV2Request(args [1]string, argsEscaped bool
 					In:   "query",
 				}: params.End,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -930,7 +935,8 @@ func (s *Server) handleSearchTagsRequest(args [0]string, argsEscaped bool, w htt
 					In:   "query",
 				}: params.End,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -1092,7 +1098,8 @@ func (s *Server) handleSearchTagsV2Request(args [0]string, argsEscaped bool, w h
 					In:   "query",
 				}: params.End,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -1258,7 +1265,8 @@ func (s *Server) handleTraceByIDRequest(args [1]string, argsEscaped bool, w http
 					In:   "header",
 				}: params.Accept,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (

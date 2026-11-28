@@ -150,7 +150,8 @@ func (s *Server) handleComplicatedParameterNameGetRequest(args [0]string, argsEs
 					In:   "query",
 				}: params.Percent,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -303,7 +304,8 @@ func (s *Server) handleContentParametersRequest(args [1]string, argsEscaped bool
 					In:   "cookie",
 				}: params.Cookie,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -446,7 +448,8 @@ func (s *Server) handleCookieParameterRequest(args [0]string, argsEscaped bool, 
 					In:   "cookie",
 				}: params.Value,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -589,7 +592,8 @@ func (s *Server) handleHeaderParameterRequest(args [0]string, argsEscaped bool, 
 					In:   "header",
 				}: params.XValue,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -730,7 +734,8 @@ func (s *Server) handleObjectCookieParameterRequest(args [0]string, argsEscaped 
 					In:   "cookie",
 				}: params.Value,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -875,7 +880,8 @@ func (s *Server) handleObjectQueryParameterRequest(args [0]string, argsEscaped b
 					In:   "query",
 				}: params.DeepObject,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -1020,7 +1026,8 @@ func (s *Server) handleOptionalArrayParameterRequest(args [0]string, argsEscaped
 					In:   "header",
 				}: params.Header,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -1169,7 +1176,8 @@ func (s *Server) handleOptionalContentParametersRequest(args [0]string, argsEsca
 					In:   "cookie",
 				}: params.Cookie,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -1330,7 +1338,8 @@ func (s *Server) handleOptionalParametersRequest(args [0]string, argsEscaped boo
 					In:   "query",
 				}: params.Array,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -1473,7 +1482,8 @@ func (s *Server) handlePathParameterRequest(args [1]string, argsEscaped bool, w 
 					In:   "path",
 				}: params.Value,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -1620,7 +1630,8 @@ func (s *Server) handleSameNameRequest(args [1]string, argsEscaped bool, w http.
 					In:   "query",
 				}: params.QueryParam,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -1767,7 +1778,8 @@ func (s *Server) handleSimilarNamesRequest(args [0]string, argsEscaped bool, w h
 					In:   "header",
 				}: params.HeaderXParam,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -1914,7 +1926,8 @@ func (s *Server) handleSpaceDelimitedParameterRequest(args [0]string, argsEscape
 					In:   "query",
 				}: params.Joined,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (

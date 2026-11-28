@@ -135,7 +135,8 @@ func (s *Server) handleAliveRequest(args [0]string, argsEscaped bool, w http.Res
 					In:   "query",
 				}: params.FlexData,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (

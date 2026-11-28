@@ -115,6 +115,7 @@ func (s *Server) handleTestRequest(args [0]string, argsEscaped bool, w http.Resp
 			Body:             nil,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 

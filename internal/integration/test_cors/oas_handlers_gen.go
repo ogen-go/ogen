@@ -133,7 +133,8 @@ func (s *Server) handleFooGetRequest(args [0]string, argsEscaped bool, w http.Re
 					In:   "header",
 				}: params.ContentLength,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -335,6 +336,7 @@ func (s *Server) handleFooPatchRequest(args [0]string, argsEscaped bool, w http.
 			Body:             request,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -519,6 +521,7 @@ func (s *Server) handleFooPostRequest(args [0]string, argsEscaped bool, w http.R
 			Body:             request,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 

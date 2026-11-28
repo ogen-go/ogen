@@ -158,7 +158,8 @@ func (s *Server) handlePostEnumsRequest(args [1]string, argsEscaped bool, w http
 					In:   "header",
 				}: params.Num,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (

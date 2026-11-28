@@ -137,6 +137,7 @@ func (s *Server) handleCreatePetRequest(args [0]string, argsEscaped bool, w http
 			Body:             request,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -295,7 +296,8 @@ func (s *Server) handleCreatePetCategoriesRequest(args [1]string, argsEscaped bo
 					In:   "path",
 				}: params.ID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -453,7 +455,8 @@ func (s *Server) handleCreatePetFriendsRequest(args [1]string, argsEscaped bool,
 					In:   "path",
 				}: params.ID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -611,7 +614,8 @@ func (s *Server) handleCreatePetOwnerRequest(args [1]string, argsEscaped bool, w
 					In:   "path",
 				}: params.ID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -754,7 +758,8 @@ func (s *Server) handleDeletePetRequest(args [1]string, argsEscaped bool, w http
 					In:   "path",
 				}: params.ID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -897,7 +902,8 @@ func (s *Server) handleDeletePetOwnerRequest(args [1]string, argsEscaped bool, w
 					In:   "path",
 				}: params.ID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -1044,7 +1050,8 @@ func (s *Server) handleListPetRequest(args [0]string, argsEscaped bool, w http.R
 					In:   "query",
 				}: params.ItemsPerPage,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -1195,7 +1202,8 @@ func (s *Server) handleListPetCategoriesRequest(args [1]string, argsEscaped bool
 					In:   "query",
 				}: params.ItemsPerPage,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -1346,7 +1354,8 @@ func (s *Server) handleListPetFriendsRequest(args [1]string, argsEscaped bool, w
 					In:   "query",
 				}: params.ItemsPerPage,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -1489,7 +1498,8 @@ func (s *Server) handleReadPetRequest(args [1]string, argsEscaped bool, w http.R
 					In:   "path",
 				}: params.ID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -1632,7 +1642,8 @@ func (s *Server) handleReadPetOwnerRequest(args [1]string, argsEscaped bool, w h
 					In:   "path",
 				}: params.ID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -1790,7 +1801,8 @@ func (s *Server) handleUpdatePetRequest(args [1]string, argsEscaped bool, w http
 					In:   "path",
 				}: params.ID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (

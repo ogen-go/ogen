@@ -135,7 +135,8 @@ func (s *Server) handleFooRequest(args [0]string, argsEscaped bool, w http.Respo
 					In:   "query",
 				}: params.Body,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (

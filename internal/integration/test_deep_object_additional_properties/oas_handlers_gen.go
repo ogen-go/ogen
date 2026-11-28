@@ -135,7 +135,8 @@ func (s *Server) handleQueryWithAdditionalPropertiesRequest(args [0]string, args
 					In:   "query",
 				}: params.Object,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
