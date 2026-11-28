@@ -636,3 +636,23 @@ func TestSchemaInferTypes(t *testing.T) {
 		})
 	}
 }
+
+func TestSchemaInferTypesComposed(t *testing.T) {
+	// Default of composed schema may be of any subschema type, so type is
+	// not inferred from it.
+	raw := &RawSchema{
+		AnyOf: []*RawSchema{
+			{Type: "array", Items: &RawItems{Item: &RawSchema{Type: "string"}}},
+			{Type: "null"},
+		},
+		Default: []byte(`["c"]`),
+	}
+
+	parser := NewParser(Settings{InferTypes: true})
+	out, err := parser.Parse(raw, testCtx())
+	require.NoError(t, err)
+	require.Equal(t, SchemaType(""), out.Type)
+	require.Len(t, out.AnyOf, 2)
+	require.True(t, out.DefaultSet)
+	require.Equal(t, []any{"c"}, out.Default)
+}

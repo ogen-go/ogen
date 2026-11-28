@@ -37,6 +37,9 @@ func (c *codeRecorder) Unwrap() http.ResponseWriter {
 //
 // GET /data-only
 func (s *Server) handleDataOnlyRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/data-only"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -160,6 +163,9 @@ func (s *Server) handleDataOnlyRequest(args [0]string, argsEscaped bool, w http.
 //
 // GET /data-only-string
 func (s *Server) handleDataOnlyStringRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/data-only-string"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -283,6 +289,9 @@ func (s *Server) handleDataOnlyStringRequest(args [0]string, argsEscaped bool, w
 //
 // GET /data-only-time
 func (s *Server) handleDataOnlyTimeRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/data-only-time"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -406,6 +415,9 @@ func (s *Server) handleDataOnlyTimeRequest(args [0]string, argsEscaped bool, w h
 //
 // GET /full
 func (s *Server) handleFullEventsRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/full"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -529,6 +541,9 @@ func (s *Server) handleFullEventsRequest(args [0]string, argsEscaped bool, w htt
 //
 // GET /optional-stream
 func (s *Server) handleOptionalStreamRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/optional-stream"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -671,6 +686,9 @@ func (s *Server) handleOptionalStreamRequest(args [0]string, argsEscaped bool, w
 //
 // GET /with-headers
 func (s *Server) handleWithHeadersRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/with-headers"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
