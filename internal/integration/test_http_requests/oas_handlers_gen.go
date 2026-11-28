@@ -37,6 +37,9 @@ func (c *codeRecorder) Unwrap() http.ResponseWriter {
 //
 // POST /allRequestBodies
 func (s *Server) handleAllRequestBodiesRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/allRequestBodies"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -178,6 +181,9 @@ func (s *Server) handleAllRequestBodiesRequest(args [0]string, argsEscaped bool,
 //
 // POST /allRequestBodiesOptional
 func (s *Server) handleAllRequestBodiesOptionalRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/allRequestBodiesOptional"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -319,6 +325,9 @@ func (s *Server) handleAllRequestBodiesOptionalRequest(args [0]string, argsEscap
 //
 // POST /base64Request
 func (s *Server) handleBase64RequestRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/base64Request"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -460,6 +469,9 @@ func (s *Server) handleBase64RequestRequest(args [0]string, argsEscaped bool, w 
 //
 // POST /maskContentType
 func (s *Server) handleMaskContentTypeRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/maskContentType"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -601,6 +613,9 @@ func (s *Server) handleMaskContentTypeRequest(args [0]string, argsEscaped bool, 
 //
 // POST /maskContentTypeOptional
 func (s *Server) handleMaskContentTypeOptionalRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/maskContentTypeOptional"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -742,6 +757,9 @@ func (s *Server) handleMaskContentTypeOptionalRequest(args [0]string, argsEscape
 //
 // POST /streamJSON
 func (s *Server) handleStreamJSONRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/streamJSON"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{

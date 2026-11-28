@@ -36,6 +36,9 @@ func (c *codeRecorder) Unwrap() http.ResponseWriter {
 //
 // GET /mixed-data
 func (s *Server) handleGetMixedDataRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/mixed-data"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -148,6 +151,9 @@ func (s *Server) handleGetMixedDataRequest(args [0]string, argsEscaped bool, w h
 //
 // GET /normal-data
 func (s *Server) handleGetNormalDataRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/normal-data"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -270,6 +276,9 @@ func (s *Server) handleGetNormalDataRequest(args [0]string, argsEscaped bool, w 
 //
 // GET /raw-data
 func (s *Server) handleGetRawDataRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/raw-data"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -382,6 +391,9 @@ func (s *Server) handleGetRawDataRequest(args [0]string, argsEscaped bool, w htt
 //
 // GET /raw-data-inside-operation-group
 func (s *Server) handleGetRawDataInsideOperationGroupRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/raw-data-inside-operation-group"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{

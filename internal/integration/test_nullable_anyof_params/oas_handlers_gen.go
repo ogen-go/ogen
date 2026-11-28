@@ -37,6 +37,9 @@ func (c *codeRecorder) Unwrap() http.ResponseWriter {
 //
 // GET /desktops
 func (s *Server) handleListDesktopsRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/desktops"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{

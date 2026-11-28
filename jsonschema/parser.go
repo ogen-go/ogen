@@ -305,9 +305,12 @@ func (p *Parser) parseSchema(schema *RawSchema, ctx *jsonpointer.ResolveCtx, hoo
 		return s, nil
 	}
 
+	composed := len(schema.AllOf) > 0 || len(schema.OneOf) > 0 || len(schema.AnyOf) > 0
 	if schema.Type == "" && p.inferTypes {
 		switch {
-		case len(schema.Default) > 0:
+		// The type of composed schema is defined by its subschemas, the default
+		// value may be of any of them.
+		case len(schema.Default) > 0 && !composed:
 			schema.Type, err = inferJSONType(json.RawMessage(schema.Default))
 			if err != nil {
 				return nil, wrapField("default", err)

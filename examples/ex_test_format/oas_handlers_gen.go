@@ -43,6 +43,9 @@ func (c *codeRecorder) Unwrap() http.ResponseWriter {
 //
 // POST /test_query_parameter
 func (s *Server) handleTestQueryParameterRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_query_parameter"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -279,6 +282,14 @@ func (s *Server) handleTestQueryParameterRequest(args [0]string, argsEscaped boo
 					Name: "integer_unix_array",
 					In:   "query",
 				}: params.IntegerUnixArray,
+				{
+					Name: "integer_unixtime",
+					In:   "query",
+				}: params.IntegerUnixtime,
+				{
+					Name: "integer_unixtime_array",
+					In:   "query",
+				}: params.IntegerUnixtimeArray,
 				{
 					Name: "number",
 					In:   "query",
@@ -600,6 +611,14 @@ func (s *Server) handleTestQueryParameterRequest(args [0]string, argsEscaped boo
 					In:   "query",
 				}: params.StringUnixArray,
 				{
+					Name: "string_unixtime",
+					In:   "query",
+				}: params.StringUnixtime,
+				{
+					Name: "string_unixtime_array",
+					In:   "query",
+				}: params.StringUnixtimeArray,
+				{
 					Name: "string_uri",
 					In:   "query",
 				}: params.StringURI,
@@ -659,6 +678,9 @@ func (s *Server) handleTestQueryParameterRequest(args [0]string, argsEscaped boo
 //
 // POST /test_request_Any
 func (s *Server) handleTestRequestAnyRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_Any"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -800,6 +822,9 @@ func (s *Server) handleTestRequestAnyRequest(args [0]string, argsEscaped bool, w
 //
 // POST /test_request_boolean
 func (s *Server) handleTestRequestBooleanRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_boolean"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -941,6 +966,9 @@ func (s *Server) handleTestRequestBooleanRequest(args [0]string, argsEscaped boo
 //
 // POST /test_request_boolean_array
 func (s *Server) handleTestRequestBooleanArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_boolean_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -1082,6 +1110,9 @@ func (s *Server) handleTestRequestBooleanArrayRequest(args [0]string, argsEscape
 //
 // POST /test_request_boolean_array_array
 func (s *Server) handleTestRequestBooleanArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_boolean_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -1223,6 +1254,9 @@ func (s *Server) handleTestRequestBooleanArrayArrayRequest(args [0]string, argsE
 //
 // POST /test_request_boolean_nullable
 func (s *Server) handleTestRequestBooleanNullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_boolean_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -1364,6 +1398,9 @@ func (s *Server) handleTestRequestBooleanNullableRequest(args [0]string, argsEsc
 //
 // POST /test_request_boolean_nullable_array
 func (s *Server) handleTestRequestBooleanNullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_boolean_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -1505,6 +1542,9 @@ func (s *Server) handleTestRequestBooleanNullableArrayRequest(args [0]string, ar
 //
 // POST /test_request_boolean_nullable_array_array
 func (s *Server) handleTestRequestBooleanNullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_boolean_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -1646,6 +1686,9 @@ func (s *Server) handleTestRequestBooleanNullableArrayArrayRequest(args [0]strin
 //
 // POST /test_request_EmptyStruct
 func (s *Server) handleTestRequestEmptyStructRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_EmptyStruct"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -1787,6 +1830,9 @@ func (s *Server) handleTestRequestEmptyStructRequest(args [0]string, argsEscaped
 //
 // POST /test_request_FormatTest
 func (s *Server) handleTestRequestFormatTestRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_FormatTest"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -1928,6 +1974,9 @@ func (s *Server) handleTestRequestFormatTestRequest(args [0]string, argsEscaped 
 //
 // POST /test_request_integer
 func (s *Server) handleTestRequestIntegerRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_integer"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -2069,6 +2118,9 @@ func (s *Server) handleTestRequestIntegerRequest(args [0]string, argsEscaped boo
 //
 // POST /test_request_integer_array
 func (s *Server) handleTestRequestIntegerArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_integer_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -2210,6 +2262,9 @@ func (s *Server) handleTestRequestIntegerArrayRequest(args [0]string, argsEscape
 //
 // POST /test_request_integer_array_array
 func (s *Server) handleTestRequestIntegerArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_integer_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -2351,6 +2406,9 @@ func (s *Server) handleTestRequestIntegerArrayArrayRequest(args [0]string, argsE
 //
 // POST /test_request_integer_int16
 func (s *Server) handleTestRequestIntegerInt16Request(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_integer_int16"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -2492,6 +2550,9 @@ func (s *Server) handleTestRequestIntegerInt16Request(args [0]string, argsEscape
 //
 // POST /test_request_integer_int16_array
 func (s *Server) handleTestRequestIntegerInt16ArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_integer_int16_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -2633,6 +2694,9 @@ func (s *Server) handleTestRequestIntegerInt16ArrayRequest(args [0]string, argsE
 //
 // POST /test_request_integer_int16_array_array
 func (s *Server) handleTestRequestIntegerInt16ArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_integer_int16_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -2774,6 +2838,9 @@ func (s *Server) handleTestRequestIntegerInt16ArrayArrayRequest(args [0]string, 
 //
 // POST /test_request_integer_int16_nullable
 func (s *Server) handleTestRequestIntegerInt16NullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_integer_int16_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -2915,6 +2982,9 @@ func (s *Server) handleTestRequestIntegerInt16NullableRequest(args [0]string, ar
 //
 // POST /test_request_integer_int16_nullable_array
 func (s *Server) handleTestRequestIntegerInt16NullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_integer_int16_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -3056,6 +3126,9 @@ func (s *Server) handleTestRequestIntegerInt16NullableArrayRequest(args [0]strin
 //
 // POST /test_request_integer_int16_nullable_array_array
 func (s *Server) handleTestRequestIntegerInt16NullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_integer_int16_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -3197,6 +3270,9 @@ func (s *Server) handleTestRequestIntegerInt16NullableArrayArrayRequest(args [0]
 //
 // POST /test_request_integer_int32
 func (s *Server) handleTestRequestIntegerInt32Request(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_integer_int32"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -3338,6 +3414,9 @@ func (s *Server) handleTestRequestIntegerInt32Request(args [0]string, argsEscape
 //
 // POST /test_request_integer_int32_array
 func (s *Server) handleTestRequestIntegerInt32ArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_integer_int32_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -3479,6 +3558,9 @@ func (s *Server) handleTestRequestIntegerInt32ArrayRequest(args [0]string, argsE
 //
 // POST /test_request_integer_int32_array_array
 func (s *Server) handleTestRequestIntegerInt32ArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_integer_int32_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -3620,6 +3702,9 @@ func (s *Server) handleTestRequestIntegerInt32ArrayArrayRequest(args [0]string, 
 //
 // POST /test_request_integer_int32_nullable
 func (s *Server) handleTestRequestIntegerInt32NullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_integer_int32_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -3761,6 +3846,9 @@ func (s *Server) handleTestRequestIntegerInt32NullableRequest(args [0]string, ar
 //
 // POST /test_request_integer_int32_nullable_array
 func (s *Server) handleTestRequestIntegerInt32NullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_integer_int32_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -3902,6 +3990,9 @@ func (s *Server) handleTestRequestIntegerInt32NullableArrayRequest(args [0]strin
 //
 // POST /test_request_integer_int32_nullable_array_array
 func (s *Server) handleTestRequestIntegerInt32NullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_integer_int32_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -4043,6 +4134,9 @@ func (s *Server) handleTestRequestIntegerInt32NullableArrayArrayRequest(args [0]
 //
 // POST /test_request_integer_int64
 func (s *Server) handleTestRequestIntegerInt64Request(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_integer_int64"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -4184,6 +4278,9 @@ func (s *Server) handleTestRequestIntegerInt64Request(args [0]string, argsEscape
 //
 // POST /test_request_integer_int64_array
 func (s *Server) handleTestRequestIntegerInt64ArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_integer_int64_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -4325,6 +4422,9 @@ func (s *Server) handleTestRequestIntegerInt64ArrayRequest(args [0]string, argsE
 //
 // POST /test_request_integer_int64_array_array
 func (s *Server) handleTestRequestIntegerInt64ArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_integer_int64_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -4466,6 +4566,9 @@ func (s *Server) handleTestRequestIntegerInt64ArrayArrayRequest(args [0]string, 
 //
 // POST /test_request_integer_int64_nullable
 func (s *Server) handleTestRequestIntegerInt64NullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_integer_int64_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -4607,6 +4710,9 @@ func (s *Server) handleTestRequestIntegerInt64NullableRequest(args [0]string, ar
 //
 // POST /test_request_integer_int64_nullable_array
 func (s *Server) handleTestRequestIntegerInt64NullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_integer_int64_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -4748,6 +4854,9 @@ func (s *Server) handleTestRequestIntegerInt64NullableArrayRequest(args [0]strin
 //
 // POST /test_request_integer_int64_nullable_array_array
 func (s *Server) handleTestRequestIntegerInt64NullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_integer_int64_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -4889,6 +4998,9 @@ func (s *Server) handleTestRequestIntegerInt64NullableArrayArrayRequest(args [0]
 //
 // POST /test_request_integer_int8
 func (s *Server) handleTestRequestIntegerInt8Request(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_integer_int8"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -5030,6 +5142,9 @@ func (s *Server) handleTestRequestIntegerInt8Request(args [0]string, argsEscaped
 //
 // POST /test_request_integer_int8_array
 func (s *Server) handleTestRequestIntegerInt8ArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_integer_int8_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -5171,6 +5286,9 @@ func (s *Server) handleTestRequestIntegerInt8ArrayRequest(args [0]string, argsEs
 //
 // POST /test_request_integer_int8_array_array
 func (s *Server) handleTestRequestIntegerInt8ArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_integer_int8_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -5312,6 +5430,9 @@ func (s *Server) handleTestRequestIntegerInt8ArrayArrayRequest(args [0]string, a
 //
 // POST /test_request_integer_int8_nullable
 func (s *Server) handleTestRequestIntegerInt8NullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_integer_int8_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -5453,6 +5574,9 @@ func (s *Server) handleTestRequestIntegerInt8NullableRequest(args [0]string, arg
 //
 // POST /test_request_integer_int8_nullable_array
 func (s *Server) handleTestRequestIntegerInt8NullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_integer_int8_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -5594,6 +5718,9 @@ func (s *Server) handleTestRequestIntegerInt8NullableArrayRequest(args [0]string
 //
 // POST /test_request_integer_int8_nullable_array_array
 func (s *Server) handleTestRequestIntegerInt8NullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_integer_int8_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -5735,6 +5862,9 @@ func (s *Server) handleTestRequestIntegerInt8NullableArrayArrayRequest(args [0]s
 //
 // POST /test_request_integer_nullable
 func (s *Server) handleTestRequestIntegerNullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_integer_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -5876,6 +6006,9 @@ func (s *Server) handleTestRequestIntegerNullableRequest(args [0]string, argsEsc
 //
 // POST /test_request_integer_nullable_array
 func (s *Server) handleTestRequestIntegerNullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_integer_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -6017,6 +6150,9 @@ func (s *Server) handleTestRequestIntegerNullableArrayRequest(args [0]string, ar
 //
 // POST /test_request_integer_nullable_array_array
 func (s *Server) handleTestRequestIntegerNullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_integer_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -6158,6 +6294,9 @@ func (s *Server) handleTestRequestIntegerNullableArrayArrayRequest(args [0]strin
 //
 // POST /test_request_integer_uint
 func (s *Server) handleTestRequestIntegerUintRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_integer_uint"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -6299,6 +6438,9 @@ func (s *Server) handleTestRequestIntegerUintRequest(args [0]string, argsEscaped
 //
 // POST /test_request_integer_uint16
 func (s *Server) handleTestRequestIntegerUint16Request(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_integer_uint16"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -6440,6 +6582,9 @@ func (s *Server) handleTestRequestIntegerUint16Request(args [0]string, argsEscap
 //
 // POST /test_request_integer_uint16_array
 func (s *Server) handleTestRequestIntegerUint16ArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_integer_uint16_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -6581,6 +6726,9 @@ func (s *Server) handleTestRequestIntegerUint16ArrayRequest(args [0]string, args
 //
 // POST /test_request_integer_uint16_array_array
 func (s *Server) handleTestRequestIntegerUint16ArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_integer_uint16_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -6722,6 +6870,9 @@ func (s *Server) handleTestRequestIntegerUint16ArrayArrayRequest(args [0]string,
 //
 // POST /test_request_integer_uint16_nullable
 func (s *Server) handleTestRequestIntegerUint16NullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_integer_uint16_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -6863,6 +7014,9 @@ func (s *Server) handleTestRequestIntegerUint16NullableRequest(args [0]string, a
 //
 // POST /test_request_integer_uint16_nullable_array
 func (s *Server) handleTestRequestIntegerUint16NullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_integer_uint16_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -7004,6 +7158,9 @@ func (s *Server) handleTestRequestIntegerUint16NullableArrayRequest(args [0]stri
 //
 // POST /test_request_integer_uint16_nullable_array_array
 func (s *Server) handleTestRequestIntegerUint16NullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_integer_uint16_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -7145,6 +7302,9 @@ func (s *Server) handleTestRequestIntegerUint16NullableArrayArrayRequest(args [0
 //
 // POST /test_request_integer_uint32
 func (s *Server) handleTestRequestIntegerUint32Request(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_integer_uint32"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -7286,6 +7446,9 @@ func (s *Server) handleTestRequestIntegerUint32Request(args [0]string, argsEscap
 //
 // POST /test_request_integer_uint32_array
 func (s *Server) handleTestRequestIntegerUint32ArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_integer_uint32_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -7427,6 +7590,9 @@ func (s *Server) handleTestRequestIntegerUint32ArrayRequest(args [0]string, args
 //
 // POST /test_request_integer_uint32_array_array
 func (s *Server) handleTestRequestIntegerUint32ArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_integer_uint32_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -7568,6 +7734,9 @@ func (s *Server) handleTestRequestIntegerUint32ArrayArrayRequest(args [0]string,
 //
 // POST /test_request_integer_uint32_nullable
 func (s *Server) handleTestRequestIntegerUint32NullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_integer_uint32_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -7709,6 +7878,9 @@ func (s *Server) handleTestRequestIntegerUint32NullableRequest(args [0]string, a
 //
 // POST /test_request_integer_uint32_nullable_array
 func (s *Server) handleTestRequestIntegerUint32NullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_integer_uint32_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -7850,6 +8022,9 @@ func (s *Server) handleTestRequestIntegerUint32NullableArrayRequest(args [0]stri
 //
 // POST /test_request_integer_uint32_nullable_array_array
 func (s *Server) handleTestRequestIntegerUint32NullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_integer_uint32_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -7991,6 +8166,9 @@ func (s *Server) handleTestRequestIntegerUint32NullableArrayArrayRequest(args [0
 //
 // POST /test_request_integer_uint64
 func (s *Server) handleTestRequestIntegerUint64Request(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_integer_uint64"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -8132,6 +8310,9 @@ func (s *Server) handleTestRequestIntegerUint64Request(args [0]string, argsEscap
 //
 // POST /test_request_integer_uint64_array
 func (s *Server) handleTestRequestIntegerUint64ArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_integer_uint64_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -8273,6 +8454,9 @@ func (s *Server) handleTestRequestIntegerUint64ArrayRequest(args [0]string, args
 //
 // POST /test_request_integer_uint64_array_array
 func (s *Server) handleTestRequestIntegerUint64ArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_integer_uint64_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -8414,6 +8598,9 @@ func (s *Server) handleTestRequestIntegerUint64ArrayArrayRequest(args [0]string,
 //
 // POST /test_request_integer_uint64_nullable
 func (s *Server) handleTestRequestIntegerUint64NullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_integer_uint64_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -8555,6 +8742,9 @@ func (s *Server) handleTestRequestIntegerUint64NullableRequest(args [0]string, a
 //
 // POST /test_request_integer_uint64_nullable_array
 func (s *Server) handleTestRequestIntegerUint64NullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_integer_uint64_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -8696,6 +8886,9 @@ func (s *Server) handleTestRequestIntegerUint64NullableArrayRequest(args [0]stri
 //
 // POST /test_request_integer_uint64_nullable_array_array
 func (s *Server) handleTestRequestIntegerUint64NullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_integer_uint64_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -8837,6 +9030,9 @@ func (s *Server) handleTestRequestIntegerUint64NullableArrayArrayRequest(args [0
 //
 // POST /test_request_integer_uint8
 func (s *Server) handleTestRequestIntegerUint8Request(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_integer_uint8"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -8978,6 +9174,9 @@ func (s *Server) handleTestRequestIntegerUint8Request(args [0]string, argsEscape
 //
 // POST /test_request_integer_uint8_array
 func (s *Server) handleTestRequestIntegerUint8ArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_integer_uint8_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -9119,6 +9318,9 @@ func (s *Server) handleTestRequestIntegerUint8ArrayRequest(args [0]string, argsE
 //
 // POST /test_request_integer_uint8_array_array
 func (s *Server) handleTestRequestIntegerUint8ArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_integer_uint8_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -9260,6 +9462,9 @@ func (s *Server) handleTestRequestIntegerUint8ArrayArrayRequest(args [0]string, 
 //
 // POST /test_request_integer_uint8_nullable
 func (s *Server) handleTestRequestIntegerUint8NullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_integer_uint8_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -9401,6 +9606,9 @@ func (s *Server) handleTestRequestIntegerUint8NullableRequest(args [0]string, ar
 //
 // POST /test_request_integer_uint8_nullable_array
 func (s *Server) handleTestRequestIntegerUint8NullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_integer_uint8_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -9542,6 +9750,9 @@ func (s *Server) handleTestRequestIntegerUint8NullableArrayRequest(args [0]strin
 //
 // POST /test_request_integer_uint8_nullable_array_array
 func (s *Server) handleTestRequestIntegerUint8NullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_integer_uint8_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -9683,6 +9894,9 @@ func (s *Server) handleTestRequestIntegerUint8NullableArrayArrayRequest(args [0]
 //
 // POST /test_request_integer_uint_array
 func (s *Server) handleTestRequestIntegerUintArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_integer_uint_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -9824,6 +10038,9 @@ func (s *Server) handleTestRequestIntegerUintArrayRequest(args [0]string, argsEs
 //
 // POST /test_request_integer_uint_array_array
 func (s *Server) handleTestRequestIntegerUintArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_integer_uint_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -9965,6 +10182,9 @@ func (s *Server) handleTestRequestIntegerUintArrayArrayRequest(args [0]string, a
 //
 // POST /test_request_integer_uint_nullable
 func (s *Server) handleTestRequestIntegerUintNullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_integer_uint_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -10106,6 +10326,9 @@ func (s *Server) handleTestRequestIntegerUintNullableRequest(args [0]string, arg
 //
 // POST /test_request_integer_uint_nullable_array
 func (s *Server) handleTestRequestIntegerUintNullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_integer_uint_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -10247,6 +10470,9 @@ func (s *Server) handleTestRequestIntegerUintNullableArrayRequest(args [0]string
 //
 // POST /test_request_integer_uint_nullable_array_array
 func (s *Server) handleTestRequestIntegerUintNullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_integer_uint_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -10388,6 +10614,9 @@ func (s *Server) handleTestRequestIntegerUintNullableArrayArrayRequest(args [0]s
 //
 // POST /test_request_integer_unix
 func (s *Server) handleTestRequestIntegerUnixRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_integer_unix"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -10529,6 +10758,9 @@ func (s *Server) handleTestRequestIntegerUnixRequest(args [0]string, argsEscaped
 //
 // POST /test_request_integer_unix_array
 func (s *Server) handleTestRequestIntegerUnixArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_integer_unix_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -10670,6 +10902,9 @@ func (s *Server) handleTestRequestIntegerUnixArrayRequest(args [0]string, argsEs
 //
 // POST /test_request_integer_unix_array_array
 func (s *Server) handleTestRequestIntegerUnixArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_integer_unix_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -10811,6 +11046,9 @@ func (s *Server) handleTestRequestIntegerUnixArrayArrayRequest(args [0]string, a
 //
 // POST /test_request_integer_unix-micro
 func (s *Server) handleTestRequestIntegerUnixMicroRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_integer_unix-micro"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -10952,6 +11190,9 @@ func (s *Server) handleTestRequestIntegerUnixMicroRequest(args [0]string, argsEs
 //
 // POST /test_request_integer_unix-micro_array
 func (s *Server) handleTestRequestIntegerUnixMicroArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_integer_unix-micro_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -11093,6 +11334,9 @@ func (s *Server) handleTestRequestIntegerUnixMicroArrayRequest(args [0]string, a
 //
 // POST /test_request_integer_unix-micro_array_array
 func (s *Server) handleTestRequestIntegerUnixMicroArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_integer_unix-micro_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -11234,6 +11478,9 @@ func (s *Server) handleTestRequestIntegerUnixMicroArrayArrayRequest(args [0]stri
 //
 // POST /test_request_integer_unix-micro_nullable
 func (s *Server) handleTestRequestIntegerUnixMicroNullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_integer_unix-micro_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -11375,6 +11622,9 @@ func (s *Server) handleTestRequestIntegerUnixMicroNullableRequest(args [0]string
 //
 // POST /test_request_integer_unix-micro_nullable_array
 func (s *Server) handleTestRequestIntegerUnixMicroNullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_integer_unix-micro_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -11516,6 +11766,9 @@ func (s *Server) handleTestRequestIntegerUnixMicroNullableArrayRequest(args [0]s
 //
 // POST /test_request_integer_unix-micro_nullable_array_array
 func (s *Server) handleTestRequestIntegerUnixMicroNullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_integer_unix-micro_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -11657,6 +11910,9 @@ func (s *Server) handleTestRequestIntegerUnixMicroNullableArrayArrayRequest(args
 //
 // POST /test_request_integer_unix-milli
 func (s *Server) handleTestRequestIntegerUnixMilliRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_integer_unix-milli"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -11798,6 +12054,9 @@ func (s *Server) handleTestRequestIntegerUnixMilliRequest(args [0]string, argsEs
 //
 // POST /test_request_integer_unix-milli_array
 func (s *Server) handleTestRequestIntegerUnixMilliArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_integer_unix-milli_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -11939,6 +12198,9 @@ func (s *Server) handleTestRequestIntegerUnixMilliArrayRequest(args [0]string, a
 //
 // POST /test_request_integer_unix-milli_array_array
 func (s *Server) handleTestRequestIntegerUnixMilliArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_integer_unix-milli_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -12080,6 +12342,9 @@ func (s *Server) handleTestRequestIntegerUnixMilliArrayArrayRequest(args [0]stri
 //
 // POST /test_request_integer_unix-milli_nullable
 func (s *Server) handleTestRequestIntegerUnixMilliNullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_integer_unix-milli_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -12221,6 +12486,9 @@ func (s *Server) handleTestRequestIntegerUnixMilliNullableRequest(args [0]string
 //
 // POST /test_request_integer_unix-milli_nullable_array
 func (s *Server) handleTestRequestIntegerUnixMilliNullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_integer_unix-milli_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -12362,6 +12630,9 @@ func (s *Server) handleTestRequestIntegerUnixMilliNullableArrayRequest(args [0]s
 //
 // POST /test_request_integer_unix-milli_nullable_array_array
 func (s *Server) handleTestRequestIntegerUnixMilliNullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_integer_unix-milli_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -12503,6 +12774,9 @@ func (s *Server) handleTestRequestIntegerUnixMilliNullableArrayArrayRequest(args
 //
 // POST /test_request_integer_unix-nano
 func (s *Server) handleTestRequestIntegerUnixNanoRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_integer_unix-nano"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -12644,6 +12918,9 @@ func (s *Server) handleTestRequestIntegerUnixNanoRequest(args [0]string, argsEsc
 //
 // POST /test_request_integer_unix-nano_array
 func (s *Server) handleTestRequestIntegerUnixNanoArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_integer_unix-nano_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -12785,6 +13062,9 @@ func (s *Server) handleTestRequestIntegerUnixNanoArrayRequest(args [0]string, ar
 //
 // POST /test_request_integer_unix-nano_array_array
 func (s *Server) handleTestRequestIntegerUnixNanoArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_integer_unix-nano_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -12926,6 +13206,9 @@ func (s *Server) handleTestRequestIntegerUnixNanoArrayArrayRequest(args [0]strin
 //
 // POST /test_request_integer_unix-nano_nullable
 func (s *Server) handleTestRequestIntegerUnixNanoNullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_integer_unix-nano_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -13067,6 +13350,9 @@ func (s *Server) handleTestRequestIntegerUnixNanoNullableRequest(args [0]string,
 //
 // POST /test_request_integer_unix-nano_nullable_array
 func (s *Server) handleTestRequestIntegerUnixNanoNullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_integer_unix-nano_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -13208,6 +13494,9 @@ func (s *Server) handleTestRequestIntegerUnixNanoNullableArrayRequest(args [0]st
 //
 // POST /test_request_integer_unix-nano_nullable_array_array
 func (s *Server) handleTestRequestIntegerUnixNanoNullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_integer_unix-nano_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -13349,6 +13638,9 @@ func (s *Server) handleTestRequestIntegerUnixNanoNullableArrayArrayRequest(args 
 //
 // POST /test_request_integer_unix_nullable
 func (s *Server) handleTestRequestIntegerUnixNullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_integer_unix_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -13490,6 +13782,9 @@ func (s *Server) handleTestRequestIntegerUnixNullableRequest(args [0]string, arg
 //
 // POST /test_request_integer_unix_nullable_array
 func (s *Server) handleTestRequestIntegerUnixNullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_integer_unix_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -13631,6 +13926,9 @@ func (s *Server) handleTestRequestIntegerUnixNullableArrayRequest(args [0]string
 //
 // POST /test_request_integer_unix_nullable_array_array
 func (s *Server) handleTestRequestIntegerUnixNullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_integer_unix_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -13772,6 +14070,9 @@ func (s *Server) handleTestRequestIntegerUnixNullableArrayArrayRequest(args [0]s
 //
 // POST /test_request_integer_unix-seconds
 func (s *Server) handleTestRequestIntegerUnixSecondsRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_integer_unix-seconds"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -13913,6 +14214,9 @@ func (s *Server) handleTestRequestIntegerUnixSecondsRequest(args [0]string, args
 //
 // POST /test_request_integer_unix-seconds_array
 func (s *Server) handleTestRequestIntegerUnixSecondsArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_integer_unix-seconds_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -14054,6 +14358,9 @@ func (s *Server) handleTestRequestIntegerUnixSecondsArrayRequest(args [0]string,
 //
 // POST /test_request_integer_unix-seconds_array_array
 func (s *Server) handleTestRequestIntegerUnixSecondsArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_integer_unix-seconds_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -14195,6 +14502,9 @@ func (s *Server) handleTestRequestIntegerUnixSecondsArrayArrayRequest(args [0]st
 //
 // POST /test_request_integer_unix-seconds_nullable
 func (s *Server) handleTestRequestIntegerUnixSecondsNullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_integer_unix-seconds_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -14336,6 +14646,9 @@ func (s *Server) handleTestRequestIntegerUnixSecondsNullableRequest(args [0]stri
 //
 // POST /test_request_integer_unix-seconds_nullable_array
 func (s *Server) handleTestRequestIntegerUnixSecondsNullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_integer_unix-seconds_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -14477,6 +14790,9 @@ func (s *Server) handleTestRequestIntegerUnixSecondsNullableArrayRequest(args [0
 //
 // POST /test_request_integer_unix-seconds_nullable_array_array
 func (s *Server) handleTestRequestIntegerUnixSecondsNullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_integer_unix-seconds_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -14614,10 +14930,859 @@ func (s *Server) handleTestRequestIntegerUnixSecondsNullableArrayArrayRequest(ar
 	}
 }
 
+// handleTestRequestIntegerUnixtimeRequest handles test_request_integer_unixtime operation.
+//
+// POST /test_request_integer_unixtime
+func (s *Server) handleTestRequestIntegerUnixtimeRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	statusWriter := &codeRecorder{ResponseWriter: w}
+	w = statusWriter
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("test_request_integer_unixtime"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.HTTPRouteKey.String("/test_request_integer_unixtime"),
+	}
+	// Add attributes from config.
+	otelAttrs = append(otelAttrs, s.cfg.Attributes...)
+
+	// Start a span for this request.
+	ctx, span := s.cfg.Tracer.Start(r.Context(), TestRequestIntegerUnixtimeOperation,
+		trace.WithAttributes(otelAttrs...),
+		serverSpanKind,
+	)
+	defer span.End()
+
+	// Add Labeler to context.
+	labeler := &Labeler{attrs: otelAttrs}
+	ctx = contextWithLabeler(ctx, labeler)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		elapsedDuration := time.Since(startTime)
+
+		attrSet := labeler.AttributeSet()
+		attrs := attrSet.ToSlice()
+		code := statusWriter.status
+		if code != 0 {
+			codeAttr := semconv.HTTPResponseStatusCode(code)
+			attrs = append(attrs, codeAttr)
+			span.SetAttributes(attrs...)
+		}
+		attrOpt := metric.WithAttributes(attrs...)
+
+		// Increment request counter.
+		s.requests.Add(ctx, 1, attrOpt)
+
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		s.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), attrOpt)
+	}()
+
+	var (
+		recordError = func(stage string, err error) {
+			span.RecordError(err)
+
+			// https://opentelemetry.io/docs/specs/semconv/http/http-spans/#status
+			// Span Status MUST be left unset if HTTP status code was in the 1xx, 2xx or 3xx ranges,
+			// unless there was another error (e.g., network error receiving the response body; or 3xx codes with
+			// max redirects exceeded), in which case status MUST be set to Error.
+			code := statusWriter.status
+			if code < 100 || code >= 500 {
+				span.SetStatus(codes.Error, stage)
+			}
+
+			attrSet := labeler.AttributeSet()
+			attrs := attrSet.ToSlice()
+			if code != 0 {
+				attrs = append(attrs, semconv.HTTPResponseStatusCode(code))
+			}
+
+			s.errors.Add(ctx, 1, metric.WithAttributes(attrs...))
+		}
+		err          error
+		opErrContext = ogenerrors.OperationContext{
+			Name: TestRequestIntegerUnixtimeOperation,
+			ID:   "test_request_integer_unixtime",
+		}
+	)
+
+	var rawBody []byte
+	request, rawBody, close, err := s.decodeTestRequestIntegerUnixtimeRequest(r)
+	if err != nil {
+		err = &ogenerrors.DecodeRequestError{
+			OperationContext: opErrContext,
+			Err:              err,
+		}
+		defer recordError("DecodeRequest", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
+	defer func() {
+		if err := close(); err != nil {
+			recordError("CloseRequest", err)
+		}
+	}()
+
+	var response *Error
+	if m := s.cfg.Middleware; m != nil {
+		mreq := middleware.Request{
+			Context:          ctx,
+			OperationName:    TestRequestIntegerUnixtimeOperation,
+			OperationSummary: "",
+			OperationID:      "test_request_integer_unixtime",
+			Body:             request,
+			RawBody:          rawBody,
+			Params:           middleware.Parameters{},
+			Raw:              r,
+		}
+
+		type (
+			Request  = OptUnixSeconds
+			Params   = struct{}
+			Response = *Error
+		)
+		response, err = middleware.HookMiddleware[
+			Request,
+			Params,
+			Response,
+		](
+			m,
+			mreq,
+			nil,
+			func(ctx context.Context, request Request, params Params) (response Response, err error) {
+				response, err = s.h.TestRequestIntegerUnixtime(ctx, request)
+				return response, err
+			},
+		)
+	} else {
+		response, err = s.h.TestRequestIntegerUnixtime(ctx, request)
+	}
+	if err != nil {
+		defer recordError("Internal", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
+
+	if err := encodeTestRequestIntegerUnixtimeResponse(response, w, span); err != nil {
+		defer recordError("EncodeResponse", err)
+		if !errors.Is(err, ht.ErrInternalServerErrorResponse) {
+			s.cfg.ErrorHandler(ctx, w, r, err)
+		}
+		return
+	}
+}
+
+// handleTestRequestIntegerUnixtimeArrayRequest handles test_request_integer_unixtime_array operation.
+//
+// POST /test_request_integer_unixtime_array
+func (s *Server) handleTestRequestIntegerUnixtimeArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	statusWriter := &codeRecorder{ResponseWriter: w}
+	w = statusWriter
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("test_request_integer_unixtime_array"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.HTTPRouteKey.String("/test_request_integer_unixtime_array"),
+	}
+	// Add attributes from config.
+	otelAttrs = append(otelAttrs, s.cfg.Attributes...)
+
+	// Start a span for this request.
+	ctx, span := s.cfg.Tracer.Start(r.Context(), TestRequestIntegerUnixtimeArrayOperation,
+		trace.WithAttributes(otelAttrs...),
+		serverSpanKind,
+	)
+	defer span.End()
+
+	// Add Labeler to context.
+	labeler := &Labeler{attrs: otelAttrs}
+	ctx = contextWithLabeler(ctx, labeler)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		elapsedDuration := time.Since(startTime)
+
+		attrSet := labeler.AttributeSet()
+		attrs := attrSet.ToSlice()
+		code := statusWriter.status
+		if code != 0 {
+			codeAttr := semconv.HTTPResponseStatusCode(code)
+			attrs = append(attrs, codeAttr)
+			span.SetAttributes(attrs...)
+		}
+		attrOpt := metric.WithAttributes(attrs...)
+
+		// Increment request counter.
+		s.requests.Add(ctx, 1, attrOpt)
+
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		s.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), attrOpt)
+	}()
+
+	var (
+		recordError = func(stage string, err error) {
+			span.RecordError(err)
+
+			// https://opentelemetry.io/docs/specs/semconv/http/http-spans/#status
+			// Span Status MUST be left unset if HTTP status code was in the 1xx, 2xx or 3xx ranges,
+			// unless there was another error (e.g., network error receiving the response body; or 3xx codes with
+			// max redirects exceeded), in which case status MUST be set to Error.
+			code := statusWriter.status
+			if code < 100 || code >= 500 {
+				span.SetStatus(codes.Error, stage)
+			}
+
+			attrSet := labeler.AttributeSet()
+			attrs := attrSet.ToSlice()
+			if code != 0 {
+				attrs = append(attrs, semconv.HTTPResponseStatusCode(code))
+			}
+
+			s.errors.Add(ctx, 1, metric.WithAttributes(attrs...))
+		}
+		err          error
+		opErrContext = ogenerrors.OperationContext{
+			Name: TestRequestIntegerUnixtimeArrayOperation,
+			ID:   "test_request_integer_unixtime_array",
+		}
+	)
+
+	var rawBody []byte
+	request, rawBody, close, err := s.decodeTestRequestIntegerUnixtimeArrayRequest(r)
+	if err != nil {
+		err = &ogenerrors.DecodeRequestError{
+			OperationContext: opErrContext,
+			Err:              err,
+		}
+		defer recordError("DecodeRequest", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
+	defer func() {
+		if err := close(); err != nil {
+			recordError("CloseRequest", err)
+		}
+	}()
+
+	var response *Error
+	if m := s.cfg.Middleware; m != nil {
+		mreq := middleware.Request{
+			Context:          ctx,
+			OperationName:    TestRequestIntegerUnixtimeArrayOperation,
+			OperationSummary: "",
+			OperationID:      "test_request_integer_unixtime_array",
+			Body:             request,
+			RawBody:          rawBody,
+			Params:           middleware.Parameters{},
+			Raw:              r,
+		}
+
+		type (
+			Request  = []time.Time
+			Params   = struct{}
+			Response = *Error
+		)
+		response, err = middleware.HookMiddleware[
+			Request,
+			Params,
+			Response,
+		](
+			m,
+			mreq,
+			nil,
+			func(ctx context.Context, request Request, params Params) (response Response, err error) {
+				response, err = s.h.TestRequestIntegerUnixtimeArray(ctx, request)
+				return response, err
+			},
+		)
+	} else {
+		response, err = s.h.TestRequestIntegerUnixtimeArray(ctx, request)
+	}
+	if err != nil {
+		defer recordError("Internal", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
+
+	if err := encodeTestRequestIntegerUnixtimeArrayResponse(response, w, span); err != nil {
+		defer recordError("EncodeResponse", err)
+		if !errors.Is(err, ht.ErrInternalServerErrorResponse) {
+			s.cfg.ErrorHandler(ctx, w, r, err)
+		}
+		return
+	}
+}
+
+// handleTestRequestIntegerUnixtimeArrayArrayRequest handles test_request_integer_unixtime_array_array operation.
+//
+// POST /test_request_integer_unixtime_array_array
+func (s *Server) handleTestRequestIntegerUnixtimeArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	statusWriter := &codeRecorder{ResponseWriter: w}
+	w = statusWriter
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("test_request_integer_unixtime_array_array"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.HTTPRouteKey.String("/test_request_integer_unixtime_array_array"),
+	}
+	// Add attributes from config.
+	otelAttrs = append(otelAttrs, s.cfg.Attributes...)
+
+	// Start a span for this request.
+	ctx, span := s.cfg.Tracer.Start(r.Context(), TestRequestIntegerUnixtimeArrayArrayOperation,
+		trace.WithAttributes(otelAttrs...),
+		serverSpanKind,
+	)
+	defer span.End()
+
+	// Add Labeler to context.
+	labeler := &Labeler{attrs: otelAttrs}
+	ctx = contextWithLabeler(ctx, labeler)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		elapsedDuration := time.Since(startTime)
+
+		attrSet := labeler.AttributeSet()
+		attrs := attrSet.ToSlice()
+		code := statusWriter.status
+		if code != 0 {
+			codeAttr := semconv.HTTPResponseStatusCode(code)
+			attrs = append(attrs, codeAttr)
+			span.SetAttributes(attrs...)
+		}
+		attrOpt := metric.WithAttributes(attrs...)
+
+		// Increment request counter.
+		s.requests.Add(ctx, 1, attrOpt)
+
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		s.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), attrOpt)
+	}()
+
+	var (
+		recordError = func(stage string, err error) {
+			span.RecordError(err)
+
+			// https://opentelemetry.io/docs/specs/semconv/http/http-spans/#status
+			// Span Status MUST be left unset if HTTP status code was in the 1xx, 2xx or 3xx ranges,
+			// unless there was another error (e.g., network error receiving the response body; or 3xx codes with
+			// max redirects exceeded), in which case status MUST be set to Error.
+			code := statusWriter.status
+			if code < 100 || code >= 500 {
+				span.SetStatus(codes.Error, stage)
+			}
+
+			attrSet := labeler.AttributeSet()
+			attrs := attrSet.ToSlice()
+			if code != 0 {
+				attrs = append(attrs, semconv.HTTPResponseStatusCode(code))
+			}
+
+			s.errors.Add(ctx, 1, metric.WithAttributes(attrs...))
+		}
+		err          error
+		opErrContext = ogenerrors.OperationContext{
+			Name: TestRequestIntegerUnixtimeArrayArrayOperation,
+			ID:   "test_request_integer_unixtime_array_array",
+		}
+	)
+
+	var rawBody []byte
+	request, rawBody, close, err := s.decodeTestRequestIntegerUnixtimeArrayArrayRequest(r)
+	if err != nil {
+		err = &ogenerrors.DecodeRequestError{
+			OperationContext: opErrContext,
+			Err:              err,
+		}
+		defer recordError("DecodeRequest", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
+	defer func() {
+		if err := close(); err != nil {
+			recordError("CloseRequest", err)
+		}
+	}()
+
+	var response *Error
+	if m := s.cfg.Middleware; m != nil {
+		mreq := middleware.Request{
+			Context:          ctx,
+			OperationName:    TestRequestIntegerUnixtimeArrayArrayOperation,
+			OperationSummary: "",
+			OperationID:      "test_request_integer_unixtime_array_array",
+			Body:             request,
+			RawBody:          rawBody,
+			Params:           middleware.Parameters{},
+			Raw:              r,
+		}
+
+		type (
+			Request  = [][]time.Time
+			Params   = struct{}
+			Response = *Error
+		)
+		response, err = middleware.HookMiddleware[
+			Request,
+			Params,
+			Response,
+		](
+			m,
+			mreq,
+			nil,
+			func(ctx context.Context, request Request, params Params) (response Response, err error) {
+				response, err = s.h.TestRequestIntegerUnixtimeArrayArray(ctx, request)
+				return response, err
+			},
+		)
+	} else {
+		response, err = s.h.TestRequestIntegerUnixtimeArrayArray(ctx, request)
+	}
+	if err != nil {
+		defer recordError("Internal", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
+
+	if err := encodeTestRequestIntegerUnixtimeArrayArrayResponse(response, w, span); err != nil {
+		defer recordError("EncodeResponse", err)
+		if !errors.Is(err, ht.ErrInternalServerErrorResponse) {
+			s.cfg.ErrorHandler(ctx, w, r, err)
+		}
+		return
+	}
+}
+
+// handleTestRequestIntegerUnixtimeNullableRequest handles test_request_integer_unixtime_nullable operation.
+//
+// POST /test_request_integer_unixtime_nullable
+func (s *Server) handleTestRequestIntegerUnixtimeNullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	statusWriter := &codeRecorder{ResponseWriter: w}
+	w = statusWriter
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("test_request_integer_unixtime_nullable"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.HTTPRouteKey.String("/test_request_integer_unixtime_nullable"),
+	}
+	// Add attributes from config.
+	otelAttrs = append(otelAttrs, s.cfg.Attributes...)
+
+	// Start a span for this request.
+	ctx, span := s.cfg.Tracer.Start(r.Context(), TestRequestIntegerUnixtimeNullableOperation,
+		trace.WithAttributes(otelAttrs...),
+		serverSpanKind,
+	)
+	defer span.End()
+
+	// Add Labeler to context.
+	labeler := &Labeler{attrs: otelAttrs}
+	ctx = contextWithLabeler(ctx, labeler)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		elapsedDuration := time.Since(startTime)
+
+		attrSet := labeler.AttributeSet()
+		attrs := attrSet.ToSlice()
+		code := statusWriter.status
+		if code != 0 {
+			codeAttr := semconv.HTTPResponseStatusCode(code)
+			attrs = append(attrs, codeAttr)
+			span.SetAttributes(attrs...)
+		}
+		attrOpt := metric.WithAttributes(attrs...)
+
+		// Increment request counter.
+		s.requests.Add(ctx, 1, attrOpt)
+
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		s.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), attrOpt)
+	}()
+
+	var (
+		recordError = func(stage string, err error) {
+			span.RecordError(err)
+
+			// https://opentelemetry.io/docs/specs/semconv/http/http-spans/#status
+			// Span Status MUST be left unset if HTTP status code was in the 1xx, 2xx or 3xx ranges,
+			// unless there was another error (e.g., network error receiving the response body; or 3xx codes with
+			// max redirects exceeded), in which case status MUST be set to Error.
+			code := statusWriter.status
+			if code < 100 || code >= 500 {
+				span.SetStatus(codes.Error, stage)
+			}
+
+			attrSet := labeler.AttributeSet()
+			attrs := attrSet.ToSlice()
+			if code != 0 {
+				attrs = append(attrs, semconv.HTTPResponseStatusCode(code))
+			}
+
+			s.errors.Add(ctx, 1, metric.WithAttributes(attrs...))
+		}
+		err          error
+		opErrContext = ogenerrors.OperationContext{
+			Name: TestRequestIntegerUnixtimeNullableOperation,
+			ID:   "test_request_integer_unixtime_nullable",
+		}
+	)
+
+	var rawBody []byte
+	request, rawBody, close, err := s.decodeTestRequestIntegerUnixtimeNullableRequest(r)
+	if err != nil {
+		err = &ogenerrors.DecodeRequestError{
+			OperationContext: opErrContext,
+			Err:              err,
+		}
+		defer recordError("DecodeRequest", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
+	defer func() {
+		if err := close(); err != nil {
+			recordError("CloseRequest", err)
+		}
+	}()
+
+	var response *Error
+	if m := s.cfg.Middleware; m != nil {
+		mreq := middleware.Request{
+			Context:          ctx,
+			OperationName:    TestRequestIntegerUnixtimeNullableOperation,
+			OperationSummary: "",
+			OperationID:      "test_request_integer_unixtime_nullable",
+			Body:             request,
+			RawBody:          rawBody,
+			Params:           middleware.Parameters{},
+			Raw:              r,
+		}
+
+		type (
+			Request  = OptNilUnixSeconds
+			Params   = struct{}
+			Response = *Error
+		)
+		response, err = middleware.HookMiddleware[
+			Request,
+			Params,
+			Response,
+		](
+			m,
+			mreq,
+			nil,
+			func(ctx context.Context, request Request, params Params) (response Response, err error) {
+				response, err = s.h.TestRequestIntegerUnixtimeNullable(ctx, request)
+				return response, err
+			},
+		)
+	} else {
+		response, err = s.h.TestRequestIntegerUnixtimeNullable(ctx, request)
+	}
+	if err != nil {
+		defer recordError("Internal", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
+
+	if err := encodeTestRequestIntegerUnixtimeNullableResponse(response, w, span); err != nil {
+		defer recordError("EncodeResponse", err)
+		if !errors.Is(err, ht.ErrInternalServerErrorResponse) {
+			s.cfg.ErrorHandler(ctx, w, r, err)
+		}
+		return
+	}
+}
+
+// handleTestRequestIntegerUnixtimeNullableArrayRequest handles test_request_integer_unixtime_nullable_array operation.
+//
+// POST /test_request_integer_unixtime_nullable_array
+func (s *Server) handleTestRequestIntegerUnixtimeNullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	statusWriter := &codeRecorder{ResponseWriter: w}
+	w = statusWriter
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("test_request_integer_unixtime_nullable_array"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.HTTPRouteKey.String("/test_request_integer_unixtime_nullable_array"),
+	}
+	// Add attributes from config.
+	otelAttrs = append(otelAttrs, s.cfg.Attributes...)
+
+	// Start a span for this request.
+	ctx, span := s.cfg.Tracer.Start(r.Context(), TestRequestIntegerUnixtimeNullableArrayOperation,
+		trace.WithAttributes(otelAttrs...),
+		serverSpanKind,
+	)
+	defer span.End()
+
+	// Add Labeler to context.
+	labeler := &Labeler{attrs: otelAttrs}
+	ctx = contextWithLabeler(ctx, labeler)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		elapsedDuration := time.Since(startTime)
+
+		attrSet := labeler.AttributeSet()
+		attrs := attrSet.ToSlice()
+		code := statusWriter.status
+		if code != 0 {
+			codeAttr := semconv.HTTPResponseStatusCode(code)
+			attrs = append(attrs, codeAttr)
+			span.SetAttributes(attrs...)
+		}
+		attrOpt := metric.WithAttributes(attrs...)
+
+		// Increment request counter.
+		s.requests.Add(ctx, 1, attrOpt)
+
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		s.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), attrOpt)
+	}()
+
+	var (
+		recordError = func(stage string, err error) {
+			span.RecordError(err)
+
+			// https://opentelemetry.io/docs/specs/semconv/http/http-spans/#status
+			// Span Status MUST be left unset if HTTP status code was in the 1xx, 2xx or 3xx ranges,
+			// unless there was another error (e.g., network error receiving the response body; or 3xx codes with
+			// max redirects exceeded), in which case status MUST be set to Error.
+			code := statusWriter.status
+			if code < 100 || code >= 500 {
+				span.SetStatus(codes.Error, stage)
+			}
+
+			attrSet := labeler.AttributeSet()
+			attrs := attrSet.ToSlice()
+			if code != 0 {
+				attrs = append(attrs, semconv.HTTPResponseStatusCode(code))
+			}
+
+			s.errors.Add(ctx, 1, metric.WithAttributes(attrs...))
+		}
+		err          error
+		opErrContext = ogenerrors.OperationContext{
+			Name: TestRequestIntegerUnixtimeNullableArrayOperation,
+			ID:   "test_request_integer_unixtime_nullable_array",
+		}
+	)
+
+	var rawBody []byte
+	request, rawBody, close, err := s.decodeTestRequestIntegerUnixtimeNullableArrayRequest(r)
+	if err != nil {
+		err = &ogenerrors.DecodeRequestError{
+			OperationContext: opErrContext,
+			Err:              err,
+		}
+		defer recordError("DecodeRequest", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
+	defer func() {
+		if err := close(); err != nil {
+			recordError("CloseRequest", err)
+		}
+	}()
+
+	var response *Error
+	if m := s.cfg.Middleware; m != nil {
+		mreq := middleware.Request{
+			Context:          ctx,
+			OperationName:    TestRequestIntegerUnixtimeNullableArrayOperation,
+			OperationSummary: "",
+			OperationID:      "test_request_integer_unixtime_nullable_array",
+			Body:             request,
+			RawBody:          rawBody,
+			Params:           middleware.Parameters{},
+			Raw:              r,
+		}
+
+		type (
+			Request  = []NilUnixSeconds
+			Params   = struct{}
+			Response = *Error
+		)
+		response, err = middleware.HookMiddleware[
+			Request,
+			Params,
+			Response,
+		](
+			m,
+			mreq,
+			nil,
+			func(ctx context.Context, request Request, params Params) (response Response, err error) {
+				response, err = s.h.TestRequestIntegerUnixtimeNullableArray(ctx, request)
+				return response, err
+			},
+		)
+	} else {
+		response, err = s.h.TestRequestIntegerUnixtimeNullableArray(ctx, request)
+	}
+	if err != nil {
+		defer recordError("Internal", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
+
+	if err := encodeTestRequestIntegerUnixtimeNullableArrayResponse(response, w, span); err != nil {
+		defer recordError("EncodeResponse", err)
+		if !errors.Is(err, ht.ErrInternalServerErrorResponse) {
+			s.cfg.ErrorHandler(ctx, w, r, err)
+		}
+		return
+	}
+}
+
+// handleTestRequestIntegerUnixtimeNullableArrayArrayRequest handles test_request_integer_unixtime_nullable_array_array operation.
+//
+// POST /test_request_integer_unixtime_nullable_array_array
+func (s *Server) handleTestRequestIntegerUnixtimeNullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	statusWriter := &codeRecorder{ResponseWriter: w}
+	w = statusWriter
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("test_request_integer_unixtime_nullable_array_array"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.HTTPRouteKey.String("/test_request_integer_unixtime_nullable_array_array"),
+	}
+	// Add attributes from config.
+	otelAttrs = append(otelAttrs, s.cfg.Attributes...)
+
+	// Start a span for this request.
+	ctx, span := s.cfg.Tracer.Start(r.Context(), TestRequestIntegerUnixtimeNullableArrayArrayOperation,
+		trace.WithAttributes(otelAttrs...),
+		serverSpanKind,
+	)
+	defer span.End()
+
+	// Add Labeler to context.
+	labeler := &Labeler{attrs: otelAttrs}
+	ctx = contextWithLabeler(ctx, labeler)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		elapsedDuration := time.Since(startTime)
+
+		attrSet := labeler.AttributeSet()
+		attrs := attrSet.ToSlice()
+		code := statusWriter.status
+		if code != 0 {
+			codeAttr := semconv.HTTPResponseStatusCode(code)
+			attrs = append(attrs, codeAttr)
+			span.SetAttributes(attrs...)
+		}
+		attrOpt := metric.WithAttributes(attrs...)
+
+		// Increment request counter.
+		s.requests.Add(ctx, 1, attrOpt)
+
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		s.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), attrOpt)
+	}()
+
+	var (
+		recordError = func(stage string, err error) {
+			span.RecordError(err)
+
+			// https://opentelemetry.io/docs/specs/semconv/http/http-spans/#status
+			// Span Status MUST be left unset if HTTP status code was in the 1xx, 2xx or 3xx ranges,
+			// unless there was another error (e.g., network error receiving the response body; or 3xx codes with
+			// max redirects exceeded), in which case status MUST be set to Error.
+			code := statusWriter.status
+			if code < 100 || code >= 500 {
+				span.SetStatus(codes.Error, stage)
+			}
+
+			attrSet := labeler.AttributeSet()
+			attrs := attrSet.ToSlice()
+			if code != 0 {
+				attrs = append(attrs, semconv.HTTPResponseStatusCode(code))
+			}
+
+			s.errors.Add(ctx, 1, metric.WithAttributes(attrs...))
+		}
+		err          error
+		opErrContext = ogenerrors.OperationContext{
+			Name: TestRequestIntegerUnixtimeNullableArrayArrayOperation,
+			ID:   "test_request_integer_unixtime_nullable_array_array",
+		}
+	)
+
+	var rawBody []byte
+	request, rawBody, close, err := s.decodeTestRequestIntegerUnixtimeNullableArrayArrayRequest(r)
+	if err != nil {
+		err = &ogenerrors.DecodeRequestError{
+			OperationContext: opErrContext,
+			Err:              err,
+		}
+		defer recordError("DecodeRequest", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
+	defer func() {
+		if err := close(); err != nil {
+			recordError("CloseRequest", err)
+		}
+	}()
+
+	var response *Error
+	if m := s.cfg.Middleware; m != nil {
+		mreq := middleware.Request{
+			Context:          ctx,
+			OperationName:    TestRequestIntegerUnixtimeNullableArrayArrayOperation,
+			OperationSummary: "",
+			OperationID:      "test_request_integer_unixtime_nullable_array_array",
+			Body:             request,
+			RawBody:          rawBody,
+			Params:           middleware.Parameters{},
+			Raw:              r,
+		}
+
+		type (
+			Request  = [][]NilUnixSeconds
+			Params   = struct{}
+			Response = *Error
+		)
+		response, err = middleware.HookMiddleware[
+			Request,
+			Params,
+			Response,
+		](
+			m,
+			mreq,
+			nil,
+			func(ctx context.Context, request Request, params Params) (response Response, err error) {
+				response, err = s.h.TestRequestIntegerUnixtimeNullableArrayArray(ctx, request)
+				return response, err
+			},
+		)
+	} else {
+		response, err = s.h.TestRequestIntegerUnixtimeNullableArrayArray(ctx, request)
+	}
+	if err != nil {
+		defer recordError("Internal", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
+
+	if err := encodeTestRequestIntegerUnixtimeNullableArrayArrayResponse(response, w, span); err != nil {
+		defer recordError("EncodeResponse", err)
+		if !errors.Is(err, ht.ErrInternalServerErrorResponse) {
+			s.cfg.ErrorHandler(ctx, w, r, err)
+		}
+		return
+	}
+}
+
 // handleTestRequestNullRequest handles test_request_null operation.
 //
 // POST /test_request_null
 func (s *Server) handleTestRequestNullRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_null"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -14759,6 +15924,9 @@ func (s *Server) handleTestRequestNullRequest(args [0]string, argsEscaped bool, 
 //
 // POST /test_request_null_array
 func (s *Server) handleTestRequestNullArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_null_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -14900,6 +16068,9 @@ func (s *Server) handleTestRequestNullArrayRequest(args [0]string, argsEscaped b
 //
 // POST /test_request_null_array_array
 func (s *Server) handleTestRequestNullArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_null_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -15041,6 +16212,9 @@ func (s *Server) handleTestRequestNullArrayArrayRequest(args [0]string, argsEsca
 //
 // POST /test_request_null_nullable
 func (s *Server) handleTestRequestNullNullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_null_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -15182,6 +16356,9 @@ func (s *Server) handleTestRequestNullNullableRequest(args [0]string, argsEscape
 //
 // POST /test_request_null_nullable_array
 func (s *Server) handleTestRequestNullNullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_null_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -15323,6 +16500,9 @@ func (s *Server) handleTestRequestNullNullableArrayRequest(args [0]string, argsE
 //
 // POST /test_request_null_nullable_array_array
 func (s *Server) handleTestRequestNullNullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_null_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -15464,6 +16644,9 @@ func (s *Server) handleTestRequestNullNullableArrayArrayRequest(args [0]string, 
 //
 // POST /test_request_number
 func (s *Server) handleTestRequestNumberRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_number"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -15605,6 +16788,9 @@ func (s *Server) handleTestRequestNumberRequest(args [0]string, argsEscaped bool
 //
 // POST /test_request_number_array
 func (s *Server) handleTestRequestNumberArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_number_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -15746,6 +16932,9 @@ func (s *Server) handleTestRequestNumberArrayRequest(args [0]string, argsEscaped
 //
 // POST /test_request_number_array_array
 func (s *Server) handleTestRequestNumberArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_number_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -15887,6 +17076,9 @@ func (s *Server) handleTestRequestNumberArrayArrayRequest(args [0]string, argsEs
 //
 // POST /test_request_number_decimal
 func (s *Server) handleTestRequestNumberDecimalRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_number_decimal"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -16028,6 +17220,9 @@ func (s *Server) handleTestRequestNumberDecimalRequest(args [0]string, argsEscap
 //
 // POST /test_request_number_decimal_array
 func (s *Server) handleTestRequestNumberDecimalArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_number_decimal_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -16169,6 +17364,9 @@ func (s *Server) handleTestRequestNumberDecimalArrayRequest(args [0]string, args
 //
 // POST /test_request_number_decimal_array_array
 func (s *Server) handleTestRequestNumberDecimalArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_number_decimal_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -16310,6 +17508,9 @@ func (s *Server) handleTestRequestNumberDecimalArrayArrayRequest(args [0]string,
 //
 // POST /test_request_number_decimal_nullable
 func (s *Server) handleTestRequestNumberDecimalNullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_number_decimal_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -16451,6 +17652,9 @@ func (s *Server) handleTestRequestNumberDecimalNullableRequest(args [0]string, a
 //
 // POST /test_request_number_decimal_nullable_array
 func (s *Server) handleTestRequestNumberDecimalNullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_number_decimal_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -16592,6 +17796,9 @@ func (s *Server) handleTestRequestNumberDecimalNullableArrayRequest(args [0]stri
 //
 // POST /test_request_number_decimal_nullable_array_array
 func (s *Server) handleTestRequestNumberDecimalNullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_number_decimal_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -16733,6 +17940,9 @@ func (s *Server) handleTestRequestNumberDecimalNullableArrayArrayRequest(args [0
 //
 // POST /test_request_number_double
 func (s *Server) handleTestRequestNumberDoubleRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_number_double"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -16874,6 +18084,9 @@ func (s *Server) handleTestRequestNumberDoubleRequest(args [0]string, argsEscape
 //
 // POST /test_request_number_double_array
 func (s *Server) handleTestRequestNumberDoubleArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_number_double_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -17015,6 +18228,9 @@ func (s *Server) handleTestRequestNumberDoubleArrayRequest(args [0]string, argsE
 //
 // POST /test_request_number_double_array_array
 func (s *Server) handleTestRequestNumberDoubleArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_number_double_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -17156,6 +18372,9 @@ func (s *Server) handleTestRequestNumberDoubleArrayArrayRequest(args [0]string, 
 //
 // POST /test_request_number_double_nullable
 func (s *Server) handleTestRequestNumberDoubleNullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_number_double_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -17297,6 +18516,9 @@ func (s *Server) handleTestRequestNumberDoubleNullableRequest(args [0]string, ar
 //
 // POST /test_request_number_double_nullable_array
 func (s *Server) handleTestRequestNumberDoubleNullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_number_double_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -17438,6 +18660,9 @@ func (s *Server) handleTestRequestNumberDoubleNullableArrayRequest(args [0]strin
 //
 // POST /test_request_number_double_nullable_array_array
 func (s *Server) handleTestRequestNumberDoubleNullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_number_double_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -17579,6 +18804,9 @@ func (s *Server) handleTestRequestNumberDoubleNullableArrayArrayRequest(args [0]
 //
 // POST /test_request_number_float
 func (s *Server) handleTestRequestNumberFloatRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_number_float"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -17720,6 +18948,9 @@ func (s *Server) handleTestRequestNumberFloatRequest(args [0]string, argsEscaped
 //
 // POST /test_request_number_float_array
 func (s *Server) handleTestRequestNumberFloatArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_number_float_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -17861,6 +19092,9 @@ func (s *Server) handleTestRequestNumberFloatArrayRequest(args [0]string, argsEs
 //
 // POST /test_request_number_float_array_array
 func (s *Server) handleTestRequestNumberFloatArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_number_float_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -18002,6 +19236,9 @@ func (s *Server) handleTestRequestNumberFloatArrayArrayRequest(args [0]string, a
 //
 // POST /test_request_number_float_nullable
 func (s *Server) handleTestRequestNumberFloatNullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_number_float_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -18143,6 +19380,9 @@ func (s *Server) handleTestRequestNumberFloatNullableRequest(args [0]string, arg
 //
 // POST /test_request_number_float_nullable_array
 func (s *Server) handleTestRequestNumberFloatNullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_number_float_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -18284,6 +19524,9 @@ func (s *Server) handleTestRequestNumberFloatNullableArrayRequest(args [0]string
 //
 // POST /test_request_number_float_nullable_array_array
 func (s *Server) handleTestRequestNumberFloatNullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_number_float_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -18425,6 +19668,9 @@ func (s *Server) handleTestRequestNumberFloatNullableArrayArrayRequest(args [0]s
 //
 // POST /test_request_number_int32
 func (s *Server) handleTestRequestNumberInt32Request(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_number_int32"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -18566,6 +19812,9 @@ func (s *Server) handleTestRequestNumberInt32Request(args [0]string, argsEscaped
 //
 // POST /test_request_number_int32_array
 func (s *Server) handleTestRequestNumberInt32ArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_number_int32_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -18707,6 +19956,9 @@ func (s *Server) handleTestRequestNumberInt32ArrayRequest(args [0]string, argsEs
 //
 // POST /test_request_number_int32_array_array
 func (s *Server) handleTestRequestNumberInt32ArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_number_int32_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -18848,6 +20100,9 @@ func (s *Server) handleTestRequestNumberInt32ArrayArrayRequest(args [0]string, a
 //
 // POST /test_request_number_int32_nullable
 func (s *Server) handleTestRequestNumberInt32NullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_number_int32_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -18989,6 +20244,9 @@ func (s *Server) handleTestRequestNumberInt32NullableRequest(args [0]string, arg
 //
 // POST /test_request_number_int32_nullable_array
 func (s *Server) handleTestRequestNumberInt32NullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_number_int32_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -19130,6 +20388,9 @@ func (s *Server) handleTestRequestNumberInt32NullableArrayRequest(args [0]string
 //
 // POST /test_request_number_int32_nullable_array_array
 func (s *Server) handleTestRequestNumberInt32NullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_number_int32_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -19271,6 +20532,9 @@ func (s *Server) handleTestRequestNumberInt32NullableArrayArrayRequest(args [0]s
 //
 // POST /test_request_number_int64
 func (s *Server) handleTestRequestNumberInt64Request(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_number_int64"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -19412,6 +20676,9 @@ func (s *Server) handleTestRequestNumberInt64Request(args [0]string, argsEscaped
 //
 // POST /test_request_number_int64_array
 func (s *Server) handleTestRequestNumberInt64ArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_number_int64_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -19553,6 +20820,9 @@ func (s *Server) handleTestRequestNumberInt64ArrayRequest(args [0]string, argsEs
 //
 // POST /test_request_number_int64_array_array
 func (s *Server) handleTestRequestNumberInt64ArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_number_int64_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -19694,6 +20964,9 @@ func (s *Server) handleTestRequestNumberInt64ArrayArrayRequest(args [0]string, a
 //
 // POST /test_request_number_int64_nullable
 func (s *Server) handleTestRequestNumberInt64NullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_number_int64_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -19835,6 +21108,9 @@ func (s *Server) handleTestRequestNumberInt64NullableRequest(args [0]string, arg
 //
 // POST /test_request_number_int64_nullable_array
 func (s *Server) handleTestRequestNumberInt64NullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_number_int64_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -19976,6 +21252,9 @@ func (s *Server) handleTestRequestNumberInt64NullableArrayRequest(args [0]string
 //
 // POST /test_request_number_int64_nullable_array_array
 func (s *Server) handleTestRequestNumberInt64NullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_number_int64_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -20117,6 +21396,9 @@ func (s *Server) handleTestRequestNumberInt64NullableArrayArrayRequest(args [0]s
 //
 // POST /test_request_number_nullable
 func (s *Server) handleTestRequestNumberNullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_number_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -20258,6 +21540,9 @@ func (s *Server) handleTestRequestNumberNullableRequest(args [0]string, argsEsca
 //
 // POST /test_request_number_nullable_array
 func (s *Server) handleTestRequestNumberNullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_number_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -20399,6 +21684,9 @@ func (s *Server) handleTestRequestNumberNullableArrayRequest(args [0]string, arg
 //
 // POST /test_request_number_nullable_array_array
 func (s *Server) handleTestRequestNumberNullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_number_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -20540,6 +21828,9 @@ func (s *Server) handleTestRequestNumberNullableArrayArrayRequest(args [0]string
 //
 // POST /test_request_required_Any
 func (s *Server) handleTestRequestRequiredAnyRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_Any"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -20681,6 +21972,9 @@ func (s *Server) handleTestRequestRequiredAnyRequest(args [0]string, argsEscaped
 //
 // POST /test_request_required_boolean
 func (s *Server) handleTestRequestRequiredBooleanRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_boolean"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -20822,6 +22116,9 @@ func (s *Server) handleTestRequestRequiredBooleanRequest(args [0]string, argsEsc
 //
 // POST /test_request_required_boolean_array
 func (s *Server) handleTestRequestRequiredBooleanArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_boolean_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -20963,6 +22260,9 @@ func (s *Server) handleTestRequestRequiredBooleanArrayRequest(args [0]string, ar
 //
 // POST /test_request_required_boolean_array_array
 func (s *Server) handleTestRequestRequiredBooleanArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_boolean_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -21104,6 +22404,9 @@ func (s *Server) handleTestRequestRequiredBooleanArrayArrayRequest(args [0]strin
 //
 // POST /test_request_required_boolean_nullable
 func (s *Server) handleTestRequestRequiredBooleanNullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_boolean_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -21245,6 +22548,9 @@ func (s *Server) handleTestRequestRequiredBooleanNullableRequest(args [0]string,
 //
 // POST /test_request_required_boolean_nullable_array
 func (s *Server) handleTestRequestRequiredBooleanNullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_boolean_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -21386,6 +22692,9 @@ func (s *Server) handleTestRequestRequiredBooleanNullableArrayRequest(args [0]st
 //
 // POST /test_request_required_boolean_nullable_array_array
 func (s *Server) handleTestRequestRequiredBooleanNullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_boolean_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -21527,6 +22836,9 @@ func (s *Server) handleTestRequestRequiredBooleanNullableArrayArrayRequest(args 
 //
 // POST /test_request_required_EmptyStruct
 func (s *Server) handleTestRequestRequiredEmptyStructRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_EmptyStruct"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -21668,6 +22980,9 @@ func (s *Server) handleTestRequestRequiredEmptyStructRequest(args [0]string, arg
 //
 // POST /test_request_required_FormatTest
 func (s *Server) handleTestRequestRequiredFormatTestRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_FormatTest"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -21809,6 +23124,9 @@ func (s *Server) handleTestRequestRequiredFormatTestRequest(args [0]string, args
 //
 // POST /test_request_required_integer
 func (s *Server) handleTestRequestRequiredIntegerRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_integer"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -21950,6 +23268,9 @@ func (s *Server) handleTestRequestRequiredIntegerRequest(args [0]string, argsEsc
 //
 // POST /test_request_required_integer_array
 func (s *Server) handleTestRequestRequiredIntegerArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_integer_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -22091,6 +23412,9 @@ func (s *Server) handleTestRequestRequiredIntegerArrayRequest(args [0]string, ar
 //
 // POST /test_request_required_integer_array_array
 func (s *Server) handleTestRequestRequiredIntegerArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_integer_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -22232,6 +23556,9 @@ func (s *Server) handleTestRequestRequiredIntegerArrayArrayRequest(args [0]strin
 //
 // POST /test_request_required_integer_int16
 func (s *Server) handleTestRequestRequiredIntegerInt16Request(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_integer_int16"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -22373,6 +23700,9 @@ func (s *Server) handleTestRequestRequiredIntegerInt16Request(args [0]string, ar
 //
 // POST /test_request_required_integer_int16_array
 func (s *Server) handleTestRequestRequiredIntegerInt16ArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_integer_int16_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -22514,6 +23844,9 @@ func (s *Server) handleTestRequestRequiredIntegerInt16ArrayRequest(args [0]strin
 //
 // POST /test_request_required_integer_int16_array_array
 func (s *Server) handleTestRequestRequiredIntegerInt16ArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_integer_int16_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -22655,6 +23988,9 @@ func (s *Server) handleTestRequestRequiredIntegerInt16ArrayArrayRequest(args [0]
 //
 // POST /test_request_required_integer_int16_nullable
 func (s *Server) handleTestRequestRequiredIntegerInt16NullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_integer_int16_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -22796,6 +24132,9 @@ func (s *Server) handleTestRequestRequiredIntegerInt16NullableRequest(args [0]st
 //
 // POST /test_request_required_integer_int16_nullable_array
 func (s *Server) handleTestRequestRequiredIntegerInt16NullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_integer_int16_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -22937,6 +24276,9 @@ func (s *Server) handleTestRequestRequiredIntegerInt16NullableArrayRequest(args 
 //
 // POST /test_request_required_integer_int16_nullable_array_array
 func (s *Server) handleTestRequestRequiredIntegerInt16NullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_integer_int16_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -23078,6 +24420,9 @@ func (s *Server) handleTestRequestRequiredIntegerInt16NullableArrayArrayRequest(
 //
 // POST /test_request_required_integer_int32
 func (s *Server) handleTestRequestRequiredIntegerInt32Request(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_integer_int32"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -23219,6 +24564,9 @@ func (s *Server) handleTestRequestRequiredIntegerInt32Request(args [0]string, ar
 //
 // POST /test_request_required_integer_int32_array
 func (s *Server) handleTestRequestRequiredIntegerInt32ArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_integer_int32_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -23360,6 +24708,9 @@ func (s *Server) handleTestRequestRequiredIntegerInt32ArrayRequest(args [0]strin
 //
 // POST /test_request_required_integer_int32_array_array
 func (s *Server) handleTestRequestRequiredIntegerInt32ArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_integer_int32_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -23501,6 +24852,9 @@ func (s *Server) handleTestRequestRequiredIntegerInt32ArrayArrayRequest(args [0]
 //
 // POST /test_request_required_integer_int32_nullable
 func (s *Server) handleTestRequestRequiredIntegerInt32NullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_integer_int32_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -23642,6 +24996,9 @@ func (s *Server) handleTestRequestRequiredIntegerInt32NullableRequest(args [0]st
 //
 // POST /test_request_required_integer_int32_nullable_array
 func (s *Server) handleTestRequestRequiredIntegerInt32NullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_integer_int32_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -23783,6 +25140,9 @@ func (s *Server) handleTestRequestRequiredIntegerInt32NullableArrayRequest(args 
 //
 // POST /test_request_required_integer_int32_nullable_array_array
 func (s *Server) handleTestRequestRequiredIntegerInt32NullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_integer_int32_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -23924,6 +25284,9 @@ func (s *Server) handleTestRequestRequiredIntegerInt32NullableArrayArrayRequest(
 //
 // POST /test_request_required_integer_int64
 func (s *Server) handleTestRequestRequiredIntegerInt64Request(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_integer_int64"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -24065,6 +25428,9 @@ func (s *Server) handleTestRequestRequiredIntegerInt64Request(args [0]string, ar
 //
 // POST /test_request_required_integer_int64_array
 func (s *Server) handleTestRequestRequiredIntegerInt64ArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_integer_int64_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -24206,6 +25572,9 @@ func (s *Server) handleTestRequestRequiredIntegerInt64ArrayRequest(args [0]strin
 //
 // POST /test_request_required_integer_int64_array_array
 func (s *Server) handleTestRequestRequiredIntegerInt64ArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_integer_int64_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -24347,6 +25716,9 @@ func (s *Server) handleTestRequestRequiredIntegerInt64ArrayArrayRequest(args [0]
 //
 // POST /test_request_required_integer_int64_nullable
 func (s *Server) handleTestRequestRequiredIntegerInt64NullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_integer_int64_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -24488,6 +25860,9 @@ func (s *Server) handleTestRequestRequiredIntegerInt64NullableRequest(args [0]st
 //
 // POST /test_request_required_integer_int64_nullable_array
 func (s *Server) handleTestRequestRequiredIntegerInt64NullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_integer_int64_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -24629,6 +26004,9 @@ func (s *Server) handleTestRequestRequiredIntegerInt64NullableArrayRequest(args 
 //
 // POST /test_request_required_integer_int64_nullable_array_array
 func (s *Server) handleTestRequestRequiredIntegerInt64NullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_integer_int64_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -24770,6 +26148,9 @@ func (s *Server) handleTestRequestRequiredIntegerInt64NullableArrayArrayRequest(
 //
 // POST /test_request_required_integer_int8
 func (s *Server) handleTestRequestRequiredIntegerInt8Request(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_integer_int8"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -24911,6 +26292,9 @@ func (s *Server) handleTestRequestRequiredIntegerInt8Request(args [0]string, arg
 //
 // POST /test_request_required_integer_int8_array
 func (s *Server) handleTestRequestRequiredIntegerInt8ArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_integer_int8_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -25052,6 +26436,9 @@ func (s *Server) handleTestRequestRequiredIntegerInt8ArrayRequest(args [0]string
 //
 // POST /test_request_required_integer_int8_array_array
 func (s *Server) handleTestRequestRequiredIntegerInt8ArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_integer_int8_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -25193,6 +26580,9 @@ func (s *Server) handleTestRequestRequiredIntegerInt8ArrayArrayRequest(args [0]s
 //
 // POST /test_request_required_integer_int8_nullable
 func (s *Server) handleTestRequestRequiredIntegerInt8NullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_integer_int8_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -25334,6 +26724,9 @@ func (s *Server) handleTestRequestRequiredIntegerInt8NullableRequest(args [0]str
 //
 // POST /test_request_required_integer_int8_nullable_array
 func (s *Server) handleTestRequestRequiredIntegerInt8NullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_integer_int8_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -25475,6 +26868,9 @@ func (s *Server) handleTestRequestRequiredIntegerInt8NullableArrayRequest(args [
 //
 // POST /test_request_required_integer_int8_nullable_array_array
 func (s *Server) handleTestRequestRequiredIntegerInt8NullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_integer_int8_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -25616,6 +27012,9 @@ func (s *Server) handleTestRequestRequiredIntegerInt8NullableArrayArrayRequest(a
 //
 // POST /test_request_required_integer_nullable
 func (s *Server) handleTestRequestRequiredIntegerNullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_integer_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -25757,6 +27156,9 @@ func (s *Server) handleTestRequestRequiredIntegerNullableRequest(args [0]string,
 //
 // POST /test_request_required_integer_nullable_array
 func (s *Server) handleTestRequestRequiredIntegerNullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_integer_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -25898,6 +27300,9 @@ func (s *Server) handleTestRequestRequiredIntegerNullableArrayRequest(args [0]st
 //
 // POST /test_request_required_integer_nullable_array_array
 func (s *Server) handleTestRequestRequiredIntegerNullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_integer_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -26039,6 +27444,9 @@ func (s *Server) handleTestRequestRequiredIntegerNullableArrayArrayRequest(args 
 //
 // POST /test_request_required_integer_uint
 func (s *Server) handleTestRequestRequiredIntegerUintRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_integer_uint"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -26180,6 +27588,9 @@ func (s *Server) handleTestRequestRequiredIntegerUintRequest(args [0]string, arg
 //
 // POST /test_request_required_integer_uint16
 func (s *Server) handleTestRequestRequiredIntegerUint16Request(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_integer_uint16"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -26321,6 +27732,9 @@ func (s *Server) handleTestRequestRequiredIntegerUint16Request(args [0]string, a
 //
 // POST /test_request_required_integer_uint16_array
 func (s *Server) handleTestRequestRequiredIntegerUint16ArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_integer_uint16_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -26462,6 +27876,9 @@ func (s *Server) handleTestRequestRequiredIntegerUint16ArrayRequest(args [0]stri
 //
 // POST /test_request_required_integer_uint16_array_array
 func (s *Server) handleTestRequestRequiredIntegerUint16ArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_integer_uint16_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -26603,6 +28020,9 @@ func (s *Server) handleTestRequestRequiredIntegerUint16ArrayArrayRequest(args [0
 //
 // POST /test_request_required_integer_uint16_nullable
 func (s *Server) handleTestRequestRequiredIntegerUint16NullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_integer_uint16_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -26744,6 +28164,9 @@ func (s *Server) handleTestRequestRequiredIntegerUint16NullableRequest(args [0]s
 //
 // POST /test_request_required_integer_uint16_nullable_array
 func (s *Server) handleTestRequestRequiredIntegerUint16NullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_integer_uint16_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -26885,6 +28308,9 @@ func (s *Server) handleTestRequestRequiredIntegerUint16NullableArrayRequest(args
 //
 // POST /test_request_required_integer_uint16_nullable_array_array
 func (s *Server) handleTestRequestRequiredIntegerUint16NullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_integer_uint16_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -27026,6 +28452,9 @@ func (s *Server) handleTestRequestRequiredIntegerUint16NullableArrayArrayRequest
 //
 // POST /test_request_required_integer_uint32
 func (s *Server) handleTestRequestRequiredIntegerUint32Request(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_integer_uint32"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -27167,6 +28596,9 @@ func (s *Server) handleTestRequestRequiredIntegerUint32Request(args [0]string, a
 //
 // POST /test_request_required_integer_uint32_array
 func (s *Server) handleTestRequestRequiredIntegerUint32ArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_integer_uint32_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -27308,6 +28740,9 @@ func (s *Server) handleTestRequestRequiredIntegerUint32ArrayRequest(args [0]stri
 //
 // POST /test_request_required_integer_uint32_array_array
 func (s *Server) handleTestRequestRequiredIntegerUint32ArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_integer_uint32_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -27449,6 +28884,9 @@ func (s *Server) handleTestRequestRequiredIntegerUint32ArrayArrayRequest(args [0
 //
 // POST /test_request_required_integer_uint32_nullable
 func (s *Server) handleTestRequestRequiredIntegerUint32NullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_integer_uint32_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -27590,6 +29028,9 @@ func (s *Server) handleTestRequestRequiredIntegerUint32NullableRequest(args [0]s
 //
 // POST /test_request_required_integer_uint32_nullable_array
 func (s *Server) handleTestRequestRequiredIntegerUint32NullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_integer_uint32_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -27731,6 +29172,9 @@ func (s *Server) handleTestRequestRequiredIntegerUint32NullableArrayRequest(args
 //
 // POST /test_request_required_integer_uint32_nullable_array_array
 func (s *Server) handleTestRequestRequiredIntegerUint32NullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_integer_uint32_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -27872,6 +29316,9 @@ func (s *Server) handleTestRequestRequiredIntegerUint32NullableArrayArrayRequest
 //
 // POST /test_request_required_integer_uint64
 func (s *Server) handleTestRequestRequiredIntegerUint64Request(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_integer_uint64"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -28013,6 +29460,9 @@ func (s *Server) handleTestRequestRequiredIntegerUint64Request(args [0]string, a
 //
 // POST /test_request_required_integer_uint64_array
 func (s *Server) handleTestRequestRequiredIntegerUint64ArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_integer_uint64_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -28154,6 +29604,9 @@ func (s *Server) handleTestRequestRequiredIntegerUint64ArrayRequest(args [0]stri
 //
 // POST /test_request_required_integer_uint64_array_array
 func (s *Server) handleTestRequestRequiredIntegerUint64ArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_integer_uint64_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -28295,6 +29748,9 @@ func (s *Server) handleTestRequestRequiredIntegerUint64ArrayArrayRequest(args [0
 //
 // POST /test_request_required_integer_uint64_nullable
 func (s *Server) handleTestRequestRequiredIntegerUint64NullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_integer_uint64_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -28436,6 +29892,9 @@ func (s *Server) handleTestRequestRequiredIntegerUint64NullableRequest(args [0]s
 //
 // POST /test_request_required_integer_uint64_nullable_array
 func (s *Server) handleTestRequestRequiredIntegerUint64NullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_integer_uint64_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -28577,6 +30036,9 @@ func (s *Server) handleTestRequestRequiredIntegerUint64NullableArrayRequest(args
 //
 // POST /test_request_required_integer_uint64_nullable_array_array
 func (s *Server) handleTestRequestRequiredIntegerUint64NullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_integer_uint64_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -28718,6 +30180,9 @@ func (s *Server) handleTestRequestRequiredIntegerUint64NullableArrayArrayRequest
 //
 // POST /test_request_required_integer_uint8
 func (s *Server) handleTestRequestRequiredIntegerUint8Request(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_integer_uint8"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -28859,6 +30324,9 @@ func (s *Server) handleTestRequestRequiredIntegerUint8Request(args [0]string, ar
 //
 // POST /test_request_required_integer_uint8_array
 func (s *Server) handleTestRequestRequiredIntegerUint8ArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_integer_uint8_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -29000,6 +30468,9 @@ func (s *Server) handleTestRequestRequiredIntegerUint8ArrayRequest(args [0]strin
 //
 // POST /test_request_required_integer_uint8_array_array
 func (s *Server) handleTestRequestRequiredIntegerUint8ArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_integer_uint8_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -29141,6 +30612,9 @@ func (s *Server) handleTestRequestRequiredIntegerUint8ArrayArrayRequest(args [0]
 //
 // POST /test_request_required_integer_uint8_nullable
 func (s *Server) handleTestRequestRequiredIntegerUint8NullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_integer_uint8_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -29282,6 +30756,9 @@ func (s *Server) handleTestRequestRequiredIntegerUint8NullableRequest(args [0]st
 //
 // POST /test_request_required_integer_uint8_nullable_array
 func (s *Server) handleTestRequestRequiredIntegerUint8NullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_integer_uint8_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -29423,6 +30900,9 @@ func (s *Server) handleTestRequestRequiredIntegerUint8NullableArrayRequest(args 
 //
 // POST /test_request_required_integer_uint8_nullable_array_array
 func (s *Server) handleTestRequestRequiredIntegerUint8NullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_integer_uint8_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -29564,6 +31044,9 @@ func (s *Server) handleTestRequestRequiredIntegerUint8NullableArrayArrayRequest(
 //
 // POST /test_request_required_integer_uint_array
 func (s *Server) handleTestRequestRequiredIntegerUintArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_integer_uint_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -29705,6 +31188,9 @@ func (s *Server) handleTestRequestRequiredIntegerUintArrayRequest(args [0]string
 //
 // POST /test_request_required_integer_uint_array_array
 func (s *Server) handleTestRequestRequiredIntegerUintArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_integer_uint_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -29846,6 +31332,9 @@ func (s *Server) handleTestRequestRequiredIntegerUintArrayArrayRequest(args [0]s
 //
 // POST /test_request_required_integer_uint_nullable
 func (s *Server) handleTestRequestRequiredIntegerUintNullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_integer_uint_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -29987,6 +31476,9 @@ func (s *Server) handleTestRequestRequiredIntegerUintNullableRequest(args [0]str
 //
 // POST /test_request_required_integer_uint_nullable_array
 func (s *Server) handleTestRequestRequiredIntegerUintNullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_integer_uint_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -30128,6 +31620,9 @@ func (s *Server) handleTestRequestRequiredIntegerUintNullableArrayRequest(args [
 //
 // POST /test_request_required_integer_uint_nullable_array_array
 func (s *Server) handleTestRequestRequiredIntegerUintNullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_integer_uint_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -30269,6 +31764,9 @@ func (s *Server) handleTestRequestRequiredIntegerUintNullableArrayArrayRequest(a
 //
 // POST /test_request_required_integer_unix
 func (s *Server) handleTestRequestRequiredIntegerUnixRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_integer_unix"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -30410,6 +31908,9 @@ func (s *Server) handleTestRequestRequiredIntegerUnixRequest(args [0]string, arg
 //
 // POST /test_request_required_integer_unix_array
 func (s *Server) handleTestRequestRequiredIntegerUnixArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_integer_unix_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -30551,6 +32052,9 @@ func (s *Server) handleTestRequestRequiredIntegerUnixArrayRequest(args [0]string
 //
 // POST /test_request_required_integer_unix_array_array
 func (s *Server) handleTestRequestRequiredIntegerUnixArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_integer_unix_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -30692,6 +32196,9 @@ func (s *Server) handleTestRequestRequiredIntegerUnixArrayArrayRequest(args [0]s
 //
 // POST /test_request_required_integer_unix-micro
 func (s *Server) handleTestRequestRequiredIntegerUnixMicroRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_integer_unix-micro"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -30833,6 +32340,9 @@ func (s *Server) handleTestRequestRequiredIntegerUnixMicroRequest(args [0]string
 //
 // POST /test_request_required_integer_unix-micro_array
 func (s *Server) handleTestRequestRequiredIntegerUnixMicroArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_integer_unix-micro_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -30974,6 +32484,9 @@ func (s *Server) handleTestRequestRequiredIntegerUnixMicroArrayRequest(args [0]s
 //
 // POST /test_request_required_integer_unix-micro_array_array
 func (s *Server) handleTestRequestRequiredIntegerUnixMicroArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_integer_unix-micro_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -31115,6 +32628,9 @@ func (s *Server) handleTestRequestRequiredIntegerUnixMicroArrayArrayRequest(args
 //
 // POST /test_request_required_integer_unix-micro_nullable
 func (s *Server) handleTestRequestRequiredIntegerUnixMicroNullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_integer_unix-micro_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -31256,6 +32772,9 @@ func (s *Server) handleTestRequestRequiredIntegerUnixMicroNullableRequest(args [
 //
 // POST /test_request_required_integer_unix-micro_nullable_array
 func (s *Server) handleTestRequestRequiredIntegerUnixMicroNullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_integer_unix-micro_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -31397,6 +32916,9 @@ func (s *Server) handleTestRequestRequiredIntegerUnixMicroNullableArrayRequest(a
 //
 // POST /test_request_required_integer_unix-micro_nullable_array_array
 func (s *Server) handleTestRequestRequiredIntegerUnixMicroNullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_integer_unix-micro_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -31538,6 +33060,9 @@ func (s *Server) handleTestRequestRequiredIntegerUnixMicroNullableArrayArrayRequ
 //
 // POST /test_request_required_integer_unix-milli
 func (s *Server) handleTestRequestRequiredIntegerUnixMilliRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_integer_unix-milli"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -31679,6 +33204,9 @@ func (s *Server) handleTestRequestRequiredIntegerUnixMilliRequest(args [0]string
 //
 // POST /test_request_required_integer_unix-milli_array
 func (s *Server) handleTestRequestRequiredIntegerUnixMilliArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_integer_unix-milli_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -31820,6 +33348,9 @@ func (s *Server) handleTestRequestRequiredIntegerUnixMilliArrayRequest(args [0]s
 //
 // POST /test_request_required_integer_unix-milli_array_array
 func (s *Server) handleTestRequestRequiredIntegerUnixMilliArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_integer_unix-milli_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -31961,6 +33492,9 @@ func (s *Server) handleTestRequestRequiredIntegerUnixMilliArrayArrayRequest(args
 //
 // POST /test_request_required_integer_unix-milli_nullable
 func (s *Server) handleTestRequestRequiredIntegerUnixMilliNullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_integer_unix-milli_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -32102,6 +33636,9 @@ func (s *Server) handleTestRequestRequiredIntegerUnixMilliNullableRequest(args [
 //
 // POST /test_request_required_integer_unix-milli_nullable_array
 func (s *Server) handleTestRequestRequiredIntegerUnixMilliNullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_integer_unix-milli_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -32243,6 +33780,9 @@ func (s *Server) handleTestRequestRequiredIntegerUnixMilliNullableArrayRequest(a
 //
 // POST /test_request_required_integer_unix-milli_nullable_array_array
 func (s *Server) handleTestRequestRequiredIntegerUnixMilliNullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_integer_unix-milli_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -32384,6 +33924,9 @@ func (s *Server) handleTestRequestRequiredIntegerUnixMilliNullableArrayArrayRequ
 //
 // POST /test_request_required_integer_unix-nano
 func (s *Server) handleTestRequestRequiredIntegerUnixNanoRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_integer_unix-nano"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -32525,6 +34068,9 @@ func (s *Server) handleTestRequestRequiredIntegerUnixNanoRequest(args [0]string,
 //
 // POST /test_request_required_integer_unix-nano_array
 func (s *Server) handleTestRequestRequiredIntegerUnixNanoArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_integer_unix-nano_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -32666,6 +34212,9 @@ func (s *Server) handleTestRequestRequiredIntegerUnixNanoArrayRequest(args [0]st
 //
 // POST /test_request_required_integer_unix-nano_array_array
 func (s *Server) handleTestRequestRequiredIntegerUnixNanoArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_integer_unix-nano_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -32807,6 +34356,9 @@ func (s *Server) handleTestRequestRequiredIntegerUnixNanoArrayArrayRequest(args 
 //
 // POST /test_request_required_integer_unix-nano_nullable
 func (s *Server) handleTestRequestRequiredIntegerUnixNanoNullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_integer_unix-nano_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -32948,6 +34500,9 @@ func (s *Server) handleTestRequestRequiredIntegerUnixNanoNullableRequest(args [0
 //
 // POST /test_request_required_integer_unix-nano_nullable_array
 func (s *Server) handleTestRequestRequiredIntegerUnixNanoNullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_integer_unix-nano_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -33089,6 +34644,9 @@ func (s *Server) handleTestRequestRequiredIntegerUnixNanoNullableArrayRequest(ar
 //
 // POST /test_request_required_integer_unix-nano_nullable_array_array
 func (s *Server) handleTestRequestRequiredIntegerUnixNanoNullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_integer_unix-nano_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -33230,6 +34788,9 @@ func (s *Server) handleTestRequestRequiredIntegerUnixNanoNullableArrayArrayReque
 //
 // POST /test_request_required_integer_unix_nullable
 func (s *Server) handleTestRequestRequiredIntegerUnixNullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_integer_unix_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -33371,6 +34932,9 @@ func (s *Server) handleTestRequestRequiredIntegerUnixNullableRequest(args [0]str
 //
 // POST /test_request_required_integer_unix_nullable_array
 func (s *Server) handleTestRequestRequiredIntegerUnixNullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_integer_unix_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -33512,6 +35076,9 @@ func (s *Server) handleTestRequestRequiredIntegerUnixNullableArrayRequest(args [
 //
 // POST /test_request_required_integer_unix_nullable_array_array
 func (s *Server) handleTestRequestRequiredIntegerUnixNullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_integer_unix_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -33653,6 +35220,9 @@ func (s *Server) handleTestRequestRequiredIntegerUnixNullableArrayArrayRequest(a
 //
 // POST /test_request_required_integer_unix-seconds
 func (s *Server) handleTestRequestRequiredIntegerUnixSecondsRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_integer_unix-seconds"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -33794,6 +35364,9 @@ func (s *Server) handleTestRequestRequiredIntegerUnixSecondsRequest(args [0]stri
 //
 // POST /test_request_required_integer_unix-seconds_array
 func (s *Server) handleTestRequestRequiredIntegerUnixSecondsArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_integer_unix-seconds_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -33935,6 +35508,9 @@ func (s *Server) handleTestRequestRequiredIntegerUnixSecondsArrayRequest(args [0
 //
 // POST /test_request_required_integer_unix-seconds_array_array
 func (s *Server) handleTestRequestRequiredIntegerUnixSecondsArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_integer_unix-seconds_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -34076,6 +35652,9 @@ func (s *Server) handleTestRequestRequiredIntegerUnixSecondsArrayArrayRequest(ar
 //
 // POST /test_request_required_integer_unix-seconds_nullable
 func (s *Server) handleTestRequestRequiredIntegerUnixSecondsNullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_integer_unix-seconds_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -34217,6 +35796,9 @@ func (s *Server) handleTestRequestRequiredIntegerUnixSecondsNullableRequest(args
 //
 // POST /test_request_required_integer_unix-seconds_nullable_array
 func (s *Server) handleTestRequestRequiredIntegerUnixSecondsNullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_integer_unix-seconds_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -34358,6 +35940,9 @@ func (s *Server) handleTestRequestRequiredIntegerUnixSecondsNullableArrayRequest
 //
 // POST /test_request_required_integer_unix-seconds_nullable_array_array
 func (s *Server) handleTestRequestRequiredIntegerUnixSecondsNullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_integer_unix-seconds_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -34495,10 +36080,859 @@ func (s *Server) handleTestRequestRequiredIntegerUnixSecondsNullableArrayArrayRe
 	}
 }
 
+// handleTestRequestRequiredIntegerUnixtimeRequest handles test_request_required_integer_unixtime operation.
+//
+// POST /test_request_required_integer_unixtime
+func (s *Server) handleTestRequestRequiredIntegerUnixtimeRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	statusWriter := &codeRecorder{ResponseWriter: w}
+	w = statusWriter
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("test_request_required_integer_unixtime"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.HTTPRouteKey.String("/test_request_required_integer_unixtime"),
+	}
+	// Add attributes from config.
+	otelAttrs = append(otelAttrs, s.cfg.Attributes...)
+
+	// Start a span for this request.
+	ctx, span := s.cfg.Tracer.Start(r.Context(), TestRequestRequiredIntegerUnixtimeOperation,
+		trace.WithAttributes(otelAttrs...),
+		serverSpanKind,
+	)
+	defer span.End()
+
+	// Add Labeler to context.
+	labeler := &Labeler{attrs: otelAttrs}
+	ctx = contextWithLabeler(ctx, labeler)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		elapsedDuration := time.Since(startTime)
+
+		attrSet := labeler.AttributeSet()
+		attrs := attrSet.ToSlice()
+		code := statusWriter.status
+		if code != 0 {
+			codeAttr := semconv.HTTPResponseStatusCode(code)
+			attrs = append(attrs, codeAttr)
+			span.SetAttributes(attrs...)
+		}
+		attrOpt := metric.WithAttributes(attrs...)
+
+		// Increment request counter.
+		s.requests.Add(ctx, 1, attrOpt)
+
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		s.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), attrOpt)
+	}()
+
+	var (
+		recordError = func(stage string, err error) {
+			span.RecordError(err)
+
+			// https://opentelemetry.io/docs/specs/semconv/http/http-spans/#status
+			// Span Status MUST be left unset if HTTP status code was in the 1xx, 2xx or 3xx ranges,
+			// unless there was another error (e.g., network error receiving the response body; or 3xx codes with
+			// max redirects exceeded), in which case status MUST be set to Error.
+			code := statusWriter.status
+			if code < 100 || code >= 500 {
+				span.SetStatus(codes.Error, stage)
+			}
+
+			attrSet := labeler.AttributeSet()
+			attrs := attrSet.ToSlice()
+			if code != 0 {
+				attrs = append(attrs, semconv.HTTPResponseStatusCode(code))
+			}
+
+			s.errors.Add(ctx, 1, metric.WithAttributes(attrs...))
+		}
+		err          error
+		opErrContext = ogenerrors.OperationContext{
+			Name: TestRequestRequiredIntegerUnixtimeOperation,
+			ID:   "test_request_required_integer_unixtime",
+		}
+	)
+
+	var rawBody []byte
+	request, rawBody, close, err := s.decodeTestRequestRequiredIntegerUnixtimeRequest(r)
+	if err != nil {
+		err = &ogenerrors.DecodeRequestError{
+			OperationContext: opErrContext,
+			Err:              err,
+		}
+		defer recordError("DecodeRequest", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
+	defer func() {
+		if err := close(); err != nil {
+			recordError("CloseRequest", err)
+		}
+	}()
+
+	var response *Error
+	if m := s.cfg.Middleware; m != nil {
+		mreq := middleware.Request{
+			Context:          ctx,
+			OperationName:    TestRequestRequiredIntegerUnixtimeOperation,
+			OperationSummary: "",
+			OperationID:      "test_request_required_integer_unixtime",
+			Body:             request,
+			RawBody:          rawBody,
+			Params:           middleware.Parameters{},
+			Raw:              r,
+		}
+
+		type (
+			Request  = time.Time
+			Params   = struct{}
+			Response = *Error
+		)
+		response, err = middleware.HookMiddleware[
+			Request,
+			Params,
+			Response,
+		](
+			m,
+			mreq,
+			nil,
+			func(ctx context.Context, request Request, params Params) (response Response, err error) {
+				response, err = s.h.TestRequestRequiredIntegerUnixtime(ctx, request)
+				return response, err
+			},
+		)
+	} else {
+		response, err = s.h.TestRequestRequiredIntegerUnixtime(ctx, request)
+	}
+	if err != nil {
+		defer recordError("Internal", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
+
+	if err := encodeTestRequestRequiredIntegerUnixtimeResponse(response, w, span); err != nil {
+		defer recordError("EncodeResponse", err)
+		if !errors.Is(err, ht.ErrInternalServerErrorResponse) {
+			s.cfg.ErrorHandler(ctx, w, r, err)
+		}
+		return
+	}
+}
+
+// handleTestRequestRequiredIntegerUnixtimeArrayRequest handles test_request_required_integer_unixtime_array operation.
+//
+// POST /test_request_required_integer_unixtime_array
+func (s *Server) handleTestRequestRequiredIntegerUnixtimeArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	statusWriter := &codeRecorder{ResponseWriter: w}
+	w = statusWriter
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("test_request_required_integer_unixtime_array"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.HTTPRouteKey.String("/test_request_required_integer_unixtime_array"),
+	}
+	// Add attributes from config.
+	otelAttrs = append(otelAttrs, s.cfg.Attributes...)
+
+	// Start a span for this request.
+	ctx, span := s.cfg.Tracer.Start(r.Context(), TestRequestRequiredIntegerUnixtimeArrayOperation,
+		trace.WithAttributes(otelAttrs...),
+		serverSpanKind,
+	)
+	defer span.End()
+
+	// Add Labeler to context.
+	labeler := &Labeler{attrs: otelAttrs}
+	ctx = contextWithLabeler(ctx, labeler)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		elapsedDuration := time.Since(startTime)
+
+		attrSet := labeler.AttributeSet()
+		attrs := attrSet.ToSlice()
+		code := statusWriter.status
+		if code != 0 {
+			codeAttr := semconv.HTTPResponseStatusCode(code)
+			attrs = append(attrs, codeAttr)
+			span.SetAttributes(attrs...)
+		}
+		attrOpt := metric.WithAttributes(attrs...)
+
+		// Increment request counter.
+		s.requests.Add(ctx, 1, attrOpt)
+
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		s.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), attrOpt)
+	}()
+
+	var (
+		recordError = func(stage string, err error) {
+			span.RecordError(err)
+
+			// https://opentelemetry.io/docs/specs/semconv/http/http-spans/#status
+			// Span Status MUST be left unset if HTTP status code was in the 1xx, 2xx or 3xx ranges,
+			// unless there was another error (e.g., network error receiving the response body; or 3xx codes with
+			// max redirects exceeded), in which case status MUST be set to Error.
+			code := statusWriter.status
+			if code < 100 || code >= 500 {
+				span.SetStatus(codes.Error, stage)
+			}
+
+			attrSet := labeler.AttributeSet()
+			attrs := attrSet.ToSlice()
+			if code != 0 {
+				attrs = append(attrs, semconv.HTTPResponseStatusCode(code))
+			}
+
+			s.errors.Add(ctx, 1, metric.WithAttributes(attrs...))
+		}
+		err          error
+		opErrContext = ogenerrors.OperationContext{
+			Name: TestRequestRequiredIntegerUnixtimeArrayOperation,
+			ID:   "test_request_required_integer_unixtime_array",
+		}
+	)
+
+	var rawBody []byte
+	request, rawBody, close, err := s.decodeTestRequestRequiredIntegerUnixtimeArrayRequest(r)
+	if err != nil {
+		err = &ogenerrors.DecodeRequestError{
+			OperationContext: opErrContext,
+			Err:              err,
+		}
+		defer recordError("DecodeRequest", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
+	defer func() {
+		if err := close(); err != nil {
+			recordError("CloseRequest", err)
+		}
+	}()
+
+	var response *Error
+	if m := s.cfg.Middleware; m != nil {
+		mreq := middleware.Request{
+			Context:          ctx,
+			OperationName:    TestRequestRequiredIntegerUnixtimeArrayOperation,
+			OperationSummary: "",
+			OperationID:      "test_request_required_integer_unixtime_array",
+			Body:             request,
+			RawBody:          rawBody,
+			Params:           middleware.Parameters{},
+			Raw:              r,
+		}
+
+		type (
+			Request  = []time.Time
+			Params   = struct{}
+			Response = *Error
+		)
+		response, err = middleware.HookMiddleware[
+			Request,
+			Params,
+			Response,
+		](
+			m,
+			mreq,
+			nil,
+			func(ctx context.Context, request Request, params Params) (response Response, err error) {
+				response, err = s.h.TestRequestRequiredIntegerUnixtimeArray(ctx, request)
+				return response, err
+			},
+		)
+	} else {
+		response, err = s.h.TestRequestRequiredIntegerUnixtimeArray(ctx, request)
+	}
+	if err != nil {
+		defer recordError("Internal", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
+
+	if err := encodeTestRequestRequiredIntegerUnixtimeArrayResponse(response, w, span); err != nil {
+		defer recordError("EncodeResponse", err)
+		if !errors.Is(err, ht.ErrInternalServerErrorResponse) {
+			s.cfg.ErrorHandler(ctx, w, r, err)
+		}
+		return
+	}
+}
+
+// handleTestRequestRequiredIntegerUnixtimeArrayArrayRequest handles test_request_required_integer_unixtime_array_array operation.
+//
+// POST /test_request_required_integer_unixtime_array_array
+func (s *Server) handleTestRequestRequiredIntegerUnixtimeArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	statusWriter := &codeRecorder{ResponseWriter: w}
+	w = statusWriter
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("test_request_required_integer_unixtime_array_array"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.HTTPRouteKey.String("/test_request_required_integer_unixtime_array_array"),
+	}
+	// Add attributes from config.
+	otelAttrs = append(otelAttrs, s.cfg.Attributes...)
+
+	// Start a span for this request.
+	ctx, span := s.cfg.Tracer.Start(r.Context(), TestRequestRequiredIntegerUnixtimeArrayArrayOperation,
+		trace.WithAttributes(otelAttrs...),
+		serverSpanKind,
+	)
+	defer span.End()
+
+	// Add Labeler to context.
+	labeler := &Labeler{attrs: otelAttrs}
+	ctx = contextWithLabeler(ctx, labeler)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		elapsedDuration := time.Since(startTime)
+
+		attrSet := labeler.AttributeSet()
+		attrs := attrSet.ToSlice()
+		code := statusWriter.status
+		if code != 0 {
+			codeAttr := semconv.HTTPResponseStatusCode(code)
+			attrs = append(attrs, codeAttr)
+			span.SetAttributes(attrs...)
+		}
+		attrOpt := metric.WithAttributes(attrs...)
+
+		// Increment request counter.
+		s.requests.Add(ctx, 1, attrOpt)
+
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		s.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), attrOpt)
+	}()
+
+	var (
+		recordError = func(stage string, err error) {
+			span.RecordError(err)
+
+			// https://opentelemetry.io/docs/specs/semconv/http/http-spans/#status
+			// Span Status MUST be left unset if HTTP status code was in the 1xx, 2xx or 3xx ranges,
+			// unless there was another error (e.g., network error receiving the response body; or 3xx codes with
+			// max redirects exceeded), in which case status MUST be set to Error.
+			code := statusWriter.status
+			if code < 100 || code >= 500 {
+				span.SetStatus(codes.Error, stage)
+			}
+
+			attrSet := labeler.AttributeSet()
+			attrs := attrSet.ToSlice()
+			if code != 0 {
+				attrs = append(attrs, semconv.HTTPResponseStatusCode(code))
+			}
+
+			s.errors.Add(ctx, 1, metric.WithAttributes(attrs...))
+		}
+		err          error
+		opErrContext = ogenerrors.OperationContext{
+			Name: TestRequestRequiredIntegerUnixtimeArrayArrayOperation,
+			ID:   "test_request_required_integer_unixtime_array_array",
+		}
+	)
+
+	var rawBody []byte
+	request, rawBody, close, err := s.decodeTestRequestRequiredIntegerUnixtimeArrayArrayRequest(r)
+	if err != nil {
+		err = &ogenerrors.DecodeRequestError{
+			OperationContext: opErrContext,
+			Err:              err,
+		}
+		defer recordError("DecodeRequest", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
+	defer func() {
+		if err := close(); err != nil {
+			recordError("CloseRequest", err)
+		}
+	}()
+
+	var response *Error
+	if m := s.cfg.Middleware; m != nil {
+		mreq := middleware.Request{
+			Context:          ctx,
+			OperationName:    TestRequestRequiredIntegerUnixtimeArrayArrayOperation,
+			OperationSummary: "",
+			OperationID:      "test_request_required_integer_unixtime_array_array",
+			Body:             request,
+			RawBody:          rawBody,
+			Params:           middleware.Parameters{},
+			Raw:              r,
+		}
+
+		type (
+			Request  = [][]time.Time
+			Params   = struct{}
+			Response = *Error
+		)
+		response, err = middleware.HookMiddleware[
+			Request,
+			Params,
+			Response,
+		](
+			m,
+			mreq,
+			nil,
+			func(ctx context.Context, request Request, params Params) (response Response, err error) {
+				response, err = s.h.TestRequestRequiredIntegerUnixtimeArrayArray(ctx, request)
+				return response, err
+			},
+		)
+	} else {
+		response, err = s.h.TestRequestRequiredIntegerUnixtimeArrayArray(ctx, request)
+	}
+	if err != nil {
+		defer recordError("Internal", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
+
+	if err := encodeTestRequestRequiredIntegerUnixtimeArrayArrayResponse(response, w, span); err != nil {
+		defer recordError("EncodeResponse", err)
+		if !errors.Is(err, ht.ErrInternalServerErrorResponse) {
+			s.cfg.ErrorHandler(ctx, w, r, err)
+		}
+		return
+	}
+}
+
+// handleTestRequestRequiredIntegerUnixtimeNullableRequest handles test_request_required_integer_unixtime_nullable operation.
+//
+// POST /test_request_required_integer_unixtime_nullable
+func (s *Server) handleTestRequestRequiredIntegerUnixtimeNullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	statusWriter := &codeRecorder{ResponseWriter: w}
+	w = statusWriter
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("test_request_required_integer_unixtime_nullable"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.HTTPRouteKey.String("/test_request_required_integer_unixtime_nullable"),
+	}
+	// Add attributes from config.
+	otelAttrs = append(otelAttrs, s.cfg.Attributes...)
+
+	// Start a span for this request.
+	ctx, span := s.cfg.Tracer.Start(r.Context(), TestRequestRequiredIntegerUnixtimeNullableOperation,
+		trace.WithAttributes(otelAttrs...),
+		serverSpanKind,
+	)
+	defer span.End()
+
+	// Add Labeler to context.
+	labeler := &Labeler{attrs: otelAttrs}
+	ctx = contextWithLabeler(ctx, labeler)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		elapsedDuration := time.Since(startTime)
+
+		attrSet := labeler.AttributeSet()
+		attrs := attrSet.ToSlice()
+		code := statusWriter.status
+		if code != 0 {
+			codeAttr := semconv.HTTPResponseStatusCode(code)
+			attrs = append(attrs, codeAttr)
+			span.SetAttributes(attrs...)
+		}
+		attrOpt := metric.WithAttributes(attrs...)
+
+		// Increment request counter.
+		s.requests.Add(ctx, 1, attrOpt)
+
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		s.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), attrOpt)
+	}()
+
+	var (
+		recordError = func(stage string, err error) {
+			span.RecordError(err)
+
+			// https://opentelemetry.io/docs/specs/semconv/http/http-spans/#status
+			// Span Status MUST be left unset if HTTP status code was in the 1xx, 2xx or 3xx ranges,
+			// unless there was another error (e.g., network error receiving the response body; or 3xx codes with
+			// max redirects exceeded), in which case status MUST be set to Error.
+			code := statusWriter.status
+			if code < 100 || code >= 500 {
+				span.SetStatus(codes.Error, stage)
+			}
+
+			attrSet := labeler.AttributeSet()
+			attrs := attrSet.ToSlice()
+			if code != 0 {
+				attrs = append(attrs, semconv.HTTPResponseStatusCode(code))
+			}
+
+			s.errors.Add(ctx, 1, metric.WithAttributes(attrs...))
+		}
+		err          error
+		opErrContext = ogenerrors.OperationContext{
+			Name: TestRequestRequiredIntegerUnixtimeNullableOperation,
+			ID:   "test_request_required_integer_unixtime_nullable",
+		}
+	)
+
+	var rawBody []byte
+	request, rawBody, close, err := s.decodeTestRequestRequiredIntegerUnixtimeNullableRequest(r)
+	if err != nil {
+		err = &ogenerrors.DecodeRequestError{
+			OperationContext: opErrContext,
+			Err:              err,
+		}
+		defer recordError("DecodeRequest", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
+	defer func() {
+		if err := close(); err != nil {
+			recordError("CloseRequest", err)
+		}
+	}()
+
+	var response *Error
+	if m := s.cfg.Middleware; m != nil {
+		mreq := middleware.Request{
+			Context:          ctx,
+			OperationName:    TestRequestRequiredIntegerUnixtimeNullableOperation,
+			OperationSummary: "",
+			OperationID:      "test_request_required_integer_unixtime_nullable",
+			Body:             request,
+			RawBody:          rawBody,
+			Params:           middleware.Parameters{},
+			Raw:              r,
+		}
+
+		type (
+			Request  = NilUnixSeconds
+			Params   = struct{}
+			Response = *Error
+		)
+		response, err = middleware.HookMiddleware[
+			Request,
+			Params,
+			Response,
+		](
+			m,
+			mreq,
+			nil,
+			func(ctx context.Context, request Request, params Params) (response Response, err error) {
+				response, err = s.h.TestRequestRequiredIntegerUnixtimeNullable(ctx, request)
+				return response, err
+			},
+		)
+	} else {
+		response, err = s.h.TestRequestRequiredIntegerUnixtimeNullable(ctx, request)
+	}
+	if err != nil {
+		defer recordError("Internal", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
+
+	if err := encodeTestRequestRequiredIntegerUnixtimeNullableResponse(response, w, span); err != nil {
+		defer recordError("EncodeResponse", err)
+		if !errors.Is(err, ht.ErrInternalServerErrorResponse) {
+			s.cfg.ErrorHandler(ctx, w, r, err)
+		}
+		return
+	}
+}
+
+// handleTestRequestRequiredIntegerUnixtimeNullableArrayRequest handles test_request_required_integer_unixtime_nullable_array operation.
+//
+// POST /test_request_required_integer_unixtime_nullable_array
+func (s *Server) handleTestRequestRequiredIntegerUnixtimeNullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	statusWriter := &codeRecorder{ResponseWriter: w}
+	w = statusWriter
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("test_request_required_integer_unixtime_nullable_array"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.HTTPRouteKey.String("/test_request_required_integer_unixtime_nullable_array"),
+	}
+	// Add attributes from config.
+	otelAttrs = append(otelAttrs, s.cfg.Attributes...)
+
+	// Start a span for this request.
+	ctx, span := s.cfg.Tracer.Start(r.Context(), TestRequestRequiredIntegerUnixtimeNullableArrayOperation,
+		trace.WithAttributes(otelAttrs...),
+		serverSpanKind,
+	)
+	defer span.End()
+
+	// Add Labeler to context.
+	labeler := &Labeler{attrs: otelAttrs}
+	ctx = contextWithLabeler(ctx, labeler)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		elapsedDuration := time.Since(startTime)
+
+		attrSet := labeler.AttributeSet()
+		attrs := attrSet.ToSlice()
+		code := statusWriter.status
+		if code != 0 {
+			codeAttr := semconv.HTTPResponseStatusCode(code)
+			attrs = append(attrs, codeAttr)
+			span.SetAttributes(attrs...)
+		}
+		attrOpt := metric.WithAttributes(attrs...)
+
+		// Increment request counter.
+		s.requests.Add(ctx, 1, attrOpt)
+
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		s.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), attrOpt)
+	}()
+
+	var (
+		recordError = func(stage string, err error) {
+			span.RecordError(err)
+
+			// https://opentelemetry.io/docs/specs/semconv/http/http-spans/#status
+			// Span Status MUST be left unset if HTTP status code was in the 1xx, 2xx or 3xx ranges,
+			// unless there was another error (e.g., network error receiving the response body; or 3xx codes with
+			// max redirects exceeded), in which case status MUST be set to Error.
+			code := statusWriter.status
+			if code < 100 || code >= 500 {
+				span.SetStatus(codes.Error, stage)
+			}
+
+			attrSet := labeler.AttributeSet()
+			attrs := attrSet.ToSlice()
+			if code != 0 {
+				attrs = append(attrs, semconv.HTTPResponseStatusCode(code))
+			}
+
+			s.errors.Add(ctx, 1, metric.WithAttributes(attrs...))
+		}
+		err          error
+		opErrContext = ogenerrors.OperationContext{
+			Name: TestRequestRequiredIntegerUnixtimeNullableArrayOperation,
+			ID:   "test_request_required_integer_unixtime_nullable_array",
+		}
+	)
+
+	var rawBody []byte
+	request, rawBody, close, err := s.decodeTestRequestRequiredIntegerUnixtimeNullableArrayRequest(r)
+	if err != nil {
+		err = &ogenerrors.DecodeRequestError{
+			OperationContext: opErrContext,
+			Err:              err,
+		}
+		defer recordError("DecodeRequest", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
+	defer func() {
+		if err := close(); err != nil {
+			recordError("CloseRequest", err)
+		}
+	}()
+
+	var response *Error
+	if m := s.cfg.Middleware; m != nil {
+		mreq := middleware.Request{
+			Context:          ctx,
+			OperationName:    TestRequestRequiredIntegerUnixtimeNullableArrayOperation,
+			OperationSummary: "",
+			OperationID:      "test_request_required_integer_unixtime_nullable_array",
+			Body:             request,
+			RawBody:          rawBody,
+			Params:           middleware.Parameters{},
+			Raw:              r,
+		}
+
+		type (
+			Request  = []NilUnixSeconds
+			Params   = struct{}
+			Response = *Error
+		)
+		response, err = middleware.HookMiddleware[
+			Request,
+			Params,
+			Response,
+		](
+			m,
+			mreq,
+			nil,
+			func(ctx context.Context, request Request, params Params) (response Response, err error) {
+				response, err = s.h.TestRequestRequiredIntegerUnixtimeNullableArray(ctx, request)
+				return response, err
+			},
+		)
+	} else {
+		response, err = s.h.TestRequestRequiredIntegerUnixtimeNullableArray(ctx, request)
+	}
+	if err != nil {
+		defer recordError("Internal", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
+
+	if err := encodeTestRequestRequiredIntegerUnixtimeNullableArrayResponse(response, w, span); err != nil {
+		defer recordError("EncodeResponse", err)
+		if !errors.Is(err, ht.ErrInternalServerErrorResponse) {
+			s.cfg.ErrorHandler(ctx, w, r, err)
+		}
+		return
+	}
+}
+
+// handleTestRequestRequiredIntegerUnixtimeNullableArrayArrayRequest handles test_request_required_integer_unixtime_nullable_array_array operation.
+//
+// POST /test_request_required_integer_unixtime_nullable_array_array
+func (s *Server) handleTestRequestRequiredIntegerUnixtimeNullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	statusWriter := &codeRecorder{ResponseWriter: w}
+	w = statusWriter
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("test_request_required_integer_unixtime_nullable_array_array"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.HTTPRouteKey.String("/test_request_required_integer_unixtime_nullable_array_array"),
+	}
+	// Add attributes from config.
+	otelAttrs = append(otelAttrs, s.cfg.Attributes...)
+
+	// Start a span for this request.
+	ctx, span := s.cfg.Tracer.Start(r.Context(), TestRequestRequiredIntegerUnixtimeNullableArrayArrayOperation,
+		trace.WithAttributes(otelAttrs...),
+		serverSpanKind,
+	)
+	defer span.End()
+
+	// Add Labeler to context.
+	labeler := &Labeler{attrs: otelAttrs}
+	ctx = contextWithLabeler(ctx, labeler)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		elapsedDuration := time.Since(startTime)
+
+		attrSet := labeler.AttributeSet()
+		attrs := attrSet.ToSlice()
+		code := statusWriter.status
+		if code != 0 {
+			codeAttr := semconv.HTTPResponseStatusCode(code)
+			attrs = append(attrs, codeAttr)
+			span.SetAttributes(attrs...)
+		}
+		attrOpt := metric.WithAttributes(attrs...)
+
+		// Increment request counter.
+		s.requests.Add(ctx, 1, attrOpt)
+
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		s.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), attrOpt)
+	}()
+
+	var (
+		recordError = func(stage string, err error) {
+			span.RecordError(err)
+
+			// https://opentelemetry.io/docs/specs/semconv/http/http-spans/#status
+			// Span Status MUST be left unset if HTTP status code was in the 1xx, 2xx or 3xx ranges,
+			// unless there was another error (e.g., network error receiving the response body; or 3xx codes with
+			// max redirects exceeded), in which case status MUST be set to Error.
+			code := statusWriter.status
+			if code < 100 || code >= 500 {
+				span.SetStatus(codes.Error, stage)
+			}
+
+			attrSet := labeler.AttributeSet()
+			attrs := attrSet.ToSlice()
+			if code != 0 {
+				attrs = append(attrs, semconv.HTTPResponseStatusCode(code))
+			}
+
+			s.errors.Add(ctx, 1, metric.WithAttributes(attrs...))
+		}
+		err          error
+		opErrContext = ogenerrors.OperationContext{
+			Name: TestRequestRequiredIntegerUnixtimeNullableArrayArrayOperation,
+			ID:   "test_request_required_integer_unixtime_nullable_array_array",
+		}
+	)
+
+	var rawBody []byte
+	request, rawBody, close, err := s.decodeTestRequestRequiredIntegerUnixtimeNullableArrayArrayRequest(r)
+	if err != nil {
+		err = &ogenerrors.DecodeRequestError{
+			OperationContext: opErrContext,
+			Err:              err,
+		}
+		defer recordError("DecodeRequest", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
+	defer func() {
+		if err := close(); err != nil {
+			recordError("CloseRequest", err)
+		}
+	}()
+
+	var response *Error
+	if m := s.cfg.Middleware; m != nil {
+		mreq := middleware.Request{
+			Context:          ctx,
+			OperationName:    TestRequestRequiredIntegerUnixtimeNullableArrayArrayOperation,
+			OperationSummary: "",
+			OperationID:      "test_request_required_integer_unixtime_nullable_array_array",
+			Body:             request,
+			RawBody:          rawBody,
+			Params:           middleware.Parameters{},
+			Raw:              r,
+		}
+
+		type (
+			Request  = [][]NilUnixSeconds
+			Params   = struct{}
+			Response = *Error
+		)
+		response, err = middleware.HookMiddleware[
+			Request,
+			Params,
+			Response,
+		](
+			m,
+			mreq,
+			nil,
+			func(ctx context.Context, request Request, params Params) (response Response, err error) {
+				response, err = s.h.TestRequestRequiredIntegerUnixtimeNullableArrayArray(ctx, request)
+				return response, err
+			},
+		)
+	} else {
+		response, err = s.h.TestRequestRequiredIntegerUnixtimeNullableArrayArray(ctx, request)
+	}
+	if err != nil {
+		defer recordError("Internal", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
+
+	if err := encodeTestRequestRequiredIntegerUnixtimeNullableArrayArrayResponse(response, w, span); err != nil {
+		defer recordError("EncodeResponse", err)
+		if !errors.Is(err, ht.ErrInternalServerErrorResponse) {
+			s.cfg.ErrorHandler(ctx, w, r, err)
+		}
+		return
+	}
+}
+
 // handleTestRequestRequiredNullRequest handles test_request_required_null operation.
 //
 // POST /test_request_required_null
 func (s *Server) handleTestRequestRequiredNullRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_null"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -34640,6 +37074,9 @@ func (s *Server) handleTestRequestRequiredNullRequest(args [0]string, argsEscape
 //
 // POST /test_request_required_null_array
 func (s *Server) handleTestRequestRequiredNullArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_null_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -34781,6 +37218,9 @@ func (s *Server) handleTestRequestRequiredNullArrayRequest(args [0]string, argsE
 //
 // POST /test_request_required_null_array_array
 func (s *Server) handleTestRequestRequiredNullArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_null_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -34922,6 +37362,9 @@ func (s *Server) handleTestRequestRequiredNullArrayArrayRequest(args [0]string, 
 //
 // POST /test_request_required_null_nullable
 func (s *Server) handleTestRequestRequiredNullNullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_null_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -35063,6 +37506,9 @@ func (s *Server) handleTestRequestRequiredNullNullableRequest(args [0]string, ar
 //
 // POST /test_request_required_null_nullable_array
 func (s *Server) handleTestRequestRequiredNullNullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_null_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -35204,6 +37650,9 @@ func (s *Server) handleTestRequestRequiredNullNullableArrayRequest(args [0]strin
 //
 // POST /test_request_required_null_nullable_array_array
 func (s *Server) handleTestRequestRequiredNullNullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_null_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -35345,6 +37794,9 @@ func (s *Server) handleTestRequestRequiredNullNullableArrayArrayRequest(args [0]
 //
 // POST /test_request_required_number
 func (s *Server) handleTestRequestRequiredNumberRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_number"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -35486,6 +37938,9 @@ func (s *Server) handleTestRequestRequiredNumberRequest(args [0]string, argsEsca
 //
 // POST /test_request_required_number_array
 func (s *Server) handleTestRequestRequiredNumberArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_number_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -35627,6 +38082,9 @@ func (s *Server) handleTestRequestRequiredNumberArrayRequest(args [0]string, arg
 //
 // POST /test_request_required_number_array_array
 func (s *Server) handleTestRequestRequiredNumberArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_number_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -35768,6 +38226,9 @@ func (s *Server) handleTestRequestRequiredNumberArrayArrayRequest(args [0]string
 //
 // POST /test_request_required_number_decimal
 func (s *Server) handleTestRequestRequiredNumberDecimalRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_number_decimal"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -35909,6 +38370,9 @@ func (s *Server) handleTestRequestRequiredNumberDecimalRequest(args [0]string, a
 //
 // POST /test_request_required_number_decimal_array
 func (s *Server) handleTestRequestRequiredNumberDecimalArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_number_decimal_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -36050,6 +38514,9 @@ func (s *Server) handleTestRequestRequiredNumberDecimalArrayRequest(args [0]stri
 //
 // POST /test_request_required_number_decimal_array_array
 func (s *Server) handleTestRequestRequiredNumberDecimalArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_number_decimal_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -36191,6 +38658,9 @@ func (s *Server) handleTestRequestRequiredNumberDecimalArrayArrayRequest(args [0
 //
 // POST /test_request_required_number_decimal_nullable
 func (s *Server) handleTestRequestRequiredNumberDecimalNullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_number_decimal_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -36332,6 +38802,9 @@ func (s *Server) handleTestRequestRequiredNumberDecimalNullableRequest(args [0]s
 //
 // POST /test_request_required_number_decimal_nullable_array
 func (s *Server) handleTestRequestRequiredNumberDecimalNullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_number_decimal_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -36473,6 +38946,9 @@ func (s *Server) handleTestRequestRequiredNumberDecimalNullableArrayRequest(args
 //
 // POST /test_request_required_number_decimal_nullable_array_array
 func (s *Server) handleTestRequestRequiredNumberDecimalNullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_number_decimal_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -36614,6 +39090,9 @@ func (s *Server) handleTestRequestRequiredNumberDecimalNullableArrayArrayRequest
 //
 // POST /test_request_required_number_double
 func (s *Server) handleTestRequestRequiredNumberDoubleRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_number_double"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -36755,6 +39234,9 @@ func (s *Server) handleTestRequestRequiredNumberDoubleRequest(args [0]string, ar
 //
 // POST /test_request_required_number_double_array
 func (s *Server) handleTestRequestRequiredNumberDoubleArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_number_double_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -36896,6 +39378,9 @@ func (s *Server) handleTestRequestRequiredNumberDoubleArrayRequest(args [0]strin
 //
 // POST /test_request_required_number_double_array_array
 func (s *Server) handleTestRequestRequiredNumberDoubleArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_number_double_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -37037,6 +39522,9 @@ func (s *Server) handleTestRequestRequiredNumberDoubleArrayArrayRequest(args [0]
 //
 // POST /test_request_required_number_double_nullable
 func (s *Server) handleTestRequestRequiredNumberDoubleNullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_number_double_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -37178,6 +39666,9 @@ func (s *Server) handleTestRequestRequiredNumberDoubleNullableRequest(args [0]st
 //
 // POST /test_request_required_number_double_nullable_array
 func (s *Server) handleTestRequestRequiredNumberDoubleNullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_number_double_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -37319,6 +39810,9 @@ func (s *Server) handleTestRequestRequiredNumberDoubleNullableArrayRequest(args 
 //
 // POST /test_request_required_number_double_nullable_array_array
 func (s *Server) handleTestRequestRequiredNumberDoubleNullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_number_double_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -37460,6 +39954,9 @@ func (s *Server) handleTestRequestRequiredNumberDoubleNullableArrayArrayRequest(
 //
 // POST /test_request_required_number_float
 func (s *Server) handleTestRequestRequiredNumberFloatRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_number_float"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -37601,6 +40098,9 @@ func (s *Server) handleTestRequestRequiredNumberFloatRequest(args [0]string, arg
 //
 // POST /test_request_required_number_float_array
 func (s *Server) handleTestRequestRequiredNumberFloatArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_number_float_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -37742,6 +40242,9 @@ func (s *Server) handleTestRequestRequiredNumberFloatArrayRequest(args [0]string
 //
 // POST /test_request_required_number_float_array_array
 func (s *Server) handleTestRequestRequiredNumberFloatArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_number_float_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -37883,6 +40386,9 @@ func (s *Server) handleTestRequestRequiredNumberFloatArrayArrayRequest(args [0]s
 //
 // POST /test_request_required_number_float_nullable
 func (s *Server) handleTestRequestRequiredNumberFloatNullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_number_float_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -38024,6 +40530,9 @@ func (s *Server) handleTestRequestRequiredNumberFloatNullableRequest(args [0]str
 //
 // POST /test_request_required_number_float_nullable_array
 func (s *Server) handleTestRequestRequiredNumberFloatNullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_number_float_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -38165,6 +40674,9 @@ func (s *Server) handleTestRequestRequiredNumberFloatNullableArrayRequest(args [
 //
 // POST /test_request_required_number_float_nullable_array_array
 func (s *Server) handleTestRequestRequiredNumberFloatNullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_number_float_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -38306,6 +40818,9 @@ func (s *Server) handleTestRequestRequiredNumberFloatNullableArrayArrayRequest(a
 //
 // POST /test_request_required_number_int32
 func (s *Server) handleTestRequestRequiredNumberInt32Request(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_number_int32"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -38447,6 +40962,9 @@ func (s *Server) handleTestRequestRequiredNumberInt32Request(args [0]string, arg
 //
 // POST /test_request_required_number_int32_array
 func (s *Server) handleTestRequestRequiredNumberInt32ArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_number_int32_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -38588,6 +41106,9 @@ func (s *Server) handleTestRequestRequiredNumberInt32ArrayRequest(args [0]string
 //
 // POST /test_request_required_number_int32_array_array
 func (s *Server) handleTestRequestRequiredNumberInt32ArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_number_int32_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -38729,6 +41250,9 @@ func (s *Server) handleTestRequestRequiredNumberInt32ArrayArrayRequest(args [0]s
 //
 // POST /test_request_required_number_int32_nullable
 func (s *Server) handleTestRequestRequiredNumberInt32NullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_number_int32_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -38870,6 +41394,9 @@ func (s *Server) handleTestRequestRequiredNumberInt32NullableRequest(args [0]str
 //
 // POST /test_request_required_number_int32_nullable_array
 func (s *Server) handleTestRequestRequiredNumberInt32NullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_number_int32_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -39011,6 +41538,9 @@ func (s *Server) handleTestRequestRequiredNumberInt32NullableArrayRequest(args [
 //
 // POST /test_request_required_number_int32_nullable_array_array
 func (s *Server) handleTestRequestRequiredNumberInt32NullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_number_int32_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -39152,6 +41682,9 @@ func (s *Server) handleTestRequestRequiredNumberInt32NullableArrayArrayRequest(a
 //
 // POST /test_request_required_number_int64
 func (s *Server) handleTestRequestRequiredNumberInt64Request(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_number_int64"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -39293,6 +41826,9 @@ func (s *Server) handleTestRequestRequiredNumberInt64Request(args [0]string, arg
 //
 // POST /test_request_required_number_int64_array
 func (s *Server) handleTestRequestRequiredNumberInt64ArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_number_int64_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -39434,6 +41970,9 @@ func (s *Server) handleTestRequestRequiredNumberInt64ArrayRequest(args [0]string
 //
 // POST /test_request_required_number_int64_array_array
 func (s *Server) handleTestRequestRequiredNumberInt64ArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_number_int64_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -39575,6 +42114,9 @@ func (s *Server) handleTestRequestRequiredNumberInt64ArrayArrayRequest(args [0]s
 //
 // POST /test_request_required_number_int64_nullable
 func (s *Server) handleTestRequestRequiredNumberInt64NullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_number_int64_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -39716,6 +42258,9 @@ func (s *Server) handleTestRequestRequiredNumberInt64NullableRequest(args [0]str
 //
 // POST /test_request_required_number_int64_nullable_array
 func (s *Server) handleTestRequestRequiredNumberInt64NullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_number_int64_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -39857,6 +42402,9 @@ func (s *Server) handleTestRequestRequiredNumberInt64NullableArrayRequest(args [
 //
 // POST /test_request_required_number_int64_nullable_array_array
 func (s *Server) handleTestRequestRequiredNumberInt64NullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_number_int64_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -39998,6 +42546,9 @@ func (s *Server) handleTestRequestRequiredNumberInt64NullableArrayArrayRequest(a
 //
 // POST /test_request_required_number_nullable
 func (s *Server) handleTestRequestRequiredNumberNullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_number_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -40139,6 +42690,9 @@ func (s *Server) handleTestRequestRequiredNumberNullableRequest(args [0]string, 
 //
 // POST /test_request_required_number_nullable_array
 func (s *Server) handleTestRequestRequiredNumberNullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_number_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -40280,6 +42834,9 @@ func (s *Server) handleTestRequestRequiredNumberNullableArrayRequest(args [0]str
 //
 // POST /test_request_required_number_nullable_array_array
 func (s *Server) handleTestRequestRequiredNumberNullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_number_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -40421,6 +42978,9 @@ func (s *Server) handleTestRequestRequiredNumberNullableArrayArrayRequest(args [
 //
 // POST /test_request_required_string
 func (s *Server) handleTestRequestRequiredStringRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -40562,6 +43122,9 @@ func (s *Server) handleTestRequestRequiredStringRequest(args [0]string, argsEsca
 //
 // POST /test_request_required_string_array
 func (s *Server) handleTestRequestRequiredStringArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -40703,6 +43266,9 @@ func (s *Server) handleTestRequestRequiredStringArrayRequest(args [0]string, arg
 //
 // POST /test_request_required_string_array_array
 func (s *Server) handleTestRequestRequiredStringArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -40844,6 +43410,9 @@ func (s *Server) handleTestRequestRequiredStringArrayArrayRequest(args [0]string
 //
 // POST /test_request_required_string_base64
 func (s *Server) handleTestRequestRequiredStringBase64Request(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_base64"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -40985,6 +43554,9 @@ func (s *Server) handleTestRequestRequiredStringBase64Request(args [0]string, ar
 //
 // POST /test_request_required_string_base64_array
 func (s *Server) handleTestRequestRequiredStringBase64ArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_base64_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -41126,6 +43698,9 @@ func (s *Server) handleTestRequestRequiredStringBase64ArrayRequest(args [0]strin
 //
 // POST /test_request_required_string_base64_array_array
 func (s *Server) handleTestRequestRequiredStringBase64ArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_base64_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -41267,6 +43842,9 @@ func (s *Server) handleTestRequestRequiredStringBase64ArrayArrayRequest(args [0]
 //
 // POST /test_request_required_string_base64_nullable
 func (s *Server) handleTestRequestRequiredStringBase64NullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_base64_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -41408,6 +43986,9 @@ func (s *Server) handleTestRequestRequiredStringBase64NullableRequest(args [0]st
 //
 // POST /test_request_required_string_base64_nullable_array
 func (s *Server) handleTestRequestRequiredStringBase64NullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_base64_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -41549,6 +44130,9 @@ func (s *Server) handleTestRequestRequiredStringBase64NullableArrayRequest(args 
 //
 // POST /test_request_required_string_base64_nullable_array_array
 func (s *Server) handleTestRequestRequiredStringBase64NullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_base64_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -41690,6 +44274,9 @@ func (s *Server) handleTestRequestRequiredStringBase64NullableArrayArrayRequest(
 //
 // POST /test_request_required_string_binary
 func (s *Server) handleTestRequestRequiredStringBinaryRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_binary"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -41831,6 +44418,9 @@ func (s *Server) handleTestRequestRequiredStringBinaryRequest(args [0]string, ar
 //
 // POST /test_request_required_string_binary_array
 func (s *Server) handleTestRequestRequiredStringBinaryArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_binary_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -41972,6 +44562,9 @@ func (s *Server) handleTestRequestRequiredStringBinaryArrayRequest(args [0]strin
 //
 // POST /test_request_required_string_binary_array_array
 func (s *Server) handleTestRequestRequiredStringBinaryArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_binary_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -42113,6 +44706,9 @@ func (s *Server) handleTestRequestRequiredStringBinaryArrayArrayRequest(args [0]
 //
 // POST /test_request_required_string_binary_nullable
 func (s *Server) handleTestRequestRequiredStringBinaryNullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_binary_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -42254,6 +44850,9 @@ func (s *Server) handleTestRequestRequiredStringBinaryNullableRequest(args [0]st
 //
 // POST /test_request_required_string_binary_nullable_array
 func (s *Server) handleTestRequestRequiredStringBinaryNullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_binary_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -42395,6 +44994,9 @@ func (s *Server) handleTestRequestRequiredStringBinaryNullableArrayRequest(args 
 //
 // POST /test_request_required_string_binary_nullable_array_array
 func (s *Server) handleTestRequestRequiredStringBinaryNullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_binary_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -42536,6 +45138,9 @@ func (s *Server) handleTestRequestRequiredStringBinaryNullableArrayArrayRequest(
 //
 // POST /test_request_required_string_byte
 func (s *Server) handleTestRequestRequiredStringByteRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_byte"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -42677,6 +45282,9 @@ func (s *Server) handleTestRequestRequiredStringByteRequest(args [0]string, args
 //
 // POST /test_request_required_string_byte_array
 func (s *Server) handleTestRequestRequiredStringByteArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_byte_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -42818,6 +45426,9 @@ func (s *Server) handleTestRequestRequiredStringByteArrayRequest(args [0]string,
 //
 // POST /test_request_required_string_byte_array_array
 func (s *Server) handleTestRequestRequiredStringByteArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_byte_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -42959,6 +45570,9 @@ func (s *Server) handleTestRequestRequiredStringByteArrayArrayRequest(args [0]st
 //
 // POST /test_request_required_string_byte_nullable
 func (s *Server) handleTestRequestRequiredStringByteNullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_byte_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -43100,6 +45714,9 @@ func (s *Server) handleTestRequestRequiredStringByteNullableRequest(args [0]stri
 //
 // POST /test_request_required_string_byte_nullable_array
 func (s *Server) handleTestRequestRequiredStringByteNullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_byte_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -43241,6 +45858,9 @@ func (s *Server) handleTestRequestRequiredStringByteNullableArrayRequest(args [0
 //
 // POST /test_request_required_string_byte_nullable_array_array
 func (s *Server) handleTestRequestRequiredStringByteNullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_byte_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -43382,6 +46002,9 @@ func (s *Server) handleTestRequestRequiredStringByteNullableArrayArrayRequest(ar
 //
 // POST /test_request_required_string_date
 func (s *Server) handleTestRequestRequiredStringDateRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_date"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -43523,6 +46146,9 @@ func (s *Server) handleTestRequestRequiredStringDateRequest(args [0]string, args
 //
 // POST /test_request_required_string_date_array
 func (s *Server) handleTestRequestRequiredStringDateArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_date_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -43664,6 +46290,9 @@ func (s *Server) handleTestRequestRequiredStringDateArrayRequest(args [0]string,
 //
 // POST /test_request_required_string_date_array_array
 func (s *Server) handleTestRequestRequiredStringDateArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_date_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -43805,6 +46434,9 @@ func (s *Server) handleTestRequestRequiredStringDateArrayArrayRequest(args [0]st
 //
 // POST /test_request_required_string_date_nullable
 func (s *Server) handleTestRequestRequiredStringDateNullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_date_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -43946,6 +46578,9 @@ func (s *Server) handleTestRequestRequiredStringDateNullableRequest(args [0]stri
 //
 // POST /test_request_required_string_date_nullable_array
 func (s *Server) handleTestRequestRequiredStringDateNullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_date_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -44087,6 +46722,9 @@ func (s *Server) handleTestRequestRequiredStringDateNullableArrayRequest(args [0
 //
 // POST /test_request_required_string_date_nullable_array_array
 func (s *Server) handleTestRequestRequiredStringDateNullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_date_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -44228,6 +46866,9 @@ func (s *Server) handleTestRequestRequiredStringDateNullableArrayArrayRequest(ar
 //
 // POST /test_request_required_string_date-time
 func (s *Server) handleTestRequestRequiredStringDateTimeRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_date-time"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -44369,6 +47010,9 @@ func (s *Server) handleTestRequestRequiredStringDateTimeRequest(args [0]string, 
 //
 // POST /test_request_required_string_date-time_array
 func (s *Server) handleTestRequestRequiredStringDateTimeArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_date-time_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -44510,6 +47154,9 @@ func (s *Server) handleTestRequestRequiredStringDateTimeArrayRequest(args [0]str
 //
 // POST /test_request_required_string_date-time_array_array
 func (s *Server) handleTestRequestRequiredStringDateTimeArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_date-time_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -44651,6 +47298,9 @@ func (s *Server) handleTestRequestRequiredStringDateTimeArrayArrayRequest(args [
 //
 // POST /test_request_required_string_date-time_nullable
 func (s *Server) handleTestRequestRequiredStringDateTimeNullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_date-time_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -44792,6 +47442,9 @@ func (s *Server) handleTestRequestRequiredStringDateTimeNullableRequest(args [0]
 //
 // POST /test_request_required_string_date-time_nullable_array
 func (s *Server) handleTestRequestRequiredStringDateTimeNullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_date-time_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -44933,6 +47586,9 @@ func (s *Server) handleTestRequestRequiredStringDateTimeNullableArrayRequest(arg
 //
 // POST /test_request_required_string_date-time_nullable_array_array
 func (s *Server) handleTestRequestRequiredStringDateTimeNullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_date-time_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -45074,6 +47730,9 @@ func (s *Server) handleTestRequestRequiredStringDateTimeNullableArrayArrayReques
 //
 // POST /test_request_required_string_decimal
 func (s *Server) handleTestRequestRequiredStringDecimalRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_decimal"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -45215,6 +47874,9 @@ func (s *Server) handleTestRequestRequiredStringDecimalRequest(args [0]string, a
 //
 // POST /test_request_required_string_decimal_array
 func (s *Server) handleTestRequestRequiredStringDecimalArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_decimal_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -45356,6 +48018,9 @@ func (s *Server) handleTestRequestRequiredStringDecimalArrayRequest(args [0]stri
 //
 // POST /test_request_required_string_decimal_array_array
 func (s *Server) handleTestRequestRequiredStringDecimalArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_decimal_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -45497,6 +48162,9 @@ func (s *Server) handleTestRequestRequiredStringDecimalArrayArrayRequest(args [0
 //
 // POST /test_request_required_string_decimal_nullable
 func (s *Server) handleTestRequestRequiredStringDecimalNullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_decimal_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -45638,6 +48306,9 @@ func (s *Server) handleTestRequestRequiredStringDecimalNullableRequest(args [0]s
 //
 // POST /test_request_required_string_decimal_nullable_array
 func (s *Server) handleTestRequestRequiredStringDecimalNullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_decimal_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -45779,6 +48450,9 @@ func (s *Server) handleTestRequestRequiredStringDecimalNullableArrayRequest(args
 //
 // POST /test_request_required_string_decimal_nullable_array_array
 func (s *Server) handleTestRequestRequiredStringDecimalNullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_decimal_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -45920,6 +48594,9 @@ func (s *Server) handleTestRequestRequiredStringDecimalNullableArrayArrayRequest
 //
 // POST /test_request_required_string_duration
 func (s *Server) handleTestRequestRequiredStringDurationRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_duration"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -46061,6 +48738,9 @@ func (s *Server) handleTestRequestRequiredStringDurationRequest(args [0]string, 
 //
 // POST /test_request_required_string_duration_array
 func (s *Server) handleTestRequestRequiredStringDurationArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_duration_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -46202,6 +48882,9 @@ func (s *Server) handleTestRequestRequiredStringDurationArrayRequest(args [0]str
 //
 // POST /test_request_required_string_duration_array_array
 func (s *Server) handleTestRequestRequiredStringDurationArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_duration_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -46343,6 +49026,9 @@ func (s *Server) handleTestRequestRequiredStringDurationArrayArrayRequest(args [
 //
 // POST /test_request_required_string_duration_nullable
 func (s *Server) handleTestRequestRequiredStringDurationNullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_duration_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -46484,6 +49170,9 @@ func (s *Server) handleTestRequestRequiredStringDurationNullableRequest(args [0]
 //
 // POST /test_request_required_string_duration_nullable_array
 func (s *Server) handleTestRequestRequiredStringDurationNullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_duration_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -46625,6 +49314,9 @@ func (s *Server) handleTestRequestRequiredStringDurationNullableArrayRequest(arg
 //
 // POST /test_request_required_string_duration_nullable_array_array
 func (s *Server) handleTestRequestRequiredStringDurationNullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_duration_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -46766,6 +49458,9 @@ func (s *Server) handleTestRequestRequiredStringDurationNullableArrayArrayReques
 //
 // POST /test_request_required_string_email
 func (s *Server) handleTestRequestRequiredStringEmailRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_email"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -46907,6 +49602,9 @@ func (s *Server) handleTestRequestRequiredStringEmailRequest(args [0]string, arg
 //
 // POST /test_request_required_string_email_array
 func (s *Server) handleTestRequestRequiredStringEmailArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_email_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -47048,6 +49746,9 @@ func (s *Server) handleTestRequestRequiredStringEmailArrayRequest(args [0]string
 //
 // POST /test_request_required_string_email_array_array
 func (s *Server) handleTestRequestRequiredStringEmailArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_email_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -47189,6 +49890,9 @@ func (s *Server) handleTestRequestRequiredStringEmailArrayArrayRequest(args [0]s
 //
 // POST /test_request_required_string_email_nullable
 func (s *Server) handleTestRequestRequiredStringEmailNullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_email_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -47330,6 +50034,9 @@ func (s *Server) handleTestRequestRequiredStringEmailNullableRequest(args [0]str
 //
 // POST /test_request_required_string_email_nullable_array
 func (s *Server) handleTestRequestRequiredStringEmailNullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_email_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -47471,6 +50178,9 @@ func (s *Server) handleTestRequestRequiredStringEmailNullableArrayRequest(args [
 //
 // POST /test_request_required_string_email_nullable_array_array
 func (s *Server) handleTestRequestRequiredStringEmailNullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_email_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -47612,6 +50322,9 @@ func (s *Server) handleTestRequestRequiredStringEmailNullableArrayArrayRequest(a
 //
 // POST /test_request_required_string_float32
 func (s *Server) handleTestRequestRequiredStringFloat32Request(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_float32"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -47753,6 +50466,9 @@ func (s *Server) handleTestRequestRequiredStringFloat32Request(args [0]string, a
 //
 // POST /test_request_required_string_float32_array
 func (s *Server) handleTestRequestRequiredStringFloat32ArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_float32_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -47894,6 +50610,9 @@ func (s *Server) handleTestRequestRequiredStringFloat32ArrayRequest(args [0]stri
 //
 // POST /test_request_required_string_float32_array_array
 func (s *Server) handleTestRequestRequiredStringFloat32ArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_float32_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -48035,6 +50754,9 @@ func (s *Server) handleTestRequestRequiredStringFloat32ArrayArrayRequest(args [0
 //
 // POST /test_request_required_string_float32_nullable
 func (s *Server) handleTestRequestRequiredStringFloat32NullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_float32_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -48176,6 +50898,9 @@ func (s *Server) handleTestRequestRequiredStringFloat32NullableRequest(args [0]s
 //
 // POST /test_request_required_string_float32_nullable_array
 func (s *Server) handleTestRequestRequiredStringFloat32NullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_float32_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -48317,6 +51042,9 @@ func (s *Server) handleTestRequestRequiredStringFloat32NullableArrayRequest(args
 //
 // POST /test_request_required_string_float32_nullable_array_array
 func (s *Server) handleTestRequestRequiredStringFloat32NullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_float32_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -48458,6 +51186,9 @@ func (s *Server) handleTestRequestRequiredStringFloat32NullableArrayArrayRequest
 //
 // POST /test_request_required_string_float64
 func (s *Server) handleTestRequestRequiredStringFloat64Request(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_float64"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -48599,6 +51330,9 @@ func (s *Server) handleTestRequestRequiredStringFloat64Request(args [0]string, a
 //
 // POST /test_request_required_string_float64_array
 func (s *Server) handleTestRequestRequiredStringFloat64ArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_float64_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -48740,6 +51474,9 @@ func (s *Server) handleTestRequestRequiredStringFloat64ArrayRequest(args [0]stri
 //
 // POST /test_request_required_string_float64_array_array
 func (s *Server) handleTestRequestRequiredStringFloat64ArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_float64_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -48881,6 +51618,9 @@ func (s *Server) handleTestRequestRequiredStringFloat64ArrayArrayRequest(args [0
 //
 // POST /test_request_required_string_float64_nullable
 func (s *Server) handleTestRequestRequiredStringFloat64NullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_float64_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -49022,6 +51762,9 @@ func (s *Server) handleTestRequestRequiredStringFloat64NullableRequest(args [0]s
 //
 // POST /test_request_required_string_float64_nullable_array
 func (s *Server) handleTestRequestRequiredStringFloat64NullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_float64_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -49163,6 +51906,9 @@ func (s *Server) handleTestRequestRequiredStringFloat64NullableArrayRequest(args
 //
 // POST /test_request_required_string_float64_nullable_array_array
 func (s *Server) handleTestRequestRequiredStringFloat64NullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_float64_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -49304,6 +52050,9 @@ func (s *Server) handleTestRequestRequiredStringFloat64NullableArrayArrayRequest
 //
 // POST /test_request_required_string_http-date
 func (s *Server) handleTestRequestRequiredStringHTTPDateRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_http-date"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -49445,6 +52194,9 @@ func (s *Server) handleTestRequestRequiredStringHTTPDateRequest(args [0]string, 
 //
 // POST /test_request_required_string_http-date_array
 func (s *Server) handleTestRequestRequiredStringHTTPDateArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_http-date_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -49586,6 +52338,9 @@ func (s *Server) handleTestRequestRequiredStringHTTPDateArrayRequest(args [0]str
 //
 // POST /test_request_required_string_http-date_array_array
 func (s *Server) handleTestRequestRequiredStringHTTPDateArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_http-date_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -49727,6 +52482,9 @@ func (s *Server) handleTestRequestRequiredStringHTTPDateArrayArrayRequest(args [
 //
 // POST /test_request_required_string_http-date_nullable
 func (s *Server) handleTestRequestRequiredStringHTTPDateNullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_http-date_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -49868,6 +52626,9 @@ func (s *Server) handleTestRequestRequiredStringHTTPDateNullableRequest(args [0]
 //
 // POST /test_request_required_string_http-date_nullable_array
 func (s *Server) handleTestRequestRequiredStringHTTPDateNullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_http-date_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -50009,6 +52770,9 @@ func (s *Server) handleTestRequestRequiredStringHTTPDateNullableArrayRequest(arg
 //
 // POST /test_request_required_string_http-date_nullable_array_array
 func (s *Server) handleTestRequestRequiredStringHTTPDateNullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_http-date_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -50150,6 +52914,9 @@ func (s *Server) handleTestRequestRequiredStringHTTPDateNullableArrayArrayReques
 //
 // POST /test_request_required_string_hostname
 func (s *Server) handleTestRequestRequiredStringHostnameRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_hostname"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -50291,6 +53058,9 @@ func (s *Server) handleTestRequestRequiredStringHostnameRequest(args [0]string, 
 //
 // POST /test_request_required_string_hostname_array
 func (s *Server) handleTestRequestRequiredStringHostnameArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_hostname_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -50432,6 +53202,9 @@ func (s *Server) handleTestRequestRequiredStringHostnameArrayRequest(args [0]str
 //
 // POST /test_request_required_string_hostname_array_array
 func (s *Server) handleTestRequestRequiredStringHostnameArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_hostname_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -50573,6 +53346,9 @@ func (s *Server) handleTestRequestRequiredStringHostnameArrayArrayRequest(args [
 //
 // POST /test_request_required_string_hostname_nullable
 func (s *Server) handleTestRequestRequiredStringHostnameNullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_hostname_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -50714,6 +53490,9 @@ func (s *Server) handleTestRequestRequiredStringHostnameNullableRequest(args [0]
 //
 // POST /test_request_required_string_hostname_nullable_array
 func (s *Server) handleTestRequestRequiredStringHostnameNullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_hostname_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -50855,6 +53634,9 @@ func (s *Server) handleTestRequestRequiredStringHostnameNullableArrayRequest(arg
 //
 // POST /test_request_required_string_hostname_nullable_array_array
 func (s *Server) handleTestRequestRequiredStringHostnameNullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_hostname_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -50996,6 +53778,9 @@ func (s *Server) handleTestRequestRequiredStringHostnameNullableArrayArrayReques
 //
 // POST /test_request_required_string_ip
 func (s *Server) handleTestRequestRequiredStringIPRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_ip"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -51137,6 +53922,9 @@ func (s *Server) handleTestRequestRequiredStringIPRequest(args [0]string, argsEs
 //
 // POST /test_request_required_string_ip_array
 func (s *Server) handleTestRequestRequiredStringIPArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_ip_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -51278,6 +54066,9 @@ func (s *Server) handleTestRequestRequiredStringIPArrayRequest(args [0]string, a
 //
 // POST /test_request_required_string_ip_array_array
 func (s *Server) handleTestRequestRequiredStringIPArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_ip_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -51419,6 +54210,9 @@ func (s *Server) handleTestRequestRequiredStringIPArrayArrayRequest(args [0]stri
 //
 // POST /test_request_required_string_ip_nullable
 func (s *Server) handleTestRequestRequiredStringIPNullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_ip_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -51560,6 +54354,9 @@ func (s *Server) handleTestRequestRequiredStringIPNullableRequest(args [0]string
 //
 // POST /test_request_required_string_ip_nullable_array
 func (s *Server) handleTestRequestRequiredStringIPNullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_ip_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -51701,6 +54498,9 @@ func (s *Server) handleTestRequestRequiredStringIPNullableArrayRequest(args [0]s
 //
 // POST /test_request_required_string_ip_nullable_array_array
 func (s *Server) handleTestRequestRequiredStringIPNullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_ip_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -51842,6 +54642,9 @@ func (s *Server) handleTestRequestRequiredStringIPNullableArrayArrayRequest(args
 //
 // POST /test_request_required_string_int
 func (s *Server) handleTestRequestRequiredStringIntRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_int"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -51983,6 +54786,9 @@ func (s *Server) handleTestRequestRequiredStringIntRequest(args [0]string, argsE
 //
 // POST /test_request_required_string_int16
 func (s *Server) handleTestRequestRequiredStringInt16Request(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_int16"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -52124,6 +54930,9 @@ func (s *Server) handleTestRequestRequiredStringInt16Request(args [0]string, arg
 //
 // POST /test_request_required_string_int16_array
 func (s *Server) handleTestRequestRequiredStringInt16ArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_int16_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -52265,6 +55074,9 @@ func (s *Server) handleTestRequestRequiredStringInt16ArrayRequest(args [0]string
 //
 // POST /test_request_required_string_int16_array_array
 func (s *Server) handleTestRequestRequiredStringInt16ArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_int16_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -52406,6 +55218,9 @@ func (s *Server) handleTestRequestRequiredStringInt16ArrayArrayRequest(args [0]s
 //
 // POST /test_request_required_string_int16_nullable
 func (s *Server) handleTestRequestRequiredStringInt16NullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_int16_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -52547,6 +55362,9 @@ func (s *Server) handleTestRequestRequiredStringInt16NullableRequest(args [0]str
 //
 // POST /test_request_required_string_int16_nullable_array
 func (s *Server) handleTestRequestRequiredStringInt16NullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_int16_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -52688,6 +55506,9 @@ func (s *Server) handleTestRequestRequiredStringInt16NullableArrayRequest(args [
 //
 // POST /test_request_required_string_int16_nullable_array_array
 func (s *Server) handleTestRequestRequiredStringInt16NullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_int16_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -52829,6 +55650,9 @@ func (s *Server) handleTestRequestRequiredStringInt16NullableArrayArrayRequest(a
 //
 // POST /test_request_required_string_int32
 func (s *Server) handleTestRequestRequiredStringInt32Request(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_int32"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -52970,6 +55794,9 @@ func (s *Server) handleTestRequestRequiredStringInt32Request(args [0]string, arg
 //
 // POST /test_request_required_string_int32_array
 func (s *Server) handleTestRequestRequiredStringInt32ArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_int32_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -53111,6 +55938,9 @@ func (s *Server) handleTestRequestRequiredStringInt32ArrayRequest(args [0]string
 //
 // POST /test_request_required_string_int32_array_array
 func (s *Server) handleTestRequestRequiredStringInt32ArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_int32_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -53252,6 +56082,9 @@ func (s *Server) handleTestRequestRequiredStringInt32ArrayArrayRequest(args [0]s
 //
 // POST /test_request_required_string_int32_nullable
 func (s *Server) handleTestRequestRequiredStringInt32NullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_int32_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -53393,6 +56226,9 @@ func (s *Server) handleTestRequestRequiredStringInt32NullableRequest(args [0]str
 //
 // POST /test_request_required_string_int32_nullable_array
 func (s *Server) handleTestRequestRequiredStringInt32NullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_int32_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -53534,6 +56370,9 @@ func (s *Server) handleTestRequestRequiredStringInt32NullableArrayRequest(args [
 //
 // POST /test_request_required_string_int32_nullable_array_array
 func (s *Server) handleTestRequestRequiredStringInt32NullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_int32_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -53675,6 +56514,9 @@ func (s *Server) handleTestRequestRequiredStringInt32NullableArrayArrayRequest(a
 //
 // POST /test_request_required_string_int64
 func (s *Server) handleTestRequestRequiredStringInt64Request(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_int64"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -53816,6 +56658,9 @@ func (s *Server) handleTestRequestRequiredStringInt64Request(args [0]string, arg
 //
 // POST /test_request_required_string_int64_array
 func (s *Server) handleTestRequestRequiredStringInt64ArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_int64_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -53957,6 +56802,9 @@ func (s *Server) handleTestRequestRequiredStringInt64ArrayRequest(args [0]string
 //
 // POST /test_request_required_string_int64_array_array
 func (s *Server) handleTestRequestRequiredStringInt64ArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_int64_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -54098,6 +56946,9 @@ func (s *Server) handleTestRequestRequiredStringInt64ArrayArrayRequest(args [0]s
 //
 // POST /test_request_required_string_int64_nullable
 func (s *Server) handleTestRequestRequiredStringInt64NullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_int64_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -54239,6 +57090,9 @@ func (s *Server) handleTestRequestRequiredStringInt64NullableRequest(args [0]str
 //
 // POST /test_request_required_string_int64_nullable_array
 func (s *Server) handleTestRequestRequiredStringInt64NullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_int64_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -54380,6 +57234,9 @@ func (s *Server) handleTestRequestRequiredStringInt64NullableArrayRequest(args [
 //
 // POST /test_request_required_string_int64_nullable_array_array
 func (s *Server) handleTestRequestRequiredStringInt64NullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_int64_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -54521,6 +57378,9 @@ func (s *Server) handleTestRequestRequiredStringInt64NullableArrayArrayRequest(a
 //
 // POST /test_request_required_string_int8
 func (s *Server) handleTestRequestRequiredStringInt8Request(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_int8"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -54662,6 +57522,9 @@ func (s *Server) handleTestRequestRequiredStringInt8Request(args [0]string, args
 //
 // POST /test_request_required_string_int8_array
 func (s *Server) handleTestRequestRequiredStringInt8ArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_int8_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -54803,6 +57666,9 @@ func (s *Server) handleTestRequestRequiredStringInt8ArrayRequest(args [0]string,
 //
 // POST /test_request_required_string_int8_array_array
 func (s *Server) handleTestRequestRequiredStringInt8ArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_int8_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -54944,6 +57810,9 @@ func (s *Server) handleTestRequestRequiredStringInt8ArrayArrayRequest(args [0]st
 //
 // POST /test_request_required_string_int8_nullable
 func (s *Server) handleTestRequestRequiredStringInt8NullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_int8_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -55085,6 +57954,9 @@ func (s *Server) handleTestRequestRequiredStringInt8NullableRequest(args [0]stri
 //
 // POST /test_request_required_string_int8_nullable_array
 func (s *Server) handleTestRequestRequiredStringInt8NullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_int8_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -55226,6 +58098,9 @@ func (s *Server) handleTestRequestRequiredStringInt8NullableArrayRequest(args [0
 //
 // POST /test_request_required_string_int8_nullable_array_array
 func (s *Server) handleTestRequestRequiredStringInt8NullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_int8_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -55367,6 +58242,9 @@ func (s *Server) handleTestRequestRequiredStringInt8NullableArrayArrayRequest(ar
 //
 // POST /test_request_required_string_int_array
 func (s *Server) handleTestRequestRequiredStringIntArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_int_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -55508,6 +58386,9 @@ func (s *Server) handleTestRequestRequiredStringIntArrayRequest(args [0]string, 
 //
 // POST /test_request_required_string_int_array_array
 func (s *Server) handleTestRequestRequiredStringIntArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_int_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -55649,6 +58530,9 @@ func (s *Server) handleTestRequestRequiredStringIntArrayArrayRequest(args [0]str
 //
 // POST /test_request_required_string_int_nullable
 func (s *Server) handleTestRequestRequiredStringIntNullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_int_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -55790,6 +58674,9 @@ func (s *Server) handleTestRequestRequiredStringIntNullableRequest(args [0]strin
 //
 // POST /test_request_required_string_int_nullable_array
 func (s *Server) handleTestRequestRequiredStringIntNullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_int_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -55931,6 +58818,9 @@ func (s *Server) handleTestRequestRequiredStringIntNullableArrayRequest(args [0]
 //
 // POST /test_request_required_string_int_nullable_array_array
 func (s *Server) handleTestRequestRequiredStringIntNullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_int_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -56072,6 +58962,9 @@ func (s *Server) handleTestRequestRequiredStringIntNullableArrayArrayRequest(arg
 //
 // POST /test_request_required_string_ipv4
 func (s *Server) handleTestRequestRequiredStringIpv4Request(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_ipv4"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -56213,6 +59106,9 @@ func (s *Server) handleTestRequestRequiredStringIpv4Request(args [0]string, args
 //
 // POST /test_request_required_string_ipv4_array
 func (s *Server) handleTestRequestRequiredStringIpv4ArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_ipv4_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -56354,6 +59250,9 @@ func (s *Server) handleTestRequestRequiredStringIpv4ArrayRequest(args [0]string,
 //
 // POST /test_request_required_string_ipv4_array_array
 func (s *Server) handleTestRequestRequiredStringIpv4ArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_ipv4_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -56495,6 +59394,9 @@ func (s *Server) handleTestRequestRequiredStringIpv4ArrayArrayRequest(args [0]st
 //
 // POST /test_request_required_string_ipv4_nullable
 func (s *Server) handleTestRequestRequiredStringIpv4NullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_ipv4_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -56636,6 +59538,9 @@ func (s *Server) handleTestRequestRequiredStringIpv4NullableRequest(args [0]stri
 //
 // POST /test_request_required_string_ipv4_nullable_array
 func (s *Server) handleTestRequestRequiredStringIpv4NullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_ipv4_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -56777,6 +59682,9 @@ func (s *Server) handleTestRequestRequiredStringIpv4NullableArrayRequest(args [0
 //
 // POST /test_request_required_string_ipv4_nullable_array_array
 func (s *Server) handleTestRequestRequiredStringIpv4NullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_ipv4_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -56918,6 +59826,9 @@ func (s *Server) handleTestRequestRequiredStringIpv4NullableArrayArrayRequest(ar
 //
 // POST /test_request_required_string_ipv6
 func (s *Server) handleTestRequestRequiredStringIpv6Request(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_ipv6"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -57059,6 +59970,9 @@ func (s *Server) handleTestRequestRequiredStringIpv6Request(args [0]string, args
 //
 // POST /test_request_required_string_ipv6_array
 func (s *Server) handleTestRequestRequiredStringIpv6ArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_ipv6_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -57200,6 +60114,9 @@ func (s *Server) handleTestRequestRequiredStringIpv6ArrayRequest(args [0]string,
 //
 // POST /test_request_required_string_ipv6_array_array
 func (s *Server) handleTestRequestRequiredStringIpv6ArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_ipv6_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -57341,6 +60258,9 @@ func (s *Server) handleTestRequestRequiredStringIpv6ArrayArrayRequest(args [0]st
 //
 // POST /test_request_required_string_ipv6_nullable
 func (s *Server) handleTestRequestRequiredStringIpv6NullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_ipv6_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -57482,6 +60402,9 @@ func (s *Server) handleTestRequestRequiredStringIpv6NullableRequest(args [0]stri
 //
 // POST /test_request_required_string_ipv6_nullable_array
 func (s *Server) handleTestRequestRequiredStringIpv6NullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_ipv6_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -57623,6 +60546,9 @@ func (s *Server) handleTestRequestRequiredStringIpv6NullableArrayRequest(args [0
 //
 // POST /test_request_required_string_ipv6_nullable_array_array
 func (s *Server) handleTestRequestRequiredStringIpv6NullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_ipv6_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -57764,6 +60690,9 @@ func (s *Server) handleTestRequestRequiredStringIpv6NullableArrayArrayRequest(ar
 //
 // POST /test_request_required_string_mac
 func (s *Server) handleTestRequestRequiredStringMACRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_mac"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -57905,6 +60834,9 @@ func (s *Server) handleTestRequestRequiredStringMACRequest(args [0]string, argsE
 //
 // POST /test_request_required_string_mac_array
 func (s *Server) handleTestRequestRequiredStringMACArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_mac_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -58046,6 +60978,9 @@ func (s *Server) handleTestRequestRequiredStringMACArrayRequest(args [0]string, 
 //
 // POST /test_request_required_string_mac_array_array
 func (s *Server) handleTestRequestRequiredStringMACArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_mac_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -58187,6 +61122,9 @@ func (s *Server) handleTestRequestRequiredStringMACArrayArrayRequest(args [0]str
 //
 // POST /test_request_required_string_mac_nullable
 func (s *Server) handleTestRequestRequiredStringMACNullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_mac_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -58328,6 +61266,9 @@ func (s *Server) handleTestRequestRequiredStringMACNullableRequest(args [0]strin
 //
 // POST /test_request_required_string_mac_nullable_array
 func (s *Server) handleTestRequestRequiredStringMACNullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_mac_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -58469,6 +61410,9 @@ func (s *Server) handleTestRequestRequiredStringMACNullableArrayRequest(args [0]
 //
 // POST /test_request_required_string_mac_nullable_array_array
 func (s *Server) handleTestRequestRequiredStringMACNullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_mac_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -58610,6 +61554,9 @@ func (s *Server) handleTestRequestRequiredStringMACNullableArrayArrayRequest(arg
 //
 // POST /test_request_required_string_nullable
 func (s *Server) handleTestRequestRequiredStringNullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -58751,6 +61698,9 @@ func (s *Server) handleTestRequestRequiredStringNullableRequest(args [0]string, 
 //
 // POST /test_request_required_string_nullable_array
 func (s *Server) handleTestRequestRequiredStringNullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -58892,6 +61842,9 @@ func (s *Server) handleTestRequestRequiredStringNullableArrayRequest(args [0]str
 //
 // POST /test_request_required_string_nullable_array_array
 func (s *Server) handleTestRequestRequiredStringNullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -59033,6 +61986,9 @@ func (s *Server) handleTestRequestRequiredStringNullableArrayArrayRequest(args [
 //
 // POST /test_request_required_string_password
 func (s *Server) handleTestRequestRequiredStringPasswordRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_password"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -59174,6 +62130,9 @@ func (s *Server) handleTestRequestRequiredStringPasswordRequest(args [0]string, 
 //
 // POST /test_request_required_string_password_array
 func (s *Server) handleTestRequestRequiredStringPasswordArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_password_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -59315,6 +62274,9 @@ func (s *Server) handleTestRequestRequiredStringPasswordArrayRequest(args [0]str
 //
 // POST /test_request_required_string_password_array_array
 func (s *Server) handleTestRequestRequiredStringPasswordArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_password_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -59456,6 +62418,9 @@ func (s *Server) handleTestRequestRequiredStringPasswordArrayArrayRequest(args [
 //
 // POST /test_request_required_string_password_nullable
 func (s *Server) handleTestRequestRequiredStringPasswordNullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_password_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -59597,6 +62562,9 @@ func (s *Server) handleTestRequestRequiredStringPasswordNullableRequest(args [0]
 //
 // POST /test_request_required_string_password_nullable_array
 func (s *Server) handleTestRequestRequiredStringPasswordNullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_password_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -59738,6 +62706,9 @@ func (s *Server) handleTestRequestRequiredStringPasswordNullableArrayRequest(arg
 //
 // POST /test_request_required_string_password_nullable_array_array
 func (s *Server) handleTestRequestRequiredStringPasswordNullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_password_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -59879,6 +62850,9 @@ func (s *Server) handleTestRequestRequiredStringPasswordNullableArrayArrayReques
 //
 // POST /test_request_required_string_time
 func (s *Server) handleTestRequestRequiredStringTimeRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_time"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -60020,6 +62994,9 @@ func (s *Server) handleTestRequestRequiredStringTimeRequest(args [0]string, args
 //
 // POST /test_request_required_string_time_array
 func (s *Server) handleTestRequestRequiredStringTimeArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_time_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -60161,6 +63138,9 @@ func (s *Server) handleTestRequestRequiredStringTimeArrayRequest(args [0]string,
 //
 // POST /test_request_required_string_time_array_array
 func (s *Server) handleTestRequestRequiredStringTimeArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_time_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -60302,6 +63282,9 @@ func (s *Server) handleTestRequestRequiredStringTimeArrayArrayRequest(args [0]st
 //
 // POST /test_request_required_string_time_nullable
 func (s *Server) handleTestRequestRequiredStringTimeNullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_time_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -60443,6 +63426,9 @@ func (s *Server) handleTestRequestRequiredStringTimeNullableRequest(args [0]stri
 //
 // POST /test_request_required_string_time_nullable_array
 func (s *Server) handleTestRequestRequiredStringTimeNullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_time_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -60584,6 +63570,9 @@ func (s *Server) handleTestRequestRequiredStringTimeNullableArrayRequest(args [0
 //
 // POST /test_request_required_string_time_nullable_array_array
 func (s *Server) handleTestRequestRequiredStringTimeNullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_time_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -60725,6 +63714,9 @@ func (s *Server) handleTestRequestRequiredStringTimeNullableArrayArrayRequest(ar
 //
 // POST /test_request_required_string_uri
 func (s *Server) handleTestRequestRequiredStringURIRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_uri"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -60866,6 +63858,9 @@ func (s *Server) handleTestRequestRequiredStringURIRequest(args [0]string, argsE
 //
 // POST /test_request_required_string_uri_array
 func (s *Server) handleTestRequestRequiredStringURIArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_uri_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -61007,6 +64002,9 @@ func (s *Server) handleTestRequestRequiredStringURIArrayRequest(args [0]string, 
 //
 // POST /test_request_required_string_uri_array_array
 func (s *Server) handleTestRequestRequiredStringURIArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_uri_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -61148,6 +64146,9 @@ func (s *Server) handleTestRequestRequiredStringURIArrayArrayRequest(args [0]str
 //
 // POST /test_request_required_string_uri_nullable
 func (s *Server) handleTestRequestRequiredStringURINullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_uri_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -61289,6 +64290,9 @@ func (s *Server) handleTestRequestRequiredStringURINullableRequest(args [0]strin
 //
 // POST /test_request_required_string_uri_nullable_array
 func (s *Server) handleTestRequestRequiredStringURINullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_uri_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -61430,6 +64434,9 @@ func (s *Server) handleTestRequestRequiredStringURINullableArrayRequest(args [0]
 //
 // POST /test_request_required_string_uri_nullable_array_array
 func (s *Server) handleTestRequestRequiredStringURINullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_uri_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -61571,6 +64578,9 @@ func (s *Server) handleTestRequestRequiredStringURINullableArrayArrayRequest(arg
 //
 // POST /test_request_required_string_uuid
 func (s *Server) handleTestRequestRequiredStringUUIDRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_uuid"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -61712,6 +64722,9 @@ func (s *Server) handleTestRequestRequiredStringUUIDRequest(args [0]string, args
 //
 // POST /test_request_required_string_uuid_array
 func (s *Server) handleTestRequestRequiredStringUUIDArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_uuid_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -61853,6 +64866,9 @@ func (s *Server) handleTestRequestRequiredStringUUIDArrayRequest(args [0]string,
 //
 // POST /test_request_required_string_uuid_array_array
 func (s *Server) handleTestRequestRequiredStringUUIDArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_uuid_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -61994,6 +65010,9 @@ func (s *Server) handleTestRequestRequiredStringUUIDArrayArrayRequest(args [0]st
 //
 // POST /test_request_required_string_uuid_nullable
 func (s *Server) handleTestRequestRequiredStringUUIDNullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_uuid_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -62135,6 +65154,9 @@ func (s *Server) handleTestRequestRequiredStringUUIDNullableRequest(args [0]stri
 //
 // POST /test_request_required_string_uuid_nullable_array
 func (s *Server) handleTestRequestRequiredStringUUIDNullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_uuid_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -62276,6 +65298,9 @@ func (s *Server) handleTestRequestRequiredStringUUIDNullableArrayRequest(args [0
 //
 // POST /test_request_required_string_uuid_nullable_array_array
 func (s *Server) handleTestRequestRequiredStringUUIDNullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_uuid_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -62417,6 +65442,9 @@ func (s *Server) handleTestRequestRequiredStringUUIDNullableArrayArrayRequest(ar
 //
 // POST /test_request_required_string_uint
 func (s *Server) handleTestRequestRequiredStringUintRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_uint"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -62558,6 +65586,9 @@ func (s *Server) handleTestRequestRequiredStringUintRequest(args [0]string, args
 //
 // POST /test_request_required_string_uint16
 func (s *Server) handleTestRequestRequiredStringUint16Request(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_uint16"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -62699,6 +65730,9 @@ func (s *Server) handleTestRequestRequiredStringUint16Request(args [0]string, ar
 //
 // POST /test_request_required_string_uint16_array
 func (s *Server) handleTestRequestRequiredStringUint16ArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_uint16_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -62840,6 +65874,9 @@ func (s *Server) handleTestRequestRequiredStringUint16ArrayRequest(args [0]strin
 //
 // POST /test_request_required_string_uint16_array_array
 func (s *Server) handleTestRequestRequiredStringUint16ArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_uint16_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -62981,6 +66018,9 @@ func (s *Server) handleTestRequestRequiredStringUint16ArrayArrayRequest(args [0]
 //
 // POST /test_request_required_string_uint16_nullable
 func (s *Server) handleTestRequestRequiredStringUint16NullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_uint16_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -63122,6 +66162,9 @@ func (s *Server) handleTestRequestRequiredStringUint16NullableRequest(args [0]st
 //
 // POST /test_request_required_string_uint16_nullable_array
 func (s *Server) handleTestRequestRequiredStringUint16NullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_uint16_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -63263,6 +66306,9 @@ func (s *Server) handleTestRequestRequiredStringUint16NullableArrayRequest(args 
 //
 // POST /test_request_required_string_uint16_nullable_array_array
 func (s *Server) handleTestRequestRequiredStringUint16NullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_uint16_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -63404,6 +66450,9 @@ func (s *Server) handleTestRequestRequiredStringUint16NullableArrayArrayRequest(
 //
 // POST /test_request_required_string_uint32
 func (s *Server) handleTestRequestRequiredStringUint32Request(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_uint32"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -63545,6 +66594,9 @@ func (s *Server) handleTestRequestRequiredStringUint32Request(args [0]string, ar
 //
 // POST /test_request_required_string_uint32_array
 func (s *Server) handleTestRequestRequiredStringUint32ArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_uint32_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -63686,6 +66738,9 @@ func (s *Server) handleTestRequestRequiredStringUint32ArrayRequest(args [0]strin
 //
 // POST /test_request_required_string_uint32_array_array
 func (s *Server) handleTestRequestRequiredStringUint32ArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_uint32_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -63827,6 +66882,9 @@ func (s *Server) handleTestRequestRequiredStringUint32ArrayArrayRequest(args [0]
 //
 // POST /test_request_required_string_uint32_nullable
 func (s *Server) handleTestRequestRequiredStringUint32NullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_uint32_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -63968,6 +67026,9 @@ func (s *Server) handleTestRequestRequiredStringUint32NullableRequest(args [0]st
 //
 // POST /test_request_required_string_uint32_nullable_array
 func (s *Server) handleTestRequestRequiredStringUint32NullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_uint32_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -64109,6 +67170,9 @@ func (s *Server) handleTestRequestRequiredStringUint32NullableArrayRequest(args 
 //
 // POST /test_request_required_string_uint32_nullable_array_array
 func (s *Server) handleTestRequestRequiredStringUint32NullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_uint32_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -64250,6 +67314,9 @@ func (s *Server) handleTestRequestRequiredStringUint32NullableArrayArrayRequest(
 //
 // POST /test_request_required_string_uint64
 func (s *Server) handleTestRequestRequiredStringUint64Request(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_uint64"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -64391,6 +67458,9 @@ func (s *Server) handleTestRequestRequiredStringUint64Request(args [0]string, ar
 //
 // POST /test_request_required_string_uint64_array
 func (s *Server) handleTestRequestRequiredStringUint64ArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_uint64_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -64532,6 +67602,9 @@ func (s *Server) handleTestRequestRequiredStringUint64ArrayRequest(args [0]strin
 //
 // POST /test_request_required_string_uint64_array_array
 func (s *Server) handleTestRequestRequiredStringUint64ArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_uint64_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -64673,6 +67746,9 @@ func (s *Server) handleTestRequestRequiredStringUint64ArrayArrayRequest(args [0]
 //
 // POST /test_request_required_string_uint64_nullable
 func (s *Server) handleTestRequestRequiredStringUint64NullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_uint64_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -64814,6 +67890,9 @@ func (s *Server) handleTestRequestRequiredStringUint64NullableRequest(args [0]st
 //
 // POST /test_request_required_string_uint64_nullable_array
 func (s *Server) handleTestRequestRequiredStringUint64NullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_uint64_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -64955,6 +68034,9 @@ func (s *Server) handleTestRequestRequiredStringUint64NullableArrayRequest(args 
 //
 // POST /test_request_required_string_uint64_nullable_array_array
 func (s *Server) handleTestRequestRequiredStringUint64NullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_uint64_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -65096,6 +68178,9 @@ func (s *Server) handleTestRequestRequiredStringUint64NullableArrayArrayRequest(
 //
 // POST /test_request_required_string_uint8
 func (s *Server) handleTestRequestRequiredStringUint8Request(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_uint8"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -65237,6 +68322,9 @@ func (s *Server) handleTestRequestRequiredStringUint8Request(args [0]string, arg
 //
 // POST /test_request_required_string_uint8_array
 func (s *Server) handleTestRequestRequiredStringUint8ArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_uint8_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -65378,6 +68466,9 @@ func (s *Server) handleTestRequestRequiredStringUint8ArrayRequest(args [0]string
 //
 // POST /test_request_required_string_uint8_array_array
 func (s *Server) handleTestRequestRequiredStringUint8ArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_uint8_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -65519,6 +68610,9 @@ func (s *Server) handleTestRequestRequiredStringUint8ArrayArrayRequest(args [0]s
 //
 // POST /test_request_required_string_uint8_nullable
 func (s *Server) handleTestRequestRequiredStringUint8NullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_uint8_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -65660,6 +68754,9 @@ func (s *Server) handleTestRequestRequiredStringUint8NullableRequest(args [0]str
 //
 // POST /test_request_required_string_uint8_nullable_array
 func (s *Server) handleTestRequestRequiredStringUint8NullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_uint8_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -65801,6 +68898,9 @@ func (s *Server) handleTestRequestRequiredStringUint8NullableArrayRequest(args [
 //
 // POST /test_request_required_string_uint8_nullable_array_array
 func (s *Server) handleTestRequestRequiredStringUint8NullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_uint8_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -65942,6 +69042,9 @@ func (s *Server) handleTestRequestRequiredStringUint8NullableArrayArrayRequest(a
 //
 // POST /test_request_required_string_uint_array
 func (s *Server) handleTestRequestRequiredStringUintArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_uint_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -66083,6 +69186,9 @@ func (s *Server) handleTestRequestRequiredStringUintArrayRequest(args [0]string,
 //
 // POST /test_request_required_string_uint_array_array
 func (s *Server) handleTestRequestRequiredStringUintArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_uint_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -66224,6 +69330,9 @@ func (s *Server) handleTestRequestRequiredStringUintArrayArrayRequest(args [0]st
 //
 // POST /test_request_required_string_uint_nullable
 func (s *Server) handleTestRequestRequiredStringUintNullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_uint_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -66365,6 +69474,9 @@ func (s *Server) handleTestRequestRequiredStringUintNullableRequest(args [0]stri
 //
 // POST /test_request_required_string_uint_nullable_array
 func (s *Server) handleTestRequestRequiredStringUintNullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_uint_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -66506,6 +69618,9 @@ func (s *Server) handleTestRequestRequiredStringUintNullableArrayRequest(args [0
 //
 // POST /test_request_required_string_uint_nullable_array_array
 func (s *Server) handleTestRequestRequiredStringUintNullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_uint_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -66647,6 +69762,9 @@ func (s *Server) handleTestRequestRequiredStringUintNullableArrayArrayRequest(ar
 //
 // POST /test_request_required_string_unix
 func (s *Server) handleTestRequestRequiredStringUnixRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_unix"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -66788,6 +69906,9 @@ func (s *Server) handleTestRequestRequiredStringUnixRequest(args [0]string, args
 //
 // POST /test_request_required_string_unix_array
 func (s *Server) handleTestRequestRequiredStringUnixArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_unix_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -66929,6 +70050,9 @@ func (s *Server) handleTestRequestRequiredStringUnixArrayRequest(args [0]string,
 //
 // POST /test_request_required_string_unix_array_array
 func (s *Server) handleTestRequestRequiredStringUnixArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_unix_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -67070,6 +70194,9 @@ func (s *Server) handleTestRequestRequiredStringUnixArrayArrayRequest(args [0]st
 //
 // POST /test_request_required_string_unix-micro
 func (s *Server) handleTestRequestRequiredStringUnixMicroRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_unix-micro"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -67211,6 +70338,9 @@ func (s *Server) handleTestRequestRequiredStringUnixMicroRequest(args [0]string,
 //
 // POST /test_request_required_string_unix-micro_array
 func (s *Server) handleTestRequestRequiredStringUnixMicroArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_unix-micro_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -67352,6 +70482,9 @@ func (s *Server) handleTestRequestRequiredStringUnixMicroArrayRequest(args [0]st
 //
 // POST /test_request_required_string_unix-micro_array_array
 func (s *Server) handleTestRequestRequiredStringUnixMicroArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_unix-micro_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -67493,6 +70626,9 @@ func (s *Server) handleTestRequestRequiredStringUnixMicroArrayArrayRequest(args 
 //
 // POST /test_request_required_string_unix-micro_nullable
 func (s *Server) handleTestRequestRequiredStringUnixMicroNullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_unix-micro_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -67634,6 +70770,9 @@ func (s *Server) handleTestRequestRequiredStringUnixMicroNullableRequest(args [0
 //
 // POST /test_request_required_string_unix-micro_nullable_array
 func (s *Server) handleTestRequestRequiredStringUnixMicroNullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_unix-micro_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -67775,6 +70914,9 @@ func (s *Server) handleTestRequestRequiredStringUnixMicroNullableArrayRequest(ar
 //
 // POST /test_request_required_string_unix-micro_nullable_array_array
 func (s *Server) handleTestRequestRequiredStringUnixMicroNullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_unix-micro_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -67916,6 +71058,9 @@ func (s *Server) handleTestRequestRequiredStringUnixMicroNullableArrayArrayReque
 //
 // POST /test_request_required_string_unix-milli
 func (s *Server) handleTestRequestRequiredStringUnixMilliRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_unix-milli"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -68057,6 +71202,9 @@ func (s *Server) handleTestRequestRequiredStringUnixMilliRequest(args [0]string,
 //
 // POST /test_request_required_string_unix-milli_array
 func (s *Server) handleTestRequestRequiredStringUnixMilliArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_unix-milli_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -68198,6 +71346,9 @@ func (s *Server) handleTestRequestRequiredStringUnixMilliArrayRequest(args [0]st
 //
 // POST /test_request_required_string_unix-milli_array_array
 func (s *Server) handleTestRequestRequiredStringUnixMilliArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_unix-milli_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -68339,6 +71490,9 @@ func (s *Server) handleTestRequestRequiredStringUnixMilliArrayArrayRequest(args 
 //
 // POST /test_request_required_string_unix-milli_nullable
 func (s *Server) handleTestRequestRequiredStringUnixMilliNullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_unix-milli_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -68480,6 +71634,9 @@ func (s *Server) handleTestRequestRequiredStringUnixMilliNullableRequest(args [0
 //
 // POST /test_request_required_string_unix-milli_nullable_array
 func (s *Server) handleTestRequestRequiredStringUnixMilliNullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_unix-milli_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -68621,6 +71778,9 @@ func (s *Server) handleTestRequestRequiredStringUnixMilliNullableArrayRequest(ar
 //
 // POST /test_request_required_string_unix-milli_nullable_array_array
 func (s *Server) handleTestRequestRequiredStringUnixMilliNullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_unix-milli_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -68762,6 +71922,9 @@ func (s *Server) handleTestRequestRequiredStringUnixMilliNullableArrayArrayReque
 //
 // POST /test_request_required_string_unix-nano
 func (s *Server) handleTestRequestRequiredStringUnixNanoRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_unix-nano"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -68903,6 +72066,9 @@ func (s *Server) handleTestRequestRequiredStringUnixNanoRequest(args [0]string, 
 //
 // POST /test_request_required_string_unix-nano_array
 func (s *Server) handleTestRequestRequiredStringUnixNanoArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_unix-nano_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -69044,6 +72210,9 @@ func (s *Server) handleTestRequestRequiredStringUnixNanoArrayRequest(args [0]str
 //
 // POST /test_request_required_string_unix-nano_array_array
 func (s *Server) handleTestRequestRequiredStringUnixNanoArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_unix-nano_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -69185,6 +72354,9 @@ func (s *Server) handleTestRequestRequiredStringUnixNanoArrayArrayRequest(args [
 //
 // POST /test_request_required_string_unix-nano_nullable
 func (s *Server) handleTestRequestRequiredStringUnixNanoNullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_unix-nano_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -69326,6 +72498,9 @@ func (s *Server) handleTestRequestRequiredStringUnixNanoNullableRequest(args [0]
 //
 // POST /test_request_required_string_unix-nano_nullable_array
 func (s *Server) handleTestRequestRequiredStringUnixNanoNullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_unix-nano_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -69467,6 +72642,9 @@ func (s *Server) handleTestRequestRequiredStringUnixNanoNullableArrayRequest(arg
 //
 // POST /test_request_required_string_unix-nano_nullable_array_array
 func (s *Server) handleTestRequestRequiredStringUnixNanoNullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_unix-nano_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -69608,6 +72786,9 @@ func (s *Server) handleTestRequestRequiredStringUnixNanoNullableArrayArrayReques
 //
 // POST /test_request_required_string_unix_nullable
 func (s *Server) handleTestRequestRequiredStringUnixNullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_unix_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -69749,6 +72930,9 @@ func (s *Server) handleTestRequestRequiredStringUnixNullableRequest(args [0]stri
 //
 // POST /test_request_required_string_unix_nullable_array
 func (s *Server) handleTestRequestRequiredStringUnixNullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_unix_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -69890,6 +73074,9 @@ func (s *Server) handleTestRequestRequiredStringUnixNullableArrayRequest(args [0
 //
 // POST /test_request_required_string_unix_nullable_array_array
 func (s *Server) handleTestRequestRequiredStringUnixNullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_unix_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -70031,6 +73218,9 @@ func (s *Server) handleTestRequestRequiredStringUnixNullableArrayArrayRequest(ar
 //
 // POST /test_request_required_string_unix-seconds
 func (s *Server) handleTestRequestRequiredStringUnixSecondsRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_unix-seconds"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -70172,6 +73362,9 @@ func (s *Server) handleTestRequestRequiredStringUnixSecondsRequest(args [0]strin
 //
 // POST /test_request_required_string_unix-seconds_array
 func (s *Server) handleTestRequestRequiredStringUnixSecondsArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_unix-seconds_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -70313,6 +73506,9 @@ func (s *Server) handleTestRequestRequiredStringUnixSecondsArrayRequest(args [0]
 //
 // POST /test_request_required_string_unix-seconds_array_array
 func (s *Server) handleTestRequestRequiredStringUnixSecondsArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_unix-seconds_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -70454,6 +73650,9 @@ func (s *Server) handleTestRequestRequiredStringUnixSecondsArrayArrayRequest(arg
 //
 // POST /test_request_required_string_unix-seconds_nullable
 func (s *Server) handleTestRequestRequiredStringUnixSecondsNullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_unix-seconds_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -70595,6 +73794,9 @@ func (s *Server) handleTestRequestRequiredStringUnixSecondsNullableRequest(args 
 //
 // POST /test_request_required_string_unix-seconds_nullable_array
 func (s *Server) handleTestRequestRequiredStringUnixSecondsNullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_unix-seconds_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -70736,6 +73938,9 @@ func (s *Server) handleTestRequestRequiredStringUnixSecondsNullableArrayRequest(
 //
 // POST /test_request_required_string_unix-seconds_nullable_array_array
 func (s *Server) handleTestRequestRequiredStringUnixSecondsNullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_required_string_unix-seconds_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -70873,10 +74078,859 @@ func (s *Server) handleTestRequestRequiredStringUnixSecondsNullableArrayArrayReq
 	}
 }
 
+// handleTestRequestRequiredStringUnixtimeRequest handles test_request_required_string_unixtime operation.
+//
+// POST /test_request_required_string_unixtime
+func (s *Server) handleTestRequestRequiredStringUnixtimeRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	statusWriter := &codeRecorder{ResponseWriter: w}
+	w = statusWriter
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("test_request_required_string_unixtime"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.HTTPRouteKey.String("/test_request_required_string_unixtime"),
+	}
+	// Add attributes from config.
+	otelAttrs = append(otelAttrs, s.cfg.Attributes...)
+
+	// Start a span for this request.
+	ctx, span := s.cfg.Tracer.Start(r.Context(), TestRequestRequiredStringUnixtimeOperation,
+		trace.WithAttributes(otelAttrs...),
+		serverSpanKind,
+	)
+	defer span.End()
+
+	// Add Labeler to context.
+	labeler := &Labeler{attrs: otelAttrs}
+	ctx = contextWithLabeler(ctx, labeler)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		elapsedDuration := time.Since(startTime)
+
+		attrSet := labeler.AttributeSet()
+		attrs := attrSet.ToSlice()
+		code := statusWriter.status
+		if code != 0 {
+			codeAttr := semconv.HTTPResponseStatusCode(code)
+			attrs = append(attrs, codeAttr)
+			span.SetAttributes(attrs...)
+		}
+		attrOpt := metric.WithAttributes(attrs...)
+
+		// Increment request counter.
+		s.requests.Add(ctx, 1, attrOpt)
+
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		s.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), attrOpt)
+	}()
+
+	var (
+		recordError = func(stage string, err error) {
+			span.RecordError(err)
+
+			// https://opentelemetry.io/docs/specs/semconv/http/http-spans/#status
+			// Span Status MUST be left unset if HTTP status code was in the 1xx, 2xx or 3xx ranges,
+			// unless there was another error (e.g., network error receiving the response body; or 3xx codes with
+			// max redirects exceeded), in which case status MUST be set to Error.
+			code := statusWriter.status
+			if code < 100 || code >= 500 {
+				span.SetStatus(codes.Error, stage)
+			}
+
+			attrSet := labeler.AttributeSet()
+			attrs := attrSet.ToSlice()
+			if code != 0 {
+				attrs = append(attrs, semconv.HTTPResponseStatusCode(code))
+			}
+
+			s.errors.Add(ctx, 1, metric.WithAttributes(attrs...))
+		}
+		err          error
+		opErrContext = ogenerrors.OperationContext{
+			Name: TestRequestRequiredStringUnixtimeOperation,
+			ID:   "test_request_required_string_unixtime",
+		}
+	)
+
+	var rawBody []byte
+	request, rawBody, close, err := s.decodeTestRequestRequiredStringUnixtimeRequest(r)
+	if err != nil {
+		err = &ogenerrors.DecodeRequestError{
+			OperationContext: opErrContext,
+			Err:              err,
+		}
+		defer recordError("DecodeRequest", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
+	defer func() {
+		if err := close(); err != nil {
+			recordError("CloseRequest", err)
+		}
+	}()
+
+	var response *Error
+	if m := s.cfg.Middleware; m != nil {
+		mreq := middleware.Request{
+			Context:          ctx,
+			OperationName:    TestRequestRequiredStringUnixtimeOperation,
+			OperationSummary: "",
+			OperationID:      "test_request_required_string_unixtime",
+			Body:             request,
+			RawBody:          rawBody,
+			Params:           middleware.Parameters{},
+			Raw:              r,
+		}
+
+		type (
+			Request  = time.Time
+			Params   = struct{}
+			Response = *Error
+		)
+		response, err = middleware.HookMiddleware[
+			Request,
+			Params,
+			Response,
+		](
+			m,
+			mreq,
+			nil,
+			func(ctx context.Context, request Request, params Params) (response Response, err error) {
+				response, err = s.h.TestRequestRequiredStringUnixtime(ctx, request)
+				return response, err
+			},
+		)
+	} else {
+		response, err = s.h.TestRequestRequiredStringUnixtime(ctx, request)
+	}
+	if err != nil {
+		defer recordError("Internal", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
+
+	if err := encodeTestRequestRequiredStringUnixtimeResponse(response, w, span); err != nil {
+		defer recordError("EncodeResponse", err)
+		if !errors.Is(err, ht.ErrInternalServerErrorResponse) {
+			s.cfg.ErrorHandler(ctx, w, r, err)
+		}
+		return
+	}
+}
+
+// handleTestRequestRequiredStringUnixtimeArrayRequest handles test_request_required_string_unixtime_array operation.
+//
+// POST /test_request_required_string_unixtime_array
+func (s *Server) handleTestRequestRequiredStringUnixtimeArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	statusWriter := &codeRecorder{ResponseWriter: w}
+	w = statusWriter
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("test_request_required_string_unixtime_array"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.HTTPRouteKey.String("/test_request_required_string_unixtime_array"),
+	}
+	// Add attributes from config.
+	otelAttrs = append(otelAttrs, s.cfg.Attributes...)
+
+	// Start a span for this request.
+	ctx, span := s.cfg.Tracer.Start(r.Context(), TestRequestRequiredStringUnixtimeArrayOperation,
+		trace.WithAttributes(otelAttrs...),
+		serverSpanKind,
+	)
+	defer span.End()
+
+	// Add Labeler to context.
+	labeler := &Labeler{attrs: otelAttrs}
+	ctx = contextWithLabeler(ctx, labeler)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		elapsedDuration := time.Since(startTime)
+
+		attrSet := labeler.AttributeSet()
+		attrs := attrSet.ToSlice()
+		code := statusWriter.status
+		if code != 0 {
+			codeAttr := semconv.HTTPResponseStatusCode(code)
+			attrs = append(attrs, codeAttr)
+			span.SetAttributes(attrs...)
+		}
+		attrOpt := metric.WithAttributes(attrs...)
+
+		// Increment request counter.
+		s.requests.Add(ctx, 1, attrOpt)
+
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		s.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), attrOpt)
+	}()
+
+	var (
+		recordError = func(stage string, err error) {
+			span.RecordError(err)
+
+			// https://opentelemetry.io/docs/specs/semconv/http/http-spans/#status
+			// Span Status MUST be left unset if HTTP status code was in the 1xx, 2xx or 3xx ranges,
+			// unless there was another error (e.g., network error receiving the response body; or 3xx codes with
+			// max redirects exceeded), in which case status MUST be set to Error.
+			code := statusWriter.status
+			if code < 100 || code >= 500 {
+				span.SetStatus(codes.Error, stage)
+			}
+
+			attrSet := labeler.AttributeSet()
+			attrs := attrSet.ToSlice()
+			if code != 0 {
+				attrs = append(attrs, semconv.HTTPResponseStatusCode(code))
+			}
+
+			s.errors.Add(ctx, 1, metric.WithAttributes(attrs...))
+		}
+		err          error
+		opErrContext = ogenerrors.OperationContext{
+			Name: TestRequestRequiredStringUnixtimeArrayOperation,
+			ID:   "test_request_required_string_unixtime_array",
+		}
+	)
+
+	var rawBody []byte
+	request, rawBody, close, err := s.decodeTestRequestRequiredStringUnixtimeArrayRequest(r)
+	if err != nil {
+		err = &ogenerrors.DecodeRequestError{
+			OperationContext: opErrContext,
+			Err:              err,
+		}
+		defer recordError("DecodeRequest", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
+	defer func() {
+		if err := close(); err != nil {
+			recordError("CloseRequest", err)
+		}
+	}()
+
+	var response *Error
+	if m := s.cfg.Middleware; m != nil {
+		mreq := middleware.Request{
+			Context:          ctx,
+			OperationName:    TestRequestRequiredStringUnixtimeArrayOperation,
+			OperationSummary: "",
+			OperationID:      "test_request_required_string_unixtime_array",
+			Body:             request,
+			RawBody:          rawBody,
+			Params:           middleware.Parameters{},
+			Raw:              r,
+		}
+
+		type (
+			Request  = []time.Time
+			Params   = struct{}
+			Response = *Error
+		)
+		response, err = middleware.HookMiddleware[
+			Request,
+			Params,
+			Response,
+		](
+			m,
+			mreq,
+			nil,
+			func(ctx context.Context, request Request, params Params) (response Response, err error) {
+				response, err = s.h.TestRequestRequiredStringUnixtimeArray(ctx, request)
+				return response, err
+			},
+		)
+	} else {
+		response, err = s.h.TestRequestRequiredStringUnixtimeArray(ctx, request)
+	}
+	if err != nil {
+		defer recordError("Internal", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
+
+	if err := encodeTestRequestRequiredStringUnixtimeArrayResponse(response, w, span); err != nil {
+		defer recordError("EncodeResponse", err)
+		if !errors.Is(err, ht.ErrInternalServerErrorResponse) {
+			s.cfg.ErrorHandler(ctx, w, r, err)
+		}
+		return
+	}
+}
+
+// handleTestRequestRequiredStringUnixtimeArrayArrayRequest handles test_request_required_string_unixtime_array_array operation.
+//
+// POST /test_request_required_string_unixtime_array_array
+func (s *Server) handleTestRequestRequiredStringUnixtimeArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	statusWriter := &codeRecorder{ResponseWriter: w}
+	w = statusWriter
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("test_request_required_string_unixtime_array_array"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.HTTPRouteKey.String("/test_request_required_string_unixtime_array_array"),
+	}
+	// Add attributes from config.
+	otelAttrs = append(otelAttrs, s.cfg.Attributes...)
+
+	// Start a span for this request.
+	ctx, span := s.cfg.Tracer.Start(r.Context(), TestRequestRequiredStringUnixtimeArrayArrayOperation,
+		trace.WithAttributes(otelAttrs...),
+		serverSpanKind,
+	)
+	defer span.End()
+
+	// Add Labeler to context.
+	labeler := &Labeler{attrs: otelAttrs}
+	ctx = contextWithLabeler(ctx, labeler)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		elapsedDuration := time.Since(startTime)
+
+		attrSet := labeler.AttributeSet()
+		attrs := attrSet.ToSlice()
+		code := statusWriter.status
+		if code != 0 {
+			codeAttr := semconv.HTTPResponseStatusCode(code)
+			attrs = append(attrs, codeAttr)
+			span.SetAttributes(attrs...)
+		}
+		attrOpt := metric.WithAttributes(attrs...)
+
+		// Increment request counter.
+		s.requests.Add(ctx, 1, attrOpt)
+
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		s.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), attrOpt)
+	}()
+
+	var (
+		recordError = func(stage string, err error) {
+			span.RecordError(err)
+
+			// https://opentelemetry.io/docs/specs/semconv/http/http-spans/#status
+			// Span Status MUST be left unset if HTTP status code was in the 1xx, 2xx or 3xx ranges,
+			// unless there was another error (e.g., network error receiving the response body; or 3xx codes with
+			// max redirects exceeded), in which case status MUST be set to Error.
+			code := statusWriter.status
+			if code < 100 || code >= 500 {
+				span.SetStatus(codes.Error, stage)
+			}
+
+			attrSet := labeler.AttributeSet()
+			attrs := attrSet.ToSlice()
+			if code != 0 {
+				attrs = append(attrs, semconv.HTTPResponseStatusCode(code))
+			}
+
+			s.errors.Add(ctx, 1, metric.WithAttributes(attrs...))
+		}
+		err          error
+		opErrContext = ogenerrors.OperationContext{
+			Name: TestRequestRequiredStringUnixtimeArrayArrayOperation,
+			ID:   "test_request_required_string_unixtime_array_array",
+		}
+	)
+
+	var rawBody []byte
+	request, rawBody, close, err := s.decodeTestRequestRequiredStringUnixtimeArrayArrayRequest(r)
+	if err != nil {
+		err = &ogenerrors.DecodeRequestError{
+			OperationContext: opErrContext,
+			Err:              err,
+		}
+		defer recordError("DecodeRequest", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
+	defer func() {
+		if err := close(); err != nil {
+			recordError("CloseRequest", err)
+		}
+	}()
+
+	var response *Error
+	if m := s.cfg.Middleware; m != nil {
+		mreq := middleware.Request{
+			Context:          ctx,
+			OperationName:    TestRequestRequiredStringUnixtimeArrayArrayOperation,
+			OperationSummary: "",
+			OperationID:      "test_request_required_string_unixtime_array_array",
+			Body:             request,
+			RawBody:          rawBody,
+			Params:           middleware.Parameters{},
+			Raw:              r,
+		}
+
+		type (
+			Request  = [][]time.Time
+			Params   = struct{}
+			Response = *Error
+		)
+		response, err = middleware.HookMiddleware[
+			Request,
+			Params,
+			Response,
+		](
+			m,
+			mreq,
+			nil,
+			func(ctx context.Context, request Request, params Params) (response Response, err error) {
+				response, err = s.h.TestRequestRequiredStringUnixtimeArrayArray(ctx, request)
+				return response, err
+			},
+		)
+	} else {
+		response, err = s.h.TestRequestRequiredStringUnixtimeArrayArray(ctx, request)
+	}
+	if err != nil {
+		defer recordError("Internal", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
+
+	if err := encodeTestRequestRequiredStringUnixtimeArrayArrayResponse(response, w, span); err != nil {
+		defer recordError("EncodeResponse", err)
+		if !errors.Is(err, ht.ErrInternalServerErrorResponse) {
+			s.cfg.ErrorHandler(ctx, w, r, err)
+		}
+		return
+	}
+}
+
+// handleTestRequestRequiredStringUnixtimeNullableRequest handles test_request_required_string_unixtime_nullable operation.
+//
+// POST /test_request_required_string_unixtime_nullable
+func (s *Server) handleTestRequestRequiredStringUnixtimeNullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	statusWriter := &codeRecorder{ResponseWriter: w}
+	w = statusWriter
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("test_request_required_string_unixtime_nullable"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.HTTPRouteKey.String("/test_request_required_string_unixtime_nullable"),
+	}
+	// Add attributes from config.
+	otelAttrs = append(otelAttrs, s.cfg.Attributes...)
+
+	// Start a span for this request.
+	ctx, span := s.cfg.Tracer.Start(r.Context(), TestRequestRequiredStringUnixtimeNullableOperation,
+		trace.WithAttributes(otelAttrs...),
+		serverSpanKind,
+	)
+	defer span.End()
+
+	// Add Labeler to context.
+	labeler := &Labeler{attrs: otelAttrs}
+	ctx = contextWithLabeler(ctx, labeler)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		elapsedDuration := time.Since(startTime)
+
+		attrSet := labeler.AttributeSet()
+		attrs := attrSet.ToSlice()
+		code := statusWriter.status
+		if code != 0 {
+			codeAttr := semconv.HTTPResponseStatusCode(code)
+			attrs = append(attrs, codeAttr)
+			span.SetAttributes(attrs...)
+		}
+		attrOpt := metric.WithAttributes(attrs...)
+
+		// Increment request counter.
+		s.requests.Add(ctx, 1, attrOpt)
+
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		s.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), attrOpt)
+	}()
+
+	var (
+		recordError = func(stage string, err error) {
+			span.RecordError(err)
+
+			// https://opentelemetry.io/docs/specs/semconv/http/http-spans/#status
+			// Span Status MUST be left unset if HTTP status code was in the 1xx, 2xx or 3xx ranges,
+			// unless there was another error (e.g., network error receiving the response body; or 3xx codes with
+			// max redirects exceeded), in which case status MUST be set to Error.
+			code := statusWriter.status
+			if code < 100 || code >= 500 {
+				span.SetStatus(codes.Error, stage)
+			}
+
+			attrSet := labeler.AttributeSet()
+			attrs := attrSet.ToSlice()
+			if code != 0 {
+				attrs = append(attrs, semconv.HTTPResponseStatusCode(code))
+			}
+
+			s.errors.Add(ctx, 1, metric.WithAttributes(attrs...))
+		}
+		err          error
+		opErrContext = ogenerrors.OperationContext{
+			Name: TestRequestRequiredStringUnixtimeNullableOperation,
+			ID:   "test_request_required_string_unixtime_nullable",
+		}
+	)
+
+	var rawBody []byte
+	request, rawBody, close, err := s.decodeTestRequestRequiredStringUnixtimeNullableRequest(r)
+	if err != nil {
+		err = &ogenerrors.DecodeRequestError{
+			OperationContext: opErrContext,
+			Err:              err,
+		}
+		defer recordError("DecodeRequest", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
+	defer func() {
+		if err := close(); err != nil {
+			recordError("CloseRequest", err)
+		}
+	}()
+
+	var response *Error
+	if m := s.cfg.Middleware; m != nil {
+		mreq := middleware.Request{
+			Context:          ctx,
+			OperationName:    TestRequestRequiredStringUnixtimeNullableOperation,
+			OperationSummary: "",
+			OperationID:      "test_request_required_string_unixtime_nullable",
+			Body:             request,
+			RawBody:          rawBody,
+			Params:           middleware.Parameters{},
+			Raw:              r,
+		}
+
+		type (
+			Request  = NilStringUnixSeconds
+			Params   = struct{}
+			Response = *Error
+		)
+		response, err = middleware.HookMiddleware[
+			Request,
+			Params,
+			Response,
+		](
+			m,
+			mreq,
+			nil,
+			func(ctx context.Context, request Request, params Params) (response Response, err error) {
+				response, err = s.h.TestRequestRequiredStringUnixtimeNullable(ctx, request)
+				return response, err
+			},
+		)
+	} else {
+		response, err = s.h.TestRequestRequiredStringUnixtimeNullable(ctx, request)
+	}
+	if err != nil {
+		defer recordError("Internal", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
+
+	if err := encodeTestRequestRequiredStringUnixtimeNullableResponse(response, w, span); err != nil {
+		defer recordError("EncodeResponse", err)
+		if !errors.Is(err, ht.ErrInternalServerErrorResponse) {
+			s.cfg.ErrorHandler(ctx, w, r, err)
+		}
+		return
+	}
+}
+
+// handleTestRequestRequiredStringUnixtimeNullableArrayRequest handles test_request_required_string_unixtime_nullable_array operation.
+//
+// POST /test_request_required_string_unixtime_nullable_array
+func (s *Server) handleTestRequestRequiredStringUnixtimeNullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	statusWriter := &codeRecorder{ResponseWriter: w}
+	w = statusWriter
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("test_request_required_string_unixtime_nullable_array"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.HTTPRouteKey.String("/test_request_required_string_unixtime_nullable_array"),
+	}
+	// Add attributes from config.
+	otelAttrs = append(otelAttrs, s.cfg.Attributes...)
+
+	// Start a span for this request.
+	ctx, span := s.cfg.Tracer.Start(r.Context(), TestRequestRequiredStringUnixtimeNullableArrayOperation,
+		trace.WithAttributes(otelAttrs...),
+		serverSpanKind,
+	)
+	defer span.End()
+
+	// Add Labeler to context.
+	labeler := &Labeler{attrs: otelAttrs}
+	ctx = contextWithLabeler(ctx, labeler)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		elapsedDuration := time.Since(startTime)
+
+		attrSet := labeler.AttributeSet()
+		attrs := attrSet.ToSlice()
+		code := statusWriter.status
+		if code != 0 {
+			codeAttr := semconv.HTTPResponseStatusCode(code)
+			attrs = append(attrs, codeAttr)
+			span.SetAttributes(attrs...)
+		}
+		attrOpt := metric.WithAttributes(attrs...)
+
+		// Increment request counter.
+		s.requests.Add(ctx, 1, attrOpt)
+
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		s.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), attrOpt)
+	}()
+
+	var (
+		recordError = func(stage string, err error) {
+			span.RecordError(err)
+
+			// https://opentelemetry.io/docs/specs/semconv/http/http-spans/#status
+			// Span Status MUST be left unset if HTTP status code was in the 1xx, 2xx or 3xx ranges,
+			// unless there was another error (e.g., network error receiving the response body; or 3xx codes with
+			// max redirects exceeded), in which case status MUST be set to Error.
+			code := statusWriter.status
+			if code < 100 || code >= 500 {
+				span.SetStatus(codes.Error, stage)
+			}
+
+			attrSet := labeler.AttributeSet()
+			attrs := attrSet.ToSlice()
+			if code != 0 {
+				attrs = append(attrs, semconv.HTTPResponseStatusCode(code))
+			}
+
+			s.errors.Add(ctx, 1, metric.WithAttributes(attrs...))
+		}
+		err          error
+		opErrContext = ogenerrors.OperationContext{
+			Name: TestRequestRequiredStringUnixtimeNullableArrayOperation,
+			ID:   "test_request_required_string_unixtime_nullable_array",
+		}
+	)
+
+	var rawBody []byte
+	request, rawBody, close, err := s.decodeTestRequestRequiredStringUnixtimeNullableArrayRequest(r)
+	if err != nil {
+		err = &ogenerrors.DecodeRequestError{
+			OperationContext: opErrContext,
+			Err:              err,
+		}
+		defer recordError("DecodeRequest", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
+	defer func() {
+		if err := close(); err != nil {
+			recordError("CloseRequest", err)
+		}
+	}()
+
+	var response *Error
+	if m := s.cfg.Middleware; m != nil {
+		mreq := middleware.Request{
+			Context:          ctx,
+			OperationName:    TestRequestRequiredStringUnixtimeNullableArrayOperation,
+			OperationSummary: "",
+			OperationID:      "test_request_required_string_unixtime_nullable_array",
+			Body:             request,
+			RawBody:          rawBody,
+			Params:           middleware.Parameters{},
+			Raw:              r,
+		}
+
+		type (
+			Request  = []NilStringUnixSeconds
+			Params   = struct{}
+			Response = *Error
+		)
+		response, err = middleware.HookMiddleware[
+			Request,
+			Params,
+			Response,
+		](
+			m,
+			mreq,
+			nil,
+			func(ctx context.Context, request Request, params Params) (response Response, err error) {
+				response, err = s.h.TestRequestRequiredStringUnixtimeNullableArray(ctx, request)
+				return response, err
+			},
+		)
+	} else {
+		response, err = s.h.TestRequestRequiredStringUnixtimeNullableArray(ctx, request)
+	}
+	if err != nil {
+		defer recordError("Internal", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
+
+	if err := encodeTestRequestRequiredStringUnixtimeNullableArrayResponse(response, w, span); err != nil {
+		defer recordError("EncodeResponse", err)
+		if !errors.Is(err, ht.ErrInternalServerErrorResponse) {
+			s.cfg.ErrorHandler(ctx, w, r, err)
+		}
+		return
+	}
+}
+
+// handleTestRequestRequiredStringUnixtimeNullableArrayArrayRequest handles test_request_required_string_unixtime_nullable_array_array operation.
+//
+// POST /test_request_required_string_unixtime_nullable_array_array
+func (s *Server) handleTestRequestRequiredStringUnixtimeNullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	statusWriter := &codeRecorder{ResponseWriter: w}
+	w = statusWriter
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("test_request_required_string_unixtime_nullable_array_array"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.HTTPRouteKey.String("/test_request_required_string_unixtime_nullable_array_array"),
+	}
+	// Add attributes from config.
+	otelAttrs = append(otelAttrs, s.cfg.Attributes...)
+
+	// Start a span for this request.
+	ctx, span := s.cfg.Tracer.Start(r.Context(), TestRequestRequiredStringUnixtimeNullableArrayArrayOperation,
+		trace.WithAttributes(otelAttrs...),
+		serverSpanKind,
+	)
+	defer span.End()
+
+	// Add Labeler to context.
+	labeler := &Labeler{attrs: otelAttrs}
+	ctx = contextWithLabeler(ctx, labeler)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		elapsedDuration := time.Since(startTime)
+
+		attrSet := labeler.AttributeSet()
+		attrs := attrSet.ToSlice()
+		code := statusWriter.status
+		if code != 0 {
+			codeAttr := semconv.HTTPResponseStatusCode(code)
+			attrs = append(attrs, codeAttr)
+			span.SetAttributes(attrs...)
+		}
+		attrOpt := metric.WithAttributes(attrs...)
+
+		// Increment request counter.
+		s.requests.Add(ctx, 1, attrOpt)
+
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		s.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), attrOpt)
+	}()
+
+	var (
+		recordError = func(stage string, err error) {
+			span.RecordError(err)
+
+			// https://opentelemetry.io/docs/specs/semconv/http/http-spans/#status
+			// Span Status MUST be left unset if HTTP status code was in the 1xx, 2xx or 3xx ranges,
+			// unless there was another error (e.g., network error receiving the response body; or 3xx codes with
+			// max redirects exceeded), in which case status MUST be set to Error.
+			code := statusWriter.status
+			if code < 100 || code >= 500 {
+				span.SetStatus(codes.Error, stage)
+			}
+
+			attrSet := labeler.AttributeSet()
+			attrs := attrSet.ToSlice()
+			if code != 0 {
+				attrs = append(attrs, semconv.HTTPResponseStatusCode(code))
+			}
+
+			s.errors.Add(ctx, 1, metric.WithAttributes(attrs...))
+		}
+		err          error
+		opErrContext = ogenerrors.OperationContext{
+			Name: TestRequestRequiredStringUnixtimeNullableArrayArrayOperation,
+			ID:   "test_request_required_string_unixtime_nullable_array_array",
+		}
+	)
+
+	var rawBody []byte
+	request, rawBody, close, err := s.decodeTestRequestRequiredStringUnixtimeNullableArrayArrayRequest(r)
+	if err != nil {
+		err = &ogenerrors.DecodeRequestError{
+			OperationContext: opErrContext,
+			Err:              err,
+		}
+		defer recordError("DecodeRequest", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
+	defer func() {
+		if err := close(); err != nil {
+			recordError("CloseRequest", err)
+		}
+	}()
+
+	var response *Error
+	if m := s.cfg.Middleware; m != nil {
+		mreq := middleware.Request{
+			Context:          ctx,
+			OperationName:    TestRequestRequiredStringUnixtimeNullableArrayArrayOperation,
+			OperationSummary: "",
+			OperationID:      "test_request_required_string_unixtime_nullable_array_array",
+			Body:             request,
+			RawBody:          rawBody,
+			Params:           middleware.Parameters{},
+			Raw:              r,
+		}
+
+		type (
+			Request  = [][]NilStringUnixSeconds
+			Params   = struct{}
+			Response = *Error
+		)
+		response, err = middleware.HookMiddleware[
+			Request,
+			Params,
+			Response,
+		](
+			m,
+			mreq,
+			nil,
+			func(ctx context.Context, request Request, params Params) (response Response, err error) {
+				response, err = s.h.TestRequestRequiredStringUnixtimeNullableArrayArray(ctx, request)
+				return response, err
+			},
+		)
+	} else {
+		response, err = s.h.TestRequestRequiredStringUnixtimeNullableArrayArray(ctx, request)
+	}
+	if err != nil {
+		defer recordError("Internal", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
+
+	if err := encodeTestRequestRequiredStringUnixtimeNullableArrayArrayResponse(response, w, span); err != nil {
+		defer recordError("EncodeResponse", err)
+		if !errors.Is(err, ht.ErrInternalServerErrorResponse) {
+			s.cfg.ErrorHandler(ctx, w, r, err)
+		}
+		return
+	}
+}
+
 // handleTestRequestStringRequest handles test_request_string operation.
 //
 // POST /test_request_string
 func (s *Server) handleTestRequestStringRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -71018,6 +75072,9 @@ func (s *Server) handleTestRequestStringRequest(args [0]string, argsEscaped bool
 //
 // POST /test_request_string_array
 func (s *Server) handleTestRequestStringArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -71159,6 +75216,9 @@ func (s *Server) handleTestRequestStringArrayRequest(args [0]string, argsEscaped
 //
 // POST /test_request_string_array_array
 func (s *Server) handleTestRequestStringArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -71300,6 +75360,9 @@ func (s *Server) handleTestRequestStringArrayArrayRequest(args [0]string, argsEs
 //
 // POST /test_request_string_base64
 func (s *Server) handleTestRequestStringBase64Request(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_base64"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -71441,6 +75504,9 @@ func (s *Server) handleTestRequestStringBase64Request(args [0]string, argsEscape
 //
 // POST /test_request_string_base64_array
 func (s *Server) handleTestRequestStringBase64ArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_base64_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -71582,6 +75648,9 @@ func (s *Server) handleTestRequestStringBase64ArrayRequest(args [0]string, argsE
 //
 // POST /test_request_string_base64_array_array
 func (s *Server) handleTestRequestStringBase64ArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_base64_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -71723,6 +75792,9 @@ func (s *Server) handleTestRequestStringBase64ArrayArrayRequest(args [0]string, 
 //
 // POST /test_request_string_base64_nullable
 func (s *Server) handleTestRequestStringBase64NullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_base64_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -71864,6 +75936,9 @@ func (s *Server) handleTestRequestStringBase64NullableRequest(args [0]string, ar
 //
 // POST /test_request_string_base64_nullable_array
 func (s *Server) handleTestRequestStringBase64NullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_base64_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -72005,6 +76080,9 @@ func (s *Server) handleTestRequestStringBase64NullableArrayRequest(args [0]strin
 //
 // POST /test_request_string_base64_nullable_array_array
 func (s *Server) handleTestRequestStringBase64NullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_base64_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -72146,6 +76224,9 @@ func (s *Server) handleTestRequestStringBase64NullableArrayArrayRequest(args [0]
 //
 // POST /test_request_string_binary
 func (s *Server) handleTestRequestStringBinaryRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_binary"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -72287,6 +76368,9 @@ func (s *Server) handleTestRequestStringBinaryRequest(args [0]string, argsEscape
 //
 // POST /test_request_string_binary_array
 func (s *Server) handleTestRequestStringBinaryArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_binary_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -72428,6 +76512,9 @@ func (s *Server) handleTestRequestStringBinaryArrayRequest(args [0]string, argsE
 //
 // POST /test_request_string_binary_array_array
 func (s *Server) handleTestRequestStringBinaryArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_binary_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -72569,6 +76656,9 @@ func (s *Server) handleTestRequestStringBinaryArrayArrayRequest(args [0]string, 
 //
 // POST /test_request_string_binary_nullable
 func (s *Server) handleTestRequestStringBinaryNullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_binary_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -72710,6 +76800,9 @@ func (s *Server) handleTestRequestStringBinaryNullableRequest(args [0]string, ar
 //
 // POST /test_request_string_binary_nullable_array
 func (s *Server) handleTestRequestStringBinaryNullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_binary_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -72851,6 +76944,9 @@ func (s *Server) handleTestRequestStringBinaryNullableArrayRequest(args [0]strin
 //
 // POST /test_request_string_binary_nullable_array_array
 func (s *Server) handleTestRequestStringBinaryNullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_binary_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -72992,6 +77088,9 @@ func (s *Server) handleTestRequestStringBinaryNullableArrayArrayRequest(args [0]
 //
 // POST /test_request_string_byte
 func (s *Server) handleTestRequestStringByteRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_byte"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -73133,6 +77232,9 @@ func (s *Server) handleTestRequestStringByteRequest(args [0]string, argsEscaped 
 //
 // POST /test_request_string_byte_array
 func (s *Server) handleTestRequestStringByteArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_byte_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -73274,6 +77376,9 @@ func (s *Server) handleTestRequestStringByteArrayRequest(args [0]string, argsEsc
 //
 // POST /test_request_string_byte_array_array
 func (s *Server) handleTestRequestStringByteArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_byte_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -73415,6 +77520,9 @@ func (s *Server) handleTestRequestStringByteArrayArrayRequest(args [0]string, ar
 //
 // POST /test_request_string_byte_nullable
 func (s *Server) handleTestRequestStringByteNullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_byte_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -73556,6 +77664,9 @@ func (s *Server) handleTestRequestStringByteNullableRequest(args [0]string, args
 //
 // POST /test_request_string_byte_nullable_array
 func (s *Server) handleTestRequestStringByteNullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_byte_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -73697,6 +77808,9 @@ func (s *Server) handleTestRequestStringByteNullableArrayRequest(args [0]string,
 //
 // POST /test_request_string_byte_nullable_array_array
 func (s *Server) handleTestRequestStringByteNullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_byte_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -73838,6 +77952,9 @@ func (s *Server) handleTestRequestStringByteNullableArrayArrayRequest(args [0]st
 //
 // POST /test_request_string_date
 func (s *Server) handleTestRequestStringDateRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_date"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -73979,6 +78096,9 @@ func (s *Server) handleTestRequestStringDateRequest(args [0]string, argsEscaped 
 //
 // POST /test_request_string_date_array
 func (s *Server) handleTestRequestStringDateArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_date_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -74120,6 +78240,9 @@ func (s *Server) handleTestRequestStringDateArrayRequest(args [0]string, argsEsc
 //
 // POST /test_request_string_date_array_array
 func (s *Server) handleTestRequestStringDateArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_date_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -74261,6 +78384,9 @@ func (s *Server) handleTestRequestStringDateArrayArrayRequest(args [0]string, ar
 //
 // POST /test_request_string_date_nullable
 func (s *Server) handleTestRequestStringDateNullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_date_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -74402,6 +78528,9 @@ func (s *Server) handleTestRequestStringDateNullableRequest(args [0]string, args
 //
 // POST /test_request_string_date_nullable_array
 func (s *Server) handleTestRequestStringDateNullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_date_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -74543,6 +78672,9 @@ func (s *Server) handleTestRequestStringDateNullableArrayRequest(args [0]string,
 //
 // POST /test_request_string_date_nullable_array_array
 func (s *Server) handleTestRequestStringDateNullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_date_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -74684,6 +78816,9 @@ func (s *Server) handleTestRequestStringDateNullableArrayArrayRequest(args [0]st
 //
 // POST /test_request_string_date-time
 func (s *Server) handleTestRequestStringDateTimeRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_date-time"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -74825,6 +78960,9 @@ func (s *Server) handleTestRequestStringDateTimeRequest(args [0]string, argsEsca
 //
 // POST /test_request_string_date-time_array
 func (s *Server) handleTestRequestStringDateTimeArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_date-time_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -74966,6 +79104,9 @@ func (s *Server) handleTestRequestStringDateTimeArrayRequest(args [0]string, arg
 //
 // POST /test_request_string_date-time_array_array
 func (s *Server) handleTestRequestStringDateTimeArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_date-time_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -75107,6 +79248,9 @@ func (s *Server) handleTestRequestStringDateTimeArrayArrayRequest(args [0]string
 //
 // POST /test_request_string_date-time_nullable
 func (s *Server) handleTestRequestStringDateTimeNullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_date-time_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -75248,6 +79392,9 @@ func (s *Server) handleTestRequestStringDateTimeNullableRequest(args [0]string, 
 //
 // POST /test_request_string_date-time_nullable_array
 func (s *Server) handleTestRequestStringDateTimeNullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_date-time_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -75389,6 +79536,9 @@ func (s *Server) handleTestRequestStringDateTimeNullableArrayRequest(args [0]str
 //
 // POST /test_request_string_date-time_nullable_array_array
 func (s *Server) handleTestRequestStringDateTimeNullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_date-time_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -75530,6 +79680,9 @@ func (s *Server) handleTestRequestStringDateTimeNullableArrayArrayRequest(args [
 //
 // POST /test_request_string_decimal
 func (s *Server) handleTestRequestStringDecimalRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_decimal"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -75671,6 +79824,9 @@ func (s *Server) handleTestRequestStringDecimalRequest(args [0]string, argsEscap
 //
 // POST /test_request_string_decimal_array
 func (s *Server) handleTestRequestStringDecimalArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_decimal_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -75812,6 +79968,9 @@ func (s *Server) handleTestRequestStringDecimalArrayRequest(args [0]string, args
 //
 // POST /test_request_string_decimal_array_array
 func (s *Server) handleTestRequestStringDecimalArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_decimal_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -75953,6 +80112,9 @@ func (s *Server) handleTestRequestStringDecimalArrayArrayRequest(args [0]string,
 //
 // POST /test_request_string_decimal_nullable
 func (s *Server) handleTestRequestStringDecimalNullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_decimal_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -76094,6 +80256,9 @@ func (s *Server) handleTestRequestStringDecimalNullableRequest(args [0]string, a
 //
 // POST /test_request_string_decimal_nullable_array
 func (s *Server) handleTestRequestStringDecimalNullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_decimal_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -76235,6 +80400,9 @@ func (s *Server) handleTestRequestStringDecimalNullableArrayRequest(args [0]stri
 //
 // POST /test_request_string_decimal_nullable_array_array
 func (s *Server) handleTestRequestStringDecimalNullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_decimal_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -76376,6 +80544,9 @@ func (s *Server) handleTestRequestStringDecimalNullableArrayArrayRequest(args [0
 //
 // POST /test_request_string_duration
 func (s *Server) handleTestRequestStringDurationRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_duration"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -76517,6 +80688,9 @@ func (s *Server) handleTestRequestStringDurationRequest(args [0]string, argsEsca
 //
 // POST /test_request_string_duration_array
 func (s *Server) handleTestRequestStringDurationArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_duration_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -76658,6 +80832,9 @@ func (s *Server) handleTestRequestStringDurationArrayRequest(args [0]string, arg
 //
 // POST /test_request_string_duration_array_array
 func (s *Server) handleTestRequestStringDurationArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_duration_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -76799,6 +80976,9 @@ func (s *Server) handleTestRequestStringDurationArrayArrayRequest(args [0]string
 //
 // POST /test_request_string_duration_nullable
 func (s *Server) handleTestRequestStringDurationNullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_duration_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -76940,6 +81120,9 @@ func (s *Server) handleTestRequestStringDurationNullableRequest(args [0]string, 
 //
 // POST /test_request_string_duration_nullable_array
 func (s *Server) handleTestRequestStringDurationNullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_duration_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -77081,6 +81264,9 @@ func (s *Server) handleTestRequestStringDurationNullableArrayRequest(args [0]str
 //
 // POST /test_request_string_duration_nullable_array_array
 func (s *Server) handleTestRequestStringDurationNullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_duration_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -77222,6 +81408,9 @@ func (s *Server) handleTestRequestStringDurationNullableArrayArrayRequest(args [
 //
 // POST /test_request_string_email
 func (s *Server) handleTestRequestStringEmailRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_email"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -77363,6 +81552,9 @@ func (s *Server) handleTestRequestStringEmailRequest(args [0]string, argsEscaped
 //
 // POST /test_request_string_email_array
 func (s *Server) handleTestRequestStringEmailArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_email_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -77504,6 +81696,9 @@ func (s *Server) handleTestRequestStringEmailArrayRequest(args [0]string, argsEs
 //
 // POST /test_request_string_email_array_array
 func (s *Server) handleTestRequestStringEmailArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_email_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -77645,6 +81840,9 @@ func (s *Server) handleTestRequestStringEmailArrayArrayRequest(args [0]string, a
 //
 // POST /test_request_string_email_nullable
 func (s *Server) handleTestRequestStringEmailNullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_email_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -77786,6 +81984,9 @@ func (s *Server) handleTestRequestStringEmailNullableRequest(args [0]string, arg
 //
 // POST /test_request_string_email_nullable_array
 func (s *Server) handleTestRequestStringEmailNullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_email_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -77927,6 +82128,9 @@ func (s *Server) handleTestRequestStringEmailNullableArrayRequest(args [0]string
 //
 // POST /test_request_string_email_nullable_array_array
 func (s *Server) handleTestRequestStringEmailNullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_email_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -78068,6 +82272,9 @@ func (s *Server) handleTestRequestStringEmailNullableArrayArrayRequest(args [0]s
 //
 // POST /test_request_string_float32
 func (s *Server) handleTestRequestStringFloat32Request(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_float32"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -78209,6 +82416,9 @@ func (s *Server) handleTestRequestStringFloat32Request(args [0]string, argsEscap
 //
 // POST /test_request_string_float32_array
 func (s *Server) handleTestRequestStringFloat32ArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_float32_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -78350,6 +82560,9 @@ func (s *Server) handleTestRequestStringFloat32ArrayRequest(args [0]string, args
 //
 // POST /test_request_string_float32_array_array
 func (s *Server) handleTestRequestStringFloat32ArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_float32_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -78491,6 +82704,9 @@ func (s *Server) handleTestRequestStringFloat32ArrayArrayRequest(args [0]string,
 //
 // POST /test_request_string_float32_nullable
 func (s *Server) handleTestRequestStringFloat32NullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_float32_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -78632,6 +82848,9 @@ func (s *Server) handleTestRequestStringFloat32NullableRequest(args [0]string, a
 //
 // POST /test_request_string_float32_nullable_array
 func (s *Server) handleTestRequestStringFloat32NullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_float32_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -78773,6 +82992,9 @@ func (s *Server) handleTestRequestStringFloat32NullableArrayRequest(args [0]stri
 //
 // POST /test_request_string_float32_nullable_array_array
 func (s *Server) handleTestRequestStringFloat32NullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_float32_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -78914,6 +83136,9 @@ func (s *Server) handleTestRequestStringFloat32NullableArrayArrayRequest(args [0
 //
 // POST /test_request_string_float64
 func (s *Server) handleTestRequestStringFloat64Request(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_float64"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -79055,6 +83280,9 @@ func (s *Server) handleTestRequestStringFloat64Request(args [0]string, argsEscap
 //
 // POST /test_request_string_float64_array
 func (s *Server) handleTestRequestStringFloat64ArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_float64_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -79196,6 +83424,9 @@ func (s *Server) handleTestRequestStringFloat64ArrayRequest(args [0]string, args
 //
 // POST /test_request_string_float64_array_array
 func (s *Server) handleTestRequestStringFloat64ArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_float64_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -79337,6 +83568,9 @@ func (s *Server) handleTestRequestStringFloat64ArrayArrayRequest(args [0]string,
 //
 // POST /test_request_string_float64_nullable
 func (s *Server) handleTestRequestStringFloat64NullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_float64_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -79478,6 +83712,9 @@ func (s *Server) handleTestRequestStringFloat64NullableRequest(args [0]string, a
 //
 // POST /test_request_string_float64_nullable_array
 func (s *Server) handleTestRequestStringFloat64NullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_float64_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -79619,6 +83856,9 @@ func (s *Server) handleTestRequestStringFloat64NullableArrayRequest(args [0]stri
 //
 // POST /test_request_string_float64_nullable_array_array
 func (s *Server) handleTestRequestStringFloat64NullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_float64_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -79760,6 +84000,9 @@ func (s *Server) handleTestRequestStringFloat64NullableArrayArrayRequest(args [0
 //
 // POST /test_request_string_http-date
 func (s *Server) handleTestRequestStringHTTPDateRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_http-date"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -79901,6 +84144,9 @@ func (s *Server) handleTestRequestStringHTTPDateRequest(args [0]string, argsEsca
 //
 // POST /test_request_string_http-date_array
 func (s *Server) handleTestRequestStringHTTPDateArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_http-date_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -80042,6 +84288,9 @@ func (s *Server) handleTestRequestStringHTTPDateArrayRequest(args [0]string, arg
 //
 // POST /test_request_string_http-date_array_array
 func (s *Server) handleTestRequestStringHTTPDateArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_http-date_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -80183,6 +84432,9 @@ func (s *Server) handleTestRequestStringHTTPDateArrayArrayRequest(args [0]string
 //
 // POST /test_request_string_http-date_nullable
 func (s *Server) handleTestRequestStringHTTPDateNullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_http-date_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -80324,6 +84576,9 @@ func (s *Server) handleTestRequestStringHTTPDateNullableRequest(args [0]string, 
 //
 // POST /test_request_string_http-date_nullable_array
 func (s *Server) handleTestRequestStringHTTPDateNullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_http-date_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -80465,6 +84720,9 @@ func (s *Server) handleTestRequestStringHTTPDateNullableArrayRequest(args [0]str
 //
 // POST /test_request_string_http-date_nullable_array_array
 func (s *Server) handleTestRequestStringHTTPDateNullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_http-date_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -80606,6 +84864,9 @@ func (s *Server) handleTestRequestStringHTTPDateNullableArrayArrayRequest(args [
 //
 // POST /test_request_string_hostname
 func (s *Server) handleTestRequestStringHostnameRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_hostname"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -80747,6 +85008,9 @@ func (s *Server) handleTestRequestStringHostnameRequest(args [0]string, argsEsca
 //
 // POST /test_request_string_hostname_array
 func (s *Server) handleTestRequestStringHostnameArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_hostname_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -80888,6 +85152,9 @@ func (s *Server) handleTestRequestStringHostnameArrayRequest(args [0]string, arg
 //
 // POST /test_request_string_hostname_array_array
 func (s *Server) handleTestRequestStringHostnameArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_hostname_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -81029,6 +85296,9 @@ func (s *Server) handleTestRequestStringHostnameArrayArrayRequest(args [0]string
 //
 // POST /test_request_string_hostname_nullable
 func (s *Server) handleTestRequestStringHostnameNullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_hostname_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -81170,6 +85440,9 @@ func (s *Server) handleTestRequestStringHostnameNullableRequest(args [0]string, 
 //
 // POST /test_request_string_hostname_nullable_array
 func (s *Server) handleTestRequestStringHostnameNullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_hostname_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -81311,6 +85584,9 @@ func (s *Server) handleTestRequestStringHostnameNullableArrayRequest(args [0]str
 //
 // POST /test_request_string_hostname_nullable_array_array
 func (s *Server) handleTestRequestStringHostnameNullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_hostname_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -81452,6 +85728,9 @@ func (s *Server) handleTestRequestStringHostnameNullableArrayArrayRequest(args [
 //
 // POST /test_request_string_ip
 func (s *Server) handleTestRequestStringIPRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_ip"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -81593,6 +85872,9 @@ func (s *Server) handleTestRequestStringIPRequest(args [0]string, argsEscaped bo
 //
 // POST /test_request_string_ip_array
 func (s *Server) handleTestRequestStringIPArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_ip_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -81734,6 +86016,9 @@ func (s *Server) handleTestRequestStringIPArrayRequest(args [0]string, argsEscap
 //
 // POST /test_request_string_ip_array_array
 func (s *Server) handleTestRequestStringIPArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_ip_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -81875,6 +86160,9 @@ func (s *Server) handleTestRequestStringIPArrayArrayRequest(args [0]string, args
 //
 // POST /test_request_string_ip_nullable
 func (s *Server) handleTestRequestStringIPNullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_ip_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -82016,6 +86304,9 @@ func (s *Server) handleTestRequestStringIPNullableRequest(args [0]string, argsEs
 //
 // POST /test_request_string_ip_nullable_array
 func (s *Server) handleTestRequestStringIPNullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_ip_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -82157,6 +86448,9 @@ func (s *Server) handleTestRequestStringIPNullableArrayRequest(args [0]string, a
 //
 // POST /test_request_string_ip_nullable_array_array
 func (s *Server) handleTestRequestStringIPNullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_ip_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -82298,6 +86592,9 @@ func (s *Server) handleTestRequestStringIPNullableArrayArrayRequest(args [0]stri
 //
 // POST /test_request_string_int
 func (s *Server) handleTestRequestStringIntRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_int"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -82439,6 +86736,9 @@ func (s *Server) handleTestRequestStringIntRequest(args [0]string, argsEscaped b
 //
 // POST /test_request_string_int16
 func (s *Server) handleTestRequestStringInt16Request(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_int16"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -82580,6 +86880,9 @@ func (s *Server) handleTestRequestStringInt16Request(args [0]string, argsEscaped
 //
 // POST /test_request_string_int16_array
 func (s *Server) handleTestRequestStringInt16ArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_int16_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -82721,6 +87024,9 @@ func (s *Server) handleTestRequestStringInt16ArrayRequest(args [0]string, argsEs
 //
 // POST /test_request_string_int16_array_array
 func (s *Server) handleTestRequestStringInt16ArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_int16_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -82862,6 +87168,9 @@ func (s *Server) handleTestRequestStringInt16ArrayArrayRequest(args [0]string, a
 //
 // POST /test_request_string_int16_nullable
 func (s *Server) handleTestRequestStringInt16NullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_int16_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -83003,6 +87312,9 @@ func (s *Server) handleTestRequestStringInt16NullableRequest(args [0]string, arg
 //
 // POST /test_request_string_int16_nullable_array
 func (s *Server) handleTestRequestStringInt16NullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_int16_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -83144,6 +87456,9 @@ func (s *Server) handleTestRequestStringInt16NullableArrayRequest(args [0]string
 //
 // POST /test_request_string_int16_nullable_array_array
 func (s *Server) handleTestRequestStringInt16NullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_int16_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -83285,6 +87600,9 @@ func (s *Server) handleTestRequestStringInt16NullableArrayArrayRequest(args [0]s
 //
 // POST /test_request_string_int32
 func (s *Server) handleTestRequestStringInt32Request(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_int32"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -83426,6 +87744,9 @@ func (s *Server) handleTestRequestStringInt32Request(args [0]string, argsEscaped
 //
 // POST /test_request_string_int32_array
 func (s *Server) handleTestRequestStringInt32ArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_int32_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -83567,6 +87888,9 @@ func (s *Server) handleTestRequestStringInt32ArrayRequest(args [0]string, argsEs
 //
 // POST /test_request_string_int32_array_array
 func (s *Server) handleTestRequestStringInt32ArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_int32_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -83708,6 +88032,9 @@ func (s *Server) handleTestRequestStringInt32ArrayArrayRequest(args [0]string, a
 //
 // POST /test_request_string_int32_nullable
 func (s *Server) handleTestRequestStringInt32NullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_int32_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -83849,6 +88176,9 @@ func (s *Server) handleTestRequestStringInt32NullableRequest(args [0]string, arg
 //
 // POST /test_request_string_int32_nullable_array
 func (s *Server) handleTestRequestStringInt32NullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_int32_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -83990,6 +88320,9 @@ func (s *Server) handleTestRequestStringInt32NullableArrayRequest(args [0]string
 //
 // POST /test_request_string_int32_nullable_array_array
 func (s *Server) handleTestRequestStringInt32NullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_int32_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -84131,6 +88464,9 @@ func (s *Server) handleTestRequestStringInt32NullableArrayArrayRequest(args [0]s
 //
 // POST /test_request_string_int64
 func (s *Server) handleTestRequestStringInt64Request(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_int64"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -84272,6 +88608,9 @@ func (s *Server) handleTestRequestStringInt64Request(args [0]string, argsEscaped
 //
 // POST /test_request_string_int64_array
 func (s *Server) handleTestRequestStringInt64ArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_int64_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -84413,6 +88752,9 @@ func (s *Server) handleTestRequestStringInt64ArrayRequest(args [0]string, argsEs
 //
 // POST /test_request_string_int64_array_array
 func (s *Server) handleTestRequestStringInt64ArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_int64_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -84554,6 +88896,9 @@ func (s *Server) handleTestRequestStringInt64ArrayArrayRequest(args [0]string, a
 //
 // POST /test_request_string_int64_nullable
 func (s *Server) handleTestRequestStringInt64NullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_int64_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -84695,6 +89040,9 @@ func (s *Server) handleTestRequestStringInt64NullableRequest(args [0]string, arg
 //
 // POST /test_request_string_int64_nullable_array
 func (s *Server) handleTestRequestStringInt64NullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_int64_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -84836,6 +89184,9 @@ func (s *Server) handleTestRequestStringInt64NullableArrayRequest(args [0]string
 //
 // POST /test_request_string_int64_nullable_array_array
 func (s *Server) handleTestRequestStringInt64NullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_int64_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -84977,6 +89328,9 @@ func (s *Server) handleTestRequestStringInt64NullableArrayArrayRequest(args [0]s
 //
 // POST /test_request_string_int8
 func (s *Server) handleTestRequestStringInt8Request(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_int8"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -85118,6 +89472,9 @@ func (s *Server) handleTestRequestStringInt8Request(args [0]string, argsEscaped 
 //
 // POST /test_request_string_int8_array
 func (s *Server) handleTestRequestStringInt8ArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_int8_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -85259,6 +89616,9 @@ func (s *Server) handleTestRequestStringInt8ArrayRequest(args [0]string, argsEsc
 //
 // POST /test_request_string_int8_array_array
 func (s *Server) handleTestRequestStringInt8ArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_int8_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -85400,6 +89760,9 @@ func (s *Server) handleTestRequestStringInt8ArrayArrayRequest(args [0]string, ar
 //
 // POST /test_request_string_int8_nullable
 func (s *Server) handleTestRequestStringInt8NullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_int8_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -85541,6 +89904,9 @@ func (s *Server) handleTestRequestStringInt8NullableRequest(args [0]string, args
 //
 // POST /test_request_string_int8_nullable_array
 func (s *Server) handleTestRequestStringInt8NullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_int8_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -85682,6 +90048,9 @@ func (s *Server) handleTestRequestStringInt8NullableArrayRequest(args [0]string,
 //
 // POST /test_request_string_int8_nullable_array_array
 func (s *Server) handleTestRequestStringInt8NullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_int8_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -85823,6 +90192,9 @@ func (s *Server) handleTestRequestStringInt8NullableArrayArrayRequest(args [0]st
 //
 // POST /test_request_string_int_array
 func (s *Server) handleTestRequestStringIntArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_int_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -85964,6 +90336,9 @@ func (s *Server) handleTestRequestStringIntArrayRequest(args [0]string, argsEsca
 //
 // POST /test_request_string_int_array_array
 func (s *Server) handleTestRequestStringIntArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_int_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -86105,6 +90480,9 @@ func (s *Server) handleTestRequestStringIntArrayArrayRequest(args [0]string, arg
 //
 // POST /test_request_string_int_nullable
 func (s *Server) handleTestRequestStringIntNullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_int_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -86246,6 +90624,9 @@ func (s *Server) handleTestRequestStringIntNullableRequest(args [0]string, argsE
 //
 // POST /test_request_string_int_nullable_array
 func (s *Server) handleTestRequestStringIntNullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_int_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -86387,6 +90768,9 @@ func (s *Server) handleTestRequestStringIntNullableArrayRequest(args [0]string, 
 //
 // POST /test_request_string_int_nullable_array_array
 func (s *Server) handleTestRequestStringIntNullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_int_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -86528,6 +90912,9 @@ func (s *Server) handleTestRequestStringIntNullableArrayArrayRequest(args [0]str
 //
 // POST /test_request_string_ipv4
 func (s *Server) handleTestRequestStringIpv4Request(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_ipv4"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -86669,6 +91056,9 @@ func (s *Server) handleTestRequestStringIpv4Request(args [0]string, argsEscaped 
 //
 // POST /test_request_string_ipv4_array
 func (s *Server) handleTestRequestStringIpv4ArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_ipv4_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -86810,6 +91200,9 @@ func (s *Server) handleTestRequestStringIpv4ArrayRequest(args [0]string, argsEsc
 //
 // POST /test_request_string_ipv4_array_array
 func (s *Server) handleTestRequestStringIpv4ArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_ipv4_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -86951,6 +91344,9 @@ func (s *Server) handleTestRequestStringIpv4ArrayArrayRequest(args [0]string, ar
 //
 // POST /test_request_string_ipv4_nullable
 func (s *Server) handleTestRequestStringIpv4NullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_ipv4_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -87092,6 +91488,9 @@ func (s *Server) handleTestRequestStringIpv4NullableRequest(args [0]string, args
 //
 // POST /test_request_string_ipv4_nullable_array
 func (s *Server) handleTestRequestStringIpv4NullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_ipv4_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -87233,6 +91632,9 @@ func (s *Server) handleTestRequestStringIpv4NullableArrayRequest(args [0]string,
 //
 // POST /test_request_string_ipv4_nullable_array_array
 func (s *Server) handleTestRequestStringIpv4NullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_ipv4_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -87374,6 +91776,9 @@ func (s *Server) handleTestRequestStringIpv4NullableArrayArrayRequest(args [0]st
 //
 // POST /test_request_string_ipv6
 func (s *Server) handleTestRequestStringIpv6Request(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_ipv6"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -87515,6 +91920,9 @@ func (s *Server) handleTestRequestStringIpv6Request(args [0]string, argsEscaped 
 //
 // POST /test_request_string_ipv6_array
 func (s *Server) handleTestRequestStringIpv6ArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_ipv6_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -87656,6 +92064,9 @@ func (s *Server) handleTestRequestStringIpv6ArrayRequest(args [0]string, argsEsc
 //
 // POST /test_request_string_ipv6_array_array
 func (s *Server) handleTestRequestStringIpv6ArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_ipv6_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -87797,6 +92208,9 @@ func (s *Server) handleTestRequestStringIpv6ArrayArrayRequest(args [0]string, ar
 //
 // POST /test_request_string_ipv6_nullable
 func (s *Server) handleTestRequestStringIpv6NullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_ipv6_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -87938,6 +92352,9 @@ func (s *Server) handleTestRequestStringIpv6NullableRequest(args [0]string, args
 //
 // POST /test_request_string_ipv6_nullable_array
 func (s *Server) handleTestRequestStringIpv6NullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_ipv6_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -88079,6 +92496,9 @@ func (s *Server) handleTestRequestStringIpv6NullableArrayRequest(args [0]string,
 //
 // POST /test_request_string_ipv6_nullable_array_array
 func (s *Server) handleTestRequestStringIpv6NullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_ipv6_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -88220,6 +92640,9 @@ func (s *Server) handleTestRequestStringIpv6NullableArrayArrayRequest(args [0]st
 //
 // POST /test_request_string_mac
 func (s *Server) handleTestRequestStringMACRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_mac"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -88361,6 +92784,9 @@ func (s *Server) handleTestRequestStringMACRequest(args [0]string, argsEscaped b
 //
 // POST /test_request_string_mac_array
 func (s *Server) handleTestRequestStringMACArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_mac_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -88502,6 +92928,9 @@ func (s *Server) handleTestRequestStringMACArrayRequest(args [0]string, argsEsca
 //
 // POST /test_request_string_mac_array_array
 func (s *Server) handleTestRequestStringMACArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_mac_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -88643,6 +93072,9 @@ func (s *Server) handleTestRequestStringMACArrayArrayRequest(args [0]string, arg
 //
 // POST /test_request_string_mac_nullable
 func (s *Server) handleTestRequestStringMACNullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_mac_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -88784,6 +93216,9 @@ func (s *Server) handleTestRequestStringMACNullableRequest(args [0]string, argsE
 //
 // POST /test_request_string_mac_nullable_array
 func (s *Server) handleTestRequestStringMACNullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_mac_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -88925,6 +93360,9 @@ func (s *Server) handleTestRequestStringMACNullableArrayRequest(args [0]string, 
 //
 // POST /test_request_string_mac_nullable_array_array
 func (s *Server) handleTestRequestStringMACNullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_mac_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -89066,6 +93504,9 @@ func (s *Server) handleTestRequestStringMACNullableArrayArrayRequest(args [0]str
 //
 // POST /test_request_string_nullable
 func (s *Server) handleTestRequestStringNullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -89207,6 +93648,9 @@ func (s *Server) handleTestRequestStringNullableRequest(args [0]string, argsEsca
 //
 // POST /test_request_string_nullable_array
 func (s *Server) handleTestRequestStringNullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -89348,6 +93792,9 @@ func (s *Server) handleTestRequestStringNullableArrayRequest(args [0]string, arg
 //
 // POST /test_request_string_nullable_array_array
 func (s *Server) handleTestRequestStringNullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -89489,6 +93936,9 @@ func (s *Server) handleTestRequestStringNullableArrayArrayRequest(args [0]string
 //
 // POST /test_request_string_password
 func (s *Server) handleTestRequestStringPasswordRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_password"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -89630,6 +94080,9 @@ func (s *Server) handleTestRequestStringPasswordRequest(args [0]string, argsEsca
 //
 // POST /test_request_string_password_array
 func (s *Server) handleTestRequestStringPasswordArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_password_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -89771,6 +94224,9 @@ func (s *Server) handleTestRequestStringPasswordArrayRequest(args [0]string, arg
 //
 // POST /test_request_string_password_array_array
 func (s *Server) handleTestRequestStringPasswordArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_password_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -89912,6 +94368,9 @@ func (s *Server) handleTestRequestStringPasswordArrayArrayRequest(args [0]string
 //
 // POST /test_request_string_password_nullable
 func (s *Server) handleTestRequestStringPasswordNullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_password_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -90053,6 +94512,9 @@ func (s *Server) handleTestRequestStringPasswordNullableRequest(args [0]string, 
 //
 // POST /test_request_string_password_nullable_array
 func (s *Server) handleTestRequestStringPasswordNullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_password_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -90194,6 +94656,9 @@ func (s *Server) handleTestRequestStringPasswordNullableArrayRequest(args [0]str
 //
 // POST /test_request_string_password_nullable_array_array
 func (s *Server) handleTestRequestStringPasswordNullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_password_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -90335,6 +94800,9 @@ func (s *Server) handleTestRequestStringPasswordNullableArrayArrayRequest(args [
 //
 // POST /test_request_string_time
 func (s *Server) handleTestRequestStringTimeRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_time"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -90476,6 +94944,9 @@ func (s *Server) handleTestRequestStringTimeRequest(args [0]string, argsEscaped 
 //
 // POST /test_request_string_time_array
 func (s *Server) handleTestRequestStringTimeArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_time_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -90617,6 +95088,9 @@ func (s *Server) handleTestRequestStringTimeArrayRequest(args [0]string, argsEsc
 //
 // POST /test_request_string_time_array_array
 func (s *Server) handleTestRequestStringTimeArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_time_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -90758,6 +95232,9 @@ func (s *Server) handleTestRequestStringTimeArrayArrayRequest(args [0]string, ar
 //
 // POST /test_request_string_time_nullable
 func (s *Server) handleTestRequestStringTimeNullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_time_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -90899,6 +95376,9 @@ func (s *Server) handleTestRequestStringTimeNullableRequest(args [0]string, args
 //
 // POST /test_request_string_time_nullable_array
 func (s *Server) handleTestRequestStringTimeNullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_time_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -91040,6 +95520,9 @@ func (s *Server) handleTestRequestStringTimeNullableArrayRequest(args [0]string,
 //
 // POST /test_request_string_time_nullable_array_array
 func (s *Server) handleTestRequestStringTimeNullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_time_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -91181,6 +95664,9 @@ func (s *Server) handleTestRequestStringTimeNullableArrayArrayRequest(args [0]st
 //
 // POST /test_request_string_uri
 func (s *Server) handleTestRequestStringURIRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_uri"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -91322,6 +95808,9 @@ func (s *Server) handleTestRequestStringURIRequest(args [0]string, argsEscaped b
 //
 // POST /test_request_string_uri_array
 func (s *Server) handleTestRequestStringURIArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_uri_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -91463,6 +95952,9 @@ func (s *Server) handleTestRequestStringURIArrayRequest(args [0]string, argsEsca
 //
 // POST /test_request_string_uri_array_array
 func (s *Server) handleTestRequestStringURIArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_uri_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -91604,6 +96096,9 @@ func (s *Server) handleTestRequestStringURIArrayArrayRequest(args [0]string, arg
 //
 // POST /test_request_string_uri_nullable
 func (s *Server) handleTestRequestStringURINullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_uri_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -91745,6 +96240,9 @@ func (s *Server) handleTestRequestStringURINullableRequest(args [0]string, argsE
 //
 // POST /test_request_string_uri_nullable_array
 func (s *Server) handleTestRequestStringURINullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_uri_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -91886,6 +96384,9 @@ func (s *Server) handleTestRequestStringURINullableArrayRequest(args [0]string, 
 //
 // POST /test_request_string_uri_nullable_array_array
 func (s *Server) handleTestRequestStringURINullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_uri_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -92027,6 +96528,9 @@ func (s *Server) handleTestRequestStringURINullableArrayArrayRequest(args [0]str
 //
 // POST /test_request_string_uuid
 func (s *Server) handleTestRequestStringUUIDRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_uuid"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -92168,6 +96672,9 @@ func (s *Server) handleTestRequestStringUUIDRequest(args [0]string, argsEscaped 
 //
 // POST /test_request_string_uuid_array
 func (s *Server) handleTestRequestStringUUIDArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_uuid_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -92309,6 +96816,9 @@ func (s *Server) handleTestRequestStringUUIDArrayRequest(args [0]string, argsEsc
 //
 // POST /test_request_string_uuid_array_array
 func (s *Server) handleTestRequestStringUUIDArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_uuid_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -92450,6 +96960,9 @@ func (s *Server) handleTestRequestStringUUIDArrayArrayRequest(args [0]string, ar
 //
 // POST /test_request_string_uuid_nullable
 func (s *Server) handleTestRequestStringUUIDNullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_uuid_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -92591,6 +97104,9 @@ func (s *Server) handleTestRequestStringUUIDNullableRequest(args [0]string, args
 //
 // POST /test_request_string_uuid_nullable_array
 func (s *Server) handleTestRequestStringUUIDNullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_uuid_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -92732,6 +97248,9 @@ func (s *Server) handleTestRequestStringUUIDNullableArrayRequest(args [0]string,
 //
 // POST /test_request_string_uuid_nullable_array_array
 func (s *Server) handleTestRequestStringUUIDNullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_uuid_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -92873,6 +97392,9 @@ func (s *Server) handleTestRequestStringUUIDNullableArrayArrayRequest(args [0]st
 //
 // POST /test_request_string_uint
 func (s *Server) handleTestRequestStringUintRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_uint"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -93014,6 +97536,9 @@ func (s *Server) handleTestRequestStringUintRequest(args [0]string, argsEscaped 
 //
 // POST /test_request_string_uint16
 func (s *Server) handleTestRequestStringUint16Request(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_uint16"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -93155,6 +97680,9 @@ func (s *Server) handleTestRequestStringUint16Request(args [0]string, argsEscape
 //
 // POST /test_request_string_uint16_array
 func (s *Server) handleTestRequestStringUint16ArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_uint16_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -93296,6 +97824,9 @@ func (s *Server) handleTestRequestStringUint16ArrayRequest(args [0]string, argsE
 //
 // POST /test_request_string_uint16_array_array
 func (s *Server) handleTestRequestStringUint16ArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_uint16_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -93437,6 +97968,9 @@ func (s *Server) handleTestRequestStringUint16ArrayArrayRequest(args [0]string, 
 //
 // POST /test_request_string_uint16_nullable
 func (s *Server) handleTestRequestStringUint16NullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_uint16_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -93578,6 +98112,9 @@ func (s *Server) handleTestRequestStringUint16NullableRequest(args [0]string, ar
 //
 // POST /test_request_string_uint16_nullable_array
 func (s *Server) handleTestRequestStringUint16NullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_uint16_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -93719,6 +98256,9 @@ func (s *Server) handleTestRequestStringUint16NullableArrayRequest(args [0]strin
 //
 // POST /test_request_string_uint16_nullable_array_array
 func (s *Server) handleTestRequestStringUint16NullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_uint16_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -93860,6 +98400,9 @@ func (s *Server) handleTestRequestStringUint16NullableArrayArrayRequest(args [0]
 //
 // POST /test_request_string_uint32
 func (s *Server) handleTestRequestStringUint32Request(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_uint32"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -94001,6 +98544,9 @@ func (s *Server) handleTestRequestStringUint32Request(args [0]string, argsEscape
 //
 // POST /test_request_string_uint32_array
 func (s *Server) handleTestRequestStringUint32ArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_uint32_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -94142,6 +98688,9 @@ func (s *Server) handleTestRequestStringUint32ArrayRequest(args [0]string, argsE
 //
 // POST /test_request_string_uint32_array_array
 func (s *Server) handleTestRequestStringUint32ArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_uint32_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -94283,6 +98832,9 @@ func (s *Server) handleTestRequestStringUint32ArrayArrayRequest(args [0]string, 
 //
 // POST /test_request_string_uint32_nullable
 func (s *Server) handleTestRequestStringUint32NullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_uint32_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -94424,6 +98976,9 @@ func (s *Server) handleTestRequestStringUint32NullableRequest(args [0]string, ar
 //
 // POST /test_request_string_uint32_nullable_array
 func (s *Server) handleTestRequestStringUint32NullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_uint32_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -94565,6 +99120,9 @@ func (s *Server) handleTestRequestStringUint32NullableArrayRequest(args [0]strin
 //
 // POST /test_request_string_uint32_nullable_array_array
 func (s *Server) handleTestRequestStringUint32NullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_uint32_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -94706,6 +99264,9 @@ func (s *Server) handleTestRequestStringUint32NullableArrayArrayRequest(args [0]
 //
 // POST /test_request_string_uint64
 func (s *Server) handleTestRequestStringUint64Request(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_uint64"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -94847,6 +99408,9 @@ func (s *Server) handleTestRequestStringUint64Request(args [0]string, argsEscape
 //
 // POST /test_request_string_uint64_array
 func (s *Server) handleTestRequestStringUint64ArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_uint64_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -94988,6 +99552,9 @@ func (s *Server) handleTestRequestStringUint64ArrayRequest(args [0]string, argsE
 //
 // POST /test_request_string_uint64_array_array
 func (s *Server) handleTestRequestStringUint64ArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_uint64_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -95129,6 +99696,9 @@ func (s *Server) handleTestRequestStringUint64ArrayArrayRequest(args [0]string, 
 //
 // POST /test_request_string_uint64_nullable
 func (s *Server) handleTestRequestStringUint64NullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_uint64_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -95270,6 +99840,9 @@ func (s *Server) handleTestRequestStringUint64NullableRequest(args [0]string, ar
 //
 // POST /test_request_string_uint64_nullable_array
 func (s *Server) handleTestRequestStringUint64NullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_uint64_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -95411,6 +99984,9 @@ func (s *Server) handleTestRequestStringUint64NullableArrayRequest(args [0]strin
 //
 // POST /test_request_string_uint64_nullable_array_array
 func (s *Server) handleTestRequestStringUint64NullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_uint64_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -95552,6 +100128,9 @@ func (s *Server) handleTestRequestStringUint64NullableArrayArrayRequest(args [0]
 //
 // POST /test_request_string_uint8
 func (s *Server) handleTestRequestStringUint8Request(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_uint8"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -95693,6 +100272,9 @@ func (s *Server) handleTestRequestStringUint8Request(args [0]string, argsEscaped
 //
 // POST /test_request_string_uint8_array
 func (s *Server) handleTestRequestStringUint8ArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_uint8_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -95834,6 +100416,9 @@ func (s *Server) handleTestRequestStringUint8ArrayRequest(args [0]string, argsEs
 //
 // POST /test_request_string_uint8_array_array
 func (s *Server) handleTestRequestStringUint8ArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_uint8_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -95975,6 +100560,9 @@ func (s *Server) handleTestRequestStringUint8ArrayArrayRequest(args [0]string, a
 //
 // POST /test_request_string_uint8_nullable
 func (s *Server) handleTestRequestStringUint8NullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_uint8_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -96116,6 +100704,9 @@ func (s *Server) handleTestRequestStringUint8NullableRequest(args [0]string, arg
 //
 // POST /test_request_string_uint8_nullable_array
 func (s *Server) handleTestRequestStringUint8NullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_uint8_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -96257,6 +100848,9 @@ func (s *Server) handleTestRequestStringUint8NullableArrayRequest(args [0]string
 //
 // POST /test_request_string_uint8_nullable_array_array
 func (s *Server) handleTestRequestStringUint8NullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_uint8_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -96398,6 +100992,9 @@ func (s *Server) handleTestRequestStringUint8NullableArrayArrayRequest(args [0]s
 //
 // POST /test_request_string_uint_array
 func (s *Server) handleTestRequestStringUintArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_uint_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -96539,6 +101136,9 @@ func (s *Server) handleTestRequestStringUintArrayRequest(args [0]string, argsEsc
 //
 // POST /test_request_string_uint_array_array
 func (s *Server) handleTestRequestStringUintArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_uint_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -96680,6 +101280,9 @@ func (s *Server) handleTestRequestStringUintArrayArrayRequest(args [0]string, ar
 //
 // POST /test_request_string_uint_nullable
 func (s *Server) handleTestRequestStringUintNullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_uint_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -96821,6 +101424,9 @@ func (s *Server) handleTestRequestStringUintNullableRequest(args [0]string, args
 //
 // POST /test_request_string_uint_nullable_array
 func (s *Server) handleTestRequestStringUintNullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_uint_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -96962,6 +101568,9 @@ func (s *Server) handleTestRequestStringUintNullableArrayRequest(args [0]string,
 //
 // POST /test_request_string_uint_nullable_array_array
 func (s *Server) handleTestRequestStringUintNullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_uint_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -97103,6 +101712,9 @@ func (s *Server) handleTestRequestStringUintNullableArrayArrayRequest(args [0]st
 //
 // POST /test_request_string_unix
 func (s *Server) handleTestRequestStringUnixRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_unix"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -97244,6 +101856,9 @@ func (s *Server) handleTestRequestStringUnixRequest(args [0]string, argsEscaped 
 //
 // POST /test_request_string_unix_array
 func (s *Server) handleTestRequestStringUnixArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_unix_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -97385,6 +102000,9 @@ func (s *Server) handleTestRequestStringUnixArrayRequest(args [0]string, argsEsc
 //
 // POST /test_request_string_unix_array_array
 func (s *Server) handleTestRequestStringUnixArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_unix_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -97526,6 +102144,9 @@ func (s *Server) handleTestRequestStringUnixArrayArrayRequest(args [0]string, ar
 //
 // POST /test_request_string_unix-micro
 func (s *Server) handleTestRequestStringUnixMicroRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_unix-micro"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -97667,6 +102288,9 @@ func (s *Server) handleTestRequestStringUnixMicroRequest(args [0]string, argsEsc
 //
 // POST /test_request_string_unix-micro_array
 func (s *Server) handleTestRequestStringUnixMicroArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_unix-micro_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -97808,6 +102432,9 @@ func (s *Server) handleTestRequestStringUnixMicroArrayRequest(args [0]string, ar
 //
 // POST /test_request_string_unix-micro_array_array
 func (s *Server) handleTestRequestStringUnixMicroArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_unix-micro_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -97949,6 +102576,9 @@ func (s *Server) handleTestRequestStringUnixMicroArrayArrayRequest(args [0]strin
 //
 // POST /test_request_string_unix-micro_nullable
 func (s *Server) handleTestRequestStringUnixMicroNullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_unix-micro_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -98090,6 +102720,9 @@ func (s *Server) handleTestRequestStringUnixMicroNullableRequest(args [0]string,
 //
 // POST /test_request_string_unix-micro_nullable_array
 func (s *Server) handleTestRequestStringUnixMicroNullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_unix-micro_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -98231,6 +102864,9 @@ func (s *Server) handleTestRequestStringUnixMicroNullableArrayRequest(args [0]st
 //
 // POST /test_request_string_unix-micro_nullable_array_array
 func (s *Server) handleTestRequestStringUnixMicroNullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_unix-micro_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -98372,6 +103008,9 @@ func (s *Server) handleTestRequestStringUnixMicroNullableArrayArrayRequest(args 
 //
 // POST /test_request_string_unix-milli
 func (s *Server) handleTestRequestStringUnixMilliRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_unix-milli"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -98513,6 +103152,9 @@ func (s *Server) handleTestRequestStringUnixMilliRequest(args [0]string, argsEsc
 //
 // POST /test_request_string_unix-milli_array
 func (s *Server) handleTestRequestStringUnixMilliArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_unix-milli_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -98654,6 +103296,9 @@ func (s *Server) handleTestRequestStringUnixMilliArrayRequest(args [0]string, ar
 //
 // POST /test_request_string_unix-milli_array_array
 func (s *Server) handleTestRequestStringUnixMilliArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_unix-milli_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -98795,6 +103440,9 @@ func (s *Server) handleTestRequestStringUnixMilliArrayArrayRequest(args [0]strin
 //
 // POST /test_request_string_unix-milli_nullable
 func (s *Server) handleTestRequestStringUnixMilliNullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_unix-milli_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -98936,6 +103584,9 @@ func (s *Server) handleTestRequestStringUnixMilliNullableRequest(args [0]string,
 //
 // POST /test_request_string_unix-milli_nullable_array
 func (s *Server) handleTestRequestStringUnixMilliNullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_unix-milli_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -99077,6 +103728,9 @@ func (s *Server) handleTestRequestStringUnixMilliNullableArrayRequest(args [0]st
 //
 // POST /test_request_string_unix-milli_nullable_array_array
 func (s *Server) handleTestRequestStringUnixMilliNullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_unix-milli_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -99218,6 +103872,9 @@ func (s *Server) handleTestRequestStringUnixMilliNullableArrayArrayRequest(args 
 //
 // POST /test_request_string_unix-nano
 func (s *Server) handleTestRequestStringUnixNanoRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_unix-nano"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -99359,6 +104016,9 @@ func (s *Server) handleTestRequestStringUnixNanoRequest(args [0]string, argsEsca
 //
 // POST /test_request_string_unix-nano_array
 func (s *Server) handleTestRequestStringUnixNanoArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_unix-nano_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -99500,6 +104160,9 @@ func (s *Server) handleTestRequestStringUnixNanoArrayRequest(args [0]string, arg
 //
 // POST /test_request_string_unix-nano_array_array
 func (s *Server) handleTestRequestStringUnixNanoArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_unix-nano_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -99641,6 +104304,9 @@ func (s *Server) handleTestRequestStringUnixNanoArrayArrayRequest(args [0]string
 //
 // POST /test_request_string_unix-nano_nullable
 func (s *Server) handleTestRequestStringUnixNanoNullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_unix-nano_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -99782,6 +104448,9 @@ func (s *Server) handleTestRequestStringUnixNanoNullableRequest(args [0]string, 
 //
 // POST /test_request_string_unix-nano_nullable_array
 func (s *Server) handleTestRequestStringUnixNanoNullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_unix-nano_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -99923,6 +104592,9 @@ func (s *Server) handleTestRequestStringUnixNanoNullableArrayRequest(args [0]str
 //
 // POST /test_request_string_unix-nano_nullable_array_array
 func (s *Server) handleTestRequestStringUnixNanoNullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_unix-nano_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -100064,6 +104736,9 @@ func (s *Server) handleTestRequestStringUnixNanoNullableArrayArrayRequest(args [
 //
 // POST /test_request_string_unix_nullable
 func (s *Server) handleTestRequestStringUnixNullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_unix_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -100205,6 +104880,9 @@ func (s *Server) handleTestRequestStringUnixNullableRequest(args [0]string, args
 //
 // POST /test_request_string_unix_nullable_array
 func (s *Server) handleTestRequestStringUnixNullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_unix_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -100346,6 +105024,9 @@ func (s *Server) handleTestRequestStringUnixNullableArrayRequest(args [0]string,
 //
 // POST /test_request_string_unix_nullable_array_array
 func (s *Server) handleTestRequestStringUnixNullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_unix_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -100487,6 +105168,9 @@ func (s *Server) handleTestRequestStringUnixNullableArrayArrayRequest(args [0]st
 //
 // POST /test_request_string_unix-seconds
 func (s *Server) handleTestRequestStringUnixSecondsRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_unix-seconds"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -100628,6 +105312,9 @@ func (s *Server) handleTestRequestStringUnixSecondsRequest(args [0]string, argsE
 //
 // POST /test_request_string_unix-seconds_array
 func (s *Server) handleTestRequestStringUnixSecondsArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_unix-seconds_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -100769,6 +105456,9 @@ func (s *Server) handleTestRequestStringUnixSecondsArrayRequest(args [0]string, 
 //
 // POST /test_request_string_unix-seconds_array_array
 func (s *Server) handleTestRequestStringUnixSecondsArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_unix-seconds_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -100910,6 +105600,9 @@ func (s *Server) handleTestRequestStringUnixSecondsArrayArrayRequest(args [0]str
 //
 // POST /test_request_string_unix-seconds_nullable
 func (s *Server) handleTestRequestStringUnixSecondsNullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_unix-seconds_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -101051,6 +105744,9 @@ func (s *Server) handleTestRequestStringUnixSecondsNullableRequest(args [0]strin
 //
 // POST /test_request_string_unix-seconds_nullable_array
 func (s *Server) handleTestRequestStringUnixSecondsNullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_unix-seconds_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -101192,6 +105888,9 @@ func (s *Server) handleTestRequestStringUnixSecondsNullableArrayRequest(args [0]
 //
 // POST /test_request_string_unix-seconds_nullable_array_array
 func (s *Server) handleTestRequestStringUnixSecondsNullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_request_string_unix-seconds_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -101329,10 +106028,859 @@ func (s *Server) handleTestRequestStringUnixSecondsNullableArrayArrayRequest(arg
 	}
 }
 
+// handleTestRequestStringUnixtimeRequest handles test_request_string_unixtime operation.
+//
+// POST /test_request_string_unixtime
+func (s *Server) handleTestRequestStringUnixtimeRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	statusWriter := &codeRecorder{ResponseWriter: w}
+	w = statusWriter
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("test_request_string_unixtime"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.HTTPRouteKey.String("/test_request_string_unixtime"),
+	}
+	// Add attributes from config.
+	otelAttrs = append(otelAttrs, s.cfg.Attributes...)
+
+	// Start a span for this request.
+	ctx, span := s.cfg.Tracer.Start(r.Context(), TestRequestStringUnixtimeOperation,
+		trace.WithAttributes(otelAttrs...),
+		serverSpanKind,
+	)
+	defer span.End()
+
+	// Add Labeler to context.
+	labeler := &Labeler{attrs: otelAttrs}
+	ctx = contextWithLabeler(ctx, labeler)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		elapsedDuration := time.Since(startTime)
+
+		attrSet := labeler.AttributeSet()
+		attrs := attrSet.ToSlice()
+		code := statusWriter.status
+		if code != 0 {
+			codeAttr := semconv.HTTPResponseStatusCode(code)
+			attrs = append(attrs, codeAttr)
+			span.SetAttributes(attrs...)
+		}
+		attrOpt := metric.WithAttributes(attrs...)
+
+		// Increment request counter.
+		s.requests.Add(ctx, 1, attrOpt)
+
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		s.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), attrOpt)
+	}()
+
+	var (
+		recordError = func(stage string, err error) {
+			span.RecordError(err)
+
+			// https://opentelemetry.io/docs/specs/semconv/http/http-spans/#status
+			// Span Status MUST be left unset if HTTP status code was in the 1xx, 2xx or 3xx ranges,
+			// unless there was another error (e.g., network error receiving the response body; or 3xx codes with
+			// max redirects exceeded), in which case status MUST be set to Error.
+			code := statusWriter.status
+			if code < 100 || code >= 500 {
+				span.SetStatus(codes.Error, stage)
+			}
+
+			attrSet := labeler.AttributeSet()
+			attrs := attrSet.ToSlice()
+			if code != 0 {
+				attrs = append(attrs, semconv.HTTPResponseStatusCode(code))
+			}
+
+			s.errors.Add(ctx, 1, metric.WithAttributes(attrs...))
+		}
+		err          error
+		opErrContext = ogenerrors.OperationContext{
+			Name: TestRequestStringUnixtimeOperation,
+			ID:   "test_request_string_unixtime",
+		}
+	)
+
+	var rawBody []byte
+	request, rawBody, close, err := s.decodeTestRequestStringUnixtimeRequest(r)
+	if err != nil {
+		err = &ogenerrors.DecodeRequestError{
+			OperationContext: opErrContext,
+			Err:              err,
+		}
+		defer recordError("DecodeRequest", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
+	defer func() {
+		if err := close(); err != nil {
+			recordError("CloseRequest", err)
+		}
+	}()
+
+	var response *Error
+	if m := s.cfg.Middleware; m != nil {
+		mreq := middleware.Request{
+			Context:          ctx,
+			OperationName:    TestRequestStringUnixtimeOperation,
+			OperationSummary: "",
+			OperationID:      "test_request_string_unixtime",
+			Body:             request,
+			RawBody:          rawBody,
+			Params:           middleware.Parameters{},
+			Raw:              r,
+		}
+
+		type (
+			Request  = OptStringUnixSeconds
+			Params   = struct{}
+			Response = *Error
+		)
+		response, err = middleware.HookMiddleware[
+			Request,
+			Params,
+			Response,
+		](
+			m,
+			mreq,
+			nil,
+			func(ctx context.Context, request Request, params Params) (response Response, err error) {
+				response, err = s.h.TestRequestStringUnixtime(ctx, request)
+				return response, err
+			},
+		)
+	} else {
+		response, err = s.h.TestRequestStringUnixtime(ctx, request)
+	}
+	if err != nil {
+		defer recordError("Internal", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
+
+	if err := encodeTestRequestStringUnixtimeResponse(response, w, span); err != nil {
+		defer recordError("EncodeResponse", err)
+		if !errors.Is(err, ht.ErrInternalServerErrorResponse) {
+			s.cfg.ErrorHandler(ctx, w, r, err)
+		}
+		return
+	}
+}
+
+// handleTestRequestStringUnixtimeArrayRequest handles test_request_string_unixtime_array operation.
+//
+// POST /test_request_string_unixtime_array
+func (s *Server) handleTestRequestStringUnixtimeArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	statusWriter := &codeRecorder{ResponseWriter: w}
+	w = statusWriter
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("test_request_string_unixtime_array"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.HTTPRouteKey.String("/test_request_string_unixtime_array"),
+	}
+	// Add attributes from config.
+	otelAttrs = append(otelAttrs, s.cfg.Attributes...)
+
+	// Start a span for this request.
+	ctx, span := s.cfg.Tracer.Start(r.Context(), TestRequestStringUnixtimeArrayOperation,
+		trace.WithAttributes(otelAttrs...),
+		serverSpanKind,
+	)
+	defer span.End()
+
+	// Add Labeler to context.
+	labeler := &Labeler{attrs: otelAttrs}
+	ctx = contextWithLabeler(ctx, labeler)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		elapsedDuration := time.Since(startTime)
+
+		attrSet := labeler.AttributeSet()
+		attrs := attrSet.ToSlice()
+		code := statusWriter.status
+		if code != 0 {
+			codeAttr := semconv.HTTPResponseStatusCode(code)
+			attrs = append(attrs, codeAttr)
+			span.SetAttributes(attrs...)
+		}
+		attrOpt := metric.WithAttributes(attrs...)
+
+		// Increment request counter.
+		s.requests.Add(ctx, 1, attrOpt)
+
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		s.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), attrOpt)
+	}()
+
+	var (
+		recordError = func(stage string, err error) {
+			span.RecordError(err)
+
+			// https://opentelemetry.io/docs/specs/semconv/http/http-spans/#status
+			// Span Status MUST be left unset if HTTP status code was in the 1xx, 2xx or 3xx ranges,
+			// unless there was another error (e.g., network error receiving the response body; or 3xx codes with
+			// max redirects exceeded), in which case status MUST be set to Error.
+			code := statusWriter.status
+			if code < 100 || code >= 500 {
+				span.SetStatus(codes.Error, stage)
+			}
+
+			attrSet := labeler.AttributeSet()
+			attrs := attrSet.ToSlice()
+			if code != 0 {
+				attrs = append(attrs, semconv.HTTPResponseStatusCode(code))
+			}
+
+			s.errors.Add(ctx, 1, metric.WithAttributes(attrs...))
+		}
+		err          error
+		opErrContext = ogenerrors.OperationContext{
+			Name: TestRequestStringUnixtimeArrayOperation,
+			ID:   "test_request_string_unixtime_array",
+		}
+	)
+
+	var rawBody []byte
+	request, rawBody, close, err := s.decodeTestRequestStringUnixtimeArrayRequest(r)
+	if err != nil {
+		err = &ogenerrors.DecodeRequestError{
+			OperationContext: opErrContext,
+			Err:              err,
+		}
+		defer recordError("DecodeRequest", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
+	defer func() {
+		if err := close(); err != nil {
+			recordError("CloseRequest", err)
+		}
+	}()
+
+	var response *Error
+	if m := s.cfg.Middleware; m != nil {
+		mreq := middleware.Request{
+			Context:          ctx,
+			OperationName:    TestRequestStringUnixtimeArrayOperation,
+			OperationSummary: "",
+			OperationID:      "test_request_string_unixtime_array",
+			Body:             request,
+			RawBody:          rawBody,
+			Params:           middleware.Parameters{},
+			Raw:              r,
+		}
+
+		type (
+			Request  = []time.Time
+			Params   = struct{}
+			Response = *Error
+		)
+		response, err = middleware.HookMiddleware[
+			Request,
+			Params,
+			Response,
+		](
+			m,
+			mreq,
+			nil,
+			func(ctx context.Context, request Request, params Params) (response Response, err error) {
+				response, err = s.h.TestRequestStringUnixtimeArray(ctx, request)
+				return response, err
+			},
+		)
+	} else {
+		response, err = s.h.TestRequestStringUnixtimeArray(ctx, request)
+	}
+	if err != nil {
+		defer recordError("Internal", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
+
+	if err := encodeTestRequestStringUnixtimeArrayResponse(response, w, span); err != nil {
+		defer recordError("EncodeResponse", err)
+		if !errors.Is(err, ht.ErrInternalServerErrorResponse) {
+			s.cfg.ErrorHandler(ctx, w, r, err)
+		}
+		return
+	}
+}
+
+// handleTestRequestStringUnixtimeArrayArrayRequest handles test_request_string_unixtime_array_array operation.
+//
+// POST /test_request_string_unixtime_array_array
+func (s *Server) handleTestRequestStringUnixtimeArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	statusWriter := &codeRecorder{ResponseWriter: w}
+	w = statusWriter
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("test_request_string_unixtime_array_array"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.HTTPRouteKey.String("/test_request_string_unixtime_array_array"),
+	}
+	// Add attributes from config.
+	otelAttrs = append(otelAttrs, s.cfg.Attributes...)
+
+	// Start a span for this request.
+	ctx, span := s.cfg.Tracer.Start(r.Context(), TestRequestStringUnixtimeArrayArrayOperation,
+		trace.WithAttributes(otelAttrs...),
+		serverSpanKind,
+	)
+	defer span.End()
+
+	// Add Labeler to context.
+	labeler := &Labeler{attrs: otelAttrs}
+	ctx = contextWithLabeler(ctx, labeler)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		elapsedDuration := time.Since(startTime)
+
+		attrSet := labeler.AttributeSet()
+		attrs := attrSet.ToSlice()
+		code := statusWriter.status
+		if code != 0 {
+			codeAttr := semconv.HTTPResponseStatusCode(code)
+			attrs = append(attrs, codeAttr)
+			span.SetAttributes(attrs...)
+		}
+		attrOpt := metric.WithAttributes(attrs...)
+
+		// Increment request counter.
+		s.requests.Add(ctx, 1, attrOpt)
+
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		s.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), attrOpt)
+	}()
+
+	var (
+		recordError = func(stage string, err error) {
+			span.RecordError(err)
+
+			// https://opentelemetry.io/docs/specs/semconv/http/http-spans/#status
+			// Span Status MUST be left unset if HTTP status code was in the 1xx, 2xx or 3xx ranges,
+			// unless there was another error (e.g., network error receiving the response body; or 3xx codes with
+			// max redirects exceeded), in which case status MUST be set to Error.
+			code := statusWriter.status
+			if code < 100 || code >= 500 {
+				span.SetStatus(codes.Error, stage)
+			}
+
+			attrSet := labeler.AttributeSet()
+			attrs := attrSet.ToSlice()
+			if code != 0 {
+				attrs = append(attrs, semconv.HTTPResponseStatusCode(code))
+			}
+
+			s.errors.Add(ctx, 1, metric.WithAttributes(attrs...))
+		}
+		err          error
+		opErrContext = ogenerrors.OperationContext{
+			Name: TestRequestStringUnixtimeArrayArrayOperation,
+			ID:   "test_request_string_unixtime_array_array",
+		}
+	)
+
+	var rawBody []byte
+	request, rawBody, close, err := s.decodeTestRequestStringUnixtimeArrayArrayRequest(r)
+	if err != nil {
+		err = &ogenerrors.DecodeRequestError{
+			OperationContext: opErrContext,
+			Err:              err,
+		}
+		defer recordError("DecodeRequest", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
+	defer func() {
+		if err := close(); err != nil {
+			recordError("CloseRequest", err)
+		}
+	}()
+
+	var response *Error
+	if m := s.cfg.Middleware; m != nil {
+		mreq := middleware.Request{
+			Context:          ctx,
+			OperationName:    TestRequestStringUnixtimeArrayArrayOperation,
+			OperationSummary: "",
+			OperationID:      "test_request_string_unixtime_array_array",
+			Body:             request,
+			RawBody:          rawBody,
+			Params:           middleware.Parameters{},
+			Raw:              r,
+		}
+
+		type (
+			Request  = [][]time.Time
+			Params   = struct{}
+			Response = *Error
+		)
+		response, err = middleware.HookMiddleware[
+			Request,
+			Params,
+			Response,
+		](
+			m,
+			mreq,
+			nil,
+			func(ctx context.Context, request Request, params Params) (response Response, err error) {
+				response, err = s.h.TestRequestStringUnixtimeArrayArray(ctx, request)
+				return response, err
+			},
+		)
+	} else {
+		response, err = s.h.TestRequestStringUnixtimeArrayArray(ctx, request)
+	}
+	if err != nil {
+		defer recordError("Internal", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
+
+	if err := encodeTestRequestStringUnixtimeArrayArrayResponse(response, w, span); err != nil {
+		defer recordError("EncodeResponse", err)
+		if !errors.Is(err, ht.ErrInternalServerErrorResponse) {
+			s.cfg.ErrorHandler(ctx, w, r, err)
+		}
+		return
+	}
+}
+
+// handleTestRequestStringUnixtimeNullableRequest handles test_request_string_unixtime_nullable operation.
+//
+// POST /test_request_string_unixtime_nullable
+func (s *Server) handleTestRequestStringUnixtimeNullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	statusWriter := &codeRecorder{ResponseWriter: w}
+	w = statusWriter
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("test_request_string_unixtime_nullable"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.HTTPRouteKey.String("/test_request_string_unixtime_nullable"),
+	}
+	// Add attributes from config.
+	otelAttrs = append(otelAttrs, s.cfg.Attributes...)
+
+	// Start a span for this request.
+	ctx, span := s.cfg.Tracer.Start(r.Context(), TestRequestStringUnixtimeNullableOperation,
+		trace.WithAttributes(otelAttrs...),
+		serverSpanKind,
+	)
+	defer span.End()
+
+	// Add Labeler to context.
+	labeler := &Labeler{attrs: otelAttrs}
+	ctx = contextWithLabeler(ctx, labeler)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		elapsedDuration := time.Since(startTime)
+
+		attrSet := labeler.AttributeSet()
+		attrs := attrSet.ToSlice()
+		code := statusWriter.status
+		if code != 0 {
+			codeAttr := semconv.HTTPResponseStatusCode(code)
+			attrs = append(attrs, codeAttr)
+			span.SetAttributes(attrs...)
+		}
+		attrOpt := metric.WithAttributes(attrs...)
+
+		// Increment request counter.
+		s.requests.Add(ctx, 1, attrOpt)
+
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		s.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), attrOpt)
+	}()
+
+	var (
+		recordError = func(stage string, err error) {
+			span.RecordError(err)
+
+			// https://opentelemetry.io/docs/specs/semconv/http/http-spans/#status
+			// Span Status MUST be left unset if HTTP status code was in the 1xx, 2xx or 3xx ranges,
+			// unless there was another error (e.g., network error receiving the response body; or 3xx codes with
+			// max redirects exceeded), in which case status MUST be set to Error.
+			code := statusWriter.status
+			if code < 100 || code >= 500 {
+				span.SetStatus(codes.Error, stage)
+			}
+
+			attrSet := labeler.AttributeSet()
+			attrs := attrSet.ToSlice()
+			if code != 0 {
+				attrs = append(attrs, semconv.HTTPResponseStatusCode(code))
+			}
+
+			s.errors.Add(ctx, 1, metric.WithAttributes(attrs...))
+		}
+		err          error
+		opErrContext = ogenerrors.OperationContext{
+			Name: TestRequestStringUnixtimeNullableOperation,
+			ID:   "test_request_string_unixtime_nullable",
+		}
+	)
+
+	var rawBody []byte
+	request, rawBody, close, err := s.decodeTestRequestStringUnixtimeNullableRequest(r)
+	if err != nil {
+		err = &ogenerrors.DecodeRequestError{
+			OperationContext: opErrContext,
+			Err:              err,
+		}
+		defer recordError("DecodeRequest", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
+	defer func() {
+		if err := close(); err != nil {
+			recordError("CloseRequest", err)
+		}
+	}()
+
+	var response *Error
+	if m := s.cfg.Middleware; m != nil {
+		mreq := middleware.Request{
+			Context:          ctx,
+			OperationName:    TestRequestStringUnixtimeNullableOperation,
+			OperationSummary: "",
+			OperationID:      "test_request_string_unixtime_nullable",
+			Body:             request,
+			RawBody:          rawBody,
+			Params:           middleware.Parameters{},
+			Raw:              r,
+		}
+
+		type (
+			Request  = OptNilStringUnixSeconds
+			Params   = struct{}
+			Response = *Error
+		)
+		response, err = middleware.HookMiddleware[
+			Request,
+			Params,
+			Response,
+		](
+			m,
+			mreq,
+			nil,
+			func(ctx context.Context, request Request, params Params) (response Response, err error) {
+				response, err = s.h.TestRequestStringUnixtimeNullable(ctx, request)
+				return response, err
+			},
+		)
+	} else {
+		response, err = s.h.TestRequestStringUnixtimeNullable(ctx, request)
+	}
+	if err != nil {
+		defer recordError("Internal", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
+
+	if err := encodeTestRequestStringUnixtimeNullableResponse(response, w, span); err != nil {
+		defer recordError("EncodeResponse", err)
+		if !errors.Is(err, ht.ErrInternalServerErrorResponse) {
+			s.cfg.ErrorHandler(ctx, w, r, err)
+		}
+		return
+	}
+}
+
+// handleTestRequestStringUnixtimeNullableArrayRequest handles test_request_string_unixtime_nullable_array operation.
+//
+// POST /test_request_string_unixtime_nullable_array
+func (s *Server) handleTestRequestStringUnixtimeNullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	statusWriter := &codeRecorder{ResponseWriter: w}
+	w = statusWriter
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("test_request_string_unixtime_nullable_array"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.HTTPRouteKey.String("/test_request_string_unixtime_nullable_array"),
+	}
+	// Add attributes from config.
+	otelAttrs = append(otelAttrs, s.cfg.Attributes...)
+
+	// Start a span for this request.
+	ctx, span := s.cfg.Tracer.Start(r.Context(), TestRequestStringUnixtimeNullableArrayOperation,
+		trace.WithAttributes(otelAttrs...),
+		serverSpanKind,
+	)
+	defer span.End()
+
+	// Add Labeler to context.
+	labeler := &Labeler{attrs: otelAttrs}
+	ctx = contextWithLabeler(ctx, labeler)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		elapsedDuration := time.Since(startTime)
+
+		attrSet := labeler.AttributeSet()
+		attrs := attrSet.ToSlice()
+		code := statusWriter.status
+		if code != 0 {
+			codeAttr := semconv.HTTPResponseStatusCode(code)
+			attrs = append(attrs, codeAttr)
+			span.SetAttributes(attrs...)
+		}
+		attrOpt := metric.WithAttributes(attrs...)
+
+		// Increment request counter.
+		s.requests.Add(ctx, 1, attrOpt)
+
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		s.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), attrOpt)
+	}()
+
+	var (
+		recordError = func(stage string, err error) {
+			span.RecordError(err)
+
+			// https://opentelemetry.io/docs/specs/semconv/http/http-spans/#status
+			// Span Status MUST be left unset if HTTP status code was in the 1xx, 2xx or 3xx ranges,
+			// unless there was another error (e.g., network error receiving the response body; or 3xx codes with
+			// max redirects exceeded), in which case status MUST be set to Error.
+			code := statusWriter.status
+			if code < 100 || code >= 500 {
+				span.SetStatus(codes.Error, stage)
+			}
+
+			attrSet := labeler.AttributeSet()
+			attrs := attrSet.ToSlice()
+			if code != 0 {
+				attrs = append(attrs, semconv.HTTPResponseStatusCode(code))
+			}
+
+			s.errors.Add(ctx, 1, metric.WithAttributes(attrs...))
+		}
+		err          error
+		opErrContext = ogenerrors.OperationContext{
+			Name: TestRequestStringUnixtimeNullableArrayOperation,
+			ID:   "test_request_string_unixtime_nullable_array",
+		}
+	)
+
+	var rawBody []byte
+	request, rawBody, close, err := s.decodeTestRequestStringUnixtimeNullableArrayRequest(r)
+	if err != nil {
+		err = &ogenerrors.DecodeRequestError{
+			OperationContext: opErrContext,
+			Err:              err,
+		}
+		defer recordError("DecodeRequest", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
+	defer func() {
+		if err := close(); err != nil {
+			recordError("CloseRequest", err)
+		}
+	}()
+
+	var response *Error
+	if m := s.cfg.Middleware; m != nil {
+		mreq := middleware.Request{
+			Context:          ctx,
+			OperationName:    TestRequestStringUnixtimeNullableArrayOperation,
+			OperationSummary: "",
+			OperationID:      "test_request_string_unixtime_nullable_array",
+			Body:             request,
+			RawBody:          rawBody,
+			Params:           middleware.Parameters{},
+			Raw:              r,
+		}
+
+		type (
+			Request  = []NilStringUnixSeconds
+			Params   = struct{}
+			Response = *Error
+		)
+		response, err = middleware.HookMiddleware[
+			Request,
+			Params,
+			Response,
+		](
+			m,
+			mreq,
+			nil,
+			func(ctx context.Context, request Request, params Params) (response Response, err error) {
+				response, err = s.h.TestRequestStringUnixtimeNullableArray(ctx, request)
+				return response, err
+			},
+		)
+	} else {
+		response, err = s.h.TestRequestStringUnixtimeNullableArray(ctx, request)
+	}
+	if err != nil {
+		defer recordError("Internal", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
+
+	if err := encodeTestRequestStringUnixtimeNullableArrayResponse(response, w, span); err != nil {
+		defer recordError("EncodeResponse", err)
+		if !errors.Is(err, ht.ErrInternalServerErrorResponse) {
+			s.cfg.ErrorHandler(ctx, w, r, err)
+		}
+		return
+	}
+}
+
+// handleTestRequestStringUnixtimeNullableArrayArrayRequest handles test_request_string_unixtime_nullable_array_array operation.
+//
+// POST /test_request_string_unixtime_nullable_array_array
+func (s *Server) handleTestRequestStringUnixtimeNullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	statusWriter := &codeRecorder{ResponseWriter: w}
+	w = statusWriter
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("test_request_string_unixtime_nullable_array_array"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.HTTPRouteKey.String("/test_request_string_unixtime_nullable_array_array"),
+	}
+	// Add attributes from config.
+	otelAttrs = append(otelAttrs, s.cfg.Attributes...)
+
+	// Start a span for this request.
+	ctx, span := s.cfg.Tracer.Start(r.Context(), TestRequestStringUnixtimeNullableArrayArrayOperation,
+		trace.WithAttributes(otelAttrs...),
+		serverSpanKind,
+	)
+	defer span.End()
+
+	// Add Labeler to context.
+	labeler := &Labeler{attrs: otelAttrs}
+	ctx = contextWithLabeler(ctx, labeler)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		elapsedDuration := time.Since(startTime)
+
+		attrSet := labeler.AttributeSet()
+		attrs := attrSet.ToSlice()
+		code := statusWriter.status
+		if code != 0 {
+			codeAttr := semconv.HTTPResponseStatusCode(code)
+			attrs = append(attrs, codeAttr)
+			span.SetAttributes(attrs...)
+		}
+		attrOpt := metric.WithAttributes(attrs...)
+
+		// Increment request counter.
+		s.requests.Add(ctx, 1, attrOpt)
+
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		s.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), attrOpt)
+	}()
+
+	var (
+		recordError = func(stage string, err error) {
+			span.RecordError(err)
+
+			// https://opentelemetry.io/docs/specs/semconv/http/http-spans/#status
+			// Span Status MUST be left unset if HTTP status code was in the 1xx, 2xx or 3xx ranges,
+			// unless there was another error (e.g., network error receiving the response body; or 3xx codes with
+			// max redirects exceeded), in which case status MUST be set to Error.
+			code := statusWriter.status
+			if code < 100 || code >= 500 {
+				span.SetStatus(codes.Error, stage)
+			}
+
+			attrSet := labeler.AttributeSet()
+			attrs := attrSet.ToSlice()
+			if code != 0 {
+				attrs = append(attrs, semconv.HTTPResponseStatusCode(code))
+			}
+
+			s.errors.Add(ctx, 1, metric.WithAttributes(attrs...))
+		}
+		err          error
+		opErrContext = ogenerrors.OperationContext{
+			Name: TestRequestStringUnixtimeNullableArrayArrayOperation,
+			ID:   "test_request_string_unixtime_nullable_array_array",
+		}
+	)
+
+	var rawBody []byte
+	request, rawBody, close, err := s.decodeTestRequestStringUnixtimeNullableArrayArrayRequest(r)
+	if err != nil {
+		err = &ogenerrors.DecodeRequestError{
+			OperationContext: opErrContext,
+			Err:              err,
+		}
+		defer recordError("DecodeRequest", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
+	defer func() {
+		if err := close(); err != nil {
+			recordError("CloseRequest", err)
+		}
+	}()
+
+	var response *Error
+	if m := s.cfg.Middleware; m != nil {
+		mreq := middleware.Request{
+			Context:          ctx,
+			OperationName:    TestRequestStringUnixtimeNullableArrayArrayOperation,
+			OperationSummary: "",
+			OperationID:      "test_request_string_unixtime_nullable_array_array",
+			Body:             request,
+			RawBody:          rawBody,
+			Params:           middleware.Parameters{},
+			Raw:              r,
+		}
+
+		type (
+			Request  = [][]NilStringUnixSeconds
+			Params   = struct{}
+			Response = *Error
+		)
+		response, err = middleware.HookMiddleware[
+			Request,
+			Params,
+			Response,
+		](
+			m,
+			mreq,
+			nil,
+			func(ctx context.Context, request Request, params Params) (response Response, err error) {
+				response, err = s.h.TestRequestStringUnixtimeNullableArrayArray(ctx, request)
+				return response, err
+			},
+		)
+	} else {
+		response, err = s.h.TestRequestStringUnixtimeNullableArrayArray(ctx, request)
+	}
+	if err != nil {
+		defer recordError("Internal", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
+
+	if err := encodeTestRequestStringUnixtimeNullableArrayArrayResponse(response, w, span); err != nil {
+		defer recordError("EncodeResponse", err)
+		if !errors.Is(err, ht.ErrInternalServerErrorResponse) {
+			s.cfg.ErrorHandler(ctx, w, r, err)
+		}
+		return
+	}
+}
+
 // handleTestResponseAnyRequest handles test_response_Any operation.
 //
 // POST /test_response_Any
 func (s *Server) handleTestResponseAnyRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_Any"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -101474,6 +107022,9 @@ func (s *Server) handleTestResponseAnyRequest(args [0]string, argsEscaped bool, 
 //
 // POST /test_response_boolean
 func (s *Server) handleTestResponseBooleanRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_boolean"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -101615,6 +107166,9 @@ func (s *Server) handleTestResponseBooleanRequest(args [0]string, argsEscaped bo
 //
 // POST /test_response_boolean_array
 func (s *Server) handleTestResponseBooleanArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_boolean_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -101756,6 +107310,9 @@ func (s *Server) handleTestResponseBooleanArrayRequest(args [0]string, argsEscap
 //
 // POST /test_response_boolean_array_array
 func (s *Server) handleTestResponseBooleanArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_boolean_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -101897,6 +107454,9 @@ func (s *Server) handleTestResponseBooleanArrayArrayRequest(args [0]string, args
 //
 // POST /test_response_boolean_nullable
 func (s *Server) handleTestResponseBooleanNullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_boolean_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -102038,6 +107598,9 @@ func (s *Server) handleTestResponseBooleanNullableRequest(args [0]string, argsEs
 //
 // POST /test_response_boolean_nullable_array
 func (s *Server) handleTestResponseBooleanNullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_boolean_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -102179,6 +107742,9 @@ func (s *Server) handleTestResponseBooleanNullableArrayRequest(args [0]string, a
 //
 // POST /test_response_boolean_nullable_array_array
 func (s *Server) handleTestResponseBooleanNullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_boolean_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -102320,6 +107886,9 @@ func (s *Server) handleTestResponseBooleanNullableArrayArrayRequest(args [0]stri
 //
 // POST /test_response_EmptyStruct
 func (s *Server) handleTestResponseEmptyStructRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_EmptyStruct"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -102461,6 +108030,9 @@ func (s *Server) handleTestResponseEmptyStructRequest(args [0]string, argsEscape
 //
 // POST /test_response_FormatTest
 func (s *Server) handleTestResponseFormatTestRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_FormatTest"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -102602,6 +108174,9 @@ func (s *Server) handleTestResponseFormatTestRequest(args [0]string, argsEscaped
 //
 // POST /test_response_integer
 func (s *Server) handleTestResponseIntegerRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_integer"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -102743,6 +108318,9 @@ func (s *Server) handleTestResponseIntegerRequest(args [0]string, argsEscaped bo
 //
 // POST /test_response_integer_array
 func (s *Server) handleTestResponseIntegerArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_integer_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -102884,6 +108462,9 @@ func (s *Server) handleTestResponseIntegerArrayRequest(args [0]string, argsEscap
 //
 // POST /test_response_integer_array_array
 func (s *Server) handleTestResponseIntegerArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_integer_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -103025,6 +108606,9 @@ func (s *Server) handleTestResponseIntegerArrayArrayRequest(args [0]string, args
 //
 // POST /test_response_integer_int16
 func (s *Server) handleTestResponseIntegerInt16Request(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_integer_int16"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -103166,6 +108750,9 @@ func (s *Server) handleTestResponseIntegerInt16Request(args [0]string, argsEscap
 //
 // POST /test_response_integer_int16_array
 func (s *Server) handleTestResponseIntegerInt16ArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_integer_int16_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -103307,6 +108894,9 @@ func (s *Server) handleTestResponseIntegerInt16ArrayRequest(args [0]string, args
 //
 // POST /test_response_integer_int16_array_array
 func (s *Server) handleTestResponseIntegerInt16ArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_integer_int16_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -103448,6 +109038,9 @@ func (s *Server) handleTestResponseIntegerInt16ArrayArrayRequest(args [0]string,
 //
 // POST /test_response_integer_int16_nullable
 func (s *Server) handleTestResponseIntegerInt16NullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_integer_int16_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -103589,6 +109182,9 @@ func (s *Server) handleTestResponseIntegerInt16NullableRequest(args [0]string, a
 //
 // POST /test_response_integer_int16_nullable_array
 func (s *Server) handleTestResponseIntegerInt16NullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_integer_int16_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -103730,6 +109326,9 @@ func (s *Server) handleTestResponseIntegerInt16NullableArrayRequest(args [0]stri
 //
 // POST /test_response_integer_int16_nullable_array_array
 func (s *Server) handleTestResponseIntegerInt16NullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_integer_int16_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -103871,6 +109470,9 @@ func (s *Server) handleTestResponseIntegerInt16NullableArrayArrayRequest(args [0
 //
 // POST /test_response_integer_int32
 func (s *Server) handleTestResponseIntegerInt32Request(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_integer_int32"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -104012,6 +109614,9 @@ func (s *Server) handleTestResponseIntegerInt32Request(args [0]string, argsEscap
 //
 // POST /test_response_integer_int32_array
 func (s *Server) handleTestResponseIntegerInt32ArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_integer_int32_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -104153,6 +109758,9 @@ func (s *Server) handleTestResponseIntegerInt32ArrayRequest(args [0]string, args
 //
 // POST /test_response_integer_int32_array_array
 func (s *Server) handleTestResponseIntegerInt32ArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_integer_int32_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -104294,6 +109902,9 @@ func (s *Server) handleTestResponseIntegerInt32ArrayArrayRequest(args [0]string,
 //
 // POST /test_response_integer_int32_nullable
 func (s *Server) handleTestResponseIntegerInt32NullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_integer_int32_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -104435,6 +110046,9 @@ func (s *Server) handleTestResponseIntegerInt32NullableRequest(args [0]string, a
 //
 // POST /test_response_integer_int32_nullable_array
 func (s *Server) handleTestResponseIntegerInt32NullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_integer_int32_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -104576,6 +110190,9 @@ func (s *Server) handleTestResponseIntegerInt32NullableArrayRequest(args [0]stri
 //
 // POST /test_response_integer_int32_nullable_array_array
 func (s *Server) handleTestResponseIntegerInt32NullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_integer_int32_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -104717,6 +110334,9 @@ func (s *Server) handleTestResponseIntegerInt32NullableArrayArrayRequest(args [0
 //
 // POST /test_response_integer_int64
 func (s *Server) handleTestResponseIntegerInt64Request(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_integer_int64"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -104858,6 +110478,9 @@ func (s *Server) handleTestResponseIntegerInt64Request(args [0]string, argsEscap
 //
 // POST /test_response_integer_int64_array
 func (s *Server) handleTestResponseIntegerInt64ArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_integer_int64_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -104999,6 +110622,9 @@ func (s *Server) handleTestResponseIntegerInt64ArrayRequest(args [0]string, args
 //
 // POST /test_response_integer_int64_array_array
 func (s *Server) handleTestResponseIntegerInt64ArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_integer_int64_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -105140,6 +110766,9 @@ func (s *Server) handleTestResponseIntegerInt64ArrayArrayRequest(args [0]string,
 //
 // POST /test_response_integer_int64_nullable
 func (s *Server) handleTestResponseIntegerInt64NullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_integer_int64_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -105281,6 +110910,9 @@ func (s *Server) handleTestResponseIntegerInt64NullableRequest(args [0]string, a
 //
 // POST /test_response_integer_int64_nullable_array
 func (s *Server) handleTestResponseIntegerInt64NullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_integer_int64_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -105422,6 +111054,9 @@ func (s *Server) handleTestResponseIntegerInt64NullableArrayRequest(args [0]stri
 //
 // POST /test_response_integer_int64_nullable_array_array
 func (s *Server) handleTestResponseIntegerInt64NullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_integer_int64_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -105563,6 +111198,9 @@ func (s *Server) handleTestResponseIntegerInt64NullableArrayArrayRequest(args [0
 //
 // POST /test_response_integer_int8
 func (s *Server) handleTestResponseIntegerInt8Request(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_integer_int8"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -105704,6 +111342,9 @@ func (s *Server) handleTestResponseIntegerInt8Request(args [0]string, argsEscape
 //
 // POST /test_response_integer_int8_array
 func (s *Server) handleTestResponseIntegerInt8ArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_integer_int8_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -105845,6 +111486,9 @@ func (s *Server) handleTestResponseIntegerInt8ArrayRequest(args [0]string, argsE
 //
 // POST /test_response_integer_int8_array_array
 func (s *Server) handleTestResponseIntegerInt8ArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_integer_int8_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -105986,6 +111630,9 @@ func (s *Server) handleTestResponseIntegerInt8ArrayArrayRequest(args [0]string, 
 //
 // POST /test_response_integer_int8_nullable
 func (s *Server) handleTestResponseIntegerInt8NullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_integer_int8_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -106127,6 +111774,9 @@ func (s *Server) handleTestResponseIntegerInt8NullableRequest(args [0]string, ar
 //
 // POST /test_response_integer_int8_nullable_array
 func (s *Server) handleTestResponseIntegerInt8NullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_integer_int8_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -106268,6 +111918,9 @@ func (s *Server) handleTestResponseIntegerInt8NullableArrayRequest(args [0]strin
 //
 // POST /test_response_integer_int8_nullable_array_array
 func (s *Server) handleTestResponseIntegerInt8NullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_integer_int8_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -106409,6 +112062,9 @@ func (s *Server) handleTestResponseIntegerInt8NullableArrayArrayRequest(args [0]
 //
 // POST /test_response_integer_nullable
 func (s *Server) handleTestResponseIntegerNullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_integer_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -106550,6 +112206,9 @@ func (s *Server) handleTestResponseIntegerNullableRequest(args [0]string, argsEs
 //
 // POST /test_response_integer_nullable_array
 func (s *Server) handleTestResponseIntegerNullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_integer_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -106691,6 +112350,9 @@ func (s *Server) handleTestResponseIntegerNullableArrayRequest(args [0]string, a
 //
 // POST /test_response_integer_nullable_array_array
 func (s *Server) handleTestResponseIntegerNullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_integer_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -106832,6 +112494,9 @@ func (s *Server) handleTestResponseIntegerNullableArrayArrayRequest(args [0]stri
 //
 // POST /test_response_integer_uint
 func (s *Server) handleTestResponseIntegerUintRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_integer_uint"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -106973,6 +112638,9 @@ func (s *Server) handleTestResponseIntegerUintRequest(args [0]string, argsEscape
 //
 // POST /test_response_integer_uint16
 func (s *Server) handleTestResponseIntegerUint16Request(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_integer_uint16"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -107114,6 +112782,9 @@ func (s *Server) handleTestResponseIntegerUint16Request(args [0]string, argsEsca
 //
 // POST /test_response_integer_uint16_array
 func (s *Server) handleTestResponseIntegerUint16ArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_integer_uint16_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -107255,6 +112926,9 @@ func (s *Server) handleTestResponseIntegerUint16ArrayRequest(args [0]string, arg
 //
 // POST /test_response_integer_uint16_array_array
 func (s *Server) handleTestResponseIntegerUint16ArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_integer_uint16_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -107396,6 +113070,9 @@ func (s *Server) handleTestResponseIntegerUint16ArrayArrayRequest(args [0]string
 //
 // POST /test_response_integer_uint16_nullable
 func (s *Server) handleTestResponseIntegerUint16NullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_integer_uint16_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -107537,6 +113214,9 @@ func (s *Server) handleTestResponseIntegerUint16NullableRequest(args [0]string, 
 //
 // POST /test_response_integer_uint16_nullable_array
 func (s *Server) handleTestResponseIntegerUint16NullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_integer_uint16_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -107678,6 +113358,9 @@ func (s *Server) handleTestResponseIntegerUint16NullableArrayRequest(args [0]str
 //
 // POST /test_response_integer_uint16_nullable_array_array
 func (s *Server) handleTestResponseIntegerUint16NullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_integer_uint16_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -107819,6 +113502,9 @@ func (s *Server) handleTestResponseIntegerUint16NullableArrayArrayRequest(args [
 //
 // POST /test_response_integer_uint32
 func (s *Server) handleTestResponseIntegerUint32Request(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_integer_uint32"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -107960,6 +113646,9 @@ func (s *Server) handleTestResponseIntegerUint32Request(args [0]string, argsEsca
 //
 // POST /test_response_integer_uint32_array
 func (s *Server) handleTestResponseIntegerUint32ArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_integer_uint32_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -108101,6 +113790,9 @@ func (s *Server) handleTestResponseIntegerUint32ArrayRequest(args [0]string, arg
 //
 // POST /test_response_integer_uint32_array_array
 func (s *Server) handleTestResponseIntegerUint32ArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_integer_uint32_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -108242,6 +113934,9 @@ func (s *Server) handleTestResponseIntegerUint32ArrayArrayRequest(args [0]string
 //
 // POST /test_response_integer_uint32_nullable
 func (s *Server) handleTestResponseIntegerUint32NullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_integer_uint32_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -108383,6 +114078,9 @@ func (s *Server) handleTestResponseIntegerUint32NullableRequest(args [0]string, 
 //
 // POST /test_response_integer_uint32_nullable_array
 func (s *Server) handleTestResponseIntegerUint32NullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_integer_uint32_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -108524,6 +114222,9 @@ func (s *Server) handleTestResponseIntegerUint32NullableArrayRequest(args [0]str
 //
 // POST /test_response_integer_uint32_nullable_array_array
 func (s *Server) handleTestResponseIntegerUint32NullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_integer_uint32_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -108665,6 +114366,9 @@ func (s *Server) handleTestResponseIntegerUint32NullableArrayArrayRequest(args [
 //
 // POST /test_response_integer_uint64
 func (s *Server) handleTestResponseIntegerUint64Request(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_integer_uint64"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -108806,6 +114510,9 @@ func (s *Server) handleTestResponseIntegerUint64Request(args [0]string, argsEsca
 //
 // POST /test_response_integer_uint64_array
 func (s *Server) handleTestResponseIntegerUint64ArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_integer_uint64_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -108947,6 +114654,9 @@ func (s *Server) handleTestResponseIntegerUint64ArrayRequest(args [0]string, arg
 //
 // POST /test_response_integer_uint64_array_array
 func (s *Server) handleTestResponseIntegerUint64ArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_integer_uint64_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -109088,6 +114798,9 @@ func (s *Server) handleTestResponseIntegerUint64ArrayArrayRequest(args [0]string
 //
 // POST /test_response_integer_uint64_nullable
 func (s *Server) handleTestResponseIntegerUint64NullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_integer_uint64_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -109229,6 +114942,9 @@ func (s *Server) handleTestResponseIntegerUint64NullableRequest(args [0]string, 
 //
 // POST /test_response_integer_uint64_nullable_array
 func (s *Server) handleTestResponseIntegerUint64NullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_integer_uint64_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -109370,6 +115086,9 @@ func (s *Server) handleTestResponseIntegerUint64NullableArrayRequest(args [0]str
 //
 // POST /test_response_integer_uint64_nullable_array_array
 func (s *Server) handleTestResponseIntegerUint64NullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_integer_uint64_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -109511,6 +115230,9 @@ func (s *Server) handleTestResponseIntegerUint64NullableArrayArrayRequest(args [
 //
 // POST /test_response_integer_uint8
 func (s *Server) handleTestResponseIntegerUint8Request(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_integer_uint8"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -109652,6 +115374,9 @@ func (s *Server) handleTestResponseIntegerUint8Request(args [0]string, argsEscap
 //
 // POST /test_response_integer_uint8_array
 func (s *Server) handleTestResponseIntegerUint8ArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_integer_uint8_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -109793,6 +115518,9 @@ func (s *Server) handleTestResponseIntegerUint8ArrayRequest(args [0]string, args
 //
 // POST /test_response_integer_uint8_array_array
 func (s *Server) handleTestResponseIntegerUint8ArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_integer_uint8_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -109934,6 +115662,9 @@ func (s *Server) handleTestResponseIntegerUint8ArrayArrayRequest(args [0]string,
 //
 // POST /test_response_integer_uint8_nullable
 func (s *Server) handleTestResponseIntegerUint8NullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_integer_uint8_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -110075,6 +115806,9 @@ func (s *Server) handleTestResponseIntegerUint8NullableRequest(args [0]string, a
 //
 // POST /test_response_integer_uint8_nullable_array
 func (s *Server) handleTestResponseIntegerUint8NullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_integer_uint8_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -110216,6 +115950,9 @@ func (s *Server) handleTestResponseIntegerUint8NullableArrayRequest(args [0]stri
 //
 // POST /test_response_integer_uint8_nullable_array_array
 func (s *Server) handleTestResponseIntegerUint8NullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_integer_uint8_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -110357,6 +116094,9 @@ func (s *Server) handleTestResponseIntegerUint8NullableArrayArrayRequest(args [0
 //
 // POST /test_response_integer_uint_array
 func (s *Server) handleTestResponseIntegerUintArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_integer_uint_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -110498,6 +116238,9 @@ func (s *Server) handleTestResponseIntegerUintArrayRequest(args [0]string, argsE
 //
 // POST /test_response_integer_uint_array_array
 func (s *Server) handleTestResponseIntegerUintArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_integer_uint_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -110639,6 +116382,9 @@ func (s *Server) handleTestResponseIntegerUintArrayArrayRequest(args [0]string, 
 //
 // POST /test_response_integer_uint_nullable
 func (s *Server) handleTestResponseIntegerUintNullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_integer_uint_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -110780,6 +116526,9 @@ func (s *Server) handleTestResponseIntegerUintNullableRequest(args [0]string, ar
 //
 // POST /test_response_integer_uint_nullable_array
 func (s *Server) handleTestResponseIntegerUintNullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_integer_uint_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -110921,6 +116670,9 @@ func (s *Server) handleTestResponseIntegerUintNullableArrayRequest(args [0]strin
 //
 // POST /test_response_integer_uint_nullable_array_array
 func (s *Server) handleTestResponseIntegerUintNullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_integer_uint_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -111062,6 +116814,9 @@ func (s *Server) handleTestResponseIntegerUintNullableArrayArrayRequest(args [0]
 //
 // POST /test_response_integer_unix
 func (s *Server) handleTestResponseIntegerUnixRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_integer_unix"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -111203,6 +116958,9 @@ func (s *Server) handleTestResponseIntegerUnixRequest(args [0]string, argsEscape
 //
 // POST /test_response_integer_unix_array
 func (s *Server) handleTestResponseIntegerUnixArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_integer_unix_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -111344,6 +117102,9 @@ func (s *Server) handleTestResponseIntegerUnixArrayRequest(args [0]string, argsE
 //
 // POST /test_response_integer_unix_array_array
 func (s *Server) handleTestResponseIntegerUnixArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_integer_unix_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -111485,6 +117246,9 @@ func (s *Server) handleTestResponseIntegerUnixArrayArrayRequest(args [0]string, 
 //
 // POST /test_response_integer_unix-micro
 func (s *Server) handleTestResponseIntegerUnixMicroRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_integer_unix-micro"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -111626,6 +117390,9 @@ func (s *Server) handleTestResponseIntegerUnixMicroRequest(args [0]string, argsE
 //
 // POST /test_response_integer_unix-micro_array
 func (s *Server) handleTestResponseIntegerUnixMicroArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_integer_unix-micro_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -111767,6 +117534,9 @@ func (s *Server) handleTestResponseIntegerUnixMicroArrayRequest(args [0]string, 
 //
 // POST /test_response_integer_unix-micro_array_array
 func (s *Server) handleTestResponseIntegerUnixMicroArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_integer_unix-micro_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -111908,6 +117678,9 @@ func (s *Server) handleTestResponseIntegerUnixMicroArrayArrayRequest(args [0]str
 //
 // POST /test_response_integer_unix-micro_nullable
 func (s *Server) handleTestResponseIntegerUnixMicroNullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_integer_unix-micro_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -112049,6 +117822,9 @@ func (s *Server) handleTestResponseIntegerUnixMicroNullableRequest(args [0]strin
 //
 // POST /test_response_integer_unix-micro_nullable_array
 func (s *Server) handleTestResponseIntegerUnixMicroNullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_integer_unix-micro_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -112190,6 +117966,9 @@ func (s *Server) handleTestResponseIntegerUnixMicroNullableArrayRequest(args [0]
 //
 // POST /test_response_integer_unix-micro_nullable_array_array
 func (s *Server) handleTestResponseIntegerUnixMicroNullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_integer_unix-micro_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -112331,6 +118110,9 @@ func (s *Server) handleTestResponseIntegerUnixMicroNullableArrayArrayRequest(arg
 //
 // POST /test_response_integer_unix-milli
 func (s *Server) handleTestResponseIntegerUnixMilliRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_integer_unix-milli"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -112472,6 +118254,9 @@ func (s *Server) handleTestResponseIntegerUnixMilliRequest(args [0]string, argsE
 //
 // POST /test_response_integer_unix-milli_array
 func (s *Server) handleTestResponseIntegerUnixMilliArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_integer_unix-milli_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -112613,6 +118398,9 @@ func (s *Server) handleTestResponseIntegerUnixMilliArrayRequest(args [0]string, 
 //
 // POST /test_response_integer_unix-milli_array_array
 func (s *Server) handleTestResponseIntegerUnixMilliArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_integer_unix-milli_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -112754,6 +118542,9 @@ func (s *Server) handleTestResponseIntegerUnixMilliArrayArrayRequest(args [0]str
 //
 // POST /test_response_integer_unix-milli_nullable
 func (s *Server) handleTestResponseIntegerUnixMilliNullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_integer_unix-milli_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -112895,6 +118686,9 @@ func (s *Server) handleTestResponseIntegerUnixMilliNullableRequest(args [0]strin
 //
 // POST /test_response_integer_unix-milli_nullable_array
 func (s *Server) handleTestResponseIntegerUnixMilliNullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_integer_unix-milli_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -113036,6 +118830,9 @@ func (s *Server) handleTestResponseIntegerUnixMilliNullableArrayRequest(args [0]
 //
 // POST /test_response_integer_unix-milli_nullable_array_array
 func (s *Server) handleTestResponseIntegerUnixMilliNullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_integer_unix-milli_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -113177,6 +118974,9 @@ func (s *Server) handleTestResponseIntegerUnixMilliNullableArrayArrayRequest(arg
 //
 // POST /test_response_integer_unix-nano
 func (s *Server) handleTestResponseIntegerUnixNanoRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_integer_unix-nano"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -113318,6 +119118,9 @@ func (s *Server) handleTestResponseIntegerUnixNanoRequest(args [0]string, argsEs
 //
 // POST /test_response_integer_unix-nano_array
 func (s *Server) handleTestResponseIntegerUnixNanoArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_integer_unix-nano_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -113459,6 +119262,9 @@ func (s *Server) handleTestResponseIntegerUnixNanoArrayRequest(args [0]string, a
 //
 // POST /test_response_integer_unix-nano_array_array
 func (s *Server) handleTestResponseIntegerUnixNanoArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_integer_unix-nano_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -113600,6 +119406,9 @@ func (s *Server) handleTestResponseIntegerUnixNanoArrayArrayRequest(args [0]stri
 //
 // POST /test_response_integer_unix-nano_nullable
 func (s *Server) handleTestResponseIntegerUnixNanoNullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_integer_unix-nano_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -113741,6 +119550,9 @@ func (s *Server) handleTestResponseIntegerUnixNanoNullableRequest(args [0]string
 //
 // POST /test_response_integer_unix-nano_nullable_array
 func (s *Server) handleTestResponseIntegerUnixNanoNullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_integer_unix-nano_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -113882,6 +119694,9 @@ func (s *Server) handleTestResponseIntegerUnixNanoNullableArrayRequest(args [0]s
 //
 // POST /test_response_integer_unix-nano_nullable_array_array
 func (s *Server) handleTestResponseIntegerUnixNanoNullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_integer_unix-nano_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -114023,6 +119838,9 @@ func (s *Server) handleTestResponseIntegerUnixNanoNullableArrayArrayRequest(args
 //
 // POST /test_response_integer_unix_nullable
 func (s *Server) handleTestResponseIntegerUnixNullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_integer_unix_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -114164,6 +119982,9 @@ func (s *Server) handleTestResponseIntegerUnixNullableRequest(args [0]string, ar
 //
 // POST /test_response_integer_unix_nullable_array
 func (s *Server) handleTestResponseIntegerUnixNullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_integer_unix_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -114305,6 +120126,9 @@ func (s *Server) handleTestResponseIntegerUnixNullableArrayRequest(args [0]strin
 //
 // POST /test_response_integer_unix_nullable_array_array
 func (s *Server) handleTestResponseIntegerUnixNullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_integer_unix_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -114446,6 +120270,9 @@ func (s *Server) handleTestResponseIntegerUnixNullableArrayArrayRequest(args [0]
 //
 // POST /test_response_integer_unix-seconds
 func (s *Server) handleTestResponseIntegerUnixSecondsRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_integer_unix-seconds"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -114587,6 +120414,9 @@ func (s *Server) handleTestResponseIntegerUnixSecondsRequest(args [0]string, arg
 //
 // POST /test_response_integer_unix-seconds_array
 func (s *Server) handleTestResponseIntegerUnixSecondsArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_integer_unix-seconds_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -114728,6 +120558,9 @@ func (s *Server) handleTestResponseIntegerUnixSecondsArrayRequest(args [0]string
 //
 // POST /test_response_integer_unix-seconds_array_array
 func (s *Server) handleTestResponseIntegerUnixSecondsArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_integer_unix-seconds_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -114869,6 +120702,9 @@ func (s *Server) handleTestResponseIntegerUnixSecondsArrayArrayRequest(args [0]s
 //
 // POST /test_response_integer_unix-seconds_nullable
 func (s *Server) handleTestResponseIntegerUnixSecondsNullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_integer_unix-seconds_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -115010,6 +120846,9 @@ func (s *Server) handleTestResponseIntegerUnixSecondsNullableRequest(args [0]str
 //
 // POST /test_response_integer_unix-seconds_nullable_array
 func (s *Server) handleTestResponseIntegerUnixSecondsNullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_integer_unix-seconds_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -115151,6 +120990,9 @@ func (s *Server) handleTestResponseIntegerUnixSecondsNullableArrayRequest(args [
 //
 // POST /test_response_integer_unix-seconds_nullable_array_array
 func (s *Server) handleTestResponseIntegerUnixSecondsNullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_integer_unix-seconds_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -115288,10 +121130,859 @@ func (s *Server) handleTestResponseIntegerUnixSecondsNullableArrayArrayRequest(a
 	}
 }
 
+// handleTestResponseIntegerUnixtimeRequest handles test_response_integer_unixtime operation.
+//
+// POST /test_response_integer_unixtime
+func (s *Server) handleTestResponseIntegerUnixtimeRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	statusWriter := &codeRecorder{ResponseWriter: w}
+	w = statusWriter
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("test_response_integer_unixtime"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.HTTPRouteKey.String("/test_response_integer_unixtime"),
+	}
+	// Add attributes from config.
+	otelAttrs = append(otelAttrs, s.cfg.Attributes...)
+
+	// Start a span for this request.
+	ctx, span := s.cfg.Tracer.Start(r.Context(), TestResponseIntegerUnixtimeOperation,
+		trace.WithAttributes(otelAttrs...),
+		serverSpanKind,
+	)
+	defer span.End()
+
+	// Add Labeler to context.
+	labeler := &Labeler{attrs: otelAttrs}
+	ctx = contextWithLabeler(ctx, labeler)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		elapsedDuration := time.Since(startTime)
+
+		attrSet := labeler.AttributeSet()
+		attrs := attrSet.ToSlice()
+		code := statusWriter.status
+		if code != 0 {
+			codeAttr := semconv.HTTPResponseStatusCode(code)
+			attrs = append(attrs, codeAttr)
+			span.SetAttributes(attrs...)
+		}
+		attrOpt := metric.WithAttributes(attrs...)
+
+		// Increment request counter.
+		s.requests.Add(ctx, 1, attrOpt)
+
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		s.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), attrOpt)
+	}()
+
+	var (
+		recordError = func(stage string, err error) {
+			span.RecordError(err)
+
+			// https://opentelemetry.io/docs/specs/semconv/http/http-spans/#status
+			// Span Status MUST be left unset if HTTP status code was in the 1xx, 2xx or 3xx ranges,
+			// unless there was another error (e.g., network error receiving the response body; or 3xx codes with
+			// max redirects exceeded), in which case status MUST be set to Error.
+			code := statusWriter.status
+			if code < 100 || code >= 500 {
+				span.SetStatus(codes.Error, stage)
+			}
+
+			attrSet := labeler.AttributeSet()
+			attrs := attrSet.ToSlice()
+			if code != 0 {
+				attrs = append(attrs, semconv.HTTPResponseStatusCode(code))
+			}
+
+			s.errors.Add(ctx, 1, metric.WithAttributes(attrs...))
+		}
+		err          error
+		opErrContext = ogenerrors.OperationContext{
+			Name: TestResponseIntegerUnixtimeOperation,
+			ID:   "test_response_integer_unixtime",
+		}
+	)
+
+	var rawBody []byte
+	request, rawBody, close, err := s.decodeTestResponseIntegerUnixtimeRequest(r)
+	if err != nil {
+		err = &ogenerrors.DecodeRequestError{
+			OperationContext: opErrContext,
+			Err:              err,
+		}
+		defer recordError("DecodeRequest", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
+	defer func() {
+		if err := close(); err != nil {
+			recordError("CloseRequest", err)
+		}
+	}()
+
+	var response time.Time
+	if m := s.cfg.Middleware; m != nil {
+		mreq := middleware.Request{
+			Context:          ctx,
+			OperationName:    TestResponseIntegerUnixtimeOperation,
+			OperationSummary: "",
+			OperationID:      "test_response_integer_unixtime",
+			Body:             request,
+			RawBody:          rawBody,
+			Params:           middleware.Parameters{},
+			Raw:              r,
+		}
+
+		type (
+			Request  = string
+			Params   = struct{}
+			Response = time.Time
+		)
+		response, err = middleware.HookMiddleware[
+			Request,
+			Params,
+			Response,
+		](
+			m,
+			mreq,
+			nil,
+			func(ctx context.Context, request Request, params Params) (response Response, err error) {
+				response, err = s.h.TestResponseIntegerUnixtime(ctx, request)
+				return response, err
+			},
+		)
+	} else {
+		response, err = s.h.TestResponseIntegerUnixtime(ctx, request)
+	}
+	if err != nil {
+		defer recordError("Internal", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
+
+	if err := encodeTestResponseIntegerUnixtimeResponse(response, w, span); err != nil {
+		defer recordError("EncodeResponse", err)
+		if !errors.Is(err, ht.ErrInternalServerErrorResponse) {
+			s.cfg.ErrorHandler(ctx, w, r, err)
+		}
+		return
+	}
+}
+
+// handleTestResponseIntegerUnixtimeArrayRequest handles test_response_integer_unixtime_array operation.
+//
+// POST /test_response_integer_unixtime_array
+func (s *Server) handleTestResponseIntegerUnixtimeArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	statusWriter := &codeRecorder{ResponseWriter: w}
+	w = statusWriter
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("test_response_integer_unixtime_array"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.HTTPRouteKey.String("/test_response_integer_unixtime_array"),
+	}
+	// Add attributes from config.
+	otelAttrs = append(otelAttrs, s.cfg.Attributes...)
+
+	// Start a span for this request.
+	ctx, span := s.cfg.Tracer.Start(r.Context(), TestResponseIntegerUnixtimeArrayOperation,
+		trace.WithAttributes(otelAttrs...),
+		serverSpanKind,
+	)
+	defer span.End()
+
+	// Add Labeler to context.
+	labeler := &Labeler{attrs: otelAttrs}
+	ctx = contextWithLabeler(ctx, labeler)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		elapsedDuration := time.Since(startTime)
+
+		attrSet := labeler.AttributeSet()
+		attrs := attrSet.ToSlice()
+		code := statusWriter.status
+		if code != 0 {
+			codeAttr := semconv.HTTPResponseStatusCode(code)
+			attrs = append(attrs, codeAttr)
+			span.SetAttributes(attrs...)
+		}
+		attrOpt := metric.WithAttributes(attrs...)
+
+		// Increment request counter.
+		s.requests.Add(ctx, 1, attrOpt)
+
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		s.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), attrOpt)
+	}()
+
+	var (
+		recordError = func(stage string, err error) {
+			span.RecordError(err)
+
+			// https://opentelemetry.io/docs/specs/semconv/http/http-spans/#status
+			// Span Status MUST be left unset if HTTP status code was in the 1xx, 2xx or 3xx ranges,
+			// unless there was another error (e.g., network error receiving the response body; or 3xx codes with
+			// max redirects exceeded), in which case status MUST be set to Error.
+			code := statusWriter.status
+			if code < 100 || code >= 500 {
+				span.SetStatus(codes.Error, stage)
+			}
+
+			attrSet := labeler.AttributeSet()
+			attrs := attrSet.ToSlice()
+			if code != 0 {
+				attrs = append(attrs, semconv.HTTPResponseStatusCode(code))
+			}
+
+			s.errors.Add(ctx, 1, metric.WithAttributes(attrs...))
+		}
+		err          error
+		opErrContext = ogenerrors.OperationContext{
+			Name: TestResponseIntegerUnixtimeArrayOperation,
+			ID:   "test_response_integer_unixtime_array",
+		}
+	)
+
+	var rawBody []byte
+	request, rawBody, close, err := s.decodeTestResponseIntegerUnixtimeArrayRequest(r)
+	if err != nil {
+		err = &ogenerrors.DecodeRequestError{
+			OperationContext: opErrContext,
+			Err:              err,
+		}
+		defer recordError("DecodeRequest", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
+	defer func() {
+		if err := close(); err != nil {
+			recordError("CloseRequest", err)
+		}
+	}()
+
+	var response []time.Time
+	if m := s.cfg.Middleware; m != nil {
+		mreq := middleware.Request{
+			Context:          ctx,
+			OperationName:    TestResponseIntegerUnixtimeArrayOperation,
+			OperationSummary: "",
+			OperationID:      "test_response_integer_unixtime_array",
+			Body:             request,
+			RawBody:          rawBody,
+			Params:           middleware.Parameters{},
+			Raw:              r,
+		}
+
+		type (
+			Request  = string
+			Params   = struct{}
+			Response = []time.Time
+		)
+		response, err = middleware.HookMiddleware[
+			Request,
+			Params,
+			Response,
+		](
+			m,
+			mreq,
+			nil,
+			func(ctx context.Context, request Request, params Params) (response Response, err error) {
+				response, err = s.h.TestResponseIntegerUnixtimeArray(ctx, request)
+				return response, err
+			},
+		)
+	} else {
+		response, err = s.h.TestResponseIntegerUnixtimeArray(ctx, request)
+	}
+	if err != nil {
+		defer recordError("Internal", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
+
+	if err := encodeTestResponseIntegerUnixtimeArrayResponse(response, w, span); err != nil {
+		defer recordError("EncodeResponse", err)
+		if !errors.Is(err, ht.ErrInternalServerErrorResponse) {
+			s.cfg.ErrorHandler(ctx, w, r, err)
+		}
+		return
+	}
+}
+
+// handleTestResponseIntegerUnixtimeArrayArrayRequest handles test_response_integer_unixtime_array_array operation.
+//
+// POST /test_response_integer_unixtime_array_array
+func (s *Server) handleTestResponseIntegerUnixtimeArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	statusWriter := &codeRecorder{ResponseWriter: w}
+	w = statusWriter
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("test_response_integer_unixtime_array_array"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.HTTPRouteKey.String("/test_response_integer_unixtime_array_array"),
+	}
+	// Add attributes from config.
+	otelAttrs = append(otelAttrs, s.cfg.Attributes...)
+
+	// Start a span for this request.
+	ctx, span := s.cfg.Tracer.Start(r.Context(), TestResponseIntegerUnixtimeArrayArrayOperation,
+		trace.WithAttributes(otelAttrs...),
+		serverSpanKind,
+	)
+	defer span.End()
+
+	// Add Labeler to context.
+	labeler := &Labeler{attrs: otelAttrs}
+	ctx = contextWithLabeler(ctx, labeler)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		elapsedDuration := time.Since(startTime)
+
+		attrSet := labeler.AttributeSet()
+		attrs := attrSet.ToSlice()
+		code := statusWriter.status
+		if code != 0 {
+			codeAttr := semconv.HTTPResponseStatusCode(code)
+			attrs = append(attrs, codeAttr)
+			span.SetAttributes(attrs...)
+		}
+		attrOpt := metric.WithAttributes(attrs...)
+
+		// Increment request counter.
+		s.requests.Add(ctx, 1, attrOpt)
+
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		s.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), attrOpt)
+	}()
+
+	var (
+		recordError = func(stage string, err error) {
+			span.RecordError(err)
+
+			// https://opentelemetry.io/docs/specs/semconv/http/http-spans/#status
+			// Span Status MUST be left unset if HTTP status code was in the 1xx, 2xx or 3xx ranges,
+			// unless there was another error (e.g., network error receiving the response body; or 3xx codes with
+			// max redirects exceeded), in which case status MUST be set to Error.
+			code := statusWriter.status
+			if code < 100 || code >= 500 {
+				span.SetStatus(codes.Error, stage)
+			}
+
+			attrSet := labeler.AttributeSet()
+			attrs := attrSet.ToSlice()
+			if code != 0 {
+				attrs = append(attrs, semconv.HTTPResponseStatusCode(code))
+			}
+
+			s.errors.Add(ctx, 1, metric.WithAttributes(attrs...))
+		}
+		err          error
+		opErrContext = ogenerrors.OperationContext{
+			Name: TestResponseIntegerUnixtimeArrayArrayOperation,
+			ID:   "test_response_integer_unixtime_array_array",
+		}
+	)
+
+	var rawBody []byte
+	request, rawBody, close, err := s.decodeTestResponseIntegerUnixtimeArrayArrayRequest(r)
+	if err != nil {
+		err = &ogenerrors.DecodeRequestError{
+			OperationContext: opErrContext,
+			Err:              err,
+		}
+		defer recordError("DecodeRequest", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
+	defer func() {
+		if err := close(); err != nil {
+			recordError("CloseRequest", err)
+		}
+	}()
+
+	var response [][]time.Time
+	if m := s.cfg.Middleware; m != nil {
+		mreq := middleware.Request{
+			Context:          ctx,
+			OperationName:    TestResponseIntegerUnixtimeArrayArrayOperation,
+			OperationSummary: "",
+			OperationID:      "test_response_integer_unixtime_array_array",
+			Body:             request,
+			RawBody:          rawBody,
+			Params:           middleware.Parameters{},
+			Raw:              r,
+		}
+
+		type (
+			Request  = string
+			Params   = struct{}
+			Response = [][]time.Time
+		)
+		response, err = middleware.HookMiddleware[
+			Request,
+			Params,
+			Response,
+		](
+			m,
+			mreq,
+			nil,
+			func(ctx context.Context, request Request, params Params) (response Response, err error) {
+				response, err = s.h.TestResponseIntegerUnixtimeArrayArray(ctx, request)
+				return response, err
+			},
+		)
+	} else {
+		response, err = s.h.TestResponseIntegerUnixtimeArrayArray(ctx, request)
+	}
+	if err != nil {
+		defer recordError("Internal", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
+
+	if err := encodeTestResponseIntegerUnixtimeArrayArrayResponse(response, w, span); err != nil {
+		defer recordError("EncodeResponse", err)
+		if !errors.Is(err, ht.ErrInternalServerErrorResponse) {
+			s.cfg.ErrorHandler(ctx, w, r, err)
+		}
+		return
+	}
+}
+
+// handleTestResponseIntegerUnixtimeNullableRequest handles test_response_integer_unixtime_nullable operation.
+//
+// POST /test_response_integer_unixtime_nullable
+func (s *Server) handleTestResponseIntegerUnixtimeNullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	statusWriter := &codeRecorder{ResponseWriter: w}
+	w = statusWriter
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("test_response_integer_unixtime_nullable"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.HTTPRouteKey.String("/test_response_integer_unixtime_nullable"),
+	}
+	// Add attributes from config.
+	otelAttrs = append(otelAttrs, s.cfg.Attributes...)
+
+	// Start a span for this request.
+	ctx, span := s.cfg.Tracer.Start(r.Context(), TestResponseIntegerUnixtimeNullableOperation,
+		trace.WithAttributes(otelAttrs...),
+		serverSpanKind,
+	)
+	defer span.End()
+
+	// Add Labeler to context.
+	labeler := &Labeler{attrs: otelAttrs}
+	ctx = contextWithLabeler(ctx, labeler)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		elapsedDuration := time.Since(startTime)
+
+		attrSet := labeler.AttributeSet()
+		attrs := attrSet.ToSlice()
+		code := statusWriter.status
+		if code != 0 {
+			codeAttr := semconv.HTTPResponseStatusCode(code)
+			attrs = append(attrs, codeAttr)
+			span.SetAttributes(attrs...)
+		}
+		attrOpt := metric.WithAttributes(attrs...)
+
+		// Increment request counter.
+		s.requests.Add(ctx, 1, attrOpt)
+
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		s.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), attrOpt)
+	}()
+
+	var (
+		recordError = func(stage string, err error) {
+			span.RecordError(err)
+
+			// https://opentelemetry.io/docs/specs/semconv/http/http-spans/#status
+			// Span Status MUST be left unset if HTTP status code was in the 1xx, 2xx or 3xx ranges,
+			// unless there was another error (e.g., network error receiving the response body; or 3xx codes with
+			// max redirects exceeded), in which case status MUST be set to Error.
+			code := statusWriter.status
+			if code < 100 || code >= 500 {
+				span.SetStatus(codes.Error, stage)
+			}
+
+			attrSet := labeler.AttributeSet()
+			attrs := attrSet.ToSlice()
+			if code != 0 {
+				attrs = append(attrs, semconv.HTTPResponseStatusCode(code))
+			}
+
+			s.errors.Add(ctx, 1, metric.WithAttributes(attrs...))
+		}
+		err          error
+		opErrContext = ogenerrors.OperationContext{
+			Name: TestResponseIntegerUnixtimeNullableOperation,
+			ID:   "test_response_integer_unixtime_nullable",
+		}
+	)
+
+	var rawBody []byte
+	request, rawBody, close, err := s.decodeTestResponseIntegerUnixtimeNullableRequest(r)
+	if err != nil {
+		err = &ogenerrors.DecodeRequestError{
+			OperationContext: opErrContext,
+			Err:              err,
+		}
+		defer recordError("DecodeRequest", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
+	defer func() {
+		if err := close(); err != nil {
+			recordError("CloseRequest", err)
+		}
+	}()
+
+	var response NilUnixSeconds
+	if m := s.cfg.Middleware; m != nil {
+		mreq := middleware.Request{
+			Context:          ctx,
+			OperationName:    TestResponseIntegerUnixtimeNullableOperation,
+			OperationSummary: "",
+			OperationID:      "test_response_integer_unixtime_nullable",
+			Body:             request,
+			RawBody:          rawBody,
+			Params:           middleware.Parameters{},
+			Raw:              r,
+		}
+
+		type (
+			Request  = string
+			Params   = struct{}
+			Response = NilUnixSeconds
+		)
+		response, err = middleware.HookMiddleware[
+			Request,
+			Params,
+			Response,
+		](
+			m,
+			mreq,
+			nil,
+			func(ctx context.Context, request Request, params Params) (response Response, err error) {
+				response, err = s.h.TestResponseIntegerUnixtimeNullable(ctx, request)
+				return response, err
+			},
+		)
+	} else {
+		response, err = s.h.TestResponseIntegerUnixtimeNullable(ctx, request)
+	}
+	if err != nil {
+		defer recordError("Internal", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
+
+	if err := encodeTestResponseIntegerUnixtimeNullableResponse(response, w, span); err != nil {
+		defer recordError("EncodeResponse", err)
+		if !errors.Is(err, ht.ErrInternalServerErrorResponse) {
+			s.cfg.ErrorHandler(ctx, w, r, err)
+		}
+		return
+	}
+}
+
+// handleTestResponseIntegerUnixtimeNullableArrayRequest handles test_response_integer_unixtime_nullable_array operation.
+//
+// POST /test_response_integer_unixtime_nullable_array
+func (s *Server) handleTestResponseIntegerUnixtimeNullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	statusWriter := &codeRecorder{ResponseWriter: w}
+	w = statusWriter
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("test_response_integer_unixtime_nullable_array"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.HTTPRouteKey.String("/test_response_integer_unixtime_nullable_array"),
+	}
+	// Add attributes from config.
+	otelAttrs = append(otelAttrs, s.cfg.Attributes...)
+
+	// Start a span for this request.
+	ctx, span := s.cfg.Tracer.Start(r.Context(), TestResponseIntegerUnixtimeNullableArrayOperation,
+		trace.WithAttributes(otelAttrs...),
+		serverSpanKind,
+	)
+	defer span.End()
+
+	// Add Labeler to context.
+	labeler := &Labeler{attrs: otelAttrs}
+	ctx = contextWithLabeler(ctx, labeler)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		elapsedDuration := time.Since(startTime)
+
+		attrSet := labeler.AttributeSet()
+		attrs := attrSet.ToSlice()
+		code := statusWriter.status
+		if code != 0 {
+			codeAttr := semconv.HTTPResponseStatusCode(code)
+			attrs = append(attrs, codeAttr)
+			span.SetAttributes(attrs...)
+		}
+		attrOpt := metric.WithAttributes(attrs...)
+
+		// Increment request counter.
+		s.requests.Add(ctx, 1, attrOpt)
+
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		s.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), attrOpt)
+	}()
+
+	var (
+		recordError = func(stage string, err error) {
+			span.RecordError(err)
+
+			// https://opentelemetry.io/docs/specs/semconv/http/http-spans/#status
+			// Span Status MUST be left unset if HTTP status code was in the 1xx, 2xx or 3xx ranges,
+			// unless there was another error (e.g., network error receiving the response body; or 3xx codes with
+			// max redirects exceeded), in which case status MUST be set to Error.
+			code := statusWriter.status
+			if code < 100 || code >= 500 {
+				span.SetStatus(codes.Error, stage)
+			}
+
+			attrSet := labeler.AttributeSet()
+			attrs := attrSet.ToSlice()
+			if code != 0 {
+				attrs = append(attrs, semconv.HTTPResponseStatusCode(code))
+			}
+
+			s.errors.Add(ctx, 1, metric.WithAttributes(attrs...))
+		}
+		err          error
+		opErrContext = ogenerrors.OperationContext{
+			Name: TestResponseIntegerUnixtimeNullableArrayOperation,
+			ID:   "test_response_integer_unixtime_nullable_array",
+		}
+	)
+
+	var rawBody []byte
+	request, rawBody, close, err := s.decodeTestResponseIntegerUnixtimeNullableArrayRequest(r)
+	if err != nil {
+		err = &ogenerrors.DecodeRequestError{
+			OperationContext: opErrContext,
+			Err:              err,
+		}
+		defer recordError("DecodeRequest", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
+	defer func() {
+		if err := close(); err != nil {
+			recordError("CloseRequest", err)
+		}
+	}()
+
+	var response []NilUnixSeconds
+	if m := s.cfg.Middleware; m != nil {
+		mreq := middleware.Request{
+			Context:          ctx,
+			OperationName:    TestResponseIntegerUnixtimeNullableArrayOperation,
+			OperationSummary: "",
+			OperationID:      "test_response_integer_unixtime_nullable_array",
+			Body:             request,
+			RawBody:          rawBody,
+			Params:           middleware.Parameters{},
+			Raw:              r,
+		}
+
+		type (
+			Request  = string
+			Params   = struct{}
+			Response = []NilUnixSeconds
+		)
+		response, err = middleware.HookMiddleware[
+			Request,
+			Params,
+			Response,
+		](
+			m,
+			mreq,
+			nil,
+			func(ctx context.Context, request Request, params Params) (response Response, err error) {
+				response, err = s.h.TestResponseIntegerUnixtimeNullableArray(ctx, request)
+				return response, err
+			},
+		)
+	} else {
+		response, err = s.h.TestResponseIntegerUnixtimeNullableArray(ctx, request)
+	}
+	if err != nil {
+		defer recordError("Internal", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
+
+	if err := encodeTestResponseIntegerUnixtimeNullableArrayResponse(response, w, span); err != nil {
+		defer recordError("EncodeResponse", err)
+		if !errors.Is(err, ht.ErrInternalServerErrorResponse) {
+			s.cfg.ErrorHandler(ctx, w, r, err)
+		}
+		return
+	}
+}
+
+// handleTestResponseIntegerUnixtimeNullableArrayArrayRequest handles test_response_integer_unixtime_nullable_array_array operation.
+//
+// POST /test_response_integer_unixtime_nullable_array_array
+func (s *Server) handleTestResponseIntegerUnixtimeNullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	statusWriter := &codeRecorder{ResponseWriter: w}
+	w = statusWriter
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("test_response_integer_unixtime_nullable_array_array"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.HTTPRouteKey.String("/test_response_integer_unixtime_nullable_array_array"),
+	}
+	// Add attributes from config.
+	otelAttrs = append(otelAttrs, s.cfg.Attributes...)
+
+	// Start a span for this request.
+	ctx, span := s.cfg.Tracer.Start(r.Context(), TestResponseIntegerUnixtimeNullableArrayArrayOperation,
+		trace.WithAttributes(otelAttrs...),
+		serverSpanKind,
+	)
+	defer span.End()
+
+	// Add Labeler to context.
+	labeler := &Labeler{attrs: otelAttrs}
+	ctx = contextWithLabeler(ctx, labeler)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		elapsedDuration := time.Since(startTime)
+
+		attrSet := labeler.AttributeSet()
+		attrs := attrSet.ToSlice()
+		code := statusWriter.status
+		if code != 0 {
+			codeAttr := semconv.HTTPResponseStatusCode(code)
+			attrs = append(attrs, codeAttr)
+			span.SetAttributes(attrs...)
+		}
+		attrOpt := metric.WithAttributes(attrs...)
+
+		// Increment request counter.
+		s.requests.Add(ctx, 1, attrOpt)
+
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		s.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), attrOpt)
+	}()
+
+	var (
+		recordError = func(stage string, err error) {
+			span.RecordError(err)
+
+			// https://opentelemetry.io/docs/specs/semconv/http/http-spans/#status
+			// Span Status MUST be left unset if HTTP status code was in the 1xx, 2xx or 3xx ranges,
+			// unless there was another error (e.g., network error receiving the response body; or 3xx codes with
+			// max redirects exceeded), in which case status MUST be set to Error.
+			code := statusWriter.status
+			if code < 100 || code >= 500 {
+				span.SetStatus(codes.Error, stage)
+			}
+
+			attrSet := labeler.AttributeSet()
+			attrs := attrSet.ToSlice()
+			if code != 0 {
+				attrs = append(attrs, semconv.HTTPResponseStatusCode(code))
+			}
+
+			s.errors.Add(ctx, 1, metric.WithAttributes(attrs...))
+		}
+		err          error
+		opErrContext = ogenerrors.OperationContext{
+			Name: TestResponseIntegerUnixtimeNullableArrayArrayOperation,
+			ID:   "test_response_integer_unixtime_nullable_array_array",
+		}
+	)
+
+	var rawBody []byte
+	request, rawBody, close, err := s.decodeTestResponseIntegerUnixtimeNullableArrayArrayRequest(r)
+	if err != nil {
+		err = &ogenerrors.DecodeRequestError{
+			OperationContext: opErrContext,
+			Err:              err,
+		}
+		defer recordError("DecodeRequest", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
+	defer func() {
+		if err := close(); err != nil {
+			recordError("CloseRequest", err)
+		}
+	}()
+
+	var response [][]NilUnixSeconds
+	if m := s.cfg.Middleware; m != nil {
+		mreq := middleware.Request{
+			Context:          ctx,
+			OperationName:    TestResponseIntegerUnixtimeNullableArrayArrayOperation,
+			OperationSummary: "",
+			OperationID:      "test_response_integer_unixtime_nullable_array_array",
+			Body:             request,
+			RawBody:          rawBody,
+			Params:           middleware.Parameters{},
+			Raw:              r,
+		}
+
+		type (
+			Request  = string
+			Params   = struct{}
+			Response = [][]NilUnixSeconds
+		)
+		response, err = middleware.HookMiddleware[
+			Request,
+			Params,
+			Response,
+		](
+			m,
+			mreq,
+			nil,
+			func(ctx context.Context, request Request, params Params) (response Response, err error) {
+				response, err = s.h.TestResponseIntegerUnixtimeNullableArrayArray(ctx, request)
+				return response, err
+			},
+		)
+	} else {
+		response, err = s.h.TestResponseIntegerUnixtimeNullableArrayArray(ctx, request)
+	}
+	if err != nil {
+		defer recordError("Internal", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
+
+	if err := encodeTestResponseIntegerUnixtimeNullableArrayArrayResponse(response, w, span); err != nil {
+		defer recordError("EncodeResponse", err)
+		if !errors.Is(err, ht.ErrInternalServerErrorResponse) {
+			s.cfg.ErrorHandler(ctx, w, r, err)
+		}
+		return
+	}
+}
+
 // handleTestResponseNullRequest handles test_response_null operation.
 //
 // POST /test_response_null
 func (s *Server) handleTestResponseNullRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_null"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -115433,6 +122124,9 @@ func (s *Server) handleTestResponseNullRequest(args [0]string, argsEscaped bool,
 //
 // POST /test_response_null_array
 func (s *Server) handleTestResponseNullArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_null_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -115574,6 +122268,9 @@ func (s *Server) handleTestResponseNullArrayRequest(args [0]string, argsEscaped 
 //
 // POST /test_response_null_array_array
 func (s *Server) handleTestResponseNullArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_null_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -115715,6 +122412,9 @@ func (s *Server) handleTestResponseNullArrayArrayRequest(args [0]string, argsEsc
 //
 // POST /test_response_null_nullable
 func (s *Server) handleTestResponseNullNullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_null_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -115856,6 +122556,9 @@ func (s *Server) handleTestResponseNullNullableRequest(args [0]string, argsEscap
 //
 // POST /test_response_null_nullable_array
 func (s *Server) handleTestResponseNullNullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_null_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -115997,6 +122700,9 @@ func (s *Server) handleTestResponseNullNullableArrayRequest(args [0]string, args
 //
 // POST /test_response_null_nullable_array_array
 func (s *Server) handleTestResponseNullNullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_null_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -116138,6 +122844,9 @@ func (s *Server) handleTestResponseNullNullableArrayArrayRequest(args [0]string,
 //
 // POST /test_response_number
 func (s *Server) handleTestResponseNumberRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_number"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -116279,6 +122988,9 @@ func (s *Server) handleTestResponseNumberRequest(args [0]string, argsEscaped boo
 //
 // POST /test_response_number_array
 func (s *Server) handleTestResponseNumberArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_number_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -116420,6 +123132,9 @@ func (s *Server) handleTestResponseNumberArrayRequest(args [0]string, argsEscape
 //
 // POST /test_response_number_array_array
 func (s *Server) handleTestResponseNumberArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_number_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -116561,6 +123276,9 @@ func (s *Server) handleTestResponseNumberArrayArrayRequest(args [0]string, argsE
 //
 // POST /test_response_number_decimal
 func (s *Server) handleTestResponseNumberDecimalRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_number_decimal"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -116702,6 +123420,9 @@ func (s *Server) handleTestResponseNumberDecimalRequest(args [0]string, argsEsca
 //
 // POST /test_response_number_decimal_array
 func (s *Server) handleTestResponseNumberDecimalArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_number_decimal_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -116843,6 +123564,9 @@ func (s *Server) handleTestResponseNumberDecimalArrayRequest(args [0]string, arg
 //
 // POST /test_response_number_decimal_array_array
 func (s *Server) handleTestResponseNumberDecimalArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_number_decimal_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -116984,6 +123708,9 @@ func (s *Server) handleTestResponseNumberDecimalArrayArrayRequest(args [0]string
 //
 // POST /test_response_number_decimal_nullable
 func (s *Server) handleTestResponseNumberDecimalNullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_number_decimal_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -117125,6 +123852,9 @@ func (s *Server) handleTestResponseNumberDecimalNullableRequest(args [0]string, 
 //
 // POST /test_response_number_decimal_nullable_array
 func (s *Server) handleTestResponseNumberDecimalNullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_number_decimal_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -117266,6 +123996,9 @@ func (s *Server) handleTestResponseNumberDecimalNullableArrayRequest(args [0]str
 //
 // POST /test_response_number_decimal_nullable_array_array
 func (s *Server) handleTestResponseNumberDecimalNullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_number_decimal_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -117407,6 +124140,9 @@ func (s *Server) handleTestResponseNumberDecimalNullableArrayArrayRequest(args [
 //
 // POST /test_response_number_double
 func (s *Server) handleTestResponseNumberDoubleRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_number_double"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -117548,6 +124284,9 @@ func (s *Server) handleTestResponseNumberDoubleRequest(args [0]string, argsEscap
 //
 // POST /test_response_number_double_array
 func (s *Server) handleTestResponseNumberDoubleArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_number_double_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -117689,6 +124428,9 @@ func (s *Server) handleTestResponseNumberDoubleArrayRequest(args [0]string, args
 //
 // POST /test_response_number_double_array_array
 func (s *Server) handleTestResponseNumberDoubleArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_number_double_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -117830,6 +124572,9 @@ func (s *Server) handleTestResponseNumberDoubleArrayArrayRequest(args [0]string,
 //
 // POST /test_response_number_double_nullable
 func (s *Server) handleTestResponseNumberDoubleNullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_number_double_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -117971,6 +124716,9 @@ func (s *Server) handleTestResponseNumberDoubleNullableRequest(args [0]string, a
 //
 // POST /test_response_number_double_nullable_array
 func (s *Server) handleTestResponseNumberDoubleNullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_number_double_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -118112,6 +124860,9 @@ func (s *Server) handleTestResponseNumberDoubleNullableArrayRequest(args [0]stri
 //
 // POST /test_response_number_double_nullable_array_array
 func (s *Server) handleTestResponseNumberDoubleNullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_number_double_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -118253,6 +125004,9 @@ func (s *Server) handleTestResponseNumberDoubleNullableArrayArrayRequest(args [0
 //
 // POST /test_response_number_float
 func (s *Server) handleTestResponseNumberFloatRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_number_float"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -118394,6 +125148,9 @@ func (s *Server) handleTestResponseNumberFloatRequest(args [0]string, argsEscape
 //
 // POST /test_response_number_float_array
 func (s *Server) handleTestResponseNumberFloatArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_number_float_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -118535,6 +125292,9 @@ func (s *Server) handleTestResponseNumberFloatArrayRequest(args [0]string, argsE
 //
 // POST /test_response_number_float_array_array
 func (s *Server) handleTestResponseNumberFloatArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_number_float_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -118676,6 +125436,9 @@ func (s *Server) handleTestResponseNumberFloatArrayArrayRequest(args [0]string, 
 //
 // POST /test_response_number_float_nullable
 func (s *Server) handleTestResponseNumberFloatNullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_number_float_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -118817,6 +125580,9 @@ func (s *Server) handleTestResponseNumberFloatNullableRequest(args [0]string, ar
 //
 // POST /test_response_number_float_nullable_array
 func (s *Server) handleTestResponseNumberFloatNullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_number_float_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -118958,6 +125724,9 @@ func (s *Server) handleTestResponseNumberFloatNullableArrayRequest(args [0]strin
 //
 // POST /test_response_number_float_nullable_array_array
 func (s *Server) handleTestResponseNumberFloatNullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_number_float_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -119099,6 +125868,9 @@ func (s *Server) handleTestResponseNumberFloatNullableArrayArrayRequest(args [0]
 //
 // POST /test_response_number_int32
 func (s *Server) handleTestResponseNumberInt32Request(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_number_int32"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -119240,6 +126012,9 @@ func (s *Server) handleTestResponseNumberInt32Request(args [0]string, argsEscape
 //
 // POST /test_response_number_int32_array
 func (s *Server) handleTestResponseNumberInt32ArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_number_int32_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -119381,6 +126156,9 @@ func (s *Server) handleTestResponseNumberInt32ArrayRequest(args [0]string, argsE
 //
 // POST /test_response_number_int32_array_array
 func (s *Server) handleTestResponseNumberInt32ArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_number_int32_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -119522,6 +126300,9 @@ func (s *Server) handleTestResponseNumberInt32ArrayArrayRequest(args [0]string, 
 //
 // POST /test_response_number_int32_nullable
 func (s *Server) handleTestResponseNumberInt32NullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_number_int32_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -119663,6 +126444,9 @@ func (s *Server) handleTestResponseNumberInt32NullableRequest(args [0]string, ar
 //
 // POST /test_response_number_int32_nullable_array
 func (s *Server) handleTestResponseNumberInt32NullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_number_int32_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -119804,6 +126588,9 @@ func (s *Server) handleTestResponseNumberInt32NullableArrayRequest(args [0]strin
 //
 // POST /test_response_number_int32_nullable_array_array
 func (s *Server) handleTestResponseNumberInt32NullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_number_int32_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -119945,6 +126732,9 @@ func (s *Server) handleTestResponseNumberInt32NullableArrayArrayRequest(args [0]
 //
 // POST /test_response_number_int64
 func (s *Server) handleTestResponseNumberInt64Request(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_number_int64"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -120086,6 +126876,9 @@ func (s *Server) handleTestResponseNumberInt64Request(args [0]string, argsEscape
 //
 // POST /test_response_number_int64_array
 func (s *Server) handleTestResponseNumberInt64ArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_number_int64_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -120227,6 +127020,9 @@ func (s *Server) handleTestResponseNumberInt64ArrayRequest(args [0]string, argsE
 //
 // POST /test_response_number_int64_array_array
 func (s *Server) handleTestResponseNumberInt64ArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_number_int64_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -120368,6 +127164,9 @@ func (s *Server) handleTestResponseNumberInt64ArrayArrayRequest(args [0]string, 
 //
 // POST /test_response_number_int64_nullable
 func (s *Server) handleTestResponseNumberInt64NullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_number_int64_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -120509,6 +127308,9 @@ func (s *Server) handleTestResponseNumberInt64NullableRequest(args [0]string, ar
 //
 // POST /test_response_number_int64_nullable_array
 func (s *Server) handleTestResponseNumberInt64NullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_number_int64_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -120650,6 +127452,9 @@ func (s *Server) handleTestResponseNumberInt64NullableArrayRequest(args [0]strin
 //
 // POST /test_response_number_int64_nullable_array_array
 func (s *Server) handleTestResponseNumberInt64NullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_number_int64_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -120791,6 +127596,9 @@ func (s *Server) handleTestResponseNumberInt64NullableArrayArrayRequest(args [0]
 //
 // POST /test_response_number_nullable
 func (s *Server) handleTestResponseNumberNullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_number_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -120932,6 +127740,9 @@ func (s *Server) handleTestResponseNumberNullableRequest(args [0]string, argsEsc
 //
 // POST /test_response_number_nullable_array
 func (s *Server) handleTestResponseNumberNullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_number_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -121073,6 +127884,9 @@ func (s *Server) handleTestResponseNumberNullableArrayRequest(args [0]string, ar
 //
 // POST /test_response_number_nullable_array_array
 func (s *Server) handleTestResponseNumberNullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_number_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -121214,6 +128028,9 @@ func (s *Server) handleTestResponseNumberNullableArrayArrayRequest(args [0]strin
 //
 // POST /test_response_string
 func (s *Server) handleTestResponseStringRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -121355,6 +128172,9 @@ func (s *Server) handleTestResponseStringRequest(args [0]string, argsEscaped boo
 //
 // POST /test_response_string_array
 func (s *Server) handleTestResponseStringArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -121496,6 +128316,9 @@ func (s *Server) handleTestResponseStringArrayRequest(args [0]string, argsEscape
 //
 // POST /test_response_string_array_array
 func (s *Server) handleTestResponseStringArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -121637,6 +128460,9 @@ func (s *Server) handleTestResponseStringArrayArrayRequest(args [0]string, argsE
 //
 // POST /test_response_string_base64
 func (s *Server) handleTestResponseStringBase64Request(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_base64"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -121778,6 +128604,9 @@ func (s *Server) handleTestResponseStringBase64Request(args [0]string, argsEscap
 //
 // POST /test_response_string_base64_array
 func (s *Server) handleTestResponseStringBase64ArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_base64_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -121919,6 +128748,9 @@ func (s *Server) handleTestResponseStringBase64ArrayRequest(args [0]string, args
 //
 // POST /test_response_string_base64_array_array
 func (s *Server) handleTestResponseStringBase64ArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_base64_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -122060,6 +128892,9 @@ func (s *Server) handleTestResponseStringBase64ArrayArrayRequest(args [0]string,
 //
 // POST /test_response_string_base64_nullable
 func (s *Server) handleTestResponseStringBase64NullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_base64_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -122201,6 +129036,9 @@ func (s *Server) handleTestResponseStringBase64NullableRequest(args [0]string, a
 //
 // POST /test_response_string_base64_nullable_array
 func (s *Server) handleTestResponseStringBase64NullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_base64_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -122342,6 +129180,9 @@ func (s *Server) handleTestResponseStringBase64NullableArrayRequest(args [0]stri
 //
 // POST /test_response_string_base64_nullable_array_array
 func (s *Server) handleTestResponseStringBase64NullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_base64_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -122483,6 +129324,9 @@ func (s *Server) handleTestResponseStringBase64NullableArrayArrayRequest(args [0
 //
 // POST /test_response_string_binary
 func (s *Server) handleTestResponseStringBinaryRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_binary"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -122624,6 +129468,9 @@ func (s *Server) handleTestResponseStringBinaryRequest(args [0]string, argsEscap
 //
 // POST /test_response_string_binary_array
 func (s *Server) handleTestResponseStringBinaryArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_binary_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -122765,6 +129612,9 @@ func (s *Server) handleTestResponseStringBinaryArrayRequest(args [0]string, args
 //
 // POST /test_response_string_binary_array_array
 func (s *Server) handleTestResponseStringBinaryArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_binary_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -122906,6 +129756,9 @@ func (s *Server) handleTestResponseStringBinaryArrayArrayRequest(args [0]string,
 //
 // POST /test_response_string_binary_nullable
 func (s *Server) handleTestResponseStringBinaryNullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_binary_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -123047,6 +129900,9 @@ func (s *Server) handleTestResponseStringBinaryNullableRequest(args [0]string, a
 //
 // POST /test_response_string_binary_nullable_array
 func (s *Server) handleTestResponseStringBinaryNullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_binary_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -123188,6 +130044,9 @@ func (s *Server) handleTestResponseStringBinaryNullableArrayRequest(args [0]stri
 //
 // POST /test_response_string_binary_nullable_array_array
 func (s *Server) handleTestResponseStringBinaryNullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_binary_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -123329,6 +130188,9 @@ func (s *Server) handleTestResponseStringBinaryNullableArrayArrayRequest(args [0
 //
 // POST /test_response_string_byte
 func (s *Server) handleTestResponseStringByteRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_byte"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -123470,6 +130332,9 @@ func (s *Server) handleTestResponseStringByteRequest(args [0]string, argsEscaped
 //
 // POST /test_response_string_byte_array
 func (s *Server) handleTestResponseStringByteArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_byte_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -123611,6 +130476,9 @@ func (s *Server) handleTestResponseStringByteArrayRequest(args [0]string, argsEs
 //
 // POST /test_response_string_byte_array_array
 func (s *Server) handleTestResponseStringByteArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_byte_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -123752,6 +130620,9 @@ func (s *Server) handleTestResponseStringByteArrayArrayRequest(args [0]string, a
 //
 // POST /test_response_string_byte_nullable
 func (s *Server) handleTestResponseStringByteNullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_byte_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -123893,6 +130764,9 @@ func (s *Server) handleTestResponseStringByteNullableRequest(args [0]string, arg
 //
 // POST /test_response_string_byte_nullable_array
 func (s *Server) handleTestResponseStringByteNullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_byte_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -124034,6 +130908,9 @@ func (s *Server) handleTestResponseStringByteNullableArrayRequest(args [0]string
 //
 // POST /test_response_string_byte_nullable_array_array
 func (s *Server) handleTestResponseStringByteNullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_byte_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -124175,6 +131052,9 @@ func (s *Server) handleTestResponseStringByteNullableArrayArrayRequest(args [0]s
 //
 // POST /test_response_string_date
 func (s *Server) handleTestResponseStringDateRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_date"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -124316,6 +131196,9 @@ func (s *Server) handleTestResponseStringDateRequest(args [0]string, argsEscaped
 //
 // POST /test_response_string_date_array
 func (s *Server) handleTestResponseStringDateArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_date_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -124457,6 +131340,9 @@ func (s *Server) handleTestResponseStringDateArrayRequest(args [0]string, argsEs
 //
 // POST /test_response_string_date_array_array
 func (s *Server) handleTestResponseStringDateArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_date_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -124598,6 +131484,9 @@ func (s *Server) handleTestResponseStringDateArrayArrayRequest(args [0]string, a
 //
 // POST /test_response_string_date_nullable
 func (s *Server) handleTestResponseStringDateNullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_date_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -124739,6 +131628,9 @@ func (s *Server) handleTestResponseStringDateNullableRequest(args [0]string, arg
 //
 // POST /test_response_string_date_nullable_array
 func (s *Server) handleTestResponseStringDateNullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_date_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -124880,6 +131772,9 @@ func (s *Server) handleTestResponseStringDateNullableArrayRequest(args [0]string
 //
 // POST /test_response_string_date_nullable_array_array
 func (s *Server) handleTestResponseStringDateNullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_date_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -125021,6 +131916,9 @@ func (s *Server) handleTestResponseStringDateNullableArrayArrayRequest(args [0]s
 //
 // POST /test_response_string_date-time
 func (s *Server) handleTestResponseStringDateTimeRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_date-time"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -125162,6 +132060,9 @@ func (s *Server) handleTestResponseStringDateTimeRequest(args [0]string, argsEsc
 //
 // POST /test_response_string_date-time_array
 func (s *Server) handleTestResponseStringDateTimeArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_date-time_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -125303,6 +132204,9 @@ func (s *Server) handleTestResponseStringDateTimeArrayRequest(args [0]string, ar
 //
 // POST /test_response_string_date-time_array_array
 func (s *Server) handleTestResponseStringDateTimeArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_date-time_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -125444,6 +132348,9 @@ func (s *Server) handleTestResponseStringDateTimeArrayArrayRequest(args [0]strin
 //
 // POST /test_response_string_date-time_nullable
 func (s *Server) handleTestResponseStringDateTimeNullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_date-time_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -125585,6 +132492,9 @@ func (s *Server) handleTestResponseStringDateTimeNullableRequest(args [0]string,
 //
 // POST /test_response_string_date-time_nullable_array
 func (s *Server) handleTestResponseStringDateTimeNullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_date-time_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -125726,6 +132636,9 @@ func (s *Server) handleTestResponseStringDateTimeNullableArrayRequest(args [0]st
 //
 // POST /test_response_string_date-time_nullable_array_array
 func (s *Server) handleTestResponseStringDateTimeNullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_date-time_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -125867,6 +132780,9 @@ func (s *Server) handleTestResponseStringDateTimeNullableArrayArrayRequest(args 
 //
 // POST /test_response_string_decimal
 func (s *Server) handleTestResponseStringDecimalRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_decimal"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -126008,6 +132924,9 @@ func (s *Server) handleTestResponseStringDecimalRequest(args [0]string, argsEsca
 //
 // POST /test_response_string_decimal_array
 func (s *Server) handleTestResponseStringDecimalArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_decimal_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -126149,6 +133068,9 @@ func (s *Server) handleTestResponseStringDecimalArrayRequest(args [0]string, arg
 //
 // POST /test_response_string_decimal_array_array
 func (s *Server) handleTestResponseStringDecimalArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_decimal_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -126290,6 +133212,9 @@ func (s *Server) handleTestResponseStringDecimalArrayArrayRequest(args [0]string
 //
 // POST /test_response_string_decimal_nullable
 func (s *Server) handleTestResponseStringDecimalNullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_decimal_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -126431,6 +133356,9 @@ func (s *Server) handleTestResponseStringDecimalNullableRequest(args [0]string, 
 //
 // POST /test_response_string_decimal_nullable_array
 func (s *Server) handleTestResponseStringDecimalNullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_decimal_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -126572,6 +133500,9 @@ func (s *Server) handleTestResponseStringDecimalNullableArrayRequest(args [0]str
 //
 // POST /test_response_string_decimal_nullable_array_array
 func (s *Server) handleTestResponseStringDecimalNullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_decimal_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -126713,6 +133644,9 @@ func (s *Server) handleTestResponseStringDecimalNullableArrayArrayRequest(args [
 //
 // POST /test_response_string_duration
 func (s *Server) handleTestResponseStringDurationRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_duration"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -126854,6 +133788,9 @@ func (s *Server) handleTestResponseStringDurationRequest(args [0]string, argsEsc
 //
 // POST /test_response_string_duration_array
 func (s *Server) handleTestResponseStringDurationArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_duration_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -126995,6 +133932,9 @@ func (s *Server) handleTestResponseStringDurationArrayRequest(args [0]string, ar
 //
 // POST /test_response_string_duration_array_array
 func (s *Server) handleTestResponseStringDurationArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_duration_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -127136,6 +134076,9 @@ func (s *Server) handleTestResponseStringDurationArrayArrayRequest(args [0]strin
 //
 // POST /test_response_string_duration_nullable
 func (s *Server) handleTestResponseStringDurationNullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_duration_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -127277,6 +134220,9 @@ func (s *Server) handleTestResponseStringDurationNullableRequest(args [0]string,
 //
 // POST /test_response_string_duration_nullable_array
 func (s *Server) handleTestResponseStringDurationNullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_duration_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -127418,6 +134364,9 @@ func (s *Server) handleTestResponseStringDurationNullableArrayRequest(args [0]st
 //
 // POST /test_response_string_duration_nullable_array_array
 func (s *Server) handleTestResponseStringDurationNullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_duration_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -127559,6 +134508,9 @@ func (s *Server) handleTestResponseStringDurationNullableArrayArrayRequest(args 
 //
 // POST /test_response_string_email
 func (s *Server) handleTestResponseStringEmailRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_email"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -127700,6 +134652,9 @@ func (s *Server) handleTestResponseStringEmailRequest(args [0]string, argsEscape
 //
 // POST /test_response_string_email_array
 func (s *Server) handleTestResponseStringEmailArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_email_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -127841,6 +134796,9 @@ func (s *Server) handleTestResponseStringEmailArrayRequest(args [0]string, argsE
 //
 // POST /test_response_string_email_array_array
 func (s *Server) handleTestResponseStringEmailArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_email_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -127982,6 +134940,9 @@ func (s *Server) handleTestResponseStringEmailArrayArrayRequest(args [0]string, 
 //
 // POST /test_response_string_email_nullable
 func (s *Server) handleTestResponseStringEmailNullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_email_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -128123,6 +135084,9 @@ func (s *Server) handleTestResponseStringEmailNullableRequest(args [0]string, ar
 //
 // POST /test_response_string_email_nullable_array
 func (s *Server) handleTestResponseStringEmailNullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_email_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -128264,6 +135228,9 @@ func (s *Server) handleTestResponseStringEmailNullableArrayRequest(args [0]strin
 //
 // POST /test_response_string_email_nullable_array_array
 func (s *Server) handleTestResponseStringEmailNullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_email_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -128405,6 +135372,9 @@ func (s *Server) handleTestResponseStringEmailNullableArrayArrayRequest(args [0]
 //
 // POST /test_response_string_float32
 func (s *Server) handleTestResponseStringFloat32Request(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_float32"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -128546,6 +135516,9 @@ func (s *Server) handleTestResponseStringFloat32Request(args [0]string, argsEsca
 //
 // POST /test_response_string_float32_array
 func (s *Server) handleTestResponseStringFloat32ArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_float32_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -128687,6 +135660,9 @@ func (s *Server) handleTestResponseStringFloat32ArrayRequest(args [0]string, arg
 //
 // POST /test_response_string_float32_array_array
 func (s *Server) handleTestResponseStringFloat32ArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_float32_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -128828,6 +135804,9 @@ func (s *Server) handleTestResponseStringFloat32ArrayArrayRequest(args [0]string
 //
 // POST /test_response_string_float32_nullable
 func (s *Server) handleTestResponseStringFloat32NullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_float32_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -128969,6 +135948,9 @@ func (s *Server) handleTestResponseStringFloat32NullableRequest(args [0]string, 
 //
 // POST /test_response_string_float32_nullable_array
 func (s *Server) handleTestResponseStringFloat32NullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_float32_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -129110,6 +136092,9 @@ func (s *Server) handleTestResponseStringFloat32NullableArrayRequest(args [0]str
 //
 // POST /test_response_string_float32_nullable_array_array
 func (s *Server) handleTestResponseStringFloat32NullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_float32_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -129251,6 +136236,9 @@ func (s *Server) handleTestResponseStringFloat32NullableArrayArrayRequest(args [
 //
 // POST /test_response_string_float64
 func (s *Server) handleTestResponseStringFloat64Request(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_float64"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -129392,6 +136380,9 @@ func (s *Server) handleTestResponseStringFloat64Request(args [0]string, argsEsca
 //
 // POST /test_response_string_float64_array
 func (s *Server) handleTestResponseStringFloat64ArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_float64_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -129533,6 +136524,9 @@ func (s *Server) handleTestResponseStringFloat64ArrayRequest(args [0]string, arg
 //
 // POST /test_response_string_float64_array_array
 func (s *Server) handleTestResponseStringFloat64ArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_float64_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -129674,6 +136668,9 @@ func (s *Server) handleTestResponseStringFloat64ArrayArrayRequest(args [0]string
 //
 // POST /test_response_string_float64_nullable
 func (s *Server) handleTestResponseStringFloat64NullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_float64_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -129815,6 +136812,9 @@ func (s *Server) handleTestResponseStringFloat64NullableRequest(args [0]string, 
 //
 // POST /test_response_string_float64_nullable_array
 func (s *Server) handleTestResponseStringFloat64NullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_float64_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -129956,6 +136956,9 @@ func (s *Server) handleTestResponseStringFloat64NullableArrayRequest(args [0]str
 //
 // POST /test_response_string_float64_nullable_array_array
 func (s *Server) handleTestResponseStringFloat64NullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_float64_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -130097,6 +137100,9 @@ func (s *Server) handleTestResponseStringFloat64NullableArrayArrayRequest(args [
 //
 // POST /test_response_string_http-date
 func (s *Server) handleTestResponseStringHTTPDateRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_http-date"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -130238,6 +137244,9 @@ func (s *Server) handleTestResponseStringHTTPDateRequest(args [0]string, argsEsc
 //
 // POST /test_response_string_http-date_array
 func (s *Server) handleTestResponseStringHTTPDateArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_http-date_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -130379,6 +137388,9 @@ func (s *Server) handleTestResponseStringHTTPDateArrayRequest(args [0]string, ar
 //
 // POST /test_response_string_http-date_array_array
 func (s *Server) handleTestResponseStringHTTPDateArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_http-date_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -130520,6 +137532,9 @@ func (s *Server) handleTestResponseStringHTTPDateArrayArrayRequest(args [0]strin
 //
 // POST /test_response_string_http-date_nullable
 func (s *Server) handleTestResponseStringHTTPDateNullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_http-date_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -130661,6 +137676,9 @@ func (s *Server) handleTestResponseStringHTTPDateNullableRequest(args [0]string,
 //
 // POST /test_response_string_http-date_nullable_array
 func (s *Server) handleTestResponseStringHTTPDateNullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_http-date_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -130802,6 +137820,9 @@ func (s *Server) handleTestResponseStringHTTPDateNullableArrayRequest(args [0]st
 //
 // POST /test_response_string_http-date_nullable_array_array
 func (s *Server) handleTestResponseStringHTTPDateNullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_http-date_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -130943,6 +137964,9 @@ func (s *Server) handleTestResponseStringHTTPDateNullableArrayArrayRequest(args 
 //
 // POST /test_response_string_hostname
 func (s *Server) handleTestResponseStringHostnameRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_hostname"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -131084,6 +138108,9 @@ func (s *Server) handleTestResponseStringHostnameRequest(args [0]string, argsEsc
 //
 // POST /test_response_string_hostname_array
 func (s *Server) handleTestResponseStringHostnameArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_hostname_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -131225,6 +138252,9 @@ func (s *Server) handleTestResponseStringHostnameArrayRequest(args [0]string, ar
 //
 // POST /test_response_string_hostname_array_array
 func (s *Server) handleTestResponseStringHostnameArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_hostname_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -131366,6 +138396,9 @@ func (s *Server) handleTestResponseStringHostnameArrayArrayRequest(args [0]strin
 //
 // POST /test_response_string_hostname_nullable
 func (s *Server) handleTestResponseStringHostnameNullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_hostname_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -131507,6 +138540,9 @@ func (s *Server) handleTestResponseStringHostnameNullableRequest(args [0]string,
 //
 // POST /test_response_string_hostname_nullable_array
 func (s *Server) handleTestResponseStringHostnameNullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_hostname_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -131648,6 +138684,9 @@ func (s *Server) handleTestResponseStringHostnameNullableArrayRequest(args [0]st
 //
 // POST /test_response_string_hostname_nullable_array_array
 func (s *Server) handleTestResponseStringHostnameNullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_hostname_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -131789,6 +138828,9 @@ func (s *Server) handleTestResponseStringHostnameNullableArrayArrayRequest(args 
 //
 // POST /test_response_string_ip
 func (s *Server) handleTestResponseStringIPRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_ip"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -131930,6 +138972,9 @@ func (s *Server) handleTestResponseStringIPRequest(args [0]string, argsEscaped b
 //
 // POST /test_response_string_ip_array
 func (s *Server) handleTestResponseStringIPArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_ip_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -132071,6 +139116,9 @@ func (s *Server) handleTestResponseStringIPArrayRequest(args [0]string, argsEsca
 //
 // POST /test_response_string_ip_array_array
 func (s *Server) handleTestResponseStringIPArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_ip_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -132212,6 +139260,9 @@ func (s *Server) handleTestResponseStringIPArrayArrayRequest(args [0]string, arg
 //
 // POST /test_response_string_ip_nullable
 func (s *Server) handleTestResponseStringIPNullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_ip_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -132353,6 +139404,9 @@ func (s *Server) handleTestResponseStringIPNullableRequest(args [0]string, argsE
 //
 // POST /test_response_string_ip_nullable_array
 func (s *Server) handleTestResponseStringIPNullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_ip_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -132494,6 +139548,9 @@ func (s *Server) handleTestResponseStringIPNullableArrayRequest(args [0]string, 
 //
 // POST /test_response_string_ip_nullable_array_array
 func (s *Server) handleTestResponseStringIPNullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_ip_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -132635,6 +139692,9 @@ func (s *Server) handleTestResponseStringIPNullableArrayArrayRequest(args [0]str
 //
 // POST /test_response_string_int
 func (s *Server) handleTestResponseStringIntRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_int"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -132776,6 +139836,9 @@ func (s *Server) handleTestResponseStringIntRequest(args [0]string, argsEscaped 
 //
 // POST /test_response_string_int16
 func (s *Server) handleTestResponseStringInt16Request(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_int16"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -132917,6 +139980,9 @@ func (s *Server) handleTestResponseStringInt16Request(args [0]string, argsEscape
 //
 // POST /test_response_string_int16_array
 func (s *Server) handleTestResponseStringInt16ArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_int16_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -133058,6 +140124,9 @@ func (s *Server) handleTestResponseStringInt16ArrayRequest(args [0]string, argsE
 //
 // POST /test_response_string_int16_array_array
 func (s *Server) handleTestResponseStringInt16ArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_int16_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -133199,6 +140268,9 @@ func (s *Server) handleTestResponseStringInt16ArrayArrayRequest(args [0]string, 
 //
 // POST /test_response_string_int16_nullable
 func (s *Server) handleTestResponseStringInt16NullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_int16_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -133340,6 +140412,9 @@ func (s *Server) handleTestResponseStringInt16NullableRequest(args [0]string, ar
 //
 // POST /test_response_string_int16_nullable_array
 func (s *Server) handleTestResponseStringInt16NullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_int16_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -133481,6 +140556,9 @@ func (s *Server) handleTestResponseStringInt16NullableArrayRequest(args [0]strin
 //
 // POST /test_response_string_int16_nullable_array_array
 func (s *Server) handleTestResponseStringInt16NullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_int16_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -133622,6 +140700,9 @@ func (s *Server) handleTestResponseStringInt16NullableArrayArrayRequest(args [0]
 //
 // POST /test_response_string_int32
 func (s *Server) handleTestResponseStringInt32Request(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_int32"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -133763,6 +140844,9 @@ func (s *Server) handleTestResponseStringInt32Request(args [0]string, argsEscape
 //
 // POST /test_response_string_int32_array
 func (s *Server) handleTestResponseStringInt32ArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_int32_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -133904,6 +140988,9 @@ func (s *Server) handleTestResponseStringInt32ArrayRequest(args [0]string, argsE
 //
 // POST /test_response_string_int32_array_array
 func (s *Server) handleTestResponseStringInt32ArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_int32_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -134045,6 +141132,9 @@ func (s *Server) handleTestResponseStringInt32ArrayArrayRequest(args [0]string, 
 //
 // POST /test_response_string_int32_nullable
 func (s *Server) handleTestResponseStringInt32NullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_int32_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -134186,6 +141276,9 @@ func (s *Server) handleTestResponseStringInt32NullableRequest(args [0]string, ar
 //
 // POST /test_response_string_int32_nullable_array
 func (s *Server) handleTestResponseStringInt32NullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_int32_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -134327,6 +141420,9 @@ func (s *Server) handleTestResponseStringInt32NullableArrayRequest(args [0]strin
 //
 // POST /test_response_string_int32_nullable_array_array
 func (s *Server) handleTestResponseStringInt32NullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_int32_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -134468,6 +141564,9 @@ func (s *Server) handleTestResponseStringInt32NullableArrayArrayRequest(args [0]
 //
 // POST /test_response_string_int64
 func (s *Server) handleTestResponseStringInt64Request(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_int64"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -134609,6 +141708,9 @@ func (s *Server) handleTestResponseStringInt64Request(args [0]string, argsEscape
 //
 // POST /test_response_string_int64_array
 func (s *Server) handleTestResponseStringInt64ArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_int64_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -134750,6 +141852,9 @@ func (s *Server) handleTestResponseStringInt64ArrayRequest(args [0]string, argsE
 //
 // POST /test_response_string_int64_array_array
 func (s *Server) handleTestResponseStringInt64ArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_int64_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -134891,6 +141996,9 @@ func (s *Server) handleTestResponseStringInt64ArrayArrayRequest(args [0]string, 
 //
 // POST /test_response_string_int64_nullable
 func (s *Server) handleTestResponseStringInt64NullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_int64_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -135032,6 +142140,9 @@ func (s *Server) handleTestResponseStringInt64NullableRequest(args [0]string, ar
 //
 // POST /test_response_string_int64_nullable_array
 func (s *Server) handleTestResponseStringInt64NullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_int64_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -135173,6 +142284,9 @@ func (s *Server) handleTestResponseStringInt64NullableArrayRequest(args [0]strin
 //
 // POST /test_response_string_int64_nullable_array_array
 func (s *Server) handleTestResponseStringInt64NullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_int64_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -135314,6 +142428,9 @@ func (s *Server) handleTestResponseStringInt64NullableArrayArrayRequest(args [0]
 //
 // POST /test_response_string_int8
 func (s *Server) handleTestResponseStringInt8Request(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_int8"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -135455,6 +142572,9 @@ func (s *Server) handleTestResponseStringInt8Request(args [0]string, argsEscaped
 //
 // POST /test_response_string_int8_array
 func (s *Server) handleTestResponseStringInt8ArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_int8_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -135596,6 +142716,9 @@ func (s *Server) handleTestResponseStringInt8ArrayRequest(args [0]string, argsEs
 //
 // POST /test_response_string_int8_array_array
 func (s *Server) handleTestResponseStringInt8ArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_int8_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -135737,6 +142860,9 @@ func (s *Server) handleTestResponseStringInt8ArrayArrayRequest(args [0]string, a
 //
 // POST /test_response_string_int8_nullable
 func (s *Server) handleTestResponseStringInt8NullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_int8_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -135878,6 +143004,9 @@ func (s *Server) handleTestResponseStringInt8NullableRequest(args [0]string, arg
 //
 // POST /test_response_string_int8_nullable_array
 func (s *Server) handleTestResponseStringInt8NullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_int8_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -136019,6 +143148,9 @@ func (s *Server) handleTestResponseStringInt8NullableArrayRequest(args [0]string
 //
 // POST /test_response_string_int8_nullable_array_array
 func (s *Server) handleTestResponseStringInt8NullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_int8_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -136160,6 +143292,9 @@ func (s *Server) handleTestResponseStringInt8NullableArrayArrayRequest(args [0]s
 //
 // POST /test_response_string_int_array
 func (s *Server) handleTestResponseStringIntArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_int_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -136301,6 +143436,9 @@ func (s *Server) handleTestResponseStringIntArrayRequest(args [0]string, argsEsc
 //
 // POST /test_response_string_int_array_array
 func (s *Server) handleTestResponseStringIntArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_int_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -136442,6 +143580,9 @@ func (s *Server) handleTestResponseStringIntArrayArrayRequest(args [0]string, ar
 //
 // POST /test_response_string_int_nullable
 func (s *Server) handleTestResponseStringIntNullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_int_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -136583,6 +143724,9 @@ func (s *Server) handleTestResponseStringIntNullableRequest(args [0]string, args
 //
 // POST /test_response_string_int_nullable_array
 func (s *Server) handleTestResponseStringIntNullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_int_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -136724,6 +143868,9 @@ func (s *Server) handleTestResponseStringIntNullableArrayRequest(args [0]string,
 //
 // POST /test_response_string_int_nullable_array_array
 func (s *Server) handleTestResponseStringIntNullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_int_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -136865,6 +144012,9 @@ func (s *Server) handleTestResponseStringIntNullableArrayArrayRequest(args [0]st
 //
 // POST /test_response_string_ipv4
 func (s *Server) handleTestResponseStringIpv4Request(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_ipv4"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -137006,6 +144156,9 @@ func (s *Server) handleTestResponseStringIpv4Request(args [0]string, argsEscaped
 //
 // POST /test_response_string_ipv4_array
 func (s *Server) handleTestResponseStringIpv4ArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_ipv4_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -137147,6 +144300,9 @@ func (s *Server) handleTestResponseStringIpv4ArrayRequest(args [0]string, argsEs
 //
 // POST /test_response_string_ipv4_array_array
 func (s *Server) handleTestResponseStringIpv4ArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_ipv4_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -137288,6 +144444,9 @@ func (s *Server) handleTestResponseStringIpv4ArrayArrayRequest(args [0]string, a
 //
 // POST /test_response_string_ipv4_nullable
 func (s *Server) handleTestResponseStringIpv4NullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_ipv4_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -137429,6 +144588,9 @@ func (s *Server) handleTestResponseStringIpv4NullableRequest(args [0]string, arg
 //
 // POST /test_response_string_ipv4_nullable_array
 func (s *Server) handleTestResponseStringIpv4NullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_ipv4_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -137570,6 +144732,9 @@ func (s *Server) handleTestResponseStringIpv4NullableArrayRequest(args [0]string
 //
 // POST /test_response_string_ipv4_nullable_array_array
 func (s *Server) handleTestResponseStringIpv4NullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_ipv4_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -137711,6 +144876,9 @@ func (s *Server) handleTestResponseStringIpv4NullableArrayArrayRequest(args [0]s
 //
 // POST /test_response_string_ipv6
 func (s *Server) handleTestResponseStringIpv6Request(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_ipv6"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -137852,6 +145020,9 @@ func (s *Server) handleTestResponseStringIpv6Request(args [0]string, argsEscaped
 //
 // POST /test_response_string_ipv6_array
 func (s *Server) handleTestResponseStringIpv6ArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_ipv6_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -137993,6 +145164,9 @@ func (s *Server) handleTestResponseStringIpv6ArrayRequest(args [0]string, argsEs
 //
 // POST /test_response_string_ipv6_array_array
 func (s *Server) handleTestResponseStringIpv6ArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_ipv6_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -138134,6 +145308,9 @@ func (s *Server) handleTestResponseStringIpv6ArrayArrayRequest(args [0]string, a
 //
 // POST /test_response_string_ipv6_nullable
 func (s *Server) handleTestResponseStringIpv6NullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_ipv6_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -138275,6 +145452,9 @@ func (s *Server) handleTestResponseStringIpv6NullableRequest(args [0]string, arg
 //
 // POST /test_response_string_ipv6_nullable_array
 func (s *Server) handleTestResponseStringIpv6NullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_ipv6_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -138416,6 +145596,9 @@ func (s *Server) handleTestResponseStringIpv6NullableArrayRequest(args [0]string
 //
 // POST /test_response_string_ipv6_nullable_array_array
 func (s *Server) handleTestResponseStringIpv6NullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_ipv6_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -138557,6 +145740,9 @@ func (s *Server) handleTestResponseStringIpv6NullableArrayArrayRequest(args [0]s
 //
 // POST /test_response_string_mac
 func (s *Server) handleTestResponseStringMACRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_mac"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -138698,6 +145884,9 @@ func (s *Server) handleTestResponseStringMACRequest(args [0]string, argsEscaped 
 //
 // POST /test_response_string_mac_array
 func (s *Server) handleTestResponseStringMACArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_mac_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -138839,6 +146028,9 @@ func (s *Server) handleTestResponseStringMACArrayRequest(args [0]string, argsEsc
 //
 // POST /test_response_string_mac_array_array
 func (s *Server) handleTestResponseStringMACArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_mac_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -138980,6 +146172,9 @@ func (s *Server) handleTestResponseStringMACArrayArrayRequest(args [0]string, ar
 //
 // POST /test_response_string_mac_nullable
 func (s *Server) handleTestResponseStringMACNullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_mac_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -139121,6 +146316,9 @@ func (s *Server) handleTestResponseStringMACNullableRequest(args [0]string, args
 //
 // POST /test_response_string_mac_nullable_array
 func (s *Server) handleTestResponseStringMACNullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_mac_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -139262,6 +146460,9 @@ func (s *Server) handleTestResponseStringMACNullableArrayRequest(args [0]string,
 //
 // POST /test_response_string_mac_nullable_array_array
 func (s *Server) handleTestResponseStringMACNullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_mac_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -139403,6 +146604,9 @@ func (s *Server) handleTestResponseStringMACNullableArrayArrayRequest(args [0]st
 //
 // POST /test_response_string_nullable
 func (s *Server) handleTestResponseStringNullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -139544,6 +146748,9 @@ func (s *Server) handleTestResponseStringNullableRequest(args [0]string, argsEsc
 //
 // POST /test_response_string_nullable_array
 func (s *Server) handleTestResponseStringNullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -139685,6 +146892,9 @@ func (s *Server) handleTestResponseStringNullableArrayRequest(args [0]string, ar
 //
 // POST /test_response_string_nullable_array_array
 func (s *Server) handleTestResponseStringNullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -139826,6 +147036,9 @@ func (s *Server) handleTestResponseStringNullableArrayArrayRequest(args [0]strin
 //
 // POST /test_response_string_password
 func (s *Server) handleTestResponseStringPasswordRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_password"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -139967,6 +147180,9 @@ func (s *Server) handleTestResponseStringPasswordRequest(args [0]string, argsEsc
 //
 // POST /test_response_string_password_array
 func (s *Server) handleTestResponseStringPasswordArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_password_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -140108,6 +147324,9 @@ func (s *Server) handleTestResponseStringPasswordArrayRequest(args [0]string, ar
 //
 // POST /test_response_string_password_array_array
 func (s *Server) handleTestResponseStringPasswordArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_password_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -140249,6 +147468,9 @@ func (s *Server) handleTestResponseStringPasswordArrayArrayRequest(args [0]strin
 //
 // POST /test_response_string_password_nullable
 func (s *Server) handleTestResponseStringPasswordNullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_password_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -140390,6 +147612,9 @@ func (s *Server) handleTestResponseStringPasswordNullableRequest(args [0]string,
 //
 // POST /test_response_string_password_nullable_array
 func (s *Server) handleTestResponseStringPasswordNullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_password_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -140531,6 +147756,9 @@ func (s *Server) handleTestResponseStringPasswordNullableArrayRequest(args [0]st
 //
 // POST /test_response_string_password_nullable_array_array
 func (s *Server) handleTestResponseStringPasswordNullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_password_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -140672,6 +147900,9 @@ func (s *Server) handleTestResponseStringPasswordNullableArrayArrayRequest(args 
 //
 // POST /test_response_string_time
 func (s *Server) handleTestResponseStringTimeRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_time"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -140813,6 +148044,9 @@ func (s *Server) handleTestResponseStringTimeRequest(args [0]string, argsEscaped
 //
 // POST /test_response_string_time_array
 func (s *Server) handleTestResponseStringTimeArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_time_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -140954,6 +148188,9 @@ func (s *Server) handleTestResponseStringTimeArrayRequest(args [0]string, argsEs
 //
 // POST /test_response_string_time_array_array
 func (s *Server) handleTestResponseStringTimeArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_time_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -141095,6 +148332,9 @@ func (s *Server) handleTestResponseStringTimeArrayArrayRequest(args [0]string, a
 //
 // POST /test_response_string_time_nullable
 func (s *Server) handleTestResponseStringTimeNullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_time_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -141236,6 +148476,9 @@ func (s *Server) handleTestResponseStringTimeNullableRequest(args [0]string, arg
 //
 // POST /test_response_string_time_nullable_array
 func (s *Server) handleTestResponseStringTimeNullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_time_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -141377,6 +148620,9 @@ func (s *Server) handleTestResponseStringTimeNullableArrayRequest(args [0]string
 //
 // POST /test_response_string_time_nullable_array_array
 func (s *Server) handleTestResponseStringTimeNullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_time_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -141518,6 +148764,9 @@ func (s *Server) handleTestResponseStringTimeNullableArrayArrayRequest(args [0]s
 //
 // POST /test_response_string_uri
 func (s *Server) handleTestResponseStringURIRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_uri"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -141659,6 +148908,9 @@ func (s *Server) handleTestResponseStringURIRequest(args [0]string, argsEscaped 
 //
 // POST /test_response_string_uri_array
 func (s *Server) handleTestResponseStringURIArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_uri_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -141800,6 +149052,9 @@ func (s *Server) handleTestResponseStringURIArrayRequest(args [0]string, argsEsc
 //
 // POST /test_response_string_uri_array_array
 func (s *Server) handleTestResponseStringURIArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_uri_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -141941,6 +149196,9 @@ func (s *Server) handleTestResponseStringURIArrayArrayRequest(args [0]string, ar
 //
 // POST /test_response_string_uri_nullable
 func (s *Server) handleTestResponseStringURINullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_uri_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -142082,6 +149340,9 @@ func (s *Server) handleTestResponseStringURINullableRequest(args [0]string, args
 //
 // POST /test_response_string_uri_nullable_array
 func (s *Server) handleTestResponseStringURINullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_uri_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -142223,6 +149484,9 @@ func (s *Server) handleTestResponseStringURINullableArrayRequest(args [0]string,
 //
 // POST /test_response_string_uri_nullable_array_array
 func (s *Server) handleTestResponseStringURINullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_uri_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -142364,6 +149628,9 @@ func (s *Server) handleTestResponseStringURINullableArrayArrayRequest(args [0]st
 //
 // POST /test_response_string_uuid
 func (s *Server) handleTestResponseStringUUIDRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_uuid"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -142505,6 +149772,9 @@ func (s *Server) handleTestResponseStringUUIDRequest(args [0]string, argsEscaped
 //
 // POST /test_response_string_uuid_array
 func (s *Server) handleTestResponseStringUUIDArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_uuid_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -142646,6 +149916,9 @@ func (s *Server) handleTestResponseStringUUIDArrayRequest(args [0]string, argsEs
 //
 // POST /test_response_string_uuid_array_array
 func (s *Server) handleTestResponseStringUUIDArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_uuid_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -142787,6 +150060,9 @@ func (s *Server) handleTestResponseStringUUIDArrayArrayRequest(args [0]string, a
 //
 // POST /test_response_string_uuid_nullable
 func (s *Server) handleTestResponseStringUUIDNullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_uuid_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -142928,6 +150204,9 @@ func (s *Server) handleTestResponseStringUUIDNullableRequest(args [0]string, arg
 //
 // POST /test_response_string_uuid_nullable_array
 func (s *Server) handleTestResponseStringUUIDNullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_uuid_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -143069,6 +150348,9 @@ func (s *Server) handleTestResponseStringUUIDNullableArrayRequest(args [0]string
 //
 // POST /test_response_string_uuid_nullable_array_array
 func (s *Server) handleTestResponseStringUUIDNullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_uuid_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -143210,6 +150492,9 @@ func (s *Server) handleTestResponseStringUUIDNullableArrayArrayRequest(args [0]s
 //
 // POST /test_response_string_uint
 func (s *Server) handleTestResponseStringUintRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_uint"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -143351,6 +150636,9 @@ func (s *Server) handleTestResponseStringUintRequest(args [0]string, argsEscaped
 //
 // POST /test_response_string_uint16
 func (s *Server) handleTestResponseStringUint16Request(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_uint16"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -143492,6 +150780,9 @@ func (s *Server) handleTestResponseStringUint16Request(args [0]string, argsEscap
 //
 // POST /test_response_string_uint16_array
 func (s *Server) handleTestResponseStringUint16ArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_uint16_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -143633,6 +150924,9 @@ func (s *Server) handleTestResponseStringUint16ArrayRequest(args [0]string, args
 //
 // POST /test_response_string_uint16_array_array
 func (s *Server) handleTestResponseStringUint16ArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_uint16_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -143774,6 +151068,9 @@ func (s *Server) handleTestResponseStringUint16ArrayArrayRequest(args [0]string,
 //
 // POST /test_response_string_uint16_nullable
 func (s *Server) handleTestResponseStringUint16NullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_uint16_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -143915,6 +151212,9 @@ func (s *Server) handleTestResponseStringUint16NullableRequest(args [0]string, a
 //
 // POST /test_response_string_uint16_nullable_array
 func (s *Server) handleTestResponseStringUint16NullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_uint16_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -144056,6 +151356,9 @@ func (s *Server) handleTestResponseStringUint16NullableArrayRequest(args [0]stri
 //
 // POST /test_response_string_uint16_nullable_array_array
 func (s *Server) handleTestResponseStringUint16NullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_uint16_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -144197,6 +151500,9 @@ func (s *Server) handleTestResponseStringUint16NullableArrayArrayRequest(args [0
 //
 // POST /test_response_string_uint32
 func (s *Server) handleTestResponseStringUint32Request(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_uint32"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -144338,6 +151644,9 @@ func (s *Server) handleTestResponseStringUint32Request(args [0]string, argsEscap
 //
 // POST /test_response_string_uint32_array
 func (s *Server) handleTestResponseStringUint32ArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_uint32_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -144479,6 +151788,9 @@ func (s *Server) handleTestResponseStringUint32ArrayRequest(args [0]string, args
 //
 // POST /test_response_string_uint32_array_array
 func (s *Server) handleTestResponseStringUint32ArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_uint32_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -144620,6 +151932,9 @@ func (s *Server) handleTestResponseStringUint32ArrayArrayRequest(args [0]string,
 //
 // POST /test_response_string_uint32_nullable
 func (s *Server) handleTestResponseStringUint32NullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_uint32_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -144761,6 +152076,9 @@ func (s *Server) handleTestResponseStringUint32NullableRequest(args [0]string, a
 //
 // POST /test_response_string_uint32_nullable_array
 func (s *Server) handleTestResponseStringUint32NullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_uint32_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -144902,6 +152220,9 @@ func (s *Server) handleTestResponseStringUint32NullableArrayRequest(args [0]stri
 //
 // POST /test_response_string_uint32_nullable_array_array
 func (s *Server) handleTestResponseStringUint32NullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_uint32_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -145043,6 +152364,9 @@ func (s *Server) handleTestResponseStringUint32NullableArrayArrayRequest(args [0
 //
 // POST /test_response_string_uint64
 func (s *Server) handleTestResponseStringUint64Request(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_uint64"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -145184,6 +152508,9 @@ func (s *Server) handleTestResponseStringUint64Request(args [0]string, argsEscap
 //
 // POST /test_response_string_uint64_array
 func (s *Server) handleTestResponseStringUint64ArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_uint64_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -145325,6 +152652,9 @@ func (s *Server) handleTestResponseStringUint64ArrayRequest(args [0]string, args
 //
 // POST /test_response_string_uint64_array_array
 func (s *Server) handleTestResponseStringUint64ArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_uint64_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -145466,6 +152796,9 @@ func (s *Server) handleTestResponseStringUint64ArrayArrayRequest(args [0]string,
 //
 // POST /test_response_string_uint64_nullable
 func (s *Server) handleTestResponseStringUint64NullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_uint64_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -145607,6 +152940,9 @@ func (s *Server) handleTestResponseStringUint64NullableRequest(args [0]string, a
 //
 // POST /test_response_string_uint64_nullable_array
 func (s *Server) handleTestResponseStringUint64NullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_uint64_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -145748,6 +153084,9 @@ func (s *Server) handleTestResponseStringUint64NullableArrayRequest(args [0]stri
 //
 // POST /test_response_string_uint64_nullable_array_array
 func (s *Server) handleTestResponseStringUint64NullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_uint64_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -145889,6 +153228,9 @@ func (s *Server) handleTestResponseStringUint64NullableArrayArrayRequest(args [0
 //
 // POST /test_response_string_uint8
 func (s *Server) handleTestResponseStringUint8Request(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_uint8"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -146030,6 +153372,9 @@ func (s *Server) handleTestResponseStringUint8Request(args [0]string, argsEscape
 //
 // POST /test_response_string_uint8_array
 func (s *Server) handleTestResponseStringUint8ArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_uint8_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -146171,6 +153516,9 @@ func (s *Server) handleTestResponseStringUint8ArrayRequest(args [0]string, argsE
 //
 // POST /test_response_string_uint8_array_array
 func (s *Server) handleTestResponseStringUint8ArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_uint8_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -146312,6 +153660,9 @@ func (s *Server) handleTestResponseStringUint8ArrayArrayRequest(args [0]string, 
 //
 // POST /test_response_string_uint8_nullable
 func (s *Server) handleTestResponseStringUint8NullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_uint8_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -146453,6 +153804,9 @@ func (s *Server) handleTestResponseStringUint8NullableRequest(args [0]string, ar
 //
 // POST /test_response_string_uint8_nullable_array
 func (s *Server) handleTestResponseStringUint8NullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_uint8_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -146594,6 +153948,9 @@ func (s *Server) handleTestResponseStringUint8NullableArrayRequest(args [0]strin
 //
 // POST /test_response_string_uint8_nullable_array_array
 func (s *Server) handleTestResponseStringUint8NullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_uint8_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -146735,6 +154092,9 @@ func (s *Server) handleTestResponseStringUint8NullableArrayArrayRequest(args [0]
 //
 // POST /test_response_string_uint_array
 func (s *Server) handleTestResponseStringUintArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_uint_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -146876,6 +154236,9 @@ func (s *Server) handleTestResponseStringUintArrayRequest(args [0]string, argsEs
 //
 // POST /test_response_string_uint_array_array
 func (s *Server) handleTestResponseStringUintArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_uint_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -147017,6 +154380,9 @@ func (s *Server) handleTestResponseStringUintArrayArrayRequest(args [0]string, a
 //
 // POST /test_response_string_uint_nullable
 func (s *Server) handleTestResponseStringUintNullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_uint_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -147158,6 +154524,9 @@ func (s *Server) handleTestResponseStringUintNullableRequest(args [0]string, arg
 //
 // POST /test_response_string_uint_nullable_array
 func (s *Server) handleTestResponseStringUintNullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_uint_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -147299,6 +154668,9 @@ func (s *Server) handleTestResponseStringUintNullableArrayRequest(args [0]string
 //
 // POST /test_response_string_uint_nullable_array_array
 func (s *Server) handleTestResponseStringUintNullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_uint_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -147440,6 +154812,9 @@ func (s *Server) handleTestResponseStringUintNullableArrayArrayRequest(args [0]s
 //
 // POST /test_response_string_unix
 func (s *Server) handleTestResponseStringUnixRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_unix"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -147581,6 +154956,9 @@ func (s *Server) handleTestResponseStringUnixRequest(args [0]string, argsEscaped
 //
 // POST /test_response_string_unix_array
 func (s *Server) handleTestResponseStringUnixArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_unix_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -147722,6 +155100,9 @@ func (s *Server) handleTestResponseStringUnixArrayRequest(args [0]string, argsEs
 //
 // POST /test_response_string_unix_array_array
 func (s *Server) handleTestResponseStringUnixArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_unix_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -147863,6 +155244,9 @@ func (s *Server) handleTestResponseStringUnixArrayArrayRequest(args [0]string, a
 //
 // POST /test_response_string_unix-micro
 func (s *Server) handleTestResponseStringUnixMicroRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_unix-micro"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -148004,6 +155388,9 @@ func (s *Server) handleTestResponseStringUnixMicroRequest(args [0]string, argsEs
 //
 // POST /test_response_string_unix-micro_array
 func (s *Server) handleTestResponseStringUnixMicroArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_unix-micro_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -148145,6 +155532,9 @@ func (s *Server) handleTestResponseStringUnixMicroArrayRequest(args [0]string, a
 //
 // POST /test_response_string_unix-micro_array_array
 func (s *Server) handleTestResponseStringUnixMicroArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_unix-micro_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -148286,6 +155676,9 @@ func (s *Server) handleTestResponseStringUnixMicroArrayArrayRequest(args [0]stri
 //
 // POST /test_response_string_unix-micro_nullable
 func (s *Server) handleTestResponseStringUnixMicroNullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_unix-micro_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -148427,6 +155820,9 @@ func (s *Server) handleTestResponseStringUnixMicroNullableRequest(args [0]string
 //
 // POST /test_response_string_unix-micro_nullable_array
 func (s *Server) handleTestResponseStringUnixMicroNullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_unix-micro_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -148568,6 +155964,9 @@ func (s *Server) handleTestResponseStringUnixMicroNullableArrayRequest(args [0]s
 //
 // POST /test_response_string_unix-micro_nullable_array_array
 func (s *Server) handleTestResponseStringUnixMicroNullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_unix-micro_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -148709,6 +156108,9 @@ func (s *Server) handleTestResponseStringUnixMicroNullableArrayArrayRequest(args
 //
 // POST /test_response_string_unix-milli
 func (s *Server) handleTestResponseStringUnixMilliRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_unix-milli"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -148850,6 +156252,9 @@ func (s *Server) handleTestResponseStringUnixMilliRequest(args [0]string, argsEs
 //
 // POST /test_response_string_unix-milli_array
 func (s *Server) handleTestResponseStringUnixMilliArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_unix-milli_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -148991,6 +156396,9 @@ func (s *Server) handleTestResponseStringUnixMilliArrayRequest(args [0]string, a
 //
 // POST /test_response_string_unix-milli_array_array
 func (s *Server) handleTestResponseStringUnixMilliArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_unix-milli_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -149132,6 +156540,9 @@ func (s *Server) handleTestResponseStringUnixMilliArrayArrayRequest(args [0]stri
 //
 // POST /test_response_string_unix-milli_nullable
 func (s *Server) handleTestResponseStringUnixMilliNullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_unix-milli_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -149273,6 +156684,9 @@ func (s *Server) handleTestResponseStringUnixMilliNullableRequest(args [0]string
 //
 // POST /test_response_string_unix-milli_nullable_array
 func (s *Server) handleTestResponseStringUnixMilliNullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_unix-milli_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -149414,6 +156828,9 @@ func (s *Server) handleTestResponseStringUnixMilliNullableArrayRequest(args [0]s
 //
 // POST /test_response_string_unix-milli_nullable_array_array
 func (s *Server) handleTestResponseStringUnixMilliNullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_unix-milli_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -149555,6 +156972,9 @@ func (s *Server) handleTestResponseStringUnixMilliNullableArrayArrayRequest(args
 //
 // POST /test_response_string_unix-nano
 func (s *Server) handleTestResponseStringUnixNanoRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_unix-nano"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -149696,6 +157116,9 @@ func (s *Server) handleTestResponseStringUnixNanoRequest(args [0]string, argsEsc
 //
 // POST /test_response_string_unix-nano_array
 func (s *Server) handleTestResponseStringUnixNanoArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_unix-nano_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -149837,6 +157260,9 @@ func (s *Server) handleTestResponseStringUnixNanoArrayRequest(args [0]string, ar
 //
 // POST /test_response_string_unix-nano_array_array
 func (s *Server) handleTestResponseStringUnixNanoArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_unix-nano_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -149978,6 +157404,9 @@ func (s *Server) handleTestResponseStringUnixNanoArrayArrayRequest(args [0]strin
 //
 // POST /test_response_string_unix-nano_nullable
 func (s *Server) handleTestResponseStringUnixNanoNullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_unix-nano_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -150119,6 +157548,9 @@ func (s *Server) handleTestResponseStringUnixNanoNullableRequest(args [0]string,
 //
 // POST /test_response_string_unix-nano_nullable_array
 func (s *Server) handleTestResponseStringUnixNanoNullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_unix-nano_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -150260,6 +157692,9 @@ func (s *Server) handleTestResponseStringUnixNanoNullableArrayRequest(args [0]st
 //
 // POST /test_response_string_unix-nano_nullable_array_array
 func (s *Server) handleTestResponseStringUnixNanoNullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_unix-nano_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -150401,6 +157836,9 @@ func (s *Server) handleTestResponseStringUnixNanoNullableArrayArrayRequest(args 
 //
 // POST /test_response_string_unix_nullable
 func (s *Server) handleTestResponseStringUnixNullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_unix_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -150542,6 +157980,9 @@ func (s *Server) handleTestResponseStringUnixNullableRequest(args [0]string, arg
 //
 // POST /test_response_string_unix_nullable_array
 func (s *Server) handleTestResponseStringUnixNullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_unix_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -150683,6 +158124,9 @@ func (s *Server) handleTestResponseStringUnixNullableArrayRequest(args [0]string
 //
 // POST /test_response_string_unix_nullable_array_array
 func (s *Server) handleTestResponseStringUnixNullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_unix_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -150824,6 +158268,9 @@ func (s *Server) handleTestResponseStringUnixNullableArrayArrayRequest(args [0]s
 //
 // POST /test_response_string_unix-seconds
 func (s *Server) handleTestResponseStringUnixSecondsRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_unix-seconds"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -150965,6 +158412,9 @@ func (s *Server) handleTestResponseStringUnixSecondsRequest(args [0]string, args
 //
 // POST /test_response_string_unix-seconds_array
 func (s *Server) handleTestResponseStringUnixSecondsArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_unix-seconds_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -151106,6 +158556,9 @@ func (s *Server) handleTestResponseStringUnixSecondsArrayRequest(args [0]string,
 //
 // POST /test_response_string_unix-seconds_array_array
 func (s *Server) handleTestResponseStringUnixSecondsArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_unix-seconds_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -151247,6 +158700,9 @@ func (s *Server) handleTestResponseStringUnixSecondsArrayArrayRequest(args [0]st
 //
 // POST /test_response_string_unix-seconds_nullable
 func (s *Server) handleTestResponseStringUnixSecondsNullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_unix-seconds_nullable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -151388,6 +158844,9 @@ func (s *Server) handleTestResponseStringUnixSecondsNullableRequest(args [0]stri
 //
 // POST /test_response_string_unix-seconds_nullable_array
 func (s *Server) handleTestResponseStringUnixSecondsNullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_unix-seconds_nullable_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -151529,6 +158988,9 @@ func (s *Server) handleTestResponseStringUnixSecondsNullableArrayRequest(args [0
 //
 // POST /test_response_string_unix-seconds_nullable_array_array
 func (s *Server) handleTestResponseStringUnixSecondsNullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/test_response_string_unix-seconds_nullable_array_array"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -151658,6 +159120,852 @@ func (s *Server) handleTestResponseStringUnixSecondsNullableArrayArrayRequest(ar
 	}
 
 	if err := encodeTestResponseStringUnixSecondsNullableArrayArrayResponse(response, w, span); err != nil {
+		defer recordError("EncodeResponse", err)
+		if !errors.Is(err, ht.ErrInternalServerErrorResponse) {
+			s.cfg.ErrorHandler(ctx, w, r, err)
+		}
+		return
+	}
+}
+
+// handleTestResponseStringUnixtimeRequest handles test_response_string_unixtime operation.
+//
+// POST /test_response_string_unixtime
+func (s *Server) handleTestResponseStringUnixtimeRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	statusWriter := &codeRecorder{ResponseWriter: w}
+	w = statusWriter
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("test_response_string_unixtime"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.HTTPRouteKey.String("/test_response_string_unixtime"),
+	}
+	// Add attributes from config.
+	otelAttrs = append(otelAttrs, s.cfg.Attributes...)
+
+	// Start a span for this request.
+	ctx, span := s.cfg.Tracer.Start(r.Context(), TestResponseStringUnixtimeOperation,
+		trace.WithAttributes(otelAttrs...),
+		serverSpanKind,
+	)
+	defer span.End()
+
+	// Add Labeler to context.
+	labeler := &Labeler{attrs: otelAttrs}
+	ctx = contextWithLabeler(ctx, labeler)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		elapsedDuration := time.Since(startTime)
+
+		attrSet := labeler.AttributeSet()
+		attrs := attrSet.ToSlice()
+		code := statusWriter.status
+		if code != 0 {
+			codeAttr := semconv.HTTPResponseStatusCode(code)
+			attrs = append(attrs, codeAttr)
+			span.SetAttributes(attrs...)
+		}
+		attrOpt := metric.WithAttributes(attrs...)
+
+		// Increment request counter.
+		s.requests.Add(ctx, 1, attrOpt)
+
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		s.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), attrOpt)
+	}()
+
+	var (
+		recordError = func(stage string, err error) {
+			span.RecordError(err)
+
+			// https://opentelemetry.io/docs/specs/semconv/http/http-spans/#status
+			// Span Status MUST be left unset if HTTP status code was in the 1xx, 2xx or 3xx ranges,
+			// unless there was another error (e.g., network error receiving the response body; or 3xx codes with
+			// max redirects exceeded), in which case status MUST be set to Error.
+			code := statusWriter.status
+			if code < 100 || code >= 500 {
+				span.SetStatus(codes.Error, stage)
+			}
+
+			attrSet := labeler.AttributeSet()
+			attrs := attrSet.ToSlice()
+			if code != 0 {
+				attrs = append(attrs, semconv.HTTPResponseStatusCode(code))
+			}
+
+			s.errors.Add(ctx, 1, metric.WithAttributes(attrs...))
+		}
+		err          error
+		opErrContext = ogenerrors.OperationContext{
+			Name: TestResponseStringUnixtimeOperation,
+			ID:   "test_response_string_unixtime",
+		}
+	)
+
+	var rawBody []byte
+	request, rawBody, close, err := s.decodeTestResponseStringUnixtimeRequest(r)
+	if err != nil {
+		err = &ogenerrors.DecodeRequestError{
+			OperationContext: opErrContext,
+			Err:              err,
+		}
+		defer recordError("DecodeRequest", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
+	defer func() {
+		if err := close(); err != nil {
+			recordError("CloseRequest", err)
+		}
+	}()
+
+	var response time.Time
+	if m := s.cfg.Middleware; m != nil {
+		mreq := middleware.Request{
+			Context:          ctx,
+			OperationName:    TestResponseStringUnixtimeOperation,
+			OperationSummary: "",
+			OperationID:      "test_response_string_unixtime",
+			Body:             request,
+			RawBody:          rawBody,
+			Params:           middleware.Parameters{},
+			Raw:              r,
+		}
+
+		type (
+			Request  = string
+			Params   = struct{}
+			Response = time.Time
+		)
+		response, err = middleware.HookMiddleware[
+			Request,
+			Params,
+			Response,
+		](
+			m,
+			mreq,
+			nil,
+			func(ctx context.Context, request Request, params Params) (response Response, err error) {
+				response, err = s.h.TestResponseStringUnixtime(ctx, request)
+				return response, err
+			},
+		)
+	} else {
+		response, err = s.h.TestResponseStringUnixtime(ctx, request)
+	}
+	if err != nil {
+		defer recordError("Internal", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
+
+	if err := encodeTestResponseStringUnixtimeResponse(response, w, span); err != nil {
+		defer recordError("EncodeResponse", err)
+		if !errors.Is(err, ht.ErrInternalServerErrorResponse) {
+			s.cfg.ErrorHandler(ctx, w, r, err)
+		}
+		return
+	}
+}
+
+// handleTestResponseStringUnixtimeArrayRequest handles test_response_string_unixtime_array operation.
+//
+// POST /test_response_string_unixtime_array
+func (s *Server) handleTestResponseStringUnixtimeArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	statusWriter := &codeRecorder{ResponseWriter: w}
+	w = statusWriter
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("test_response_string_unixtime_array"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.HTTPRouteKey.String("/test_response_string_unixtime_array"),
+	}
+	// Add attributes from config.
+	otelAttrs = append(otelAttrs, s.cfg.Attributes...)
+
+	// Start a span for this request.
+	ctx, span := s.cfg.Tracer.Start(r.Context(), TestResponseStringUnixtimeArrayOperation,
+		trace.WithAttributes(otelAttrs...),
+		serverSpanKind,
+	)
+	defer span.End()
+
+	// Add Labeler to context.
+	labeler := &Labeler{attrs: otelAttrs}
+	ctx = contextWithLabeler(ctx, labeler)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		elapsedDuration := time.Since(startTime)
+
+		attrSet := labeler.AttributeSet()
+		attrs := attrSet.ToSlice()
+		code := statusWriter.status
+		if code != 0 {
+			codeAttr := semconv.HTTPResponseStatusCode(code)
+			attrs = append(attrs, codeAttr)
+			span.SetAttributes(attrs...)
+		}
+		attrOpt := metric.WithAttributes(attrs...)
+
+		// Increment request counter.
+		s.requests.Add(ctx, 1, attrOpt)
+
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		s.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), attrOpt)
+	}()
+
+	var (
+		recordError = func(stage string, err error) {
+			span.RecordError(err)
+
+			// https://opentelemetry.io/docs/specs/semconv/http/http-spans/#status
+			// Span Status MUST be left unset if HTTP status code was in the 1xx, 2xx or 3xx ranges,
+			// unless there was another error (e.g., network error receiving the response body; or 3xx codes with
+			// max redirects exceeded), in which case status MUST be set to Error.
+			code := statusWriter.status
+			if code < 100 || code >= 500 {
+				span.SetStatus(codes.Error, stage)
+			}
+
+			attrSet := labeler.AttributeSet()
+			attrs := attrSet.ToSlice()
+			if code != 0 {
+				attrs = append(attrs, semconv.HTTPResponseStatusCode(code))
+			}
+
+			s.errors.Add(ctx, 1, metric.WithAttributes(attrs...))
+		}
+		err          error
+		opErrContext = ogenerrors.OperationContext{
+			Name: TestResponseStringUnixtimeArrayOperation,
+			ID:   "test_response_string_unixtime_array",
+		}
+	)
+
+	var rawBody []byte
+	request, rawBody, close, err := s.decodeTestResponseStringUnixtimeArrayRequest(r)
+	if err != nil {
+		err = &ogenerrors.DecodeRequestError{
+			OperationContext: opErrContext,
+			Err:              err,
+		}
+		defer recordError("DecodeRequest", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
+	defer func() {
+		if err := close(); err != nil {
+			recordError("CloseRequest", err)
+		}
+	}()
+
+	var response []time.Time
+	if m := s.cfg.Middleware; m != nil {
+		mreq := middleware.Request{
+			Context:          ctx,
+			OperationName:    TestResponseStringUnixtimeArrayOperation,
+			OperationSummary: "",
+			OperationID:      "test_response_string_unixtime_array",
+			Body:             request,
+			RawBody:          rawBody,
+			Params:           middleware.Parameters{},
+			Raw:              r,
+		}
+
+		type (
+			Request  = string
+			Params   = struct{}
+			Response = []time.Time
+		)
+		response, err = middleware.HookMiddleware[
+			Request,
+			Params,
+			Response,
+		](
+			m,
+			mreq,
+			nil,
+			func(ctx context.Context, request Request, params Params) (response Response, err error) {
+				response, err = s.h.TestResponseStringUnixtimeArray(ctx, request)
+				return response, err
+			},
+		)
+	} else {
+		response, err = s.h.TestResponseStringUnixtimeArray(ctx, request)
+	}
+	if err != nil {
+		defer recordError("Internal", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
+
+	if err := encodeTestResponseStringUnixtimeArrayResponse(response, w, span); err != nil {
+		defer recordError("EncodeResponse", err)
+		if !errors.Is(err, ht.ErrInternalServerErrorResponse) {
+			s.cfg.ErrorHandler(ctx, w, r, err)
+		}
+		return
+	}
+}
+
+// handleTestResponseStringUnixtimeArrayArrayRequest handles test_response_string_unixtime_array_array operation.
+//
+// POST /test_response_string_unixtime_array_array
+func (s *Server) handleTestResponseStringUnixtimeArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	statusWriter := &codeRecorder{ResponseWriter: w}
+	w = statusWriter
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("test_response_string_unixtime_array_array"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.HTTPRouteKey.String("/test_response_string_unixtime_array_array"),
+	}
+	// Add attributes from config.
+	otelAttrs = append(otelAttrs, s.cfg.Attributes...)
+
+	// Start a span for this request.
+	ctx, span := s.cfg.Tracer.Start(r.Context(), TestResponseStringUnixtimeArrayArrayOperation,
+		trace.WithAttributes(otelAttrs...),
+		serverSpanKind,
+	)
+	defer span.End()
+
+	// Add Labeler to context.
+	labeler := &Labeler{attrs: otelAttrs}
+	ctx = contextWithLabeler(ctx, labeler)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		elapsedDuration := time.Since(startTime)
+
+		attrSet := labeler.AttributeSet()
+		attrs := attrSet.ToSlice()
+		code := statusWriter.status
+		if code != 0 {
+			codeAttr := semconv.HTTPResponseStatusCode(code)
+			attrs = append(attrs, codeAttr)
+			span.SetAttributes(attrs...)
+		}
+		attrOpt := metric.WithAttributes(attrs...)
+
+		// Increment request counter.
+		s.requests.Add(ctx, 1, attrOpt)
+
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		s.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), attrOpt)
+	}()
+
+	var (
+		recordError = func(stage string, err error) {
+			span.RecordError(err)
+
+			// https://opentelemetry.io/docs/specs/semconv/http/http-spans/#status
+			// Span Status MUST be left unset if HTTP status code was in the 1xx, 2xx or 3xx ranges,
+			// unless there was another error (e.g., network error receiving the response body; or 3xx codes with
+			// max redirects exceeded), in which case status MUST be set to Error.
+			code := statusWriter.status
+			if code < 100 || code >= 500 {
+				span.SetStatus(codes.Error, stage)
+			}
+
+			attrSet := labeler.AttributeSet()
+			attrs := attrSet.ToSlice()
+			if code != 0 {
+				attrs = append(attrs, semconv.HTTPResponseStatusCode(code))
+			}
+
+			s.errors.Add(ctx, 1, metric.WithAttributes(attrs...))
+		}
+		err          error
+		opErrContext = ogenerrors.OperationContext{
+			Name: TestResponseStringUnixtimeArrayArrayOperation,
+			ID:   "test_response_string_unixtime_array_array",
+		}
+	)
+
+	var rawBody []byte
+	request, rawBody, close, err := s.decodeTestResponseStringUnixtimeArrayArrayRequest(r)
+	if err != nil {
+		err = &ogenerrors.DecodeRequestError{
+			OperationContext: opErrContext,
+			Err:              err,
+		}
+		defer recordError("DecodeRequest", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
+	defer func() {
+		if err := close(); err != nil {
+			recordError("CloseRequest", err)
+		}
+	}()
+
+	var response [][]time.Time
+	if m := s.cfg.Middleware; m != nil {
+		mreq := middleware.Request{
+			Context:          ctx,
+			OperationName:    TestResponseStringUnixtimeArrayArrayOperation,
+			OperationSummary: "",
+			OperationID:      "test_response_string_unixtime_array_array",
+			Body:             request,
+			RawBody:          rawBody,
+			Params:           middleware.Parameters{},
+			Raw:              r,
+		}
+
+		type (
+			Request  = string
+			Params   = struct{}
+			Response = [][]time.Time
+		)
+		response, err = middleware.HookMiddleware[
+			Request,
+			Params,
+			Response,
+		](
+			m,
+			mreq,
+			nil,
+			func(ctx context.Context, request Request, params Params) (response Response, err error) {
+				response, err = s.h.TestResponseStringUnixtimeArrayArray(ctx, request)
+				return response, err
+			},
+		)
+	} else {
+		response, err = s.h.TestResponseStringUnixtimeArrayArray(ctx, request)
+	}
+	if err != nil {
+		defer recordError("Internal", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
+
+	if err := encodeTestResponseStringUnixtimeArrayArrayResponse(response, w, span); err != nil {
+		defer recordError("EncodeResponse", err)
+		if !errors.Is(err, ht.ErrInternalServerErrorResponse) {
+			s.cfg.ErrorHandler(ctx, w, r, err)
+		}
+		return
+	}
+}
+
+// handleTestResponseStringUnixtimeNullableRequest handles test_response_string_unixtime_nullable operation.
+//
+// POST /test_response_string_unixtime_nullable
+func (s *Server) handleTestResponseStringUnixtimeNullableRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	statusWriter := &codeRecorder{ResponseWriter: w}
+	w = statusWriter
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("test_response_string_unixtime_nullable"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.HTTPRouteKey.String("/test_response_string_unixtime_nullable"),
+	}
+	// Add attributes from config.
+	otelAttrs = append(otelAttrs, s.cfg.Attributes...)
+
+	// Start a span for this request.
+	ctx, span := s.cfg.Tracer.Start(r.Context(), TestResponseStringUnixtimeNullableOperation,
+		trace.WithAttributes(otelAttrs...),
+		serverSpanKind,
+	)
+	defer span.End()
+
+	// Add Labeler to context.
+	labeler := &Labeler{attrs: otelAttrs}
+	ctx = contextWithLabeler(ctx, labeler)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		elapsedDuration := time.Since(startTime)
+
+		attrSet := labeler.AttributeSet()
+		attrs := attrSet.ToSlice()
+		code := statusWriter.status
+		if code != 0 {
+			codeAttr := semconv.HTTPResponseStatusCode(code)
+			attrs = append(attrs, codeAttr)
+			span.SetAttributes(attrs...)
+		}
+		attrOpt := metric.WithAttributes(attrs...)
+
+		// Increment request counter.
+		s.requests.Add(ctx, 1, attrOpt)
+
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		s.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), attrOpt)
+	}()
+
+	var (
+		recordError = func(stage string, err error) {
+			span.RecordError(err)
+
+			// https://opentelemetry.io/docs/specs/semconv/http/http-spans/#status
+			// Span Status MUST be left unset if HTTP status code was in the 1xx, 2xx or 3xx ranges,
+			// unless there was another error (e.g., network error receiving the response body; or 3xx codes with
+			// max redirects exceeded), in which case status MUST be set to Error.
+			code := statusWriter.status
+			if code < 100 || code >= 500 {
+				span.SetStatus(codes.Error, stage)
+			}
+
+			attrSet := labeler.AttributeSet()
+			attrs := attrSet.ToSlice()
+			if code != 0 {
+				attrs = append(attrs, semconv.HTTPResponseStatusCode(code))
+			}
+
+			s.errors.Add(ctx, 1, metric.WithAttributes(attrs...))
+		}
+		err          error
+		opErrContext = ogenerrors.OperationContext{
+			Name: TestResponseStringUnixtimeNullableOperation,
+			ID:   "test_response_string_unixtime_nullable",
+		}
+	)
+
+	var rawBody []byte
+	request, rawBody, close, err := s.decodeTestResponseStringUnixtimeNullableRequest(r)
+	if err != nil {
+		err = &ogenerrors.DecodeRequestError{
+			OperationContext: opErrContext,
+			Err:              err,
+		}
+		defer recordError("DecodeRequest", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
+	defer func() {
+		if err := close(); err != nil {
+			recordError("CloseRequest", err)
+		}
+	}()
+
+	var response NilStringUnixSeconds
+	if m := s.cfg.Middleware; m != nil {
+		mreq := middleware.Request{
+			Context:          ctx,
+			OperationName:    TestResponseStringUnixtimeNullableOperation,
+			OperationSummary: "",
+			OperationID:      "test_response_string_unixtime_nullable",
+			Body:             request,
+			RawBody:          rawBody,
+			Params:           middleware.Parameters{},
+			Raw:              r,
+		}
+
+		type (
+			Request  = string
+			Params   = struct{}
+			Response = NilStringUnixSeconds
+		)
+		response, err = middleware.HookMiddleware[
+			Request,
+			Params,
+			Response,
+		](
+			m,
+			mreq,
+			nil,
+			func(ctx context.Context, request Request, params Params) (response Response, err error) {
+				response, err = s.h.TestResponseStringUnixtimeNullable(ctx, request)
+				return response, err
+			},
+		)
+	} else {
+		response, err = s.h.TestResponseStringUnixtimeNullable(ctx, request)
+	}
+	if err != nil {
+		defer recordError("Internal", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
+
+	if err := encodeTestResponseStringUnixtimeNullableResponse(response, w, span); err != nil {
+		defer recordError("EncodeResponse", err)
+		if !errors.Is(err, ht.ErrInternalServerErrorResponse) {
+			s.cfg.ErrorHandler(ctx, w, r, err)
+		}
+		return
+	}
+}
+
+// handleTestResponseStringUnixtimeNullableArrayRequest handles test_response_string_unixtime_nullable_array operation.
+//
+// POST /test_response_string_unixtime_nullable_array
+func (s *Server) handleTestResponseStringUnixtimeNullableArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	statusWriter := &codeRecorder{ResponseWriter: w}
+	w = statusWriter
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("test_response_string_unixtime_nullable_array"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.HTTPRouteKey.String("/test_response_string_unixtime_nullable_array"),
+	}
+	// Add attributes from config.
+	otelAttrs = append(otelAttrs, s.cfg.Attributes...)
+
+	// Start a span for this request.
+	ctx, span := s.cfg.Tracer.Start(r.Context(), TestResponseStringUnixtimeNullableArrayOperation,
+		trace.WithAttributes(otelAttrs...),
+		serverSpanKind,
+	)
+	defer span.End()
+
+	// Add Labeler to context.
+	labeler := &Labeler{attrs: otelAttrs}
+	ctx = contextWithLabeler(ctx, labeler)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		elapsedDuration := time.Since(startTime)
+
+		attrSet := labeler.AttributeSet()
+		attrs := attrSet.ToSlice()
+		code := statusWriter.status
+		if code != 0 {
+			codeAttr := semconv.HTTPResponseStatusCode(code)
+			attrs = append(attrs, codeAttr)
+			span.SetAttributes(attrs...)
+		}
+		attrOpt := metric.WithAttributes(attrs...)
+
+		// Increment request counter.
+		s.requests.Add(ctx, 1, attrOpt)
+
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		s.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), attrOpt)
+	}()
+
+	var (
+		recordError = func(stage string, err error) {
+			span.RecordError(err)
+
+			// https://opentelemetry.io/docs/specs/semconv/http/http-spans/#status
+			// Span Status MUST be left unset if HTTP status code was in the 1xx, 2xx or 3xx ranges,
+			// unless there was another error (e.g., network error receiving the response body; or 3xx codes with
+			// max redirects exceeded), in which case status MUST be set to Error.
+			code := statusWriter.status
+			if code < 100 || code >= 500 {
+				span.SetStatus(codes.Error, stage)
+			}
+
+			attrSet := labeler.AttributeSet()
+			attrs := attrSet.ToSlice()
+			if code != 0 {
+				attrs = append(attrs, semconv.HTTPResponseStatusCode(code))
+			}
+
+			s.errors.Add(ctx, 1, metric.WithAttributes(attrs...))
+		}
+		err          error
+		opErrContext = ogenerrors.OperationContext{
+			Name: TestResponseStringUnixtimeNullableArrayOperation,
+			ID:   "test_response_string_unixtime_nullable_array",
+		}
+	)
+
+	var rawBody []byte
+	request, rawBody, close, err := s.decodeTestResponseStringUnixtimeNullableArrayRequest(r)
+	if err != nil {
+		err = &ogenerrors.DecodeRequestError{
+			OperationContext: opErrContext,
+			Err:              err,
+		}
+		defer recordError("DecodeRequest", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
+	defer func() {
+		if err := close(); err != nil {
+			recordError("CloseRequest", err)
+		}
+	}()
+
+	var response []NilStringUnixSeconds
+	if m := s.cfg.Middleware; m != nil {
+		mreq := middleware.Request{
+			Context:          ctx,
+			OperationName:    TestResponseStringUnixtimeNullableArrayOperation,
+			OperationSummary: "",
+			OperationID:      "test_response_string_unixtime_nullable_array",
+			Body:             request,
+			RawBody:          rawBody,
+			Params:           middleware.Parameters{},
+			Raw:              r,
+		}
+
+		type (
+			Request  = string
+			Params   = struct{}
+			Response = []NilStringUnixSeconds
+		)
+		response, err = middleware.HookMiddleware[
+			Request,
+			Params,
+			Response,
+		](
+			m,
+			mreq,
+			nil,
+			func(ctx context.Context, request Request, params Params) (response Response, err error) {
+				response, err = s.h.TestResponseStringUnixtimeNullableArray(ctx, request)
+				return response, err
+			},
+		)
+	} else {
+		response, err = s.h.TestResponseStringUnixtimeNullableArray(ctx, request)
+	}
+	if err != nil {
+		defer recordError("Internal", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
+
+	if err := encodeTestResponseStringUnixtimeNullableArrayResponse(response, w, span); err != nil {
+		defer recordError("EncodeResponse", err)
+		if !errors.Is(err, ht.ErrInternalServerErrorResponse) {
+			s.cfg.ErrorHandler(ctx, w, r, err)
+		}
+		return
+	}
+}
+
+// handleTestResponseStringUnixtimeNullableArrayArrayRequest handles test_response_string_unixtime_nullable_array_array operation.
+//
+// POST /test_response_string_unixtime_nullable_array_array
+func (s *Server) handleTestResponseStringUnixtimeNullableArrayArrayRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	statusWriter := &codeRecorder{ResponseWriter: w}
+	w = statusWriter
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("test_response_string_unixtime_nullable_array_array"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.HTTPRouteKey.String("/test_response_string_unixtime_nullable_array_array"),
+	}
+	// Add attributes from config.
+	otelAttrs = append(otelAttrs, s.cfg.Attributes...)
+
+	// Start a span for this request.
+	ctx, span := s.cfg.Tracer.Start(r.Context(), TestResponseStringUnixtimeNullableArrayArrayOperation,
+		trace.WithAttributes(otelAttrs...),
+		serverSpanKind,
+	)
+	defer span.End()
+
+	// Add Labeler to context.
+	labeler := &Labeler{attrs: otelAttrs}
+	ctx = contextWithLabeler(ctx, labeler)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		elapsedDuration := time.Since(startTime)
+
+		attrSet := labeler.AttributeSet()
+		attrs := attrSet.ToSlice()
+		code := statusWriter.status
+		if code != 0 {
+			codeAttr := semconv.HTTPResponseStatusCode(code)
+			attrs = append(attrs, codeAttr)
+			span.SetAttributes(attrs...)
+		}
+		attrOpt := metric.WithAttributes(attrs...)
+
+		// Increment request counter.
+		s.requests.Add(ctx, 1, attrOpt)
+
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		s.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), attrOpt)
+	}()
+
+	var (
+		recordError = func(stage string, err error) {
+			span.RecordError(err)
+
+			// https://opentelemetry.io/docs/specs/semconv/http/http-spans/#status
+			// Span Status MUST be left unset if HTTP status code was in the 1xx, 2xx or 3xx ranges,
+			// unless there was another error (e.g., network error receiving the response body; or 3xx codes with
+			// max redirects exceeded), in which case status MUST be set to Error.
+			code := statusWriter.status
+			if code < 100 || code >= 500 {
+				span.SetStatus(codes.Error, stage)
+			}
+
+			attrSet := labeler.AttributeSet()
+			attrs := attrSet.ToSlice()
+			if code != 0 {
+				attrs = append(attrs, semconv.HTTPResponseStatusCode(code))
+			}
+
+			s.errors.Add(ctx, 1, metric.WithAttributes(attrs...))
+		}
+		err          error
+		opErrContext = ogenerrors.OperationContext{
+			Name: TestResponseStringUnixtimeNullableArrayArrayOperation,
+			ID:   "test_response_string_unixtime_nullable_array_array",
+		}
+	)
+
+	var rawBody []byte
+	request, rawBody, close, err := s.decodeTestResponseStringUnixtimeNullableArrayArrayRequest(r)
+	if err != nil {
+		err = &ogenerrors.DecodeRequestError{
+			OperationContext: opErrContext,
+			Err:              err,
+		}
+		defer recordError("DecodeRequest", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
+	defer func() {
+		if err := close(); err != nil {
+			recordError("CloseRequest", err)
+		}
+	}()
+
+	var response [][]NilStringUnixSeconds
+	if m := s.cfg.Middleware; m != nil {
+		mreq := middleware.Request{
+			Context:          ctx,
+			OperationName:    TestResponseStringUnixtimeNullableArrayArrayOperation,
+			OperationSummary: "",
+			OperationID:      "test_response_string_unixtime_nullable_array_array",
+			Body:             request,
+			RawBody:          rawBody,
+			Params:           middleware.Parameters{},
+			Raw:              r,
+		}
+
+		type (
+			Request  = string
+			Params   = struct{}
+			Response = [][]NilStringUnixSeconds
+		)
+		response, err = middleware.HookMiddleware[
+			Request,
+			Params,
+			Response,
+		](
+			m,
+			mreq,
+			nil,
+			func(ctx context.Context, request Request, params Params) (response Response, err error) {
+				response, err = s.h.TestResponseStringUnixtimeNullableArrayArray(ctx, request)
+				return response, err
+			},
+		)
+	} else {
+		response, err = s.h.TestResponseStringUnixtimeNullableArrayArray(ctx, request)
+	}
+	if err != nil {
+		defer recordError("Internal", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
+
+	if err := encodeTestResponseStringUnixtimeNullableArrayArrayResponse(response, w, span); err != nil {
 		defer recordError("EncodeResponse", err)
 		if !errors.Is(err, ht.ErrInternalServerErrorResponse) {
 			s.cfg.ErrorHandler(ctx, w, r, err)
