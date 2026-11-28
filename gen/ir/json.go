@@ -155,7 +155,8 @@ func (j JSON) SumProps() (fields []*Field) {
 // where UUID is Format.
 func (j JSON) Format() string {
 	s := j.t.Schema
-	if s == nil {
+	if s == nil || j.t.Primitive == String {
+		// Format is ignored for string types, like enums of formatted strings.
 		return ""
 	}
 	typePrefix := func(f string) string {
