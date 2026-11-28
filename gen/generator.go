@@ -38,10 +38,12 @@ type Generator struct {
 	router            Router
 	imports           map[string]string
 	equalitySpecs     []*ir.EqualityMethodSpec // Types requiring Equal() methods for uniqueItems validation
+	spec              *EmbeddedSpec            // OpenAPI document to embed, nil if "server/spec" is disabled
 
 	features    FeatureSet      // resolved feature set, built once in NewGenerator
 	initialisms bool            // NamingCamelInitialisms feature: apply initialism rules to camelCase identifiers
 	rules       *naming.Ruleset // custom initialism ruleset, nil means package default
+	stdUUID     bool            // FormatStdlibUUID feature: use the standard library uuid.UUID
 
 	log *zap.Logger
 }
@@ -83,9 +85,15 @@ func expandSpec(api *openapi.API, p string) (err error) {
 func NewGenerator(spec *ogen.Spec, opts Options) (*Generator, error) {
 	opts.setDefaults()
 
-	var external jsonschema.ExternalResolver
+	var (
+		external jsonschema.ExternalResolver
+		counting *countingResolver
+	)
 	if opts.Parser.AllowRemote {
-		external = jsonschema.NewExternalResolver(opts.Parser.Remote)
+		counting = &countingResolver{
+			ExternalResolver: jsonschema.NewExternalResolver(opts.Parser.Remote),
+		}
+		external = counting
 	}
 	// Default: allow cross-type constraints unless explicitly set to false
 	allowCrossType := true
@@ -135,11 +143,32 @@ func NewGenerator(spec *ogen.Spec, opts Options) (*Generator, error) {
 	if err != nil {
 		return nil, errors.Wrap(err, "build features")
 	}
+	if err := g.features.enableForGoVersion(g.opt.Features, g.opt.GoVersion); err != nil {
+		return nil, errors.Wrap(err, "go version")
+	}
 	g.initialisms = g.features.Has(NamingCamelInitialisms)
+	g.stdUUID = g.features.Has(FormatStdlibUUID)
+	if g.stdUUID {
+		// Both packages are named uuid, so only one of them can be imported.
+		delete(g.imports, "github.com/google/uuid")
+		g.imports["uuid"] = ""
+	}
 
 	g.rules, err = g.opt.Initialisms.build()
 	if err != nil {
 		return nil, errors.Wrap(err, "build initialisms")
+	}
+
+	if g.features.Has(ServerSpec) || g.features.Has(ServerSwaggerUI) {
+		usedExternal := counting != nil && counting.Used()
+		g.spec, err = embedSpec(spec, api, g.opt.SpecSource, usedExternal)
+		if err != nil {
+			return nil, errors.Wrap(err, "embed spec")
+		}
+		if g.spec.Expanded {
+			g.log.Info("Embedding expanded OpenAPI document: " +
+				"external references are resolved, examples and extensions are not preserved")
+		}
 	}
 
 	if err := g.makeIR(api); err != nil {
@@ -162,6 +191,10 @@ func (g *Generator) makeIR(api *openapi.API) error {
 	}
 	if err := g.makeOps(api.Operations); err != nil {
 		return errors.Wrap(err, "operations")
+	}
+
+	if g.features.Has(SchemaEmbedStructAliases) {
+		g.embedStructAliases()
 	}
 
 	// Collect types that need Equal() and Hash() methods for complex uniqueItems validation
@@ -231,10 +264,12 @@ func (g *Generator) makeOps(ops []*openapi.Operation) error {
 	}
 
 	types := g.Types()
-	for _, key := range xmaps.SortedKeys(types) {
-		if t := types[key]; t.IsStruct() {
-			if err := checkStructRecursions(t); err != nil {
-				return errors.Wrap(err, t.Name)
+	for _, final := range []bool{false, true} {
+		for _, key := range xmaps.SortedKeys(types) {
+			if t := types[key]; t.IsStruct() {
+				if err := checkStructRecursions(t, final); err != nil {
+					return errors.Wrap(err, t.Name)
+				}
 			}
 		}
 	}
