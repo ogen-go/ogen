@@ -206,6 +206,14 @@ type SSEMetadata struct {
 	EventType *Type
 	// DataType is the SSE data field type for data-only stream schemas.
 	DataType *Type
+	// Client denotes that the stream reader should be generated.
+	//
+	// Set by the generator before writing the source, see [Type.SetSSESide].
+	Client bool
+	// Server denotes that the stream writer should be generated.
+	//
+	// Set by the generator before writing the source, see [Type.SetSSESide].
+	Server bool
 }
 
 type Type struct {
@@ -214,6 +222,7 @@ type Type struct {
 	Name                string              // only for struct, alias, interface, enum, stream, generic, map, sum
 	Primitive           PrimitiveType       // only for primitive, enum
 	AliasTo             *Type               // only for alias
+	AliasEmbed          bool                // only for alias: generate as struct embedding AliasTo
 	PointerTo           *Type               // only for pointer
 	SumOf               []*Type             // only for sum
 	SumSpec             SumSpec             // only for sum

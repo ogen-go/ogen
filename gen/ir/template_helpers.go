@@ -23,6 +23,9 @@ func (t *Type) EncodeFn() string {
 		return naming.Capitalize(t.Primitive.String())
 	case UUID, Time, MAC, IP, Duration, URL, Decimal:
 		return naming.AfterDot(t.Primitive.String())
+	case StdUUID:
+		// Generic helpers, see conv.UUIDOfToString and conv.ToUUIDOf.
+		return "UUIDOf"
 	default:
 		return ""
 	}
@@ -45,7 +48,8 @@ func (t *Type) IsBase64Stream() bool {
 }
 
 func (t Type) uriFormat() string {
-	if s := t.Schema; s != nil {
+	if s := t.Schema; s != nil && t.Primitive != String {
+		// Format is ignored for string types, like enums of formatted strings.
 		switch f := s.Format; f {
 		case "time", "date":
 			return naming.Capitalize(f)
@@ -130,7 +134,19 @@ func (t Type) FromString() string {
 	if encodeFn == "" {
 		panic(fmt.Sprintf("unexpected %+v", t))
 	}
+	if t.isStdUUID() {
+		// Type argument of a generic decoder can't be inferred.
+		return "To" + encodeFn + "[" + StdUUID.String() + "]"
+	}
 	return "To" + encodeFn
+}
+
+// isStdUUID reports whether t or its array item is the standard library uuid.UUID.
+func (t Type) isStdUUID() bool {
+	if t.Is(KindArray) && t.Item != nil {
+		return t.Item.isStdUUID()
+	}
+	return t.Primitive == StdUUID
 }
 
 func (t *Type) IsInteger() bool {
@@ -154,6 +170,20 @@ func (t *Type) IsFloat() bool {
 
 func (t *Type) IsDecimal() bool {
 	return t.Primitive == Decimal
+}
+
+// IsMAC reports whether t is a MAC address, including aliases and generic wrappers.
+func (t *Type) IsMAC() bool {
+	switch t.Kind {
+	case KindAlias:
+		return t.AliasTo.IsMAC()
+	case KindGeneric:
+		return t.GenericOf.IsMAC()
+	case KindPrimitive:
+		return t.Primitive == MAC
+	default:
+		return false
+	}
 }
 
 func (t *Type) IsStringifiedFloat() bool {
@@ -181,11 +211,36 @@ func (t *Type) IsInterface() bool { return t.Is(KindInterface) }
 func (t *Type) IsSum() bool       { return t.Is(KindSum) }
 func (t *Type) IsAny() bool       { return t.Is(KindAny) }
 func (t *Type) IsStream() bool    { return t.Is(KindStream) }
-func (t *Type) IsSSEStream() bool {
-	return t != nil && (t.SSE != nil || (t.IsPointer() && t.PointerTo.IsSSEStream()))
+func (t *Type) IsSSEStream() bool { return t.SSEStream() != nil }
+func (t *Type) IsNumeric() bool   { return t.IsInteger() || t.IsFloat() || t.IsDecimal() }
+func (t *Type) IsExternal() bool  { return t.Schema != nil && t.Schema.XOgenType != "" }
+
+// SSEStream returns the SSE stream type of t, unwrapping the pointer.
+//
+// Returns nil if t is not an SSE stream.
+func (t *Type) SSEStream() *Type {
+	switch {
+	case t == nil:
+		return nil
+	case t.SSE != nil:
+		return t
+	case t.IsPointer():
+		return t.PointerTo.SSEStream()
+	default:
+		return nil
+	}
 }
-func (t *Type) IsNumeric() bool  { return t.IsInteger() || t.IsFloat() || t.IsDecimal() }
-func (t *Type) IsExternal() bool { return t.Schema != nil && t.Schema.XOgenType != "" }
+
+// SetSSESide sets the sides of the SSE stream to generate.
+//
+// Both sides are generated independently: the client reads the stream, the
+// server writes it.
+func (t *Type) SetSSESide(client, server bool) {
+	if s := t.SSEStream(); s != nil {
+		s.SSE.Client = client
+		s.SSE.Server = server
+	}
+}
 
 // AcceptsJSONString reports whether t can be decoded as a JSON string token.
 func (t *Type) AcceptsJSONString() bool {
@@ -207,6 +262,39 @@ func (t *Type) AcceptsJSONString() bool {
 				return true
 			}
 		}
+	}
+	return false
+}
+
+// IsJSONString reports whether t is always encoded as a JSON string token.
+//
+// Unlike [Type.AcceptsJSONString], it is false for types that may be encoded
+// as any other JSON value, like `any`.
+func (t *Type) IsJSONString() bool {
+	if t == nil {
+		return false
+	}
+	switch {
+	case t.IsAny():
+		return false
+	case t.JSON().Type() == "String":
+		return true
+	case t.IsAlias():
+		return t.AliasTo.IsJSONString()
+	case t.IsGeneric():
+		return t.GenericOf.IsJSONString()
+	case t.IsPointer():
+		return t.PointerTo.IsJSONString()
+	case t.IsSum():
+		if len(t.SumOf) == 0 {
+			return false
+		}
+		for _, s := range t.SumOf {
+			if !s.IsJSONString() {
+				return false
+			}
+		}
+		return true
 	}
 	return false
 }
