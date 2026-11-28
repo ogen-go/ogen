@@ -36,6 +36,9 @@ func (c *codeRecorder) Unwrap() http.ResponseWriter {
 //
 // GET /any-of
 func (s *Server) handleGetAnyOfRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/any-of"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -158,6 +161,9 @@ func (s *Server) handleGetAnyOfRequest(args [0]string, argsEscaped bool, w http.
 //
 // GET /type-list
 func (s *Server) handleGetTypeListRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/type-list"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{

@@ -35,6 +35,9 @@ func (c *codeRecorder) Unwrap() http.ResponseWriter {
 //
 // GET /first
 func (s *Server) handleFirstGetRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/first"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -156,6 +159,9 @@ func (s *Server) handleFirstGetRequest(args [0]string, argsEscaped bool, w http.
 //
 // GET /second
 func (s *Server) handleSecondGetRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/second"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
