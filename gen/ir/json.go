@@ -155,7 +155,8 @@ func (j JSON) SumProps() (fields []*Field) {
 // where UUID is Format.
 func (j JSON) Format() string {
 	s := j.t.Schema
-	if s == nil {
+	if s == nil || j.t.Primitive == String {
+		// Format is ignored for string types, like enums of formatted strings.
 		return ""
 	}
 	typePrefix := func(f string) string {
@@ -168,6 +169,10 @@ func (j JSON) Format() string {
 	}
 	switch f := s.Format; f {
 	case "uuid":
+		if j.t.Primitive == StdUUID {
+			// Generic helpers, see json.EncodeUUIDOf and json.DecodeUUIDOf.
+			return "UUIDOf"
+		}
 		return "UUID"
 	case "date":
 		return "Date"
@@ -196,7 +201,7 @@ func (j JSON) Format() string {
 			return ""
 		}
 		return "String" + naming.Capitalize(f)
-	case "unix", "unix-seconds":
+	case "unix", "unix-seconds", "unixtime":
 		return typePrefix("UnixSeconds")
 	case "unix-nano":
 		return typePrefix("UnixNano")
@@ -277,7 +282,7 @@ func jsonType(t *Type) string {
 			return "Number"
 		}
 		return "String"
-	case String, Duration, UUID, MAC, IP, URL, ByteSlice:
+	case String, Duration, UUID, StdUUID, MAC, IP, URL, ByteSlice:
 		return "String"
 	case Null:
 		return "Null"
@@ -384,6 +389,10 @@ func (j JSON) Decoder() string {
 			prefix = "String"
 		}
 		return prefix + external.String() + "[" + j.t.Primitive.String() + "]"
+	}
+	if f := j.Format(); f == "UUIDOf" {
+		// Type argument of a generic decoder can't be inferred.
+		return f + "[" + StdUUID.String() + "]"
 	}
 	return j.Format()
 }

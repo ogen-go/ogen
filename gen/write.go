@@ -48,8 +48,23 @@ type TemplateConfig struct {
 	RequestValidationEnabled  bool
 	ResponseValidationEnabled bool
 	EditorsEnabled            bool
+	SwaggerUIEnabled          bool
+	OptionalPointersEnabled   bool
+
+	// Spec is the embedded OpenAPI document, nil if "server/spec" feature is disabled.
+	Spec *EmbeddedSpec
 
 	skipTestRegex *regexp.Regexp
+}
+
+// SpecEnabled returns true, if OpenAPI document embedding is enabled.
+func (t TemplateConfig) SpecEnabled() bool {
+	return t.Spec != nil
+}
+
+// DocsOptionEnabled returns true, if WithDocs server option should be generated.
+func (t TemplateConfig) DocsOptionEnabled() bool {
+	return t.SpecEnabled() && t.PathsServerEnabled && len(t.Operations) > 0
 }
 
 // AnyClientEnabled returns true, if webhooks or paths client is enabled.
@@ -60,6 +75,25 @@ func (t TemplateConfig) AnyClientEnabled() bool {
 // AnyServerEnabled returns true, if webhooks or paths server is enabled.
 func (t TemplateConfig) AnyServerEnabled() bool {
 	return t.PathsServerEnabled || t.WebhookServerEnabled
+}
+
+// WebhookServerSecurity returns true, if webhooks server is enabled and some webhook requires security.
+func (t TemplateConfig) WebhookServerSecurity() bool {
+	return t.WebhookServerEnabled && t.webhooksHaveSecurity()
+}
+
+// WebhookClientSecurity returns true, if webhooks client is enabled and some webhook requires security.
+func (t TemplateConfig) WebhookClientSecurity() bool {
+	return t.WebhookClientEnabled && t.webhooksHaveSecurity()
+}
+
+func (t TemplateConfig) webhooksHaveSecurity() bool {
+	for _, op := range t.Webhooks {
+		if len(op.Security.Securities) > 0 {
+			return true
+		}
+	}
+	return false
 }
 
 // AnyInstrumentable returns true, if OpenTelemetry integration enabled and there is client/server to instrument.
@@ -304,6 +338,9 @@ func (g *Generator) WriteSource(fs FileSystem, pkgName string) error {
 		RequestValidationEnabled:  features.Has(ClientRequestValidation),
 		ResponseValidationEnabled: features.Has(ServerResponseValidation),
 		EditorsEnabled:            features.Has(ClientEditors),
+		SwaggerUIEnabled:          features.Has(ServerSwaggerUI) && g.spec != nil,
+		OptionalPointersEnabled:   features.Has(SchemaOptionalPointers),
+		Spec:                      g.spec,
 		// Unused for now.
 		skipTestRegex: nil,
 	}
@@ -319,6 +356,20 @@ func (g *Generator) WriteSource(fs FileSystem, pkgName string) error {
 		}
 		if cfg.ErrorType == nil {
 			panic(unreachable("error type must have JSON-like content type"))
+		}
+	}
+
+	// SSE stream types are shared between the client and the server, but their
+	// sides are generated independently. Resolve the sides here, where the
+	// enabled features are already known.
+	for _, t := range g.tstorage.types {
+		t.SetSSESide(cfg.AnyClientEnabled(), cfg.AnyServerEnabled())
+	}
+	if !cfg.AnyClientEnabled() {
+		// initSSEStream is a part of the generated client, so response
+		// interfaces must not require it.
+		for _, t := range interfaces {
+			delete(t.InterfaceMethods, "initSSEStream")
 		}
 	}
 
@@ -369,6 +420,7 @@ func (g *Generator) WriteSource(fs FileSystem, pkgName string) error {
 		{"labeler", features.Has(OgenOtel) && genServer},
 		{"operations", (genClient || genServer)},
 		{"mediatypes", (genClient || genServer)},
+		{"spec", cfg.SpecEnabled()},
 	} {
 		if !t.enabled {
 			continue

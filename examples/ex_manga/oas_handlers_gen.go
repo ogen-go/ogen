@@ -39,6 +39,9 @@ func (c *codeRecorder) Unwrap() http.ResponseWriter {
 //
 // GET /api/gallery/{book_id}
 func (s *Server) handleGetBookRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/api/gallery/{book_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -137,7 +140,8 @@ func (s *Server) handleGetBookRequest(args [1]string, argsEscaped bool, w http.R
 					In:   "path",
 				}: params.BookID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -182,6 +186,9 @@ func (s *Server) handleGetBookRequest(args [1]string, argsEscaped bool, w http.R
 //
 // GET /galleries/{media_id}/cover.{format}
 func (s *Server) handleGetPageCoverImageRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/galleries/{media_id}/cover.{format}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -284,7 +291,8 @@ func (s *Server) handleGetPageCoverImageRequest(args [2]string, argsEscaped bool
 					In:   "path",
 				}: params.Format,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -329,6 +337,9 @@ func (s *Server) handleGetPageCoverImageRequest(args [2]string, argsEscaped bool
 //
 // GET /galleries/{media_id}/{page}.{format}
 func (s *Server) handleGetPageImageRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/galleries/{media_id}/{page}.{format}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -435,7 +446,8 @@ func (s *Server) handleGetPageImageRequest(args [3]string, argsEscaped bool, w h
 					In:   "path",
 				}: params.Format,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -480,6 +492,9 @@ func (s *Server) handleGetPageImageRequest(args [3]string, argsEscaped bool, w h
 //
 // GET /galleries/{media_id}/{page}t.{format}
 func (s *Server) handleGetPageThumbnailImageRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/galleries/{media_id}/{page}t.{format}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -586,7 +601,8 @@ func (s *Server) handleGetPageThumbnailImageRequest(args [3]string, argsEscaped 
 					In:   "path",
 				}: params.Format,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -631,6 +647,9 @@ func (s *Server) handleGetPageThumbnailImageRequest(args [3]string, argsEscaped 
 //
 // GET /api/galleries/search
 func (s *Server) handleSearchRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/api/galleries/search"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -733,7 +752,8 @@ func (s *Server) handleSearchRequest(args [0]string, argsEscaped bool, w http.Re
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -778,6 +798,9 @@ func (s *Server) handleSearchRequest(args [0]string, argsEscaped bool, w http.Re
 //
 // GET /api/galleries/tagged
 func (s *Server) handleSearchByTagIDRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/api/galleries/tagged"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -880,7 +903,8 @@ func (s *Server) handleSearchByTagIDRequest(args [0]string, argsEscaped bool, w 
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (

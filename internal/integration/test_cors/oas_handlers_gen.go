@@ -36,6 +36,9 @@ func (c *codeRecorder) Unwrap() http.ResponseWriter {
 //
 // GET /foo
 func (s *Server) handleFooGetRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/foo"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -133,7 +136,8 @@ func (s *Server) handleFooGetRequest(args [0]string, argsEscaped bool, w http.Re
 					In:   "header",
 				}: params.ContentLength,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -176,6 +180,9 @@ func (s *Server) handleFooGetRequest(args [0]string, argsEscaped bool, w http.Re
 //
 // PATCH /foo
 func (s *Server) handleFooPatchRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/foo"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -335,6 +342,7 @@ func (s *Server) handleFooPatchRequest(args [0]string, argsEscaped bool, w http.
 			Body:             request,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -378,6 +386,9 @@ func (s *Server) handleFooPatchRequest(args [0]string, argsEscaped bool, w http.
 //
 // POST /foo
 func (s *Server) handleFooPostRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/foo"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -519,6 +530,7 @@ func (s *Server) handleFooPostRequest(args [0]string, argsEscaped bool, w http.R
 			Body:             request,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 

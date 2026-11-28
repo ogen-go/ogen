@@ -37,6 +37,9 @@ func (c *codeRecorder) Unwrap() http.ResponseWriter {
 //
 // GET /optional
 func (s *Server) handleOptionalRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/optional"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -187,7 +190,8 @@ func (s *Server) handleOptionalRequest(args [0]string, argsEscaped bool, w http.
 					In:   "query",
 				}: params.Array,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -230,6 +234,9 @@ func (s *Server) handleOptionalRequest(args [0]string, argsEscaped bool, w http.
 //
 // GET /required
 func (s *Server) handleRequiredRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/required"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -380,7 +387,8 @@ func (s *Server) handleRequiredRequest(args [0]string, argsEscaped bool, w http.
 					In:   "query",
 				}: params.Array,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (

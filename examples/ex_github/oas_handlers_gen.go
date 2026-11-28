@@ -49,6 +49,9 @@ func (c *codeRecorder) Unwrap() http.ResponseWriter {
 //
 // PUT /orgs/{org}/actions/runner-groups/{runner_group_id}/repositories/{repository_id}
 func (s *Server) handleActionsAddRepoAccessToSelfHostedRunnerGroupInOrgRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/actions/runner-groups/{runner_group_id}/repositories/{repository_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -155,7 +158,8 @@ func (s *Server) handleActionsAddRepoAccessToSelfHostedRunnerGroupInOrgRequest(a
 					In:   "path",
 				}: params.RepositoryID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -205,6 +209,9 @@ func (s *Server) handleActionsAddRepoAccessToSelfHostedRunnerGroupInOrgRequest(a
 //
 // [Create or update an organization secret]: https://docs.github.com/rest/reference/actions#create-or-update-an-organization-secret
 func (s *Server) handleActionsAddSelectedRepoToOrgSecretRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/actions/secrets/{secret_name}/repositories/{repository_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -311,7 +318,8 @@ func (s *Server) handleActionsAddSelectedRepoToOrgSecretRequest(args [3]string, 
 					In:   "path",
 				}: params.RepositoryID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -363,6 +371,9 @@ func (s *Server) handleActionsAddSelectedRepoToOrgSecretRequest(args [3]string, 
 //
 // [GitHub's products]: https://docs.github.com/github/getting-started-with-github/githubs-products
 func (s *Server) handleActionsAddSelfHostedRunnerToGroupForOrgRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/actions/runner-groups/{runner_group_id}/runners/{runner_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -469,7 +480,8 @@ func (s *Server) handleActionsAddSelfHostedRunnerToGroupForOrgRequest(args [3]st
 					In:   "path",
 				}: params.RunnerID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -520,6 +532,9 @@ func (s *Server) handleActionsAddSelfHostedRunnerToGroupForOrgRequest(args [3]st
 //
 // ["Approving workflow runs from public forks]: https://docs.github.com/actions/managing-workflow-runs/approving-workflow-runs-from-public-forks
 func (s *Server) handleActionsApproveWorkflowRunRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/actions/runs/{run_id}/approve"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -626,7 +641,8 @@ func (s *Server) handleActionsApproveWorkflowRunRequest(args [3]string, argsEsca
 					In:   "path",
 				}: params.RunID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -673,6 +689,9 @@ func (s *Server) handleActionsApproveWorkflowRunRequest(args [3]string, argsEsca
 //
 // POST /repos/{owner}/{repo}/actions/runs/{run_id}/cancel
 func (s *Server) handleActionsCancelWorkflowRunRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/actions/runs/{run_id}/cancel"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -779,7 +798,8 @@ func (s *Server) handleActionsCancelWorkflowRunRequest(args [3]string, argsEscap
 					In:   "path",
 				}: params.RunID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -894,6 +914,9 @@ func (s *Server) handleActionsCancelWorkflowRunRequest(args [3]string, argsEscap
 // [Sodium.Core]: https://www.nuget.org/packages/Sodium.Core/
 // [rbnacl]: https://github.com/RubyCrypto/rbnacl
 func (s *Server) handleActionsCreateOrUpdateEnvironmentSecretRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repositories/{repository_id}/environments/{environment_name}/secrets/{secret_name}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -1015,7 +1038,8 @@ func (s *Server) handleActionsCreateOrUpdateEnvironmentSecretRequest(args [3]str
 					In:   "path",
 				}: params.SecretName,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -1130,6 +1154,9 @@ func (s *Server) handleActionsCreateOrUpdateEnvironmentSecretRequest(args [3]str
 // [Sodium.Core]: https://www.nuget.org/packages/Sodium.Core/
 // [rbnacl]: https://github.com/RubyCrypto/rbnacl
 func (s *Server) handleActionsCreateOrUpdateOrgSecretRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/actions/secrets/{secret_name}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -1247,7 +1274,8 @@ func (s *Server) handleActionsCreateOrUpdateOrgSecretRequest(args [2]string, arg
 					In:   "path",
 				}: params.SecretName,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -1362,6 +1390,9 @@ func (s *Server) handleActionsCreateOrUpdateOrgSecretRequest(args [2]string, arg
 // [Sodium.Core]: https://www.nuget.org/packages/Sodium.Core/
 // [rbnacl]: https://github.com/RubyCrypto/rbnacl
 func (s *Server) handleActionsCreateOrUpdateRepoSecretRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/actions/secrets/{secret_name}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -1483,7 +1514,8 @@ func (s *Server) handleActionsCreateOrUpdateRepoSecretRequest(args [3]string, ar
 					In:   "path",
 				}: params.SecretName,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -1537,6 +1569,9 @@ func (s *Server) handleActionsCreateOrUpdateRepoSecretRequest(args [3]string, ar
 //
 // POST /orgs/{org}/actions/runners/registration-token
 func (s *Server) handleActionsCreateRegistrationTokenForOrgRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/actions/runners/registration-token"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -1635,7 +1670,8 @@ func (s *Server) handleActionsCreateRegistrationTokenForOrgRequest(args [1]strin
 					In:   "path",
 				}: params.Org,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -1688,6 +1724,9 @@ func (s *Server) handleActionsCreateRegistrationTokenForOrgRequest(args [1]strin
 //
 // POST /repos/{owner}/{repo}/actions/runners/registration-token
 func (s *Server) handleActionsCreateRegistrationTokenForRepoRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/actions/runners/registration-token"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -1790,7 +1829,8 @@ func (s *Server) handleActionsCreateRegistrationTokenForRepoRequest(args [2]stri
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -1845,6 +1885,9 @@ func (s *Server) handleActionsCreateRegistrationTokenForRepoRequest(args [2]stri
 //
 // POST /orgs/{org}/actions/runners/remove-token
 func (s *Server) handleActionsCreateRemoveTokenForOrgRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/actions/runners/remove-token"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -1943,7 +1986,8 @@ func (s *Server) handleActionsCreateRemoveTokenForOrgRequest(args [1]string, arg
 					In:   "path",
 				}: params.Org,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -1997,6 +2041,9 @@ func (s *Server) handleActionsCreateRemoveTokenForOrgRequest(args [1]string, arg
 //
 // POST /repos/{owner}/{repo}/actions/runners/remove-token
 func (s *Server) handleActionsCreateRemoveTokenForRepoRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/actions/runners/remove-token"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -2099,7 +2146,8 @@ func (s *Server) handleActionsCreateRemoveTokenForRepoRequest(args [2]string, ar
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -2151,6 +2199,9 @@ func (s *Server) handleActionsCreateRemoveTokenForRepoRequest(args [2]string, ar
 //
 // [GitHub's products]: https://docs.github.com/github/getting-started-with-github/githubs-products
 func (s *Server) handleActionsCreateSelfHostedRunnerGroupForOrgRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/actions/runner-groups"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -2264,7 +2315,8 @@ func (s *Server) handleActionsCreateSelfHostedRunnerGroupForOrgRequest(args [1]s
 					In:   "path",
 				}: params.Org,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -2322,6 +2374,9 @@ func (s *Server) handleActionsCreateSelfHostedRunnerGroupForOrgRequest(args [1]s
 //
 // POST /repos/{owner}/{repo}/actions/workflows/{workflow_id}/dispatches
 func (s *Server) handleActionsCreateWorkflowDispatchRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/actions/workflows/{workflow_id}/dispatches"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -2443,7 +2498,8 @@ func (s *Server) handleActionsCreateWorkflowDispatchRequest(args [3]string, args
 					In:   "path",
 				}: params.WorkflowID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -2490,6 +2546,9 @@ func (s *Server) handleActionsCreateWorkflowDispatchRequest(args [3]string, args
 //
 // DELETE /repos/{owner}/{repo}/actions/artifacts/{artifact_id}
 func (s *Server) handleActionsDeleteArtifactRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/actions/artifacts/{artifact_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -2596,7 +2655,8 @@ func (s *Server) handleActionsDeleteArtifactRequest(args [3]string, argsEscaped 
 					In:   "path",
 				}: params.ArtifactID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -2643,6 +2703,9 @@ func (s *Server) handleActionsDeleteArtifactRequest(args [3]string, argsEscaped 
 //
 // DELETE /repositories/{repository_id}/environments/{environment_name}/secrets/{secret_name}
 func (s *Server) handleActionsDeleteEnvironmentSecretRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repositories/{repository_id}/environments/{environment_name}/secrets/{secret_name}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -2749,7 +2812,8 @@ func (s *Server) handleActionsDeleteEnvironmentSecretRequest(args [3]string, arg
 					In:   "path",
 				}: params.SecretName,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -2796,6 +2860,9 @@ func (s *Server) handleActionsDeleteEnvironmentSecretRequest(args [3]string, arg
 //
 // DELETE /orgs/{org}/actions/secrets/{secret_name}
 func (s *Server) handleActionsDeleteOrgSecretRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/actions/secrets/{secret_name}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -2898,7 +2965,8 @@ func (s *Server) handleActionsDeleteOrgSecretRequest(args [2]string, argsEscaped
 					In:   "path",
 				}: params.SecretName,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -2945,6 +3013,9 @@ func (s *Server) handleActionsDeleteOrgSecretRequest(args [2]string, argsEscaped
 //
 // DELETE /repos/{owner}/{repo}/actions/secrets/{secret_name}
 func (s *Server) handleActionsDeleteRepoSecretRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/actions/secrets/{secret_name}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -3051,7 +3122,8 @@ func (s *Server) handleActionsDeleteRepoSecretRequest(args [3]string, argsEscape
 					In:   "path",
 				}: params.SecretName,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -3099,6 +3171,9 @@ func (s *Server) handleActionsDeleteRepoSecretRequest(args [3]string, argsEscape
 //
 // DELETE /orgs/{org}/actions/runners/{runner_id}
 func (s *Server) handleActionsDeleteSelfHostedRunnerFromOrgRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/actions/runners/{runner_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -3201,7 +3276,8 @@ func (s *Server) handleActionsDeleteSelfHostedRunnerFromOrgRequest(args [2]strin
 					In:   "path",
 				}: params.RunnerID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -3249,6 +3325,9 @@ func (s *Server) handleActionsDeleteSelfHostedRunnerFromOrgRequest(args [2]strin
 //
 // DELETE /repos/{owner}/{repo}/actions/runners/{runner_id}
 func (s *Server) handleActionsDeleteSelfHostedRunnerFromRepoRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/actions/runners/{runner_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -3355,7 +3434,8 @@ func (s *Server) handleActionsDeleteSelfHostedRunnerFromRepoRequest(args [3]stri
 					In:   "path",
 				}: params.RunnerID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -3407,6 +3487,9 @@ func (s *Server) handleActionsDeleteSelfHostedRunnerFromRepoRequest(args [3]stri
 //
 // [GitHub's products]: https://docs.github.com/github/getting-started-with-github/githubs-products
 func (s *Server) handleActionsDeleteSelfHostedRunnerGroupFromOrgRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/actions/runner-groups/{runner_group_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -3509,7 +3592,8 @@ func (s *Server) handleActionsDeleteSelfHostedRunnerGroupFromOrgRequest(args [2]
 					In:   "path",
 				}: params.RunnerGroupID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -3556,6 +3640,9 @@ func (s *Server) handleActionsDeleteSelfHostedRunnerGroupFromOrgRequest(args [2]
 //
 // DELETE /repos/{owner}/{repo}/actions/runs/{run_id}
 func (s *Server) handleActionsDeleteWorkflowRunRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/actions/runs/{run_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -3662,7 +3749,8 @@ func (s *Server) handleActionsDeleteWorkflowRunRequest(args [3]string, argsEscap
 					In:   "path",
 				}: params.RunID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -3709,6 +3797,9 @@ func (s *Server) handleActionsDeleteWorkflowRunRequest(args [3]string, argsEscap
 //
 // DELETE /repos/{owner}/{repo}/actions/runs/{run_id}/logs
 func (s *Server) handleActionsDeleteWorkflowRunLogsRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/actions/runs/{run_id}/logs"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -3815,7 +3906,8 @@ func (s *Server) handleActionsDeleteWorkflowRunLogsRequest(args [3]string, argsE
 					In:   "path",
 				}: params.RunID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -3868,6 +3960,9 @@ func (s *Server) handleActionsDeleteWorkflowRunLogsRequest(args [3]string, argsE
 //
 // DELETE /orgs/{org}/actions/permissions/repositories/{repository_id}
 func (s *Server) handleActionsDisableSelectedRepositoryGithubActionsOrganizationRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/actions/permissions/repositories/{repository_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -3970,7 +4065,8 @@ func (s *Server) handleActionsDisableSelectedRepositoryGithubActionsOrganization
 					In:   "path",
 				}: params.RepositoryID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -4019,6 +4115,9 @@ func (s *Server) handleActionsDisableSelectedRepositoryGithubActionsOrganization
 //
 // PUT /repos/{owner}/{repo}/actions/workflows/{workflow_id}/disable
 func (s *Server) handleActionsDisableWorkflowRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/actions/workflows/{workflow_id}/disable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -4125,7 +4224,8 @@ func (s *Server) handleActionsDisableWorkflowRequest(args [3]string, argsEscaped
 					In:   "path",
 				}: params.WorkflowID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -4174,6 +4274,9 @@ func (s *Server) handleActionsDisableWorkflowRequest(args [3]string, argsEscaped
 //
 // GET /repos/{owner}/{repo}/actions/artifacts/{artifact_id}/{archive_format}
 func (s *Server) handleActionsDownloadArtifactRequest(args [4]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/actions/artifacts/{artifact_id}/{archive_format}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -4284,7 +4387,8 @@ func (s *Server) handleActionsDownloadArtifactRequest(args [4]string, argsEscape
 					In:   "path",
 				}: params.ArchiveFormat,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -4333,6 +4437,9 @@ func (s *Server) handleActionsDownloadArtifactRequest(args [4]string, argsEscape
 //
 // GET /repos/{owner}/{repo}/actions/jobs/{job_id}/logs
 func (s *Server) handleActionsDownloadJobLogsForWorkflowRunRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/actions/jobs/{job_id}/logs"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -4439,7 +4546,8 @@ func (s *Server) handleActionsDownloadJobLogsForWorkflowRunRequest(args [3]strin
 					In:   "path",
 				}: params.JobID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -4488,6 +4596,9 @@ func (s *Server) handleActionsDownloadJobLogsForWorkflowRunRequest(args [3]strin
 //
 // GET /repos/{owner}/{repo}/actions/runs/{run_id}/logs
 func (s *Server) handleActionsDownloadWorkflowRunLogsRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/actions/runs/{run_id}/logs"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -4594,7 +4705,8 @@ func (s *Server) handleActionsDownloadWorkflowRunLogsRequest(args [3]string, arg
 					In:   "path",
 				}: params.RunID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -4647,6 +4759,9 @@ func (s *Server) handleActionsDownloadWorkflowRunLogsRequest(args [3]string, arg
 //
 // PUT /orgs/{org}/actions/permissions/repositories/{repository_id}
 func (s *Server) handleActionsEnableSelectedRepositoryGithubActionsOrganizationRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/actions/permissions/repositories/{repository_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -4749,7 +4864,8 @@ func (s *Server) handleActionsEnableSelectedRepositoryGithubActionsOrganizationR
 					In:   "path",
 				}: params.RepositoryID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -4798,6 +4914,9 @@ func (s *Server) handleActionsEnableSelectedRepositoryGithubActionsOrganizationR
 //
 // PUT /repos/{owner}/{repo}/actions/workflows/{workflow_id}/enable
 func (s *Server) handleActionsEnableWorkflowRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/actions/workflows/{workflow_id}/enable"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -4904,7 +5023,8 @@ func (s *Server) handleActionsEnableWorkflowRequest(args [3]string, argsEscaped 
 					In:   "path",
 				}: params.WorkflowID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -4956,6 +5076,9 @@ func (s *Server) handleActionsEnableWorkflowRequest(args [3]string, argsEscaped 
 //
 // GET /orgs/{org}/actions/permissions/selected-actions
 func (s *Server) handleActionsGetAllowedActionsOrganizationRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/actions/permissions/selected-actions"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -5054,7 +5177,8 @@ func (s *Server) handleActionsGetAllowedActionsOrganizationRequest(args [1]strin
 					In:   "path",
 				}: params.Org,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -5106,6 +5230,9 @@ func (s *Server) handleActionsGetAllowedActionsOrganizationRequest(args [1]strin
 //
 // GET /repos/{owner}/{repo}/actions/permissions/selected-actions
 func (s *Server) handleActionsGetAllowedActionsRepositoryRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/actions/permissions/selected-actions"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -5208,7 +5335,8 @@ func (s *Server) handleActionsGetAllowedActionsRepositoryRequest(args [2]string,
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -5255,6 +5383,9 @@ func (s *Server) handleActionsGetAllowedActionsRepositoryRequest(args [2]string,
 //
 // GET /repos/{owner}/{repo}/actions/artifacts/{artifact_id}
 func (s *Server) handleActionsGetArtifactRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/actions/artifacts/{artifact_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -5361,7 +5492,8 @@ func (s *Server) handleActionsGetArtifactRequest(args [3]string, argsEscaped boo
 					In:   "path",
 				}: params.ArtifactID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -5409,6 +5541,9 @@ func (s *Server) handleActionsGetArtifactRequest(args [3]string, argsEscaped boo
 //
 // GET /repositories/{repository_id}/environments/{environment_name}/secrets/public-key
 func (s *Server) handleActionsGetEnvironmentPublicKeyRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repositories/{repository_id}/environments/{environment_name}/secrets/public-key"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -5511,7 +5646,8 @@ func (s *Server) handleActionsGetEnvironmentPublicKeyRequest(args [2]string, arg
 					In:   "path",
 				}: params.EnvironmentName,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -5558,6 +5694,9 @@ func (s *Server) handleActionsGetEnvironmentPublicKeyRequest(args [2]string, arg
 //
 // GET /repositories/{repository_id}/environments/{environment_name}/secrets/{secret_name}
 func (s *Server) handleActionsGetEnvironmentSecretRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repositories/{repository_id}/environments/{environment_name}/secrets/{secret_name}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -5664,7 +5803,8 @@ func (s *Server) handleActionsGetEnvironmentSecretRequest(args [3]string, argsEs
 					In:   "path",
 				}: params.SecretName,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -5712,6 +5852,9 @@ func (s *Server) handleActionsGetEnvironmentSecretRequest(args [3]string, argsEs
 //
 // GET /orgs/{org}/actions/permissions
 func (s *Server) handleActionsGetGithubActionsPermissionsOrganizationRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/actions/permissions"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -5810,7 +5953,8 @@ func (s *Server) handleActionsGetGithubActionsPermissionsOrganizationRequest(arg
 					In:   "path",
 				}: params.Org,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -5859,6 +6003,9 @@ func (s *Server) handleActionsGetGithubActionsPermissionsOrganizationRequest(arg
 //
 // GET /repos/{owner}/{repo}/actions/permissions
 func (s *Server) handleActionsGetGithubActionsPermissionsRepositoryRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/actions/permissions"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -5961,7 +6108,8 @@ func (s *Server) handleActionsGetGithubActionsPermissionsRepositoryRequest(args 
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -6008,6 +6156,9 @@ func (s *Server) handleActionsGetGithubActionsPermissionsRepositoryRequest(args 
 //
 // GET /repos/{owner}/{repo}/actions/jobs/{job_id}
 func (s *Server) handleActionsGetJobForWorkflowRunRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/actions/jobs/{job_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -6114,7 +6265,8 @@ func (s *Server) handleActionsGetJobForWorkflowRunRequest(args [3]string, argsEs
 					In:   "path",
 				}: params.JobID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -6161,6 +6313,9 @@ func (s *Server) handleActionsGetJobForWorkflowRunRequest(args [3]string, argsEs
 //
 // GET /orgs/{org}/actions/secrets/public-key
 func (s *Server) handleActionsGetOrgPublicKeyRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/actions/secrets/public-key"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -6259,7 +6414,8 @@ func (s *Server) handleActionsGetOrgPublicKeyRequest(args [1]string, argsEscaped
 					In:   "path",
 				}: params.Org,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -6306,6 +6462,9 @@ func (s *Server) handleActionsGetOrgPublicKeyRequest(args [1]string, argsEscaped
 //
 // GET /orgs/{org}/actions/secrets/{secret_name}
 func (s *Server) handleActionsGetOrgSecretRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/actions/secrets/{secret_name}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -6408,7 +6567,8 @@ func (s *Server) handleActionsGetOrgSecretRequest(args [2]string, argsEscaped bo
 					In:   "path",
 				}: params.SecretName,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -6456,6 +6616,9 @@ func (s *Server) handleActionsGetOrgSecretRequest(args [2]string, argsEscaped bo
 //
 // GET /repos/{owner}/{repo}/actions/secrets/public-key
 func (s *Server) handleActionsGetRepoPublicKeyRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/actions/secrets/public-key"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -6558,7 +6721,8 @@ func (s *Server) handleActionsGetRepoPublicKeyRequest(args [2]string, argsEscape
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -6605,6 +6769,9 @@ func (s *Server) handleActionsGetRepoPublicKeyRequest(args [2]string, argsEscape
 //
 // GET /repos/{owner}/{repo}/actions/secrets/{secret_name}
 func (s *Server) handleActionsGetRepoSecretRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/actions/secrets/{secret_name}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -6711,7 +6878,8 @@ func (s *Server) handleActionsGetRepoSecretRequest(args [3]string, argsEscaped b
 					In:   "path",
 				}: params.SecretName,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -6758,6 +6926,9 @@ func (s *Server) handleActionsGetRepoSecretRequest(args [3]string, argsEscaped b
 //
 // GET /repos/{owner}/{repo}/actions/runs/{run_id}/approvals
 func (s *Server) handleActionsGetReviewsForRunRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/actions/runs/{run_id}/approvals"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -6864,7 +7035,8 @@ func (s *Server) handleActionsGetReviewsForRunRequest(args [3]string, argsEscape
 					In:   "path",
 				}: params.RunID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -6911,6 +7083,9 @@ func (s *Server) handleActionsGetReviewsForRunRequest(args [3]string, argsEscape
 //
 // GET /orgs/{org}/actions/runners/{runner_id}
 func (s *Server) handleActionsGetSelfHostedRunnerForOrgRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/actions/runners/{runner_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -7013,7 +7188,8 @@ func (s *Server) handleActionsGetSelfHostedRunnerForOrgRequest(args [2]string, a
 					In:   "path",
 				}: params.RunnerID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -7060,6 +7236,9 @@ func (s *Server) handleActionsGetSelfHostedRunnerForOrgRequest(args [2]string, a
 //
 // GET /repos/{owner}/{repo}/actions/runners/{runner_id}
 func (s *Server) handleActionsGetSelfHostedRunnerForRepoRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/actions/runners/{runner_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -7166,7 +7345,8 @@ func (s *Server) handleActionsGetSelfHostedRunnerForRepoRequest(args [3]string, 
 					In:   "path",
 				}: params.RunnerID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -7218,6 +7398,9 @@ func (s *Server) handleActionsGetSelfHostedRunnerForRepoRequest(args [3]string, 
 //
 // [GitHub's products]: https://docs.github.com/github/getting-started-with-github/githubs-products
 func (s *Server) handleActionsGetSelfHostedRunnerGroupForOrgRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/actions/runner-groups/{runner_group_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -7320,7 +7503,8 @@ func (s *Server) handleActionsGetSelfHostedRunnerGroupForOrgRequest(args [2]stri
 					In:   "path",
 				}: params.RunnerGroupID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -7368,6 +7552,9 @@ func (s *Server) handleActionsGetSelfHostedRunnerGroupForOrgRequest(args [2]stri
 //
 // GET /repos/{owner}/{repo}/actions/workflows/{workflow_id}
 func (s *Server) handleActionsGetWorkflowRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/actions/workflows/{workflow_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -7474,7 +7661,8 @@ func (s *Server) handleActionsGetWorkflowRequest(args [3]string, argsEscaped boo
 					In:   "path",
 				}: params.WorkflowID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -7521,6 +7709,9 @@ func (s *Server) handleActionsGetWorkflowRequest(args [3]string, argsEscaped boo
 //
 // GET /repos/{owner}/{repo}/actions/runs/{run_id}
 func (s *Server) handleActionsGetWorkflowRunRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/actions/runs/{run_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -7627,7 +7818,8 @@ func (s *Server) handleActionsGetWorkflowRunRequest(args [3]string, argsEscaped 
 					In:   "path",
 				}: params.RunID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -7682,6 +7874,9 @@ func (s *Server) handleActionsGetWorkflowRunRequest(args [3]string, argsEscaped 
 //
 // [Managing billing for GitHub Actions]: https://help.github.com/github/setting-up-and-managing-billing-and-payments-on-github/managing-billing-for-github-actions
 func (s *Server) handleActionsGetWorkflowRunUsageRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/actions/runs/{run_id}/timing"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -7788,7 +7983,8 @@ func (s *Server) handleActionsGetWorkflowRunUsageRequest(args [3]string, argsEsc
 					In:   "path",
 				}: params.RunID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -7845,6 +8041,9 @@ func (s *Server) handleActionsGetWorkflowRunUsageRequest(args [3]string, argsEsc
 //
 // [Managing billing for GitHub Actions]: https://help.github.com/github/setting-up-and-managing-billing-and-payments-on-github/managing-billing-for-github-actions
 func (s *Server) handleActionsGetWorkflowUsageRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/actions/workflows/{workflow_id}/timing"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -7951,7 +8150,8 @@ func (s *Server) handleActionsGetWorkflowUsageRequest(args [3]string, argsEscape
 					In:   "path",
 				}: params.WorkflowID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -7998,6 +8198,9 @@ func (s *Server) handleActionsGetWorkflowUsageRequest(args [3]string, argsEscape
 //
 // GET /repos/{owner}/{repo}/actions/artifacts
 func (s *Server) handleActionsListArtifactsForRepoRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/actions/artifacts"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -8108,7 +8311,8 @@ func (s *Server) handleActionsListArtifactsForRepoRequest(args [2]string, argsEs
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -8155,6 +8359,9 @@ func (s *Server) handleActionsListArtifactsForRepoRequest(args [2]string, argsEs
 //
 // GET /repositories/{repository_id}/environments/{environment_name}/secrets
 func (s *Server) handleActionsListEnvironmentSecretsRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repositories/{repository_id}/environments/{environment_name}/secrets"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -8265,7 +8472,8 @@ func (s *Server) handleActionsListEnvironmentSecretsRequest(args [2]string, args
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -8315,6 +8523,9 @@ func (s *Server) handleActionsListEnvironmentSecretsRequest(args [2]string, args
 //
 // [Parameters]: https://docs.github.com/rest/overview/resources-in-the-rest-api#parameters
 func (s *Server) handleActionsListJobsForWorkflowRunRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/actions/runs/{run_id}/jobs"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -8433,7 +8644,8 @@ func (s *Server) handleActionsListJobsForWorkflowRunRequest(args [3]string, args
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -8480,6 +8692,9 @@ func (s *Server) handleActionsListJobsForWorkflowRunRequest(args [3]string, args
 //
 // GET /orgs/{org}/actions/secrets
 func (s *Server) handleActionsListOrgSecretsRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/actions/secrets"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -8586,7 +8801,8 @@ func (s *Server) handleActionsListOrgSecretsRequest(args [1]string, argsEscaped 
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -8638,6 +8854,9 @@ func (s *Server) handleActionsListOrgSecretsRequest(args [1]string, argsEscaped 
 //
 // [GitHub's products]: https://docs.github.com/github/getting-started-with-github/githubs-products
 func (s *Server) handleActionsListRepoAccessToSelfHostedRunnerGroupInOrgRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/actions/runner-groups/{runner_group_id}/repositories"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -8748,7 +8967,8 @@ func (s *Server) handleActionsListRepoAccessToSelfHostedRunnerGroupInOrgRequest(
 					In:   "query",
 				}: params.PerPage,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -8795,6 +9015,9 @@ func (s *Server) handleActionsListRepoAccessToSelfHostedRunnerGroupInOrgRequest(
 //
 // GET /repos/{owner}/{repo}/actions/secrets
 func (s *Server) handleActionsListRepoSecretsRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/actions/secrets"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -8905,7 +9128,8 @@ func (s *Server) handleActionsListRepoSecretsRequest(args [2]string, argsEscaped
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -8952,6 +9176,9 @@ func (s *Server) handleActionsListRepoSecretsRequest(args [2]string, argsEscaped
 //
 // GET /repos/{owner}/{repo}/actions/workflows
 func (s *Server) handleActionsListRepoWorkflowsRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/actions/workflows"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -9062,7 +9289,8 @@ func (s *Server) handleActionsListRepoWorkflowsRequest(args [2]string, argsEscap
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -9109,6 +9337,9 @@ func (s *Server) handleActionsListRepoWorkflowsRequest(args [2]string, argsEscap
 //
 // GET /orgs/{org}/actions/runners/downloads
 func (s *Server) handleActionsListRunnerApplicationsForOrgRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/actions/runners/downloads"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -9207,7 +9438,8 @@ func (s *Server) handleActionsListRunnerApplicationsForOrgRequest(args [1]string
 					In:   "path",
 				}: params.Org,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -9254,6 +9486,9 @@ func (s *Server) handleActionsListRunnerApplicationsForOrgRequest(args [1]string
 //
 // GET /repos/{owner}/{repo}/actions/runners/downloads
 func (s *Server) handleActionsListRunnerApplicationsForRepoRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/actions/runners/downloads"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -9356,7 +9591,8 @@ func (s *Server) handleActionsListRunnerApplicationsForRepoRequest(args [2]strin
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -9404,6 +9640,9 @@ func (s *Server) handleActionsListRunnerApplicationsForRepoRequest(args [2]strin
 //
 // GET /orgs/{org}/actions/secrets/{secret_name}/repositories
 func (s *Server) handleActionsListSelectedReposForOrgSecretRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/actions/secrets/{secret_name}/repositories"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -9514,7 +9753,8 @@ func (s *Server) handleActionsListSelectedReposForOrgSecretRequest(args [2]strin
 					In:   "query",
 				}: params.PerPage,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -9566,6 +9806,9 @@ func (s *Server) handleActionsListSelectedReposForOrgSecretRequest(args [2]strin
 //
 // GET /orgs/{org}/actions/permissions/repositories
 func (s *Server) handleActionsListSelectedRepositoriesEnabledGithubActionsOrganizationRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/actions/permissions/repositories"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -9672,7 +9915,8 @@ func (s *Server) handleActionsListSelectedRepositoriesEnabledGithubActionsOrgani
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -9724,6 +9968,9 @@ func (s *Server) handleActionsListSelectedRepositoriesEnabledGithubActionsOrgani
 //
 // [GitHub's products]: https://docs.github.com/github/getting-started-with-github/githubs-products
 func (s *Server) handleActionsListSelfHostedRunnerGroupsForOrgRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/actions/runner-groups"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -9830,7 +10077,8 @@ func (s *Server) handleActionsListSelfHostedRunnerGroupsForOrgRequest(args [1]st
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -9877,6 +10125,9 @@ func (s *Server) handleActionsListSelfHostedRunnerGroupsForOrgRequest(args [1]st
 //
 // GET /orgs/{org}/actions/runners
 func (s *Server) handleActionsListSelfHostedRunnersForOrgRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/actions/runners"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -9983,7 +10234,8 @@ func (s *Server) handleActionsListSelfHostedRunnersForOrgRequest(args [1]string,
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -10029,6 +10281,9 @@ func (s *Server) handleActionsListSelfHostedRunnersForOrgRequest(args [1]string,
 //
 // GET /repos/{owner}/{repo}/actions/runners
 func (s *Server) handleActionsListSelfHostedRunnersForRepoRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/actions/runners"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -10139,7 +10394,8 @@ func (s *Server) handleActionsListSelfHostedRunnersForRepoRequest(args [2]string
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -10191,6 +10447,9 @@ func (s *Server) handleActionsListSelfHostedRunnersForRepoRequest(args [2]string
 //
 // [GitHub's products]: https://docs.github.com/github/getting-started-with-github/githubs-products
 func (s *Server) handleActionsListSelfHostedRunnersInGroupForOrgRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/actions/runner-groups/{runner_group_id}/runners"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -10301,7 +10560,8 @@ func (s *Server) handleActionsListSelfHostedRunnersInGroupForOrgRequest(args [2]
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -10348,6 +10608,9 @@ func (s *Server) handleActionsListSelfHostedRunnersInGroupForOrgRequest(args [2]
 //
 // GET /repos/{owner}/{repo}/actions/runs/{run_id}/artifacts
 func (s *Server) handleActionsListWorkflowRunArtifactsRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/actions/runs/{run_id}/artifacts"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -10462,7 +10725,8 @@ func (s *Server) handleActionsListWorkflowRunArtifactsRequest(args [3]string, ar
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -10514,6 +10778,9 @@ func (s *Server) handleActionsListWorkflowRunArtifactsRequest(args [3]string, ar
 //
 // [Parameters]: https://docs.github.com/rest/overview/resources-in-the-rest-api#parameters
 func (s *Server) handleActionsListWorkflowRunsRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/actions/workflows/{workflow_id}/runs"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -10648,7 +10915,8 @@ func (s *Server) handleActionsListWorkflowRunsRequest(args [3]string, argsEscape
 					In:   "query",
 				}: params.Created,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -10700,6 +10968,9 @@ func (s *Server) handleActionsListWorkflowRunsRequest(args [3]string, argsEscape
 //
 // [Parameters]: https://docs.github.com/rest/overview/resources-in-the-rest-api#parameters
 func (s *Server) handleActionsListWorkflowRunsForRepoRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/actions/runs"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -10830,7 +11101,8 @@ func (s *Server) handleActionsListWorkflowRunsForRepoRequest(args [2]string, arg
 					In:   "query",
 				}: params.Created,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -10884,6 +11156,9 @@ func (s *Server) handleActionsListWorkflowRunsForRepoRequest(args [2]string, arg
 //
 // [retry workflow]: https://docs.github.com/rest/reference/actions#retry-a-workflow
 func (s *Server) handleActionsReRunWorkflowRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/actions/runs/{run_id}/rerun"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -10990,7 +11265,8 @@ func (s *Server) handleActionsReRunWorkflowRequest(args [3]string, argsEscaped b
 					In:   "path",
 				}: params.RunID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -11045,6 +11321,9 @@ func (s *Server) handleActionsReRunWorkflowRequest(args [3]string, argsEscaped b
 //
 // DELETE /orgs/{org}/actions/runner-groups/{runner_group_id}/repositories/{repository_id}
 func (s *Server) handleActionsRemoveRepoAccessToSelfHostedRunnerGroupInOrgRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/actions/runner-groups/{runner_group_id}/repositories/{repository_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -11151,7 +11430,8 @@ func (s *Server) handleActionsRemoveRepoAccessToSelfHostedRunnerGroupInOrgReques
 					In:   "path",
 				}: params.RepositoryID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -11201,6 +11481,9 @@ func (s *Server) handleActionsRemoveRepoAccessToSelfHostedRunnerGroupInOrgReques
 //
 // [Create or update an organization secret]: https://docs.github.com/rest/reference/actions#create-or-update-an-organization-secret
 func (s *Server) handleActionsRemoveSelectedRepoFromOrgSecretRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/actions/secrets/{secret_name}/repositories/{repository_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -11307,7 +11590,8 @@ func (s *Server) handleActionsRemoveSelectedRepoFromOrgSecretRequest(args [3]str
 					In:   "path",
 				}: params.RepositoryID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -11360,6 +11644,9 @@ func (s *Server) handleActionsRemoveSelectedRepoFromOrgSecretRequest(args [3]str
 //
 // [GitHub's products]: https://docs.github.com/github/getting-started-with-github/githubs-products
 func (s *Server) handleActionsRemoveSelfHostedRunnerFromGroupForOrgRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/actions/runner-groups/{runner_group_id}/runners/{runner_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -11466,7 +11753,8 @@ func (s *Server) handleActionsRemoveSelfHostedRunnerFromGroupForOrgRequest(args 
 					In:   "path",
 				}: params.RunnerID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -11513,6 +11801,9 @@ func (s *Server) handleActionsRemoveSelfHostedRunnerFromGroupForOrgRequest(args 
 //
 // POST /repos/{owner}/{repo}/actions/runs/{run_id}/retry
 func (s *Server) handleActionsRetryWorkflowRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/actions/runs/{run_id}/retry"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -11619,7 +11910,8 @@ func (s *Server) handleActionsRetryWorkflowRequest(args [3]string, argsEscaped b
 					In:   "path",
 				}: params.RunID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -11666,6 +11958,9 @@ func (s *Server) handleActionsRetryWorkflowRequest(args [3]string, argsEscaped b
 //
 // POST /repos/{owner}/{repo}/actions/runs/{run_id}/pending_deployments
 func (s *Server) handleActionsReviewPendingDeploymentsForRunRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/actions/runs/{run_id}/pending_deployments"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -11787,7 +12082,8 @@ func (s *Server) handleActionsReviewPendingDeploymentsForRunRequest(args [3]stri
 					In:   "path",
 				}: params.RunID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -11846,6 +12142,9 @@ func (s *Server) handleActionsReviewPendingDeploymentsForRunRequest(args [3]stri
 //
 // PUT /orgs/{org}/actions/permissions/selected-actions
 func (s *Server) handleActionsSetAllowedActionsOrganizationRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/actions/permissions/selected-actions"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -11959,7 +12258,8 @@ func (s *Server) handleActionsSetAllowedActionsOrganizationRequest(args [1]strin
 					In:   "path",
 				}: params.Org,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -12018,6 +12318,9 @@ func (s *Server) handleActionsSetAllowedActionsOrganizationRequest(args [1]strin
 //
 // PUT /repos/{owner}/{repo}/actions/permissions/selected-actions
 func (s *Server) handleActionsSetAllowedActionsRepositoryRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/actions/permissions/selected-actions"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -12135,7 +12438,8 @@ func (s *Server) handleActionsSetAllowedActionsRepositoryRequest(args [2]string,
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -12187,6 +12491,9 @@ func (s *Server) handleActionsSetAllowedActionsRepositoryRequest(args [2]string,
 //
 // PUT /orgs/{org}/actions/permissions
 func (s *Server) handleActionsSetGithubActionsPermissionsOrganizationRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/actions/permissions"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -12300,7 +12607,8 @@ func (s *Server) handleActionsSetGithubActionsPermissionsOrganizationRequest(arg
 					In:   "path",
 				}: params.Org,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -12353,6 +12661,9 @@ func (s *Server) handleActionsSetGithubActionsPermissionsOrganizationRequest(arg
 //
 // PUT /repos/{owner}/{repo}/actions/permissions
 func (s *Server) handleActionsSetGithubActionsPermissionsRepositoryRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/actions/permissions"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -12470,7 +12781,8 @@ func (s *Server) handleActionsSetGithubActionsPermissionsRepositoryRequest(args 
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -12523,6 +12835,9 @@ func (s *Server) handleActionsSetGithubActionsPermissionsRepositoryRequest(args 
 //
 // [GitHub's products]: https://docs.github.com/github/getting-started-with-github/githubs-products
 func (s *Server) handleActionsSetRepoAccessToSelfHostedRunnerGroupInOrgRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/actions/runner-groups/{runner_group_id}/repositories"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -12640,7 +12955,8 @@ func (s *Server) handleActionsSetRepoAccessToSelfHostedRunnerGroupInOrgRequest(a
 					In:   "path",
 				}: params.RunnerGroupID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -12690,6 +13006,9 @@ func (s *Server) handleActionsSetRepoAccessToSelfHostedRunnerGroupInOrgRequest(a
 //
 // [Create or update an organization secret]: https://docs.github.com/rest/reference/actions#create-or-update-an-organization-secret
 func (s *Server) handleActionsSetSelectedReposForOrgSecretRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/actions/secrets/{secret_name}/repositories"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -12807,7 +13126,8 @@ func (s *Server) handleActionsSetSelectedReposForOrgSecretRequest(args [2]string
 					In:   "path",
 				}: params.SecretName,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -12860,6 +13180,9 @@ func (s *Server) handleActionsSetSelectedReposForOrgSecretRequest(args [2]string
 //
 // PUT /orgs/{org}/actions/permissions/repositories
 func (s *Server) handleActionsSetSelectedRepositoriesEnabledGithubActionsOrganizationRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/actions/permissions/repositories"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -12973,7 +13296,8 @@ func (s *Server) handleActionsSetSelectedRepositoriesEnabledGithubActionsOrganiz
 					In:   "path",
 				}: params.Org,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -13025,6 +13349,9 @@ func (s *Server) handleActionsSetSelectedRepositoriesEnabledGithubActionsOrganiz
 //
 // [GitHub's products]: https://docs.github.com/github/getting-started-with-github/githubs-products
 func (s *Server) handleActionsSetSelfHostedRunnersInGroupForOrgRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/actions/runner-groups/{runner_group_id}/runners"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -13142,7 +13469,8 @@ func (s *Server) handleActionsSetSelfHostedRunnersInGroupForOrgRequest(args [2]s
 					In:   "path",
 				}: params.RunnerGroupID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -13194,6 +13522,9 @@ func (s *Server) handleActionsSetSelfHostedRunnersInGroupForOrgRequest(args [2]s
 //
 // [GitHub's products]: https://docs.github.com/github/getting-started-with-github/githubs-products
 func (s *Server) handleActionsUpdateSelfHostedRunnerGroupForOrgRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/actions/runner-groups/{runner_group_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -13311,7 +13642,8 @@ func (s *Server) handleActionsUpdateSelfHostedRunnerGroupForOrgRequest(args [2]s
 					In:   "path",
 				}: params.RunnerGroupID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -13356,6 +13688,9 @@ func (s *Server) handleActionsUpdateSelfHostedRunnerGroupForOrgRequest(args [2]s
 //
 // GET /user/starred/{owner}/{repo}
 func (s *Server) handleActivityCheckRepoIsStarredByAuthenticatedUserRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/user/starred/{owner}/{repo}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -13458,7 +13793,8 @@ func (s *Server) handleActivityCheckRepoIsStarredByAuthenticatedUserRequest(args
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -13506,6 +13842,9 @@ func (s *Server) handleActivityCheckRepoIsStarredByAuthenticatedUserRequest(args
 //
 // [set the repository's subscription manually]: https://docs.github.com/rest/reference/activity#set-a-repository-subscription
 func (s *Server) handleActivityDeleteRepoSubscriptionRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/subscription"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -13608,7 +13947,8 @@ func (s *Server) handleActivityDeleteRepoSubscriptionRequest(args [2]string, arg
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -13658,6 +13998,9 @@ func (s *Server) handleActivityDeleteRepoSubscriptionRequest(args [2]string, arg
 //
 // [Set a thread subscription]: https://docs.github.com/rest/reference/activity#set-a-thread-subscription
 func (s *Server) handleActivityDeleteThreadSubscriptionRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/notifications/threads/{thread_id}/subscription"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -13756,7 +14099,8 @@ func (s *Server) handleActivityDeleteThreadSubscriptionRequest(args [1]string, a
 					In:   "path",
 				}: params.ThreadID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -13819,6 +14163,9 @@ func (s *Server) handleActivityDeleteThreadSubscriptionRequest(args [1]string, a
 // [URI template]: https://docs.github.com/rest/overview/resources-in-the-rest-api#hypermedia
 // [authenticating via Basic Auth]: https://docs.github.com/rest/overview/other-authentication-methods#basic-authentication
 func (s *Server) handleActivityGetFeedsRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/feeds"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -13898,6 +14245,7 @@ func (s *Server) handleActivityGetFeedsRequest(args [0]string, argsEscaped bool,
 			Body:             nil,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -13943,6 +14291,9 @@ func (s *Server) handleActivityGetFeedsRequest(args [0]string, argsEscaped bool,
 //
 // GET /repos/{owner}/{repo}/subscription
 func (s *Server) handleActivityGetRepoSubscriptionRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/subscription"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -14045,7 +14396,8 @@ func (s *Server) handleActivityGetRepoSubscriptionRequest(args [2]string, argsEs
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -14090,6 +14442,9 @@ func (s *Server) handleActivityGetRepoSubscriptionRequest(args [2]string, argsEs
 //
 // GET /notifications/threads/{thread_id}
 func (s *Server) handleActivityGetThreadRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/notifications/threads/{thread_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -14188,7 +14543,8 @@ func (s *Server) handleActivityGetThreadRequest(args [1]string, argsEscaped bool
 					In:   "path",
 				}: params.ThreadID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -14239,6 +14595,9 @@ func (s *Server) handleActivityGetThreadRequest(args [1]string, argsEscaped bool
 //
 // [get a repository subscription]: https://docs.github.com/rest/reference/activity#get-a-repository-subscription
 func (s *Server) handleActivityGetThreadSubscriptionForAuthenticatedUserRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/notifications/threads/{thread_id}/subscription"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -14337,7 +14696,8 @@ func (s *Server) handleActivityGetThreadSubscriptionForAuthenticatedUserRequest(
 					In:   "path",
 				}: params.ThreadID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -14383,6 +14743,9 @@ func (s *Server) handleActivityGetThreadSubscriptionForAuthenticatedUserRequest(
 //
 // GET /users/{username}/events
 func (s *Server) handleActivityListEventsForAuthenticatedUserRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/users/{username}/events"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -14489,7 +14852,8 @@ func (s *Server) handleActivityListEventsForAuthenticatedUserRequest(args [1]str
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -14534,6 +14898,9 @@ func (s *Server) handleActivityListEventsForAuthenticatedUserRequest(args [1]str
 //
 // GET /notifications
 func (s *Server) handleActivityListNotificationsForAuthenticatedUserRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/notifications"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -14652,7 +15019,8 @@ func (s *Server) handleActivityListNotificationsForAuthenticatedUserRequest(args
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -14697,6 +15065,9 @@ func (s *Server) handleActivityListNotificationsForAuthenticatedUserRequest(args
 //
 // GET /users/{username}/events/orgs/{org}
 func (s *Server) handleActivityListOrgEventsForAuthenticatedUserRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/users/{username}/events/orgs/{org}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -14807,7 +15178,8 @@ func (s *Server) handleActivityListOrgEventsForAuthenticatedUserRequest(args [2]
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -14853,6 +15225,9 @@ func (s *Server) handleActivityListOrgEventsForAuthenticatedUserRequest(args [2]
 //
 // GET /events
 func (s *Server) handleActivityListPublicEventsRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/events"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -14955,7 +15330,8 @@ func (s *Server) handleActivityListPublicEventsRequest(args [0]string, argsEscap
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -15000,6 +15376,9 @@ func (s *Server) handleActivityListPublicEventsRequest(args [0]string, argsEscap
 //
 // GET /networks/{owner}/{repo}/events
 func (s *Server) handleActivityListPublicEventsForRepoNetworkRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/networks/{owner}/{repo}/events"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -15110,7 +15489,8 @@ func (s *Server) handleActivityListPublicEventsForRepoNetworkRequest(args [2]str
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -15155,6 +15535,9 @@ func (s *Server) handleActivityListPublicEventsForRepoNetworkRequest(args [2]str
 //
 // GET /users/{username}/events/public
 func (s *Server) handleActivityListPublicEventsForUserRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/users/{username}/events/public"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -15261,7 +15644,8 @@ func (s *Server) handleActivityListPublicEventsForUserRequest(args [1]string, ar
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -15306,6 +15690,9 @@ func (s *Server) handleActivityListPublicEventsForUserRequest(args [1]string, ar
 //
 // GET /orgs/{org}/events
 func (s *Server) handleActivityListPublicOrgEventsRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/events"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -15412,7 +15799,8 @@ func (s *Server) handleActivityListPublicOrgEventsRequest(args [1]string, argsEs
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -15459,6 +15847,9 @@ func (s *Server) handleActivityListPublicOrgEventsRequest(args [1]string, argsEs
 //
 // GET /users/{username}/received_events
 func (s *Server) handleActivityListReceivedEventsForUserRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/users/{username}/received_events"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -15565,7 +15956,8 @@ func (s *Server) handleActivityListReceivedEventsForUserRequest(args [1]string, 
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -15610,6 +16002,9 @@ func (s *Server) handleActivityListReceivedEventsForUserRequest(args [1]string, 
 //
 // GET /users/{username}/received_events/public
 func (s *Server) handleActivityListReceivedPublicEventsForUserRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/users/{username}/received_events/public"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -15716,7 +16111,8 @@ func (s *Server) handleActivityListReceivedPublicEventsForUserRequest(args [1]st
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -15761,6 +16157,9 @@ func (s *Server) handleActivityListReceivedPublicEventsForUserRequest(args [1]st
 //
 // GET /repos/{owner}/{repo}/events
 func (s *Server) handleActivityListRepoEventsRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/events"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -15871,7 +16270,8 @@ func (s *Server) handleActivityListRepoEventsRequest(args [2]string, argsEscaped
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -15916,6 +16316,9 @@ func (s *Server) handleActivityListRepoEventsRequest(args [2]string, argsEscaped
 //
 // GET /repos/{owner}/{repo}/notifications
 func (s *Server) handleActivityListRepoNotificationsForAuthenticatedUserRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/notifications"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -16042,7 +16445,8 @@ func (s *Server) handleActivityListRepoNotificationsForAuthenticatedUserRequest(
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -16092,6 +16496,9 @@ func (s *Server) handleActivityListRepoNotificationsForAuthenticatedUserRequest(
 //
 // [media type]: https://docs.github.com/rest/overview/media-types/
 func (s *Server) handleActivityListReposStarredByAuthenticatedUserRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/user/starred"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -16202,7 +16609,8 @@ func (s *Server) handleActivityListReposStarredByAuthenticatedUserRequest(args [
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -16247,6 +16655,9 @@ func (s *Server) handleActivityListReposStarredByAuthenticatedUserRequest(args [
 //
 // GET /users/{username}/subscriptions
 func (s *Server) handleActivityListReposWatchedByUserRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/users/{username}/subscriptions"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -16353,7 +16764,8 @@ func (s *Server) handleActivityListReposWatchedByUserRequest(args [1]string, arg
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -16398,6 +16810,9 @@ func (s *Server) handleActivityListReposWatchedByUserRequest(args [1]string, arg
 //
 // GET /user/subscriptions
 func (s *Server) handleActivityListWatchedReposForAuthenticatedUserRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/user/subscriptions"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -16500,7 +16915,8 @@ func (s *Server) handleActivityListWatchedReposForAuthenticatedUserRequest(args 
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -16545,6 +16961,9 @@ func (s *Server) handleActivityListWatchedReposForAuthenticatedUserRequest(args 
 //
 // GET /repos/{owner}/{repo}/subscribers
 func (s *Server) handleActivityListWatchersForRepoRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/subscribers"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -16655,7 +17074,8 @@ func (s *Server) handleActivityListWatchersForRepoRequest(args [2]string, argsEs
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -16707,6 +17127,9 @@ func (s *Server) handleActivityListWatchersForRepoRequest(args [2]string, argsEs
 // [default view on GitHub]: https://github.com/notifications
 // [List notifications for the authenticated user]: https://docs.github.com/rest/reference/activity#list-notifications-for-the-authenticated-user
 func (s *Server) handleActivityMarkNotificationsAsReadRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/notifications"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -16805,6 +17228,7 @@ func (s *Server) handleActivityMarkNotificationsAsReadRequest(args [0]string, ar
 			Body:             request,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -16858,6 +17282,9 @@ func (s *Server) handleActivityMarkNotificationsAsReadRequest(args [0]string, ar
 // [default view on GitHub]: https://github.com/notifications
 // [List repository notifications for the authenticated user]: https://docs.github.com/rest/reference/activity#list-repository-notifications-for-the-authenticated-user
 func (s *Server) handleActivityMarkRepoNotificationsAsReadRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/notifications"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -16975,7 +17402,8 @@ func (s *Server) handleActivityMarkRepoNotificationsAsReadRequest(args [2]string
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -17020,6 +17448,9 @@ func (s *Server) handleActivityMarkRepoNotificationsAsReadRequest(args [2]string
 //
 // PATCH /notifications/threads/{thread_id}
 func (s *Server) handleActivityMarkThreadAsReadRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/notifications/threads/{thread_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -17118,7 +17549,8 @@ func (s *Server) handleActivityMarkThreadAsReadRequest(args [1]string, argsEscap
 					In:   "path",
 				}: params.ThreadID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -17167,6 +17599,9 @@ func (s *Server) handleActivityMarkThreadAsReadRequest(args [1]string, argsEscap
 //
 // [delete the repository's subscription]: https://docs.github.com/rest/reference/activity#delete-a-repository-subscription
 func (s *Server) handleActivitySetRepoSubscriptionRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/subscription"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -17284,7 +17719,8 @@ func (s *Server) handleActivitySetRepoSubscriptionRequest(args [2]string, argsEs
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -17339,6 +17775,9 @@ func (s *Server) handleActivitySetRepoSubscriptionRequest(args [2]string, argsEs
 //
 // [Delete a thread subscription]: https://docs.github.com/rest/reference/activity#delete-a-thread-subscription
 func (s *Server) handleActivitySetThreadSubscriptionRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/notifications/threads/{thread_id}/subscription"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -17452,7 +17891,8 @@ func (s *Server) handleActivitySetThreadSubscriptionRequest(args [1]string, args
 					In:   "path",
 				}: params.ThreadID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -17500,6 +17940,9 @@ func (s *Server) handleActivitySetThreadSubscriptionRequest(args [1]string, args
 //
 // [HTTP verbs]: https://docs.github.com/rest/overview/resources-in-the-rest-api#http-verbs
 func (s *Server) handleActivityStarRepoForAuthenticatedUserRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/user/starred/{owner}/{repo}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -17602,7 +18045,8 @@ func (s *Server) handleActivityStarRepoForAuthenticatedUserRequest(args [2]strin
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -17647,6 +18091,9 @@ func (s *Server) handleActivityStarRepoForAuthenticatedUserRequest(args [2]strin
 //
 // DELETE /user/starred/{owner}/{repo}
 func (s *Server) handleActivityUnstarRepoForAuthenticatedUserRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/user/starred/{owner}/{repo}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -17749,7 +18196,8 @@ func (s *Server) handleActivityUnstarRepoForAuthenticatedUserRequest(args [2]str
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -17801,6 +18249,9 @@ func (s *Server) handleActivityUnstarRepoForAuthenticatedUserRequest(args [2]str
 // [command line]: https://docs.github.com/github/authenticating-to-github/creating-a-personal-access-token
 // [Basic Authentication]: https://docs.github.com/rest/overview/other-authentication-methods#basic-authentication
 func (s *Server) handleAppsAddRepoToInstallationRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/user/installations/{installation_id}/repositories/{repository_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -17903,7 +18354,8 @@ func (s *Server) handleAppsAddRepoToInstallationRequest(args [2]string, argsEsca
 					In:   "path",
 				}: params.RepositoryID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -17954,6 +18406,9 @@ func (s *Server) handleAppsAddRepoToInstallationRequest(args [2]string, argsEsca
 //
 // [Basic Authentication]: https://docs.github.com/rest/overview/other-authentication-methods#basic-authentication
 func (s *Server) handleAppsCheckTokenRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/applications/{client_id}/token"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -18067,7 +18522,8 @@ func (s *Server) handleAppsCheckTokenRequest(args [1]string, argsEscaped bool, w
 					In:   "path",
 				}: params.ClientID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -18123,6 +18579,9 @@ func (s *Server) handleAppsCheckTokenRequest(args [1]string, argsEscaped bool, w
 // [Using content attachments]: https://docs.github.com/apps/using-content-attachments/
 // [installation access token]: https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-an-installation
 func (s *Server) handleAppsCreateContentAttachmentRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/content_references/{content_reference_id}/attachments"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -18244,7 +18703,8 @@ func (s *Server) handleAppsCreateContentAttachmentRequest(args [3]string, argsEs
 					In:   "path",
 				}: params.ContentReferenceID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -18293,6 +18753,9 @@ func (s *Server) handleAppsCreateContentAttachmentRequest(args [3]string, argsEs
 //
 // [GitHub App Manifest flow]: https://docs.github.com/apps/building-github-apps/creating-github-apps-from-a-manifest/
 func (s *Server) handleAppsCreateFromManifestRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/app-manifests/{code}/conversions"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -18406,7 +18869,8 @@ func (s *Server) handleAppsCreateFromManifestRequest(args [1]string, argsEscaped
 					In:   "path",
 				}: params.Code,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -18461,6 +18925,9 @@ func (s *Server) handleAppsCreateFromManifestRequest(args [1]string, argsEscaped
 //
 // [JWT]: https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app
 func (s *Server) handleAppsCreateInstallationAccessTokenRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/app/installations/{installation_id}/access_tokens"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -18574,7 +19041,8 @@ func (s *Server) handleAppsCreateInstallationAccessTokenRequest(args [1]string, 
 					In:   "path",
 				}: params.InstallationID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -18628,6 +19096,9 @@ func (s *Server) handleAppsCreateInstallationAccessTokenRequest(args [1]string, 
 // [Basic Authentication]: https://docs.github.com/rest/overview/other-authentication-methods#basic-authentication
 // [the application authorizations settings screen within GitHub]: https://github.com/settings/applications#authorized
 func (s *Server) handleAppsDeleteAuthorizationRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/applications/{client_id}/grant"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -18741,7 +19212,8 @@ func (s *Server) handleAppsDeleteAuthorizationRequest(args [1]string, argsEscape
 					In:   "path",
 				}: params.ClientID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -18793,6 +19265,9 @@ func (s *Server) handleAppsDeleteAuthorizationRequest(args [1]string, argsEscape
 // [Suspend an app installation]: https://docs.github.com/rest/reference/apps/#suspend-an-app-installation
 // [JWT]: https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app
 func (s *Server) handleAppsDeleteInstallationRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/app/installations/{installation_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -18891,7 +19366,8 @@ func (s *Server) handleAppsDeleteInstallationRequest(args [1]string, argsEscaped
 					In:   "path",
 				}: params.InstallationID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -18940,6 +19416,9 @@ func (s *Server) handleAppsDeleteInstallationRequest(args [1]string, argsEscaped
 //
 // [Basic Authentication]: https://docs.github.com/rest/overview/other-authentication-methods#basic-authentication
 func (s *Server) handleAppsDeleteTokenRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/applications/{client_id}/token"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -19053,7 +19532,8 @@ func (s *Server) handleAppsDeleteTokenRequest(args [1]string, argsEscaped bool, 
 					In:   "path",
 				}: params.ClientID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -19106,6 +19586,9 @@ func (s *Server) handleAppsDeleteTokenRequest(args [1]string, argsEscaped bool, 
 // [List installations for the authenticated app]: https://docs.github.com/rest/reference/apps#list-installations-for-the-authenticated-app
 // [JWT]: https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app
 func (s *Server) handleAppsGetAuthenticatedRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/app"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -19185,6 +19668,7 @@ func (s *Server) handleAppsGetAuthenticatedRequest(args [0]string, argsEscaped b
 			Body:             nil,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -19238,6 +19722,9 @@ func (s *Server) handleAppsGetAuthenticatedRequest(args [0]string, argsEscaped b
 // [personal access token]: https://help.github.com/articles/creating-a-personal-access-token-for-the-command-line/
 // [installation access token]: https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-an-installation
 func (s *Server) handleAppsGetBySlugRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/apps/{app_slug}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -19336,7 +19823,8 @@ func (s *Server) handleAppsGetBySlugRequest(args [1]string, argsEscaped bool, w 
 					In:   "path",
 				}: params.AppSlug,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -19389,6 +19877,9 @@ func (s *Server) handleAppsGetBySlugRequest(args [1]string, argsEscaped bool, w 
 // [JWT]: https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app
 // [basic authentication]: https://docs.github.com/rest/overview/other-authentication-methods#basic-authentication
 func (s *Server) handleAppsGetSubscriptionPlanForAccountRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/marketplace_listing/accounts/{account_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -19487,7 +19978,8 @@ func (s *Server) handleAppsGetSubscriptionPlanForAccountRequest(args [1]string, 
 					In:   "path",
 				}: params.AccountID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -19540,6 +20032,9 @@ func (s *Server) handleAppsGetSubscriptionPlanForAccountRequest(args [1]string, 
 // [JWT]: https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app
 // [basic authentication]: https://docs.github.com/rest/overview/other-authentication-methods#basic-authentication
 func (s *Server) handleAppsGetSubscriptionPlanForAccountStubbedRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/marketplace_listing/stubbed/accounts/{account_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -19638,7 +20133,8 @@ func (s *Server) handleAppsGetSubscriptionPlanForAccountStubbedRequest(args [1]s
 					In:   "path",
 				}: params.AccountID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -19689,6 +20185,9 @@ func (s *Server) handleAppsGetSubscriptionPlanForAccountStubbedRequest(args [1]s
 //
 // GET /app/hook/config
 func (s *Server) handleAppsGetWebhookConfigForAppRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/app/hook/config"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -19768,6 +20267,7 @@ func (s *Server) handleAppsGetWebhookConfigForAppRequest(args [0]string, argsEsc
 			Body:             nil,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -19817,6 +20317,9 @@ func (s *Server) handleAppsGetWebhookConfigForAppRequest(args [0]string, argsEsc
 //
 // [JWT]: https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app
 func (s *Server) handleAppsGetWebhookDeliveryRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/app/hook/deliveries/{delivery_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -19915,7 +20418,8 @@ func (s *Server) handleAppsGetWebhookDeliveryRequest(args [1]string, argsEscaped
 					In:   "path",
 				}: params.DeliveryID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -19969,6 +20473,9 @@ func (s *Server) handleAppsGetWebhookDeliveryRequest(args [1]string, argsEscaped
 // [JWT]: https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app
 // [basic authentication]: https://docs.github.com/rest/overview/other-authentication-methods#basic-authentication
 func (s *Server) handleAppsListAccountsForPlanRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/marketplace_listing/plans/{plan_id}/accounts"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -20083,7 +20590,8 @@ func (s *Server) handleAppsListAccountsForPlanRequest(args [1]string, argsEscape
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -20137,6 +20645,9 @@ func (s *Server) handleAppsListAccountsForPlanRequest(args [1]string, argsEscape
 // [JWT]: https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app
 // [basic authentication]: https://docs.github.com/rest/overview/other-authentication-methods#basic-authentication
 func (s *Server) handleAppsListAccountsForPlanStubbedRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/marketplace_listing/stubbed/plans/{plan_id}/accounts"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -20251,7 +20762,8 @@ func (s *Server) handleAppsListAccountsForPlanStubbedRequest(args [1]string, arg
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -20307,6 +20819,9 @@ func (s *Server) handleAppsListAccountsForPlanStubbedRequest(args [1]string, arg
 //
 // [user-to-server OAuth access token]: https://docs.github.com/apps/building-github-apps/identifying-and-authorizing-users-for-github-apps/#identifying-users-on-your-site
 func (s *Server) handleAppsListInstallationReposForAuthenticatedUserRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/user/installations/{installation_id}/repositories"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -20413,7 +20928,8 @@ func (s *Server) handleAppsListInstallationReposForAuthenticatedUserRequest(args
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -20464,6 +20980,9 @@ func (s *Server) handleAppsListInstallationReposForAuthenticatedUserRequest(args
 // [JWT]: https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app
 // [basic authentication]: https://docs.github.com/rest/overview/other-authentication-methods#basic-authentication
 func (s *Server) handleAppsListPlansRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/marketplace_listing/plans"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -20566,7 +21085,8 @@ func (s *Server) handleAppsListPlansRequest(args [0]string, argsEscaped bool, w 
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -20617,6 +21137,9 @@ func (s *Server) handleAppsListPlansRequest(args [0]string, argsEscaped bool, w 
 // [JWT]: https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app
 // [basic authentication]: https://docs.github.com/rest/overview/other-authentication-methods#basic-authentication
 func (s *Server) handleAppsListPlansStubbedRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/marketplace_listing/stubbed/plans"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -20719,7 +21242,8 @@ func (s *Server) handleAppsListPlansStubbedRequest(args [0]string, argsEscaped b
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -20768,6 +21292,9 @@ func (s *Server) handleAppsListPlansStubbedRequest(args [0]string, argsEscaped b
 //
 // [installation access token]: https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-an-installation
 func (s *Server) handleAppsListReposAccessibleToInstallationRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/installation/repositories"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -20870,7 +21397,8 @@ func (s *Server) handleAppsListReposAccessibleToInstallationRequest(args [0]stri
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -20920,6 +21448,9 @@ func (s *Server) handleAppsListReposAccessibleToInstallationRequest(args [0]stri
 // [user-to-server OAuth access token]: https://docs.github.com/apps/building-github-apps/identifying-and-authorizing-users-for-github-apps/#identifying-users-on-your-site
 // [OAuth token]: https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/
 func (s *Server) handleAppsListSubscriptionsForAuthenticatedUserRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/user/marketplace_purchases"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -21022,7 +21553,8 @@ func (s *Server) handleAppsListSubscriptionsForAuthenticatedUserRequest(args [0]
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -21072,6 +21604,9 @@ func (s *Server) handleAppsListSubscriptionsForAuthenticatedUserRequest(args [0]
 // [user-to-server OAuth access token]: https://docs.github.com/apps/building-github-apps/identifying-and-authorizing-users-for-github-apps/#identifying-users-on-your-site
 // [OAuth token]: https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/
 func (s *Server) handleAppsListSubscriptionsForAuthenticatedUserStubbedRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/user/marketplace_purchases/stubbed"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -21174,7 +21709,8 @@ func (s *Server) handleAppsListSubscriptionsForAuthenticatedUserStubbedRequest(a
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -21223,6 +21759,9 @@ func (s *Server) handleAppsListSubscriptionsForAuthenticatedUserStubbedRequest(a
 //
 // [JWT]: https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app
 func (s *Server) handleAppsListWebhookDeliveriesRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/app/hook/deliveries"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -21325,7 +21864,8 @@ func (s *Server) handleAppsListWebhookDeliveriesRequest(args [0]string, argsEsca
 					In:   "query",
 				}: params.Cursor,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -21374,6 +21914,9 @@ func (s *Server) handleAppsListWebhookDeliveriesRequest(args [0]string, argsEsca
 //
 // [JWT]: https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app
 func (s *Server) handleAppsRedeliverWebhookDeliveryRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/app/hook/deliveries/{delivery_id}/attempts"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -21472,7 +22015,8 @@ func (s *Server) handleAppsRedeliverWebhookDeliveryRequest(args [1]string, argsE
 					In:   "path",
 				}: params.DeliveryID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -21524,6 +22068,9 @@ func (s *Server) handleAppsRedeliverWebhookDeliveryRequest(args [1]string, argsE
 // [command line]: https://docs.github.com/github/authenticating-to-github/creating-a-personal-access-token
 // [Basic Authentication]: https://docs.github.com/rest/overview/other-authentication-methods#basic-authentication
 func (s *Server) handleAppsRemoveRepoFromInstallationRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/user/installations/{installation_id}/repositories/{repository_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -21626,7 +22173,8 @@ func (s *Server) handleAppsRemoveRepoFromInstallationRequest(args [2]string, arg
 					In:   "path",
 				}: params.RepositoryID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -21677,6 +22225,9 @@ func (s *Server) handleAppsRemoveRepoFromInstallationRequest(args [2]string, arg
 //
 // [Basic Authentication]: https://docs.github.com/rest/overview/other-authentication-methods#basic-authentication
 func (s *Server) handleAppsResetTokenRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/applications/{client_id}/token"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -21790,7 +22341,8 @@ func (s *Server) handleAppsResetTokenRequest(args [1]string, argsEscaped bool, w
 					In:   "path",
 				}: params.ClientID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -21845,6 +22397,9 @@ func (s *Server) handleAppsResetTokenRequest(args [1]string, argsEscaped bool, w
 // [Create an installation access token for an app]: https://docs.github.com/rest/reference/apps#create-an-installation-access-token-for-an-app
 // [installation access token]: https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-an-installation
 func (s *Server) handleAppsRevokeInstallationAccessTokenRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/installation/token"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -21924,6 +22479,7 @@ func (s *Server) handleAppsRevokeInstallationAccessTokenRequest(args [0]string, 
 			Body:             nil,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -21975,6 +22531,9 @@ func (s *Server) handleAppsRevokeInstallationAccessTokenRequest(args [0]string, 
 //
 // [Basic Authentication]: https://docs.github.com/rest/overview/other-authentication-methods#basic-authentication
 func (s *Server) handleAppsScopeTokenRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/applications/{client_id}/token/scoped"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -22088,7 +22647,8 @@ func (s *Server) handleAppsScopeTokenRequest(args [1]string, argsEscaped bool, w
 					In:   "path",
 				}: params.ClientID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -22139,6 +22699,9 @@ func (s *Server) handleAppsScopeTokenRequest(args [1]string, argsEscaped bool, w
 //
 // [JWT]: https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app
 func (s *Server) handleAppsSuspendInstallationRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/app/installations/{installation_id}/suspended"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -22237,7 +22800,8 @@ func (s *Server) handleAppsSuspendInstallationRequest(args [1]string, argsEscape
 					In:   "path",
 				}: params.InstallationID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -22286,6 +22850,9 @@ func (s *Server) handleAppsSuspendInstallationRequest(args [1]string, argsEscape
 //
 // [JWT]: https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app
 func (s *Server) handleAppsUnsuspendInstallationRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/app/installations/{installation_id}/suspended"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -22384,7 +22951,8 @@ func (s *Server) handleAppsUnsuspendInstallationRequest(args [1]string, argsEsca
 					In:   "path",
 				}: params.InstallationID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -22435,6 +23003,9 @@ func (s *Server) handleAppsUnsuspendInstallationRequest(args [1]string, argsEsca
 //
 // PATCH /app/hook/config
 func (s *Server) handleAppsUpdateWebhookConfigForAppRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/app/hook/config"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -22533,6 +23104,7 @@ func (s *Server) handleAppsUpdateWebhookConfigForAppRequest(args [0]string, args
 			Body:             request,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -22588,6 +23160,9 @@ func (s *Server) handleAppsUpdateWebhookConfigForAppRequest(args [0]string, args
 //
 // [Managing billing for GitHub Actions]: https://help.github.com/github/setting-up-and-managing-billing-and-payments-on-github/managing-billing-for-github-actions
 func (s *Server) handleBillingGetGithubActionsBillingGheRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/enterprises/{enterprise}/settings/billing/actions"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -22686,7 +23261,8 @@ func (s *Server) handleBillingGetGithubActionsBillingGheRequest(args [1]string, 
 					In:   "path",
 				}: params.Enterprise,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -22741,6 +23317,9 @@ func (s *Server) handleBillingGetGithubActionsBillingGheRequest(args [1]string, 
 //
 // [Managing billing for GitHub Actions]: https://help.github.com/github/setting-up-and-managing-billing-and-payments-on-github/managing-billing-for-github-actions
 func (s *Server) handleBillingGetGithubActionsBillingOrgRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/settings/billing/actions"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -22839,7 +23418,8 @@ func (s *Server) handleBillingGetGithubActionsBillingOrgRequest(args [1]string, 
 					In:   "path",
 				}: params.Org,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -22894,6 +23474,9 @@ func (s *Server) handleBillingGetGithubActionsBillingOrgRequest(args [1]string, 
 //
 // [Managing billing for GitHub Actions]: https://help.github.com/github/setting-up-and-managing-billing-and-payments-on-github/managing-billing-for-github-actions
 func (s *Server) handleBillingGetGithubActionsBillingUserRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/users/{username}/settings/billing/actions"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -22992,7 +23575,8 @@ func (s *Server) handleBillingGetGithubActionsBillingUserRequest(args [1]string,
 					In:   "path",
 				}: params.Username,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -23044,6 +23628,9 @@ func (s *Server) handleBillingGetGithubActionsBillingUserRequest(args [1]string,
 //
 // [Managing billing for GitHub Packages]: https://help.github.com/github/setting-up-and-managing-billing-and-payments-on-github/managing-billing-for-github-packages
 func (s *Server) handleBillingGetGithubPackagesBillingGheRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/enterprises/{enterprise}/settings/billing/packages"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -23142,7 +23729,8 @@ func (s *Server) handleBillingGetGithubPackagesBillingGheRequest(args [1]string,
 					In:   "path",
 				}: params.Enterprise,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -23194,6 +23782,9 @@ func (s *Server) handleBillingGetGithubPackagesBillingGheRequest(args [1]string,
 //
 // [Managing billing for GitHub Packages]: https://help.github.com/github/setting-up-and-managing-billing-and-payments-on-github/managing-billing-for-github-packages
 func (s *Server) handleBillingGetGithubPackagesBillingOrgRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/settings/billing/packages"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -23292,7 +23883,8 @@ func (s *Server) handleBillingGetGithubPackagesBillingOrgRequest(args [1]string,
 					In:   "path",
 				}: params.Org,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -23344,6 +23936,9 @@ func (s *Server) handleBillingGetGithubPackagesBillingOrgRequest(args [1]string,
 //
 // [Managing billing for GitHub Packages]: https://help.github.com/github/setting-up-and-managing-billing-and-payments-on-github/managing-billing-for-github-packages
 func (s *Server) handleBillingGetGithubPackagesBillingUserRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/users/{username}/settings/billing/packages"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -23442,7 +24037,8 @@ func (s *Server) handleBillingGetGithubPackagesBillingUserRequest(args [1]string
 					In:   "path",
 				}: params.Username,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -23494,6 +24090,9 @@ func (s *Server) handleBillingGetGithubPackagesBillingUserRequest(args [1]string
 //
 // [Managing billing for GitHub Packages]: https://help.github.com/github/setting-up-and-managing-billing-and-payments-on-github/managing-billing-for-github-packages
 func (s *Server) handleBillingGetSharedStorageBillingGheRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/enterprises/{enterprise}/settings/billing/shared-storage"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -23592,7 +24191,8 @@ func (s *Server) handleBillingGetSharedStorageBillingGheRequest(args [1]string, 
 					In:   "path",
 				}: params.Enterprise,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -23644,6 +24244,9 @@ func (s *Server) handleBillingGetSharedStorageBillingGheRequest(args [1]string, 
 //
 // [Managing billing for GitHub Packages]: https://help.github.com/github/setting-up-and-managing-billing-and-payments-on-github/managing-billing-for-github-packages
 func (s *Server) handleBillingGetSharedStorageBillingOrgRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/settings/billing/shared-storage"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -23742,7 +24345,8 @@ func (s *Server) handleBillingGetSharedStorageBillingOrgRequest(args [1]string, 
 					In:   "path",
 				}: params.Org,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -23794,6 +24398,9 @@ func (s *Server) handleBillingGetSharedStorageBillingOrgRequest(args [1]string, 
 //
 // [Managing billing for GitHub Packages]: https://help.github.com/github/setting-up-and-managing-billing-and-payments-on-github/managing-billing-for-github-packages
 func (s *Server) handleBillingGetSharedStorageBillingUserRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/users/{username}/settings/billing/shared-storage"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -23892,7 +24499,8 @@ func (s *Server) handleBillingGetSharedStorageBillingUserRequest(args [1]string,
 					In:   "path",
 				}: params.Username,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -23945,6 +24553,9 @@ func (s *Server) handleBillingGetSharedStorageBillingUserRequest(args [1]string,
 //
 // POST /repos/{owner}/{repo}/check-runs
 func (s *Server) handleChecksCreateRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/check-runs"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -24062,7 +24673,8 @@ func (s *Server) handleChecksCreateRequest(args [2]string, argsEscaped bool, w h
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -24117,6 +24729,9 @@ func (s *Server) handleChecksCreateRequest(args [2]string, argsEscaped bool, w h
 // [check run]: https://docs.github.com/rest/reference/checks#check-runs
 // [Update repository preferences for check suites]: https://docs.github.com/rest/reference/checks#update-repository-preferences-for-check-suites
 func (s *Server) handleChecksCreateSuiteRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/check-suites"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -24234,7 +24849,8 @@ func (s *Server) handleChecksCreateSuiteRequest(args [2]string, argsEscaped bool
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -24285,6 +24901,9 @@ func (s *Server) handleChecksCreateSuiteRequest(args [2]string, argsEscaped bool
 //
 // GET /repos/{owner}/{repo}/check-runs/{check_run_id}
 func (s *Server) handleChecksGetRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/check-runs/{check_run_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -24391,7 +25010,8 @@ func (s *Server) handleChecksGetRequest(args [3]string, argsEscaped bool, w http
 					In:   "path",
 				}: params.CheckRunID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -24442,6 +25062,9 @@ func (s *Server) handleChecksGetRequest(args [3]string, argsEscaped bool, w http
 //
 // GET /repos/{owner}/{repo}/check-suites/{check_suite_id}
 func (s *Server) handleChecksGetSuiteRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/check-suites/{check_suite_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -24548,7 +25171,8 @@ func (s *Server) handleChecksGetSuiteRequest(args [3]string, argsEscaped bool, w
 					In:   "path",
 				}: params.CheckSuiteID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -24596,6 +25220,9 @@ func (s *Server) handleChecksGetSuiteRequest(args [3]string, argsEscaped bool, w
 //
 // GET /repos/{owner}/{repo}/check-runs/{check_run_id}/annotations
 func (s *Server) handleChecksListAnnotationsRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/check-runs/{check_run_id}/annotations"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -24710,7 +25337,8 @@ func (s *Server) handleChecksListAnnotationsRequest(args [3]string, argsEscaped 
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -24762,6 +25390,9 @@ func (s *Server) handleChecksListAnnotationsRequest(args [3]string, argsEscaped 
 //
 // GET /repos/{owner}/{repo}/commits/{ref}/check-runs
 func (s *Server) handleChecksListForRefRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/commits/{ref}/check-runs"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -24892,7 +25523,8 @@ func (s *Server) handleChecksListForRefRequest(args [3]string, argsEscaped bool,
 					In:   "query",
 				}: params.AppID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -24943,6 +25575,9 @@ func (s *Server) handleChecksListForRefRequest(args [3]string, argsEscaped bool,
 //
 // GET /repos/{owner}/{repo}/check-suites/{check_suite_id}/check-runs
 func (s *Server) handleChecksListForSuiteRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/check-suites/{check_suite_id}/check-runs"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -25069,7 +25704,8 @@ func (s *Server) handleChecksListForSuiteRequest(args [3]string, argsEscaped boo
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -25121,6 +25757,9 @@ func (s *Server) handleChecksListForSuiteRequest(args [3]string, argsEscaped boo
 //
 // GET /repos/{owner}/{repo}/commits/{ref}/check-suites
 func (s *Server) handleChecksListSuitesForRefRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/commits/{ref}/check-suites"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -25243,7 +25882,8 @@ func (s *Server) handleChecksListSuitesForRefRequest(args [3]string, argsEscaped
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -25295,6 +25935,9 @@ func (s *Server) handleChecksListSuitesForRefRequest(args [3]string, argsEscaped
 //
 // [check_suite webhook]: https://docs.github.com/webhooks/event-payloads/#check_suite
 func (s *Server) handleChecksRerequestSuiteRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/check-suites/{check_suite_id}/rerequest"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -25401,7 +26044,8 @@ func (s *Server) handleChecksRerequestSuiteRequest(args [3]string, argsEscaped b
 					In:   "path",
 				}: params.CheckSuiteID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -25451,6 +26095,9 @@ func (s *Server) handleChecksRerequestSuiteRequest(args [3]string, argsEscaped b
 //
 // [Create a check suite]: https://docs.github.com/rest/reference/checks#create-a-check-suite
 func (s *Server) handleChecksSetSuitesPreferencesRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/check-suites/preferences"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -25568,7 +26215,8 @@ func (s *Server) handleChecksSetSuitesPreferencesRequest(args [2]string, argsEsc
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -25672,6 +26320,9 @@ func (s *Server) handleChecksSetSuitesPreferencesRequest(args [2]string, argsEsc
 //
 // DELETE /repos/{owner}/{repo}/code-scanning/analyses/{analysis_id}
 func (s *Server) handleCodeScanningDeleteAnalysisRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/code-scanning/analyses/{analysis_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -25782,7 +26433,8 @@ func (s *Server) handleCodeScanningDeleteAnalysisRequest(args [3]string, argsEsc
 					In:   "query",
 				}: params.ConfirmDelete,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -25832,6 +26484,9 @@ func (s *Server) handleCodeScanningDeleteAnalysisRequest(args [3]string, argsEsc
 //
 // GET /repos/{owner}/{repo}/code-scanning/alerts/{alert_number}
 func (s *Server) handleCodeScanningGetAlertRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/code-scanning/alerts/{alert_number}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -25938,7 +26593,8 @@ func (s *Server) handleCodeScanningGetAlertRequest(args [3]string, argsEscaped b
 					In:   "path",
 				}: params.AlertNumber,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -26001,6 +26657,9 @@ func (s *Server) handleCodeScanningGetAlertRequest(args [3]string, argsEscaped b
 //
 // [SARIF version 2.1.0]: https://docs.oasis-open.org/sarif/sarif/v2.1.0/cs01/sarif-v2.1.0-cs01.html
 func (s *Server) handleCodeScanningGetAnalysisRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/code-scanning/analyses/{analysis_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -26107,7 +26766,8 @@ func (s *Server) handleCodeScanningGetAnalysisRequest(args [3]string, argsEscape
 					In:   "path",
 				}: params.AnalysisID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -26158,6 +26818,9 @@ func (s *Server) handleCodeScanningGetAnalysisRequest(args [3]string, argsEscape
 //
 // GET /repos/{owner}/{repo}/code-scanning/sarifs/{sarif_id}
 func (s *Server) handleCodeScanningGetSarifRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/code-scanning/sarifs/{sarif_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -26264,7 +26927,8 @@ func (s *Server) handleCodeScanningGetSarifRequest(args [3]string, argsEscaped b
 					In:   "path",
 				}: params.SarifID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -26311,6 +26975,9 @@ func (s *Server) handleCodeScanningGetSarifRequest(args [3]string, argsEscaped b
 //
 // GET /repos/{owner}/{repo}/code-scanning/alerts/{alert_number}/instances
 func (s *Server) handleCodeScanningListAlertInstancesRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/code-scanning/alerts/{alert_number}/instances"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -26429,7 +27096,8 @@ func (s *Server) handleCodeScanningListAlertInstancesRequest(args [3]string, arg
 					In:   "query",
 				}: params.Ref,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -26480,6 +27148,9 @@ func (s *Server) handleCodeScanningListAlertInstancesRequest(args [3]string, arg
 //
 // GET /repos/{owner}/{repo}/code-scanning/alerts
 func (s *Server) handleCodeScanningListAlertsForRepoRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/code-scanning/alerts"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -26606,7 +27277,8 @@ func (s *Server) handleCodeScanningListAlertsForRepoRequest(args [2]string, args
 					In:   "query",
 				}: params.State,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -26663,6 +27335,9 @@ func (s *Server) handleCodeScanningListAlertsForRepoRequest(args [2]string, args
 //
 // GET /repos/{owner}/{repo}/code-scanning/analyses
 func (s *Server) handleCodeScanningListRecentAnalysesRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/code-scanning/analyses"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -26789,7 +27464,8 @@ func (s *Server) handleCodeScanningListRecentAnalysesRequest(args [2]string, arg
 					In:   "query",
 				}: params.SarifID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -26836,6 +27512,9 @@ func (s *Server) handleCodeScanningListRecentAnalysesRequest(args [2]string, arg
 //
 // PATCH /repos/{owner}/{repo}/code-scanning/alerts/{alert_number}
 func (s *Server) handleCodeScanningUpdateAlertRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/code-scanning/alerts/{alert_number}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -26957,7 +27636,8 @@ func (s *Server) handleCodeScanningUpdateAlertRequest(args [3]string, argsEscape
 					In:   "path",
 				}: params.AlertNumber,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -27032,6 +27712,9 @@ func (s *Server) handleCodeScanningUpdateAlertRequest(args [3]string, argsEscape
 //
 // POST /repos/{owner}/{repo}/code-scanning/sarifs
 func (s *Server) handleCodeScanningUploadSarifRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/code-scanning/sarifs"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -27149,7 +27832,8 @@ func (s *Server) handleCodeScanningUploadSarifRequest(args [2]string, argsEscape
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -27194,6 +27878,9 @@ func (s *Server) handleCodeScanningUploadSarifRequest(args [2]string, argsEscape
 //
 // GET /codes_of_conduct
 func (s *Server) handleCodesOfConductGetAllCodesOfConductRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/codes_of_conduct"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -27273,6 +27960,7 @@ func (s *Server) handleCodesOfConductGetAllCodesOfConductRequest(args [0]string,
 			Body:             nil,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -27318,6 +28006,9 @@ func (s *Server) handleCodesOfConductGetAllCodesOfConductRequest(args [0]string,
 //
 // GET /codes_of_conduct/{key}
 func (s *Server) handleCodesOfConductGetConductCodeRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/codes_of_conduct/{key}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -27416,7 +28107,8 @@ func (s *Server) handleCodesOfConductGetConductCodeRequest(args [1]string, argsE
 					In:   "path",
 				}: params.Key,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -27461,6 +28153,9 @@ func (s *Server) handleCodesOfConductGetConductCodeRequest(args [1]string, argsE
 //
 // GET /emojis
 func (s *Server) handleEmojisGetRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/emojis"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -27540,6 +28235,7 @@ func (s *Server) handleEmojisGetRequest(args [0]string, argsEscaped bool, w http
 			Body:             nil,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -27591,6 +28287,9 @@ func (s *Server) handleEmojisGetRequest(args [0]string, argsEscaped bool, w http
 //
 // PUT /enterprises/{enterprise}/actions/runner-groups/{runner_group_id}/organizations/{org_id}
 func (s *Server) handleEnterpriseAdminAddOrgAccessToSelfHostedRunnerGroupInEnterpriseRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/enterprises/{enterprise}/actions/runner-groups/{runner_group_id}/organizations/{org_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -27697,7 +28396,8 @@ func (s *Server) handleEnterpriseAdminAddOrgAccessToSelfHostedRunnerGroupInEnter
 					In:   "path",
 				}: params.OrgID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -27744,6 +28444,9 @@ func (s *Server) handleEnterpriseAdminAddOrgAccessToSelfHostedRunnerGroupInEnter
 //
 // PUT /enterprises/{enterprise}/actions/runner-groups/{runner_group_id}/runners/{runner_id}
 func (s *Server) handleEnterpriseAdminAddSelfHostedRunnerToGroupForEnterpriseRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/enterprises/{enterprise}/actions/runner-groups/{runner_group_id}/runners/{runner_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -27850,7 +28553,8 @@ func (s *Server) handleEnterpriseAdminAddSelfHostedRunnerToGroupForEnterpriseReq
 					In:   "path",
 				}: params.RunnerID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -27904,6 +28608,9 @@ func (s *Server) handleEnterpriseAdminAddSelfHostedRunnerToGroupForEnterpriseReq
 //
 // POST /enterprises/{enterprise}/actions/runners/registration-token
 func (s *Server) handleEnterpriseAdminCreateRegistrationTokenForEnterpriseRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/enterprises/{enterprise}/actions/runners/registration-token"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -28002,7 +28709,8 @@ func (s *Server) handleEnterpriseAdminCreateRegistrationTokenForEnterpriseReques
 					In:   "path",
 				}: params.Enterprise,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -28057,6 +28765,9 @@ func (s *Server) handleEnterpriseAdminCreateRegistrationTokenForEnterpriseReques
 //
 // POST /enterprises/{enterprise}/actions/runners/remove-token
 func (s *Server) handleEnterpriseAdminCreateRemoveTokenForEnterpriseRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/enterprises/{enterprise}/actions/runners/remove-token"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -28155,7 +28866,8 @@ func (s *Server) handleEnterpriseAdminCreateRemoveTokenForEnterpriseRequest(args
 					In:   "path",
 				}: params.Enterprise,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -28202,6 +28914,9 @@ func (s *Server) handleEnterpriseAdminCreateRemoveTokenForEnterpriseRequest(args
 //
 // POST /enterprises/{enterprise}/actions/runner-groups
 func (s *Server) handleEnterpriseAdminCreateSelfHostedRunnerGroupForEnterpriseRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/enterprises/{enterprise}/actions/runner-groups"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -28315,7 +29030,8 @@ func (s *Server) handleEnterpriseAdminCreateSelfHostedRunnerGroupForEnterpriseRe
 					In:   "path",
 				}: params.Enterprise,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -28361,6 +29077,9 @@ func (s *Server) handleEnterpriseAdminCreateSelfHostedRunnerGroupForEnterpriseRe
 //
 // DELETE /scim/v2/enterprises/{enterprise}/Groups/{scim_group_id}
 func (s *Server) handleEnterpriseAdminDeleteScimGroupFromEnterpriseRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/scim/v2/enterprises/{enterprise}/Groups/{scim_group_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -28463,7 +29182,8 @@ func (s *Server) handleEnterpriseAdminDeleteScimGroupFromEnterpriseRequest(args 
 					In:   "path",
 				}: params.ScimGroupID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -28511,6 +29231,9 @@ func (s *Server) handleEnterpriseAdminDeleteScimGroupFromEnterpriseRequest(args 
 //
 // DELETE /enterprises/{enterprise}/actions/runners/{runner_id}
 func (s *Server) handleEnterpriseAdminDeleteSelfHostedRunnerFromEnterpriseRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/enterprises/{enterprise}/actions/runners/{runner_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -28613,7 +29336,8 @@ func (s *Server) handleEnterpriseAdminDeleteSelfHostedRunnerFromEnterpriseReques
 					In:   "path",
 				}: params.RunnerID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -28660,6 +29384,9 @@ func (s *Server) handleEnterpriseAdminDeleteSelfHostedRunnerFromEnterpriseReques
 //
 // DELETE /enterprises/{enterprise}/actions/runner-groups/{runner_group_id}
 func (s *Server) handleEnterpriseAdminDeleteSelfHostedRunnerGroupFromEnterpriseRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/enterprises/{enterprise}/actions/runner-groups/{runner_group_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -28762,7 +29489,8 @@ func (s *Server) handleEnterpriseAdminDeleteSelfHostedRunnerGroupFromEnterpriseR
 					In:   "path",
 				}: params.RunnerGroupID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -28808,6 +29536,9 @@ func (s *Server) handleEnterpriseAdminDeleteSelfHostedRunnerGroupFromEnterpriseR
 //
 // DELETE /scim/v2/enterprises/{enterprise}/Users/{scim_user_id}
 func (s *Server) handleEnterpriseAdminDeleteUserFromEnterpriseRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/scim/v2/enterprises/{enterprise}/Users/{scim_user_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -28910,7 +29641,8 @@ func (s *Server) handleEnterpriseAdminDeleteUserFromEnterpriseRequest(args [2]st
 					In:   "path",
 				}: params.ScimUserID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -28962,6 +29694,9 @@ func (s *Server) handleEnterpriseAdminDeleteUserFromEnterpriseRequest(args [2]st
 //
 // DELETE /enterprises/{enterprise}/actions/permissions/organizations/{org_id}
 func (s *Server) handleEnterpriseAdminDisableSelectedOrganizationGithubActionsEnterpriseRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/enterprises/{enterprise}/actions/permissions/organizations/{org_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -29064,7 +29799,8 @@ func (s *Server) handleEnterpriseAdminDisableSelectedOrganizationGithubActionsEn
 					In:   "path",
 				}: params.OrgID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -29116,6 +29852,9 @@ func (s *Server) handleEnterpriseAdminDisableSelectedOrganizationGithubActionsEn
 //
 // PUT /enterprises/{enterprise}/actions/permissions/organizations/{org_id}
 func (s *Server) handleEnterpriseAdminEnableSelectedOrganizationGithubActionsEnterpriseRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/enterprises/{enterprise}/actions/permissions/organizations/{org_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -29218,7 +29957,8 @@ func (s *Server) handleEnterpriseAdminEnableSelectedOrganizationGithubActionsEnt
 					In:   "path",
 				}: params.OrgID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -29269,6 +30009,9 @@ func (s *Server) handleEnterpriseAdminEnableSelectedOrganizationGithubActionsEnt
 //
 // GET /enterprises/{enterprise}/actions/permissions/selected-actions
 func (s *Server) handleEnterpriseAdminGetAllowedActionsEnterpriseRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/enterprises/{enterprise}/actions/permissions/selected-actions"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -29367,7 +30110,8 @@ func (s *Server) handleEnterpriseAdminGetAllowedActionsEnterpriseRequest(args [1
 					In:   "path",
 				}: params.Enterprise,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -29413,6 +30157,9 @@ func (s *Server) handleEnterpriseAdminGetAllowedActionsEnterpriseRequest(args [1
 //
 // GET /enterprises/{enterprise}/audit-log
 func (s *Server) handleEnterpriseAdminGetAuditLogRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/enterprises/{enterprise}/audit-log"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -29539,7 +30286,8 @@ func (s *Server) handleEnterpriseAdminGetAuditLogRequest(args [1]string, argsEsc
 					In:   "query",
 				}: params.PerPage,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -29586,6 +30334,9 @@ func (s *Server) handleEnterpriseAdminGetAuditLogRequest(args [1]string, argsEsc
 //
 // GET /enterprises/{enterprise}/actions/permissions
 func (s *Server) handleEnterpriseAdminGetGithubActionsPermissionsEnterpriseRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/enterprises/{enterprise}/actions/permissions"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -29684,7 +30435,8 @@ func (s *Server) handleEnterpriseAdminGetGithubActionsPermissionsEnterpriseReque
 					In:   "path",
 				}: params.Enterprise,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -29730,6 +30482,9 @@ func (s *Server) handleEnterpriseAdminGetGithubActionsPermissionsEnterpriseReque
 //
 // GET /scim/v2/enterprises/{enterprise}/Groups/{scim_group_id}
 func (s *Server) handleEnterpriseAdminGetProvisioningInformationForEnterpriseGroupRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/scim/v2/enterprises/{enterprise}/Groups/{scim_group_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -29836,7 +30591,8 @@ func (s *Server) handleEnterpriseAdminGetProvisioningInformationForEnterpriseGro
 					In:   "query",
 				}: params.ExcludedAttributes,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -29882,6 +30638,9 @@ func (s *Server) handleEnterpriseAdminGetProvisioningInformationForEnterpriseGro
 //
 // GET /scim/v2/enterprises/{enterprise}/Users/{scim_user_id}
 func (s *Server) handleEnterpriseAdminGetProvisioningInformationForEnterpriseUserRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/scim/v2/enterprises/{enterprise}/Users/{scim_user_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -29984,7 +30743,8 @@ func (s *Server) handleEnterpriseAdminGetProvisioningInformationForEnterpriseUse
 					In:   "path",
 				}: params.ScimUserID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -30031,6 +30791,9 @@ func (s *Server) handleEnterpriseAdminGetProvisioningInformationForEnterpriseUse
 //
 // GET /enterprises/{enterprise}/actions/runners/{runner_id}
 func (s *Server) handleEnterpriseAdminGetSelfHostedRunnerForEnterpriseRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/enterprises/{enterprise}/actions/runners/{runner_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -30133,7 +30896,8 @@ func (s *Server) handleEnterpriseAdminGetSelfHostedRunnerForEnterpriseRequest(ar
 					In:   "path",
 				}: params.RunnerID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -30180,6 +30944,9 @@ func (s *Server) handleEnterpriseAdminGetSelfHostedRunnerForEnterpriseRequest(ar
 //
 // GET /enterprises/{enterprise}/actions/runner-groups/{runner_group_id}
 func (s *Server) handleEnterpriseAdminGetSelfHostedRunnerGroupForEnterpriseRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/enterprises/{enterprise}/actions/runner-groups/{runner_group_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -30282,7 +31049,8 @@ func (s *Server) handleEnterpriseAdminGetSelfHostedRunnerGroupForEnterpriseReque
 					In:   "path",
 				}: params.RunnerGroupID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -30329,6 +31097,9 @@ func (s *Server) handleEnterpriseAdminGetSelfHostedRunnerGroupForEnterpriseReque
 //
 // GET /enterprises/{enterprise}/actions/runner-groups/{runner_group_id}/organizations
 func (s *Server) handleEnterpriseAdminListOrgAccessToSelfHostedRunnerGroupInEnterpriseRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/enterprises/{enterprise}/actions/runner-groups/{runner_group_id}/organizations"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -30439,7 +31210,8 @@ func (s *Server) handleEnterpriseAdminListOrgAccessToSelfHostedRunnerGroupInEnte
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -30485,6 +31257,9 @@ func (s *Server) handleEnterpriseAdminListOrgAccessToSelfHostedRunnerGroupInEnte
 //
 // GET /scim/v2/enterprises/{enterprise}/Groups
 func (s *Server) handleEnterpriseAdminListProvisionedGroupsEnterpriseRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/scim/v2/enterprises/{enterprise}/Groups"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -30599,7 +31374,8 @@ func (s *Server) handleEnterpriseAdminListProvisionedGroupsEnterpriseRequest(arg
 					In:   "query",
 				}: params.ExcludedAttributes,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -30678,6 +31454,9 @@ func (s *Server) handleEnterpriseAdminListProvisionedGroupsEnterpriseRequest(arg
 //
 // GET /scim/v2/enterprises/{enterprise}/Users
 func (s *Server) handleEnterpriseAdminListProvisionedIdentitiesEnterpriseRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/scim/v2/enterprises/{enterprise}/Users"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -30788,7 +31567,8 @@ func (s *Server) handleEnterpriseAdminListProvisionedIdentitiesEnterpriseRequest
 					In:   "query",
 				}: params.Filter,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -30835,6 +31615,9 @@ func (s *Server) handleEnterpriseAdminListProvisionedIdentitiesEnterpriseRequest
 //
 // GET /enterprises/{enterprise}/actions/runners/downloads
 func (s *Server) handleEnterpriseAdminListRunnerApplicationsForEnterpriseRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/enterprises/{enterprise}/actions/runners/downloads"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -30933,7 +31716,8 @@ func (s *Server) handleEnterpriseAdminListRunnerApplicationsForEnterpriseRequest
 					In:   "path",
 				}: params.Enterprise,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -30984,6 +31768,9 @@ func (s *Server) handleEnterpriseAdminListRunnerApplicationsForEnterpriseRequest
 //
 // GET /enterprises/{enterprise}/actions/permissions/organizations
 func (s *Server) handleEnterpriseAdminListSelectedOrganizationsEnabledGithubActionsEnterpriseRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/enterprises/{enterprise}/actions/permissions/organizations"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -31090,7 +31877,8 @@ func (s *Server) handleEnterpriseAdminListSelectedOrganizationsEnabledGithubActi
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -31137,6 +31925,9 @@ func (s *Server) handleEnterpriseAdminListSelectedOrganizationsEnabledGithubActi
 //
 // GET /enterprises/{enterprise}/actions/runner-groups
 func (s *Server) handleEnterpriseAdminListSelfHostedRunnerGroupsForEnterpriseRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/enterprises/{enterprise}/actions/runner-groups"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -31243,7 +32034,8 @@ func (s *Server) handleEnterpriseAdminListSelfHostedRunnerGroupsForEnterpriseReq
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -31290,6 +32082,9 @@ func (s *Server) handleEnterpriseAdminListSelfHostedRunnerGroupsForEnterpriseReq
 //
 // GET /enterprises/{enterprise}/actions/runners
 func (s *Server) handleEnterpriseAdminListSelfHostedRunnersForEnterpriseRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/enterprises/{enterprise}/actions/runners"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -31396,7 +32191,8 @@ func (s *Server) handleEnterpriseAdminListSelfHostedRunnersForEnterpriseRequest(
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -31443,6 +32239,9 @@ func (s *Server) handleEnterpriseAdminListSelfHostedRunnersForEnterpriseRequest(
 //
 // GET /enterprises/{enterprise}/actions/runner-groups/{runner_group_id}/runners
 func (s *Server) handleEnterpriseAdminListSelfHostedRunnersInGroupForEnterpriseRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/enterprises/{enterprise}/actions/runner-groups/{runner_group_id}/runners"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -31553,7 +32352,8 @@ func (s *Server) handleEnterpriseAdminListSelfHostedRunnersInGroupForEnterpriseR
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -31603,6 +32403,9 @@ func (s *Server) handleEnterpriseAdminListSelfHostedRunnersInGroupForEnterpriseR
 //
 // POST /scim/v2/enterprises/{enterprise}/Groups
 func (s *Server) handleEnterpriseAdminProvisionAndInviteEnterpriseGroupRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/scim/v2/enterprises/{enterprise}/Groups"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -31716,7 +32519,8 @@ func (s *Server) handleEnterpriseAdminProvisionAndInviteEnterpriseGroupRequest(a
 					In:   "path",
 				}: params.Enterprise,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -31769,6 +32573,9 @@ func (s *Server) handleEnterpriseAdminProvisionAndInviteEnterpriseGroupRequest(a
 //
 // POST /scim/v2/enterprises/{enterprise}/Users
 func (s *Server) handleEnterpriseAdminProvisionAndInviteEnterpriseUserRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/scim/v2/enterprises/{enterprise}/Users"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -31882,7 +32689,8 @@ func (s *Server) handleEnterpriseAdminProvisionAndInviteEnterpriseUserRequest(ar
 					In:   "path",
 				}: params.Enterprise,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -31933,6 +32741,9 @@ func (s *Server) handleEnterpriseAdminProvisionAndInviteEnterpriseUserRequest(ar
 //
 // DELETE /enterprises/{enterprise}/actions/runner-groups/{runner_group_id}/organizations/{org_id}
 func (s *Server) handleEnterpriseAdminRemoveOrgAccessToSelfHostedRunnerGroupInEnterpriseRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/enterprises/{enterprise}/actions/runner-groups/{runner_group_id}/organizations/{org_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -32039,7 +32850,8 @@ func (s *Server) handleEnterpriseAdminRemoveOrgAccessToSelfHostedRunnerGroupInEn
 					In:   "path",
 				}: params.OrgID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -32087,6 +32899,9 @@ func (s *Server) handleEnterpriseAdminRemoveOrgAccessToSelfHostedRunnerGroupInEn
 //
 // DELETE /enterprises/{enterprise}/actions/runner-groups/{runner_group_id}/runners/{runner_id}
 func (s *Server) handleEnterpriseAdminRemoveSelfHostedRunnerFromGroupForEnterpriseRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/enterprises/{enterprise}/actions/runner-groups/{runner_group_id}/runners/{runner_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -32193,7 +33008,8 @@ func (s *Server) handleEnterpriseAdminRemoveSelfHostedRunnerFromGroupForEnterpri
 					In:   "path",
 				}: params.RunnerID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -32244,6 +33060,9 @@ func (s *Server) handleEnterpriseAdminRemoveSelfHostedRunnerFromGroupForEnterpri
 //
 // PUT /enterprises/{enterprise}/actions/permissions/selected-actions
 func (s *Server) handleEnterpriseAdminSetAllowedActionsEnterpriseRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/enterprises/{enterprise}/actions/permissions/selected-actions"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -32357,7 +33176,8 @@ func (s *Server) handleEnterpriseAdminSetAllowedActionsEnterpriseRequest(args [1
 					In:   "path",
 				}: params.Enterprise,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -32404,6 +33224,9 @@ func (s *Server) handleEnterpriseAdminSetAllowedActionsEnterpriseRequest(args [1
 //
 // PUT /enterprises/{enterprise}/actions/permissions
 func (s *Server) handleEnterpriseAdminSetGithubActionsPermissionsEnterpriseRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/enterprises/{enterprise}/actions/permissions"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -32517,7 +33340,8 @@ func (s *Server) handleEnterpriseAdminSetGithubActionsPermissionsEnterpriseReque
 					In:   "path",
 				}: params.Enterprise,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -32571,6 +33395,9 @@ func (s *Server) handleEnterpriseAdminSetGithubActionsPermissionsEnterpriseReque
 //
 // PUT /scim/v2/enterprises/{enterprise}/Groups/{scim_group_id}
 func (s *Server) handleEnterpriseAdminSetInformationForProvisionedEnterpriseGroupRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/scim/v2/enterprises/{enterprise}/Groups/{scim_group_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -32688,7 +33515,8 @@ func (s *Server) handleEnterpriseAdminSetInformationForProvisionedEnterpriseGrou
 					In:   "path",
 				}: params.ScimGroupID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -32746,6 +33574,9 @@ func (s *Server) handleEnterpriseAdminSetInformationForProvisionedEnterpriseGrou
 //
 // PUT /scim/v2/enterprises/{enterprise}/Users/{scim_user_id}
 func (s *Server) handleEnterpriseAdminSetInformationForProvisionedEnterpriseUserRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/scim/v2/enterprises/{enterprise}/Users/{scim_user_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -32863,7 +33694,8 @@ func (s *Server) handleEnterpriseAdminSetInformationForProvisionedEnterpriseUser
 					In:   "path",
 				}: params.ScimUserID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -32911,6 +33743,9 @@ func (s *Server) handleEnterpriseAdminSetInformationForProvisionedEnterpriseUser
 //
 // PUT /enterprises/{enterprise}/actions/runner-groups/{runner_group_id}/organizations
 func (s *Server) handleEnterpriseAdminSetOrgAccessToSelfHostedRunnerGroupInEnterpriseRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/enterprises/{enterprise}/actions/runner-groups/{runner_group_id}/organizations"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -33028,7 +33863,8 @@ func (s *Server) handleEnterpriseAdminSetOrgAccessToSelfHostedRunnerGroupInEnter
 					In:   "path",
 				}: params.RunnerGroupID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -33079,6 +33915,9 @@ func (s *Server) handleEnterpriseAdminSetOrgAccessToSelfHostedRunnerGroupInEnter
 //
 // PUT /enterprises/{enterprise}/actions/permissions/organizations
 func (s *Server) handleEnterpriseAdminSetSelectedOrganizationsEnabledGithubActionsEnterpriseRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/enterprises/{enterprise}/actions/permissions/organizations"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -33192,7 +34031,8 @@ func (s *Server) handleEnterpriseAdminSetSelectedOrganizationsEnabledGithubActio
 					In:   "path",
 				}: params.Enterprise,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -33239,6 +34079,9 @@ func (s *Server) handleEnterpriseAdminSetSelectedOrganizationsEnabledGithubActio
 //
 // PUT /enterprises/{enterprise}/actions/runner-groups/{runner_group_id}/runners
 func (s *Server) handleEnterpriseAdminSetSelfHostedRunnersInGroupForEnterpriseRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/enterprises/{enterprise}/actions/runner-groups/{runner_group_id}/runners"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -33356,7 +34199,8 @@ func (s *Server) handleEnterpriseAdminSetSelfHostedRunnersInGroupForEnterpriseRe
 					In:   "path",
 				}: params.RunnerGroupID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -33409,6 +34253,9 @@ func (s *Server) handleEnterpriseAdminSetSelfHostedRunnersInGroupForEnterpriseRe
 //
 // [SCIM specification]: https://tools.ietf.org/html/rfc7644#section-3.5.2
 func (s *Server) handleEnterpriseAdminUpdateAttributeForEnterpriseGroupRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/scim/v2/enterprises/{enterprise}/Groups/{scim_group_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -33526,7 +34373,8 @@ func (s *Server) handleEnterpriseAdminUpdateAttributeForEnterpriseGroupRequest(a
 					In:   "path",
 				}: params.ScimGroupID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -33595,6 +34443,9 @@ func (s *Server) handleEnterpriseAdminUpdateAttributeForEnterpriseGroupRequest(a
 //
 // [SCIM specification]: https://tools.ietf.org/html/rfc7644#section-3.5.2
 func (s *Server) handleEnterpriseAdminUpdateAttributeForEnterpriseUserRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/scim/v2/enterprises/{enterprise}/Users/{scim_user_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -33712,7 +34563,8 @@ func (s *Server) handleEnterpriseAdminUpdateAttributeForEnterpriseUserRequest(ar
 					In:   "path",
 				}: params.ScimUserID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -33759,6 +34611,9 @@ func (s *Server) handleEnterpriseAdminUpdateAttributeForEnterpriseUserRequest(ar
 //
 // PATCH /enterprises/{enterprise}/actions/runner-groups/{runner_group_id}
 func (s *Server) handleEnterpriseAdminUpdateSelfHostedRunnerGroupForEnterpriseRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/enterprises/{enterprise}/actions/runner-groups/{runner_group_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -33876,7 +34731,8 @@ func (s *Server) handleEnterpriseAdminUpdateSelfHostedRunnerGroupForEnterpriseRe
 					In:   "path",
 				}: params.RunnerGroupID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -33921,6 +34777,9 @@ func (s *Server) handleEnterpriseAdminUpdateSelfHostedRunnerGroupForEnterpriseRe
 //
 // GET /gists/{gist_id}/star
 func (s *Server) handleGistsCheckIsStarredRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/gists/{gist_id}/star"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -34019,7 +34878,8 @@ func (s *Server) handleGistsCheckIsStarredRequest(args [1]string, argsEscaped bo
 					In:   "path",
 				}: params.GistID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -34067,6 +34927,9 @@ func (s *Server) handleGistsCheckIsStarredRequest(args [1]string, argsEscaped bo
 //
 // POST /gists
 func (s *Server) handleGistsCreateRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/gists"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -34165,6 +35028,7 @@ func (s *Server) handleGistsCreateRequest(args [0]string, argsEscaped bool, w ht
 			Body:             request,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -34210,6 +35074,9 @@ func (s *Server) handleGistsCreateRequest(args [0]string, argsEscaped bool, w ht
 //
 // POST /gists/{gist_id}/comments
 func (s *Server) handleGistsCreateCommentRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/gists/{gist_id}/comments"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -34323,7 +35190,8 @@ func (s *Server) handleGistsCreateCommentRequest(args [1]string, argsEscaped boo
 					In:   "path",
 				}: params.GistID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -34368,6 +35236,9 @@ func (s *Server) handleGistsCreateCommentRequest(args [1]string, argsEscaped boo
 //
 // DELETE /gists/{gist_id}
 func (s *Server) handleGistsDeleteRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/gists/{gist_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -34466,7 +35337,8 @@ func (s *Server) handleGistsDeleteRequest(args [1]string, argsEscaped bool, w ht
 					In:   "path",
 				}: params.GistID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -34511,6 +35383,9 @@ func (s *Server) handleGistsDeleteRequest(args [1]string, argsEscaped bool, w ht
 //
 // DELETE /gists/{gist_id}/comments/{comment_id}
 func (s *Server) handleGistsDeleteCommentRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/gists/{gist_id}/comments/{comment_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -34613,7 +35488,8 @@ func (s *Server) handleGistsDeleteCommentRequest(args [2]string, argsEscaped boo
 					In:   "path",
 				}: params.CommentID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -34658,6 +35534,9 @@ func (s *Server) handleGistsDeleteCommentRequest(args [2]string, argsEscaped boo
 //
 // POST /gists/{gist_id}/forks
 func (s *Server) handleGistsForkRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/gists/{gist_id}/forks"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -34756,7 +35635,8 @@ func (s *Server) handleGistsForkRequest(args [1]string, argsEscaped bool, w http
 					In:   "path",
 				}: params.GistID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -34801,6 +35681,9 @@ func (s *Server) handleGistsForkRequest(args [1]string, argsEscaped bool, w http
 //
 // GET /gists/{gist_id}
 func (s *Server) handleGistsGetRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/gists/{gist_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -34899,7 +35782,8 @@ func (s *Server) handleGistsGetRequest(args [1]string, argsEscaped bool, w http.
 					In:   "path",
 				}: params.GistID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -34944,6 +35828,9 @@ func (s *Server) handleGistsGetRequest(args [1]string, argsEscaped bool, w http.
 //
 // GET /gists/{gist_id}/comments/{comment_id}
 func (s *Server) handleGistsGetCommentRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/gists/{gist_id}/comments/{comment_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -35046,7 +35933,8 @@ func (s *Server) handleGistsGetCommentRequest(args [2]string, argsEscaped bool, 
 					In:   "path",
 				}: params.CommentID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -35091,6 +35979,9 @@ func (s *Server) handleGistsGetCommentRequest(args [2]string, argsEscaped bool, 
 //
 // GET /gists/{gist_id}/{sha}
 func (s *Server) handleGistsGetRevisionRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/gists/{gist_id}/{sha}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -35193,7 +36084,8 @@ func (s *Server) handleGistsGetRevisionRequest(args [2]string, argsEscaped bool,
 					In:   "path",
 				}: params.Sha,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -35239,6 +36131,9 @@ func (s *Server) handleGistsGetRevisionRequest(args [2]string, argsEscaped bool,
 //
 // GET /gists
 func (s *Server) handleGistsListRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/gists"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -35345,7 +36240,8 @@ func (s *Server) handleGistsListRequest(args [0]string, argsEscaped bool, w http
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -35390,6 +36286,9 @@ func (s *Server) handleGistsListRequest(args [0]string, argsEscaped bool, w http
 //
 // GET /gists/{gist_id}/comments
 func (s *Server) handleGistsListCommentsRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/gists/{gist_id}/comments"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -35496,7 +36395,8 @@ func (s *Server) handleGistsListCommentsRequest(args [1]string, argsEscaped bool
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -35541,6 +36441,9 @@ func (s *Server) handleGistsListCommentsRequest(args [1]string, argsEscaped bool
 //
 // GET /gists/{gist_id}/commits
 func (s *Server) handleGistsListCommitsRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/gists/{gist_id}/commits"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -35647,7 +36550,8 @@ func (s *Server) handleGistsListCommitsRequest(args [1]string, argsEscaped bool,
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -35692,6 +36596,9 @@ func (s *Server) handleGistsListCommitsRequest(args [1]string, argsEscaped bool,
 //
 // GET /users/{username}/gists
 func (s *Server) handleGistsListForUserRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/users/{username}/gists"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -35802,7 +36709,8 @@ func (s *Server) handleGistsListForUserRequest(args [1]string, argsEscaped bool,
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -35847,6 +36755,9 @@ func (s *Server) handleGistsListForUserRequest(args [1]string, argsEscaped bool,
 //
 // GET /gists/{gist_id}/forks
 func (s *Server) handleGistsListForksRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/gists/{gist_id}/forks"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -35953,7 +36864,8 @@ func (s *Server) handleGistsListForksRequest(args [1]string, argsEscaped bool, w
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -36003,6 +36915,9 @@ func (s *Server) handleGistsListForksRequest(args [1]string, argsEscaped bool, w
 //
 // [pagination]: https://docs.github.com/rest/overview/resources-in-the-rest-api#pagination
 func (s *Server) handleGistsListPublicRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/gists/public"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -36109,7 +37024,8 @@ func (s *Server) handleGistsListPublicRequest(args [0]string, argsEscaped bool, 
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -36154,6 +37070,9 @@ func (s *Server) handleGistsListPublicRequest(args [0]string, argsEscaped bool, 
 //
 // GET /gists/starred
 func (s *Server) handleGistsListStarredRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/gists/starred"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -36260,7 +37179,8 @@ func (s *Server) handleGistsListStarredRequest(args [0]string, argsEscaped bool,
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -36308,6 +37228,9 @@ func (s *Server) handleGistsListStarredRequest(args [0]string, argsEscaped bool,
 //
 // [HTTP verbs]: https://docs.github.com/rest/overview/resources-in-the-rest-api#http-verbs
 func (s *Server) handleGistsStarRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/gists/{gist_id}/star"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -36406,7 +37329,8 @@ func (s *Server) handleGistsStarRequest(args [1]string, argsEscaped bool, w http
 					In:   "path",
 				}: params.GistID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -36451,6 +37375,9 @@ func (s *Server) handleGistsStarRequest(args [1]string, argsEscaped bool, w http
 //
 // DELETE /gists/{gist_id}/star
 func (s *Server) handleGistsUnstarRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/gists/{gist_id}/star"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -36549,7 +37476,8 @@ func (s *Server) handleGistsUnstarRequest(args [1]string, argsEscaped bool, w ht
 					In:   "path",
 				}: params.GistID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -36594,6 +37522,9 @@ func (s *Server) handleGistsUnstarRequest(args [1]string, argsEscaped bool, w ht
 //
 // PATCH /gists/{gist_id}/comments/{comment_id}
 func (s *Server) handleGistsUpdateCommentRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/gists/{gist_id}/comments/{comment_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -36711,7 +37642,8 @@ func (s *Server) handleGistsUpdateCommentRequest(args [2]string, argsEscaped boo
 					In:   "path",
 				}: params.CommentID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -36756,6 +37688,9 @@ func (s *Server) handleGistsUpdateCommentRequest(args [2]string, argsEscaped boo
 //
 // POST /repos/{owner}/{repo}/git/blobs
 func (s *Server) handleGitCreateBlobRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/git/blobs"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -36873,7 +37808,8 @@ func (s *Server) handleGitCreateBlobRequest(args [2]string, argsEscaped bool, w 
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -36950,6 +37886,9 @@ func (s *Server) handleGitCreateBlobRequest(args [2]string, argsEscaped bool, w 
 //
 // [commit object]: https://git-scm.com/book/en/v1/Git-Internals-Git-Objects#Commit-Objects
 func (s *Server) handleGitCreateCommitRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/git/commits"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -37067,7 +38006,8 @@ func (s *Server) handleGitCreateCommitRequest(args [2]string, argsEscaped bool, 
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -37114,6 +38054,9 @@ func (s *Server) handleGitCreateCommitRequest(args [2]string, argsEscaped bool, 
 //
 // POST /repos/{owner}/{repo}/git/refs
 func (s *Server) handleGitCreateRefRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/git/refs"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -37231,7 +38174,8 @@ func (s *Server) handleGitCreateRefRequest(args [2]string, argsEscaped bool, w h
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -37311,6 +38255,9 @@ func (s *Server) handleGitCreateRefRequest(args [2]string, argsEscaped bool, w h
 //
 // [create]: https://docs.github.com/rest/reference/git#create-a-reference
 func (s *Server) handleGitCreateTagRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/git/tags"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -37428,7 +38375,8 @@ func (s *Server) handleGitCreateTagRequest(args [2]string, argsEscaped bool, w h
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -37482,6 +38430,9 @@ func (s *Server) handleGitCreateTagRequest(args [2]string, argsEscaped bool, w h
 // [Create a commit]: https://docs.github.com/rest/reference/git#create-a-commit
 // [Update a reference]: https://docs.github.com/rest/reference/git#update-a-reference
 func (s *Server) handleGitCreateTreeRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/git/trees"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -37599,7 +38550,8 @@ func (s *Server) handleGitCreateTreeRequest(args [2]string, argsEscaped bool, w 
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -37644,6 +38596,9 @@ func (s *Server) handleGitCreateTreeRequest(args [2]string, argsEscaped bool, w 
 //
 // DELETE /repos/{owner}/{repo}/git/refs/{ref}
 func (s *Server) handleGitDeleteRefRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/git/refs/{ref}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -37750,7 +38705,8 @@ func (s *Server) handleGitDeleteRefRequest(args [3]string, argsEscaped bool, w h
 					In:   "path",
 				}: params.Ref,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -37797,6 +38753,9 @@ func (s *Server) handleGitDeleteRefRequest(args [3]string, argsEscaped bool, w h
 //
 // GET /repos/{owner}/{repo}/git/blobs/{file_sha}
 func (s *Server) handleGitGetBlobRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/git/blobs/{file_sha}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -37903,7 +38862,8 @@ func (s *Server) handleGitGetBlobRequest(args [3]string, argsEscaped bool, w htt
 					In:   "path",
 				}: params.FileSha,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -37980,6 +38940,9 @@ func (s *Server) handleGitGetBlobRequest(args [3]string, argsEscaped bool, w htt
 //
 // [commit object]: https://git-scm.com/book/en/v1/Git-Internals-Git-Objects#Commit-Objects
 func (s *Server) handleGitGetCommitRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/git/commits/{commit_sha}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -38086,7 +39049,8 @@ func (s *Server) handleGitGetCommitRequest(args [3]string, argsEscaped bool, w h
 					In:   "path",
 				}: params.CommitSha,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -38140,6 +39104,9 @@ func (s *Server) handleGitGetCommitRequest(args [3]string, argsEscaped bool, w h
 // [request a pull request]: https://docs.github.com/rest/reference/pulls#get-a-pull-request
 // [Checking mergeability of pull requests]: https://docs.github.com/rest/guides/getting-started-with-the-git-database-api#checking-mergeability-of-pull-requests
 func (s *Server) handleGitGetRefRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/git/ref/{ref}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -38246,7 +39213,8 @@ func (s *Server) handleGitGetRefRequest(args [3]string, argsEscaped bool, w http
 					In:   "path",
 				}: params.Ref,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -38319,6 +39287,9 @@ func (s *Server) handleGitGetRefRequest(args [3]string, argsEscaped bool, w http
 //
 // GET /repos/{owner}/{repo}/git/tags/{tag_sha}
 func (s *Server) handleGitGetTagRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/git/tags/{tag_sha}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -38425,7 +39396,8 @@ func (s *Server) handleGitGetTagRequest(args [3]string, argsEscaped bool, w http
 					In:   "path",
 				}: params.TagSha,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -38474,6 +39446,9 @@ func (s *Server) handleGitGetTagRequest(args [3]string, argsEscaped bool, w http
 //
 // GET /repos/{owner}/{repo}/git/trees/{tree_sha}
 func (s *Server) handleGitGetTreeRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/git/trees/{tree_sha}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -38584,7 +39559,8 @@ func (s *Server) handleGitGetTreeRequest(args [3]string, argsEscaped bool, w htt
 					In:   "query",
 				}: params.Recursive,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -38647,6 +39623,9 @@ func (s *Server) handleGitGetTreeRequest(args [3]string, argsEscaped bool, w htt
 // [request a pull request]: https://docs.github.com/rest/reference/pulls#get-a-pull-request
 // [Checking mergeability of pull requests]: https://docs.github.com/rest/guides/getting-started-with-the-git-database-api#checking-mergeability-of-pull-requests
 func (s *Server) handleGitListMatchingRefsRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/git/matching-refs/{ref}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -38761,7 +39740,8 @@ func (s *Server) handleGitListMatchingRefsRequest(args [3]string, argsEscaped bo
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -38806,6 +39786,9 @@ func (s *Server) handleGitListMatchingRefsRequest(args [3]string, argsEscaped bo
 //
 // PATCH /repos/{owner}/{repo}/git/refs/{ref}
 func (s *Server) handleGitUpdateRefRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/git/refs/{ref}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -38927,7 +39910,8 @@ func (s *Server) handleGitUpdateRefRequest(args [3]string, argsEscaped bool, w h
 					In:   "path",
 				}: params.Ref,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -38974,6 +39958,9 @@ func (s *Server) handleGitUpdateRefRequest(args [3]string, argsEscaped bool, w h
 //
 // [creating a repository]: https://docs.github.com/rest/reference/repos#create-a-repository-for-the-authenticated-user
 func (s *Server) handleGitignoreGetAllTemplatesRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/gitignore/templates"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -39053,6 +40040,7 @@ func (s *Server) handleGitignoreGetAllTemplatesRequest(args [0]string, argsEscap
 			Body:             nil,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -39101,6 +40089,9 @@ func (s *Server) handleGitignoreGetAllTemplatesRequest(args [0]string, argsEscap
 //
 // [media type]: https://docs.github.com/rest/overview/media-types/
 func (s *Server) handleGitignoreGetTemplateRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/gitignore/templates/{name}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -39199,7 +40190,8 @@ func (s *Server) handleGitignoreGetTemplateRequest(args [1]string, argsEscaped b
 					In:   "path",
 				}: params.Name,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -39244,6 +40236,9 @@ func (s *Server) handleGitignoreGetTemplateRequest(args [1]string, argsEscaped b
 //
 // DELETE /user/interaction-limits
 func (s *Server) handleInteractionsRemoveRestrictionsForAuthenticatedUserRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/user/interaction-limits"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -39323,6 +40318,7 @@ func (s *Server) handleInteractionsRemoveRestrictionsForAuthenticatedUserRequest
 			Body:             nil,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -39369,6 +40365,9 @@ func (s *Server) handleInteractionsRemoveRestrictionsForAuthenticatedUserRequest
 //
 // DELETE /orgs/{org}/interaction-limits
 func (s *Server) handleInteractionsRemoveRestrictionsForOrgRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/interaction-limits"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -39467,7 +40466,8 @@ func (s *Server) handleInteractionsRemoveRestrictionsForOrgRequest(args [1]strin
 					In:   "path",
 				}: params.Org,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -39515,6 +40515,9 @@ func (s *Server) handleInteractionsRemoveRestrictionsForOrgRequest(args [1]strin
 //
 // DELETE /repos/{owner}/{repo}/interaction-limits
 func (s *Server) handleInteractionsRemoveRestrictionsForRepoRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/interaction-limits"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -39617,7 +40620,8 @@ func (s *Server) handleInteractionsRemoveRestrictionsForRepoRequest(args [2]stri
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -39664,6 +40668,9 @@ func (s *Server) handleInteractionsRemoveRestrictionsForRepoRequest(args [2]stri
 //
 // PUT /user/interaction-limits
 func (s *Server) handleInteractionsSetRestrictionsForAuthenticatedUserRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/user/interaction-limits"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -39762,6 +40769,7 @@ func (s *Server) handleInteractionsSetRestrictionsForAuthenticatedUserRequest(ar
 			Body:             request,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -39810,6 +40818,9 @@ func (s *Server) handleInteractionsSetRestrictionsForAuthenticatedUserRequest(ar
 //
 // PUT /orgs/{org}/interaction-limits
 func (s *Server) handleInteractionsSetRestrictionsForOrgRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/interaction-limits"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -39923,7 +40934,8 @@ func (s *Server) handleInteractionsSetRestrictionsForOrgRequest(args [1]string, 
 					In:   "path",
 				}: params.Org,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -39971,6 +40983,9 @@ func (s *Server) handleInteractionsSetRestrictionsForOrgRequest(args [1]string, 
 //
 // PUT /repos/{owner}/{repo}/interaction-limits
 func (s *Server) handleInteractionsSetRestrictionsForRepoRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/interaction-limits"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -40088,7 +41103,8 @@ func (s *Server) handleInteractionsSetRestrictionsForRepoRequest(args [2]string,
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -40133,6 +41149,9 @@ func (s *Server) handleInteractionsSetRestrictionsForRepoRequest(args [2]string,
 //
 // POST /repos/{owner}/{repo}/issues/{issue_number}/assignees
 func (s *Server) handleIssuesAddAssigneesRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/issues/{issue_number}/assignees"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -40254,7 +41273,8 @@ func (s *Server) handleIssuesAddAssigneesRequest(args [3]string, argsEscaped boo
 					In:   "path",
 				}: params.IssueNumber,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -40304,6 +41324,9 @@ func (s *Server) handleIssuesAddAssigneesRequest(args [3]string, argsEscaped boo
 //
 // GET /repos/{owner}/{repo}/assignees/{assignee}
 func (s *Server) handleIssuesCheckUserCanBeAssignedRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/assignees/{assignee}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -40410,7 +41433,8 @@ func (s *Server) handleIssuesCheckUserCanBeAssignedRequest(args [3]string, argsE
 					In:   "path",
 				}: params.Assignee,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -40465,6 +41489,9 @@ func (s *Server) handleIssuesCheckUserCanBeAssignedRequest(args [3]string, argsE
 // [Secondary rate limits]: https://docs.github.com/rest/overview/resources-in-the-rest-api#secondary-rate-limits
 // [Dealing with secondary rate limits]: https://docs.github.com/rest/guides/best-practices-for-integrators#dealing-with-secondary-rate-limits
 func (s *Server) handleIssuesCreateRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/issues"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -40582,7 +41609,8 @@ func (s *Server) handleIssuesCreateRequest(args [2]string, argsEscaped bool, w h
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -40633,6 +41661,9 @@ func (s *Server) handleIssuesCreateRequest(args [2]string, argsEscaped bool, w h
 // [Secondary rate limits]: https://docs.github.com/rest/overview/resources-in-the-rest-api#secondary-rate-limits
 // [Dealing with secondary rate limits]: https://docs.github.com/rest/guides/best-practices-for-integrators#dealing-with-secondary-rate-limits
 func (s *Server) handleIssuesCreateCommentRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/issues/{issue_number}/comments"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -40754,7 +41785,8 @@ func (s *Server) handleIssuesCreateCommentRequest(args [3]string, argsEscaped bo
 					In:   "path",
 				}: params.IssueNumber,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -40799,6 +41831,9 @@ func (s *Server) handleIssuesCreateCommentRequest(args [3]string, argsEscaped bo
 //
 // POST /repos/{owner}/{repo}/labels
 func (s *Server) handleIssuesCreateLabelRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/labels"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -40916,7 +41951,8 @@ func (s *Server) handleIssuesCreateLabelRequest(args [2]string, argsEscaped bool
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -40961,6 +41997,9 @@ func (s *Server) handleIssuesCreateLabelRequest(args [2]string, argsEscaped bool
 //
 // POST /repos/{owner}/{repo}/milestones
 func (s *Server) handleIssuesCreateMilestoneRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/milestones"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -41078,7 +42117,8 @@ func (s *Server) handleIssuesCreateMilestoneRequest(args [2]string, argsEscaped 
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -41123,6 +42163,9 @@ func (s *Server) handleIssuesCreateMilestoneRequest(args [2]string, argsEscaped 
 //
 // DELETE /repos/{owner}/{repo}/issues/comments/{comment_id}
 func (s *Server) handleIssuesDeleteCommentRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/issues/comments/{comment_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -41229,7 +42272,8 @@ func (s *Server) handleIssuesDeleteCommentRequest(args [3]string, argsEscaped bo
 					In:   "path",
 				}: params.CommentID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -41274,6 +42318,9 @@ func (s *Server) handleIssuesDeleteCommentRequest(args [3]string, argsEscaped bo
 //
 // DELETE /repos/{owner}/{repo}/labels/{name}
 func (s *Server) handleIssuesDeleteLabelRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/labels/{name}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -41380,7 +42427,8 @@ func (s *Server) handleIssuesDeleteLabelRequest(args [3]string, argsEscaped bool
 					In:   "path",
 				}: params.Name,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -41425,6 +42473,9 @@ func (s *Server) handleIssuesDeleteLabelRequest(args [3]string, argsEscaped bool
 //
 // DELETE /repos/{owner}/{repo}/milestones/{milestone_number}
 func (s *Server) handleIssuesDeleteMilestoneRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/milestones/{milestone_number}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -41531,7 +42582,8 @@ func (s *Server) handleIssuesDeleteMilestoneRequest(args [3]string, argsEscaped 
 					In:   "path",
 				}: params.MilestoneNumber,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -41591,6 +42643,9 @@ func (s *Server) handleIssuesDeleteMilestoneRequest(args [3]string, argsEscaped 
 // [issues]: https://docs.github.com/webhooks/event-payloads/#issues
 // [List pull requests]: https://docs.github.com/rest/reference/pulls#list-pull-requests
 func (s *Server) handleIssuesGetRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/issues/{issue_number}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -41697,7 +42752,8 @@ func (s *Server) handleIssuesGetRequest(args [3]string, argsEscaped bool, w http
 					In:   "path",
 				}: params.IssueNumber,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -41742,6 +42798,9 @@ func (s *Server) handleIssuesGetRequest(args [3]string, argsEscaped bool, w http
 //
 // GET /repos/{owner}/{repo}/issues/comments/{comment_id}
 func (s *Server) handleIssuesGetCommentRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/issues/comments/{comment_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -41848,7 +42907,8 @@ func (s *Server) handleIssuesGetCommentRequest(args [3]string, argsEscaped bool,
 					In:   "path",
 				}: params.CommentID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -41893,6 +42953,9 @@ func (s *Server) handleIssuesGetCommentRequest(args [3]string, argsEscaped bool,
 //
 // GET /repos/{owner}/{repo}/issues/events/{event_id}
 func (s *Server) handleIssuesGetEventRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/issues/events/{event_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -41999,7 +43062,8 @@ func (s *Server) handleIssuesGetEventRequest(args [3]string, argsEscaped bool, w
 					In:   "path",
 				}: params.EventID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -42044,6 +43108,9 @@ func (s *Server) handleIssuesGetEventRequest(args [3]string, argsEscaped bool, w
 //
 // GET /repos/{owner}/{repo}/labels/{name}
 func (s *Server) handleIssuesGetLabelRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/labels/{name}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -42150,7 +43217,8 @@ func (s *Server) handleIssuesGetLabelRequest(args [3]string, argsEscaped bool, w
 					In:   "path",
 				}: params.Name,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -42195,6 +43263,9 @@ func (s *Server) handleIssuesGetLabelRequest(args [3]string, argsEscaped bool, w
 //
 // GET /repos/{owner}/{repo}/milestones/{milestone_number}
 func (s *Server) handleIssuesGetMilestoneRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/milestones/{milestone_number}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -42301,7 +43372,8 @@ func (s *Server) handleIssuesGetMilestoneRequest(args [3]string, argsEscaped boo
 					In:   "path",
 				}: params.MilestoneNumber,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -42356,6 +43428,9 @@ func (s *Server) handleIssuesGetMilestoneRequest(args [3]string, argsEscaped boo
 //
 // [List pull requests]: https://docs.github.com/rest/reference/pulls#list-pull-requests
 func (s *Server) handleIssuesListRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/issues"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -42498,7 +43573,8 @@ func (s *Server) handleIssuesListRequest(args [0]string, argsEscaped bool, w htt
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -42545,6 +43621,9 @@ func (s *Server) handleIssuesListRequest(args [0]string, argsEscaped bool, w htt
 //
 // [available assignees]: https://help.github.com/articles/assigning-issues-and-pull-requests-to-other-github-users/
 func (s *Server) handleIssuesListAssigneesRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/assignees"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -42655,7 +43734,8 @@ func (s *Server) handleIssuesListAssigneesRequest(args [2]string, argsEscaped bo
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -42700,6 +43780,9 @@ func (s *Server) handleIssuesListAssigneesRequest(args [2]string, argsEscaped bo
 //
 // GET /repos/{owner}/{repo}/issues/{issue_number}/comments
 func (s *Server) handleIssuesListCommentsRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/issues/{issue_number}/comments"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -42818,7 +43901,8 @@ func (s *Server) handleIssuesListCommentsRequest(args [3]string, argsEscaped boo
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -42863,6 +43947,9 @@ func (s *Server) handleIssuesListCommentsRequest(args [3]string, argsEscaped boo
 //
 // GET /repos/{owner}/{repo}/issues/comments
 func (s *Server) handleIssuesListCommentsForRepoRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/issues/comments"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -42985,7 +44072,8 @@ func (s *Server) handleIssuesListCommentsForRepoRequest(args [2]string, argsEsca
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -43030,6 +44118,9 @@ func (s *Server) handleIssuesListCommentsForRepoRequest(args [2]string, argsEsca
 //
 // GET /repos/{owner}/{repo}/issues/events
 func (s *Server) handleIssuesListEventsForRepoRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/issues/events"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -43140,7 +44231,8 @@ func (s *Server) handleIssuesListEventsForRepoRequest(args [2]string, argsEscape
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -43193,6 +44285,9 @@ func (s *Server) handleIssuesListEventsForRepoRequest(args [2]string, argsEscape
 //
 // [List pull requests]: https://docs.github.com/rest/reference/pulls#list-pull-requests
 func (s *Server) handleIssuesListForAuthenticatedUserRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/user/issues"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -43319,7 +44414,8 @@ func (s *Server) handleIssuesListForAuthenticatedUserRequest(args [0]string, arg
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -43372,6 +44468,9 @@ func (s *Server) handleIssuesListForAuthenticatedUserRequest(args [0]string, arg
 //
 // [List pull requests]: https://docs.github.com/rest/reference/pulls#list-pull-requests
 func (s *Server) handleIssuesListForOrgRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/issues"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -43502,7 +44601,8 @@ func (s *Server) handleIssuesListForOrgRequest(args [1]string, argsEscaped bool,
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -43555,6 +44655,9 @@ func (s *Server) handleIssuesListForOrgRequest(args [1]string, argsEscaped bool,
 //
 // [List pull requests]: https://docs.github.com/rest/reference/pulls#list-pull-requests
 func (s *Server) handleIssuesListForRepoRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/issues"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -43701,7 +44804,8 @@ func (s *Server) handleIssuesListForRepoRequest(args [2]string, argsEscaped bool
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -43746,6 +44850,9 @@ func (s *Server) handleIssuesListForRepoRequest(args [2]string, argsEscaped bool
 //
 // GET /repos/{owner}/{repo}/milestones/{milestone_number}/labels
 func (s *Server) handleIssuesListLabelsForMilestoneRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/milestones/{milestone_number}/labels"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -43860,7 +44967,8 @@ func (s *Server) handleIssuesListLabelsForMilestoneRequest(args [3]string, argsE
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -43905,6 +45013,9 @@ func (s *Server) handleIssuesListLabelsForMilestoneRequest(args [3]string, argsE
 //
 // GET /repos/{owner}/{repo}/labels
 func (s *Server) handleIssuesListLabelsForRepoRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/labels"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -44015,7 +45126,8 @@ func (s *Server) handleIssuesListLabelsForRepoRequest(args [2]string, argsEscape
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -44060,6 +45172,9 @@ func (s *Server) handleIssuesListLabelsForRepoRequest(args [2]string, argsEscape
 //
 // GET /repos/{owner}/{repo}/issues/{issue_number}/labels
 func (s *Server) handleIssuesListLabelsOnIssueRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/issues/{issue_number}/labels"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -44174,7 +45289,8 @@ func (s *Server) handleIssuesListLabelsOnIssueRequest(args [3]string, argsEscape
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -44219,6 +45335,9 @@ func (s *Server) handleIssuesListLabelsOnIssueRequest(args [3]string, argsEscape
 //
 // GET /repos/{owner}/{repo}/milestones
 func (s *Server) handleIssuesListMilestonesRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/milestones"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -44341,7 +45460,8 @@ func (s *Server) handleIssuesListMilestonesRequest(args [2]string, argsEscaped b
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -44391,6 +45511,9 @@ func (s *Server) handleIssuesListMilestonesRequest(args [2]string, argsEscaped b
 //
 // [HTTP verbs]: https://docs.github.com/rest/overview/resources-in-the-rest-api#http-verbs
 func (s *Server) handleIssuesLockRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/issues/{issue_number}/lock"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -44512,7 +45635,8 @@ func (s *Server) handleIssuesLockRequest(args [3]string, argsEscaped bool, w htt
 					In:   "path",
 				}: params.IssueNumber,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -44557,6 +45681,9 @@ func (s *Server) handleIssuesLockRequest(args [3]string, argsEscaped bool, w htt
 //
 // DELETE /repos/{owner}/{repo}/issues/{issue_number}/labels
 func (s *Server) handleIssuesRemoveAllLabelsRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/issues/{issue_number}/labels"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -44663,7 +45790,8 @@ func (s *Server) handleIssuesRemoveAllLabelsRequest(args [3]string, argsEscaped 
 					In:   "path",
 				}: params.IssueNumber,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -44708,6 +45836,9 @@ func (s *Server) handleIssuesRemoveAllLabelsRequest(args [3]string, argsEscaped 
 //
 // DELETE /repos/{owner}/{repo}/issues/{issue_number}/assignees
 func (s *Server) handleIssuesRemoveAssigneesRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/issues/{issue_number}/assignees"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -44829,7 +45960,8 @@ func (s *Server) handleIssuesRemoveAssigneesRequest(args [3]string, argsEscaped 
 					In:   "path",
 				}: params.IssueNumber,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -44875,6 +46007,9 @@ func (s *Server) handleIssuesRemoveAssigneesRequest(args [3]string, argsEscaped 
 //
 // DELETE /repos/{owner}/{repo}/issues/{issue_number}/labels/{name}
 func (s *Server) handleIssuesRemoveLabelRequest(args [4]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/issues/{issue_number}/labels/{name}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -44985,7 +46120,8 @@ func (s *Server) handleIssuesRemoveLabelRequest(args [4]string, argsEscaped bool
 					In:   "path",
 				}: params.Name,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -45030,6 +46166,9 @@ func (s *Server) handleIssuesRemoveLabelRequest(args [4]string, argsEscaped bool
 //
 // DELETE /repos/{owner}/{repo}/issues/{issue_number}/lock
 func (s *Server) handleIssuesUnlockRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/issues/{issue_number}/lock"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -45136,7 +46275,8 @@ func (s *Server) handleIssuesUnlockRequest(args [3]string, argsEscaped bool, w h
 					In:   "path",
 				}: params.IssueNumber,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -45181,6 +46321,9 @@ func (s *Server) handleIssuesUnlockRequest(args [3]string, argsEscaped bool, w h
 //
 // PATCH /repos/{owner}/{repo}/issues/{issue_number}
 func (s *Server) handleIssuesUpdateRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/issues/{issue_number}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -45302,7 +46445,8 @@ func (s *Server) handleIssuesUpdateRequest(args [3]string, argsEscaped bool, w h
 					In:   "path",
 				}: params.IssueNumber,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -45347,6 +46491,9 @@ func (s *Server) handleIssuesUpdateRequest(args [3]string, argsEscaped bool, w h
 //
 // PATCH /repos/{owner}/{repo}/issues/comments/{comment_id}
 func (s *Server) handleIssuesUpdateCommentRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/issues/comments/{comment_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -45468,7 +46615,8 @@ func (s *Server) handleIssuesUpdateCommentRequest(args [3]string, argsEscaped bo
 					In:   "path",
 				}: params.CommentID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -45513,6 +46661,9 @@ func (s *Server) handleIssuesUpdateCommentRequest(args [3]string, argsEscaped bo
 //
 // PATCH /repos/{owner}/{repo}/labels/{name}
 func (s *Server) handleIssuesUpdateLabelRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/labels/{name}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -45634,7 +46785,8 @@ func (s *Server) handleIssuesUpdateLabelRequest(args [3]string, argsEscaped bool
 					In:   "path",
 				}: params.Name,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -45679,6 +46831,9 @@ func (s *Server) handleIssuesUpdateLabelRequest(args [3]string, argsEscaped bool
 //
 // PATCH /repos/{owner}/{repo}/milestones/{milestone_number}
 func (s *Server) handleIssuesUpdateMilestoneRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/milestones/{milestone_number}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -45800,7 +46955,8 @@ func (s *Server) handleIssuesUpdateMilestoneRequest(args [3]string, argsEscaped 
 					In:   "path",
 				}: params.MilestoneNumber,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -45845,6 +47001,9 @@ func (s *Server) handleIssuesUpdateMilestoneRequest(args [3]string, argsEscaped 
 //
 // GET /licenses/{license}
 func (s *Server) handleLicensesGetRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/licenses/{license}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -45943,7 +47102,8 @@ func (s *Server) handleLicensesGetRequest(args [1]string, argsEscaped bool, w ht
 					In:   "path",
 				}: params.License,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -45988,6 +47148,9 @@ func (s *Server) handleLicensesGetRequest(args [1]string, argsEscaped bool, w ht
 //
 // GET /licenses
 func (s *Server) handleLicensesGetAllCommonlyUsedRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/licenses"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -46094,7 +47257,8 @@ func (s *Server) handleLicensesGetAllCommonlyUsedRequest(args [0]string, argsEsc
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -46145,6 +47309,9 @@ func (s *Server) handleLicensesGetAllCommonlyUsedRequest(args [0]string, argsEsc
 // [Get repository content]: https://docs.github.com/rest/reference/repos#get-repository-content
 // [custom media types]: https://docs.github.com/rest/overview/media-types
 func (s *Server) handleLicensesGetForRepoRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/license"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -46247,7 +47414,8 @@ func (s *Server) handleLicensesGetForRepoRequest(args [2]string, argsEscaped boo
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -46292,6 +47460,9 @@ func (s *Server) handleLicensesGetForRepoRequest(args [2]string, argsEscaped boo
 //
 // POST /markdown
 func (s *Server) handleMarkdownRenderRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/markdown"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -46390,6 +47561,7 @@ func (s *Server) handleMarkdownRenderRequest(args [0]string, argsEscaped bool, w
 			Body:             request,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -46440,6 +47612,9 @@ func (s *Server) handleMarkdownRenderRequest(args [0]string, argsEscaped bool, w
 //
 // [GitHub Flavored Markdown]: https://github.github.com/gfm/
 func (s *Server) handleMarkdownRenderRawRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/markdown/raw"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -46538,6 +47713,7 @@ func (s *Server) handleMarkdownRenderRawRequest(args [0]string, argsEscaped bool
 			Body:             request,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -46589,6 +47765,9 @@ func (s *Server) handleMarkdownRenderRawRequest(args [0]string, argsEscaped bool
 //
 // [About GitHub's IP addresses]: https://help.github.com/articles/about-github-s-ip-addresses/
 func (s *Server) handleMetaGetRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/meta"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -46668,6 +47847,7 @@ func (s *Server) handleMetaGetRequest(args [0]string, argsEscaped bool, w http.R
 			Body:             nil,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -46713,6 +47893,9 @@ func (s *Server) handleMetaGetRequest(args [0]string, argsEscaped bool, w http.R
 //
 // GET /octocat
 func (s *Server) handleMetaGetOctocatRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/octocat"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -46811,7 +47994,8 @@ func (s *Server) handleMetaGetOctocatRequest(args [0]string, argsEscaped bool, w
 					In:   "query",
 				}: params.S,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -46856,6 +48040,9 @@ func (s *Server) handleMetaGetOctocatRequest(args [0]string, argsEscaped bool, w
 //
 // GET /zen
 func (s *Server) handleMetaGetZenRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/zen"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -46935,6 +48122,7 @@ func (s *Server) handleMetaGetZenRequest(args [0]string, argsEscaped bool, w htt
 			Body:             nil,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -46980,6 +48168,9 @@ func (s *Server) handleMetaGetZenRequest(args [0]string, argsEscaped bool, w htt
 //
 // GET /
 func (s *Server) handleMetaRootRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -47059,6 +48250,7 @@ func (s *Server) handleMetaRootRequest(args [0]string, argsEscaped bool, w http.
 			Body:             nil,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -47104,6 +48296,9 @@ func (s *Server) handleMetaRootRequest(args [0]string, argsEscaped bool, w http.
 //
 // DELETE /repos/{owner}/{repo}/import
 func (s *Server) handleMigrationsCancelImportRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/import"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -47206,7 +48401,8 @@ func (s *Server) handleMigrationsCancelImportRequest(args [2]string, argsEscaped
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -47257,6 +48453,9 @@ func (s *Server) handleMigrationsCancelImportRequest(args [2]string, argsEscaped
 // [List user migrations]: https://docs.github.com/rest/reference/migrations#list-user-migrations
 // [Get a user migration status]: https://docs.github.com/rest/reference/migrations#get-a-user-migration-status
 func (s *Server) handleMigrationsDeleteArchiveForAuthenticatedUserRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/user/migrations/{migration_id}/archive"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -47355,7 +48554,8 @@ func (s *Server) handleMigrationsDeleteArchiveForAuthenticatedUserRequest(args [
 					In:   "path",
 				}: params.MigrationID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -47400,6 +48600,9 @@ func (s *Server) handleMigrationsDeleteArchiveForAuthenticatedUserRequest(args [
 //
 // DELETE /orgs/{org}/migrations/{migration_id}/archive
 func (s *Server) handleMigrationsDeleteArchiveForOrgRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/migrations/{migration_id}/archive"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -47502,7 +48705,8 @@ func (s *Server) handleMigrationsDeleteArchiveForOrgRequest(args [2]string, args
 					In:   "path",
 				}: params.MigrationID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -47547,6 +48751,9 @@ func (s *Server) handleMigrationsDeleteArchiveForOrgRequest(args [2]string, args
 //
 // GET /orgs/{org}/migrations/{migration_id}/archive
 func (s *Server) handleMigrationsDownloadArchiveForOrgRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/migrations/{migration_id}/archive"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -47649,7 +48856,8 @@ func (s *Server) handleMigrationsDownloadArchiveForOrgRequest(args [2]string, ar
 					In:   "path",
 				}: params.MigrationID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -47716,6 +48924,9 @@ func (s *Server) handleMigrationsDownloadArchiveForOrgRequest(args [2]string, ar
 //
 // GET /user/migrations/{migration_id}/archive
 func (s *Server) handleMigrationsGetArchiveForAuthenticatedUserRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/user/migrations/{migration_id}/archive"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -47814,7 +49025,8 @@ func (s *Server) handleMigrationsGetArchiveForAuthenticatedUserRequest(args [1]s
 					In:   "path",
 				}: params.MigrationID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -47868,6 +49080,9 @@ func (s *Server) handleMigrationsGetArchiveForAuthenticatedUserRequest(args [1]s
 //
 // [Map a commit author]: https://docs.github.com/rest/reference/migrations#map-a-commit-author
 func (s *Server) handleMigrationsGetCommitAuthorsRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/import/authors"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -47974,7 +49189,8 @@ func (s *Server) handleMigrationsGetCommitAuthorsRequest(args [2]string, argsEsc
 					In:   "query",
 				}: params.Since,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -48083,6 +49299,9 @@ func (s *Server) handleMigrationsGetCommitAuthorsRequest(args [2]string, argsEsc
 // [Cancel the import]: https://docs.github.com/rest/reference/migrations#cancel-an-import
 // [retry]: https://docs.github.com/rest/reference/migrations#start-an-import
 func (s *Server) handleMigrationsGetImportStatusRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/import"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -48185,7 +49404,8 @@ func (s *Server) handleMigrationsGetImportStatusRequest(args [2]string, argsEsca
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -48230,6 +49450,9 @@ func (s *Server) handleMigrationsGetImportStatusRequest(args [2]string, argsEsca
 //
 // GET /repos/{owner}/{repo}/import/large_files
 func (s *Server) handleMigrationsGetLargeFilesRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/import/large_files"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -48332,7 +49555,8 @@ func (s *Server) handleMigrationsGetLargeFilesRequest(args [2]string, argsEscape
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -48387,6 +49611,9 @@ func (s *Server) handleMigrationsGetLargeFilesRequest(args [2]string, argsEscape
 //
 // [download the migration archive]: https://docs.github.com/rest/reference/migrations#download-a-user-migration-archive
 func (s *Server) handleMigrationsGetStatusForAuthenticatedUserRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/user/migrations/{migration_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -48489,7 +49716,8 @@ func (s *Server) handleMigrationsGetStatusForAuthenticatedUserRequest(args [1]st
 					In:   "query",
 				}: params.Exclude,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -48541,6 +49769,9 @@ func (s *Server) handleMigrationsGetStatusForAuthenticatedUserRequest(args [1]st
 //
 // GET /orgs/{org}/migrations/{migration_id}
 func (s *Server) handleMigrationsGetStatusForOrgRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/migrations/{migration_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -48647,7 +49878,8 @@ func (s *Server) handleMigrationsGetStatusForOrgRequest(args [2]string, argsEsca
 					In:   "query",
 				}: params.Exclude,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -48692,6 +49924,9 @@ func (s *Server) handleMigrationsGetStatusForOrgRequest(args [2]string, argsEsca
 //
 // GET /user/migrations
 func (s *Server) handleMigrationsListForAuthenticatedUserRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/user/migrations"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -48794,7 +50029,8 @@ func (s *Server) handleMigrationsListForAuthenticatedUserRequest(args [0]string,
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -48839,6 +50075,9 @@ func (s *Server) handleMigrationsListForAuthenticatedUserRequest(args [0]string,
 //
 // GET /orgs/{org}/migrations
 func (s *Server) handleMigrationsListForOrgRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/migrations"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -48949,7 +50188,8 @@ func (s *Server) handleMigrationsListForOrgRequest(args [1]string, argsEscaped b
 					In:   "query",
 				}: params.Exclude,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -48994,6 +50234,9 @@ func (s *Server) handleMigrationsListForOrgRequest(args [1]string, argsEscaped b
 //
 // GET /orgs/{org}/migrations/{migration_id}/repositories
 func (s *Server) handleMigrationsListReposForOrgRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/migrations/{migration_id}/repositories"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -49104,7 +50347,8 @@ func (s *Server) handleMigrationsListReposForOrgRequest(args [2]string, argsEsca
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -49149,6 +50393,9 @@ func (s *Server) handleMigrationsListReposForOrgRequest(args [2]string, argsEsca
 //
 // GET /user/migrations/{migration_id}/repositories
 func (s *Server) handleMigrationsListReposForUserRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/user/migrations/{migration_id}/repositories"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -49255,7 +50502,8 @@ func (s *Server) handleMigrationsListReposForUserRequest(args [1]string, argsEsc
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -49301,6 +50549,9 @@ func (s *Server) handleMigrationsListReposForUserRequest(args [1]string, argsEsc
 //
 // PATCH /repos/{owner}/{repo}/import/authors/{author_id}
 func (s *Server) handleMigrationsMapCommitAuthorRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/import/authors/{author_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -49422,7 +50673,8 @@ func (s *Server) handleMigrationsMapCommitAuthorRequest(args [3]string, argsEsca
 					In:   "path",
 				}: params.AuthorID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -49472,6 +50724,9 @@ func (s *Server) handleMigrationsMapCommitAuthorRequest(args [3]string, argsEsca
 // [Git LFS]: https://git-lfs.github.com
 // [on our help site]: https://help.github.com/articles/versioning-large-files/
 func (s *Server) handleMigrationsSetLfsPreferenceRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/import/lfs"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -49589,7 +50844,8 @@ func (s *Server) handleMigrationsSetLfsPreferenceRequest(args [2]string, argsEsc
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -49634,6 +50890,9 @@ func (s *Server) handleMigrationsSetLfsPreferenceRequest(args [2]string, argsEsc
 //
 // POST /user/migrations
 func (s *Server) handleMigrationsStartForAuthenticatedUserRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/user/migrations"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -49732,6 +50991,7 @@ func (s *Server) handleMigrationsStartForAuthenticatedUserRequest(args [0]string
 			Body:             request,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -49777,6 +51037,9 @@ func (s *Server) handleMigrationsStartForAuthenticatedUserRequest(args [0]string
 //
 // POST /orgs/{org}/migrations
 func (s *Server) handleMigrationsStartForOrgRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/migrations"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -49890,7 +51153,8 @@ func (s *Server) handleMigrationsStartForOrgRequest(args [1]string, argsEscaped 
 					In:   "path",
 				}: params.Org,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -49935,6 +51199,9 @@ func (s *Server) handleMigrationsStartForOrgRequest(args [1]string, argsEscaped 
 //
 // PUT /repos/{owner}/{repo}/import
 func (s *Server) handleMigrationsStartImportRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/import"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -50052,7 +51319,8 @@ func (s *Server) handleMigrationsStartImportRequest(args [2]string, argsEscaped 
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -50103,6 +51371,9 @@ func (s *Server) handleMigrationsStartImportRequest(args [2]string, argsEscaped 
 // [start a user migration]: https://docs.github.com/rest/reference/migrations#start-a-user-migration
 // [delete the repository]: https://docs.github.com/rest/reference/repos#delete-a-repository
 func (s *Server) handleMigrationsUnlockRepoForAuthenticatedUserRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/user/migrations/{migration_id}/repos/{repo_name}/lock"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -50205,7 +51476,8 @@ func (s *Server) handleMigrationsUnlockRepoForAuthenticatedUserRequest(args [2]s
 					In:   "path",
 				}: params.RepoName,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -50253,6 +51525,9 @@ func (s *Server) handleMigrationsUnlockRepoForAuthenticatedUserRequest(args [2]s
 //
 // [delete them]: https://docs.github.com/rest/reference/repos#delete-a-repository
 func (s *Server) handleMigrationsUnlockRepoForOrgRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/migrations/{migration_id}/repos/{repo_name}/lock"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -50359,7 +51634,8 @@ func (s *Server) handleMigrationsUnlockRepoForOrgRequest(args [3]string, argsEsc
 					In:   "path",
 				}: params.RepoName,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -50405,6 +51681,9 @@ func (s *Server) handleMigrationsUnlockRepoForOrgRequest(args [3]string, argsEsc
 //
 // PATCH /repos/{owner}/{repo}/import
 func (s *Server) handleMigrationsUpdateImportRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/import"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -50522,7 +51801,8 @@ func (s *Server) handleMigrationsUpdateImportRequest(args [2]string, argsEscaped
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -50603,6 +51883,9 @@ func (s *Server) handleMigrationsUpdateImportRequest(args [2]string, argsEscaped
 // [personal access tokens settings]: https://github.com/settings/tokens
 // [the GitHub Help documentation]: https://help.github.com/articles/creating-an-access-token-for-command-line-use
 func (s *Server) handleOAuthAuthorizationsCreateAuthorizationRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/authorizations"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -50701,6 +51984,7 @@ func (s *Server) handleOAuthAuthorizationsCreateAuthorizationRequest(args [0]str
 			Body:             request,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -50755,6 +52039,9 @@ func (s *Server) handleOAuthAuthorizationsCreateAuthorizationRequest(args [0]str
 // [web application flow]: https://docs.github.com/apps/building-oauth-apps/authorizing-oauth-apps/#web-application-flow
 // [blog post]: https://developer.github.com/changes/2020-02-14-deprecating-oauth-auth-endpoint/
 func (s *Server) handleOAuthAuthorizationsDeleteAuthorizationRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/authorizations/{authorization_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -50853,7 +52140,8 @@ func (s *Server) handleOAuthAuthorizationsDeleteAuthorizationRequest(args [1]str
 					In:   "path",
 				}: params.AuthorizationID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -50912,6 +52200,9 @@ func (s *Server) handleOAuthAuthorizationsDeleteAuthorizationRequest(args [1]str
 // [blog post]: https://developer.github.com/changes/2020-02-14-deprecating-oauth-auth-endpoint/
 // [the application authorizations settings screen within GitHub]: https://github.com/settings/applications#authorized
 func (s *Server) handleOAuthAuthorizationsDeleteGrantRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/applications/grants/{grant_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -51010,7 +52301,8 @@ func (s *Server) handleOAuthAuthorizationsDeleteGrantRequest(args [1]string, arg
 					In:   "path",
 				}: params.GrantID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -51064,6 +52356,9 @@ func (s *Server) handleOAuthAuthorizationsDeleteGrantRequest(args [1]string, arg
 // [web application flow]: https://docs.github.com/apps/building-oauth-apps/authorizing-oauth-apps/#web-application-flow
 // [blog post]: https://developer.github.com/changes/2020-02-14-deprecating-oauth-auth-endpoint/
 func (s *Server) handleOAuthAuthorizationsGetAuthorizationRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/authorizations/{authorization_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -51162,7 +52457,8 @@ func (s *Server) handleOAuthAuthorizationsGetAuthorizationRequest(args [1]string
 					In:   "path",
 				}: params.AuthorizationID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -51216,6 +52512,9 @@ func (s *Server) handleOAuthAuthorizationsGetAuthorizationRequest(args [1]string
 // [web application flow]: https://docs.github.com/apps/building-oauth-apps/authorizing-oauth-apps/#web-application-flow
 // [blog post]: https://developer.github.com/changes/2020-02-14-deprecating-oauth-auth-endpoint/
 func (s *Server) handleOAuthAuthorizationsGetGrantRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/applications/grants/{grant_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -51314,7 +52613,8 @@ func (s *Server) handleOAuthAuthorizationsGetGrantRequest(args [1]string, argsEs
 					In:   "path",
 				}: params.GrantID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -51393,6 +52693,9 @@ func (s *Server) handleOAuthAuthorizationsGetGrantRequest(args [1]string, argsEs
 // [blog post]: https://developer.github.com/changes/2020-02-14-deprecating-oauth-auth-endpoint/
 // [Working with two-factor authentication]: https://docs.github.com/rest/overview/other-authentication-methods#working-with-two-factor-authentication
 func (s *Server) handleOAuthAuthorizationsGetOrCreateAuthorizationForAppRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/authorizations/clients/{client_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -51506,7 +52809,8 @@ func (s *Server) handleOAuthAuthorizationsGetOrCreateAuthorizationForAppRequest(
 					In:   "path",
 				}: params.ClientID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -51580,6 +52884,9 @@ func (s *Server) handleOAuthAuthorizationsGetOrCreateAuthorizationForAppRequest(
 // [blog post]: https://developer.github.com/changes/2020-02-14-deprecating-oauth-auth-endpoint/
 // [Working with two-factor authentication]: https://docs.github.com/rest/overview/other-authentication-methods#working-with-two-factor-authentication
 func (s *Server) handleOAuthAuthorizationsGetOrCreateAuthorizationForAppAndFingerprintRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/authorizations/clients/{client_id}/{fingerprint}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -51697,7 +53004,8 @@ func (s *Server) handleOAuthAuthorizationsGetOrCreateAuthorizationForAppAndFinge
 					In:   "path",
 				}: params.Fingerprint,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -51751,6 +53059,9 @@ func (s *Server) handleOAuthAuthorizationsGetOrCreateAuthorizationForAppAndFinge
 // [web application flow]: https://docs.github.com/apps/building-oauth-apps/authorizing-oauth-apps/#web-application-flow
 // [blog post]: https://developer.github.com/changes/2020-02-14-deprecating-oauth-auth-endpoint/
 func (s *Server) handleOAuthAuthorizationsListAuthorizationsRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/authorizations"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -51857,7 +53168,8 @@ func (s *Server) handleOAuthAuthorizationsListAuthorizationsRequest(args [0]stri
 					In:   "query",
 				}: params.ClientID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -51924,6 +53236,9 @@ func (s *Server) handleOAuthAuthorizationsListAuthorizationsRequest(args [0]stri
 // [list your authorizations]: https://docs.github.com/rest/reference/oauth-authorizations#list-your-authorizations
 // [the application authorizations settings screen within GitHub]: https://github.com/settings/applications#authorized
 func (s *Server) handleOAuthAuthorizationsListGrantsRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/applications/grants"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -52030,7 +53345,8 @@ func (s *Server) handleOAuthAuthorizationsListGrantsRequest(args [0]string, args
 					In:   "query",
 				}: params.ClientID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -52093,6 +53409,9 @@ func (s *Server) handleOAuthAuthorizationsListGrantsRequest(args [0]string, args
 // [blog post]: https://developer.github.com/changes/2020-02-14-deprecating-oauth-auth-endpoint/
 // [Working with two-factor authentication]: https://docs.github.com/rest/overview/other-authentication-methods#working-with-two-factor-authentication
 func (s *Server) handleOAuthAuthorizationsUpdateAuthorizationRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/authorizations/{authorization_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -52206,7 +53525,8 @@ func (s *Server) handleOAuthAuthorizationsUpdateAuthorizationRequest(args [1]str
 					In:   "path",
 				}: params.AuthorizationID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -52251,6 +53571,9 @@ func (s *Server) handleOAuthAuthorizationsUpdateAuthorizationRequest(args [1]str
 //
 // PUT /orgs/{org}/blocks/{username}
 func (s *Server) handleOrgsBlockUserRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/blocks/{username}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -52353,7 +53676,8 @@ func (s *Server) handleOrgsBlockUserRequest(args [2]string, argsEscaped bool, w 
 					In:   "path",
 				}: params.Username,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -52403,6 +53727,9 @@ func (s *Server) handleOrgsBlockUserRequest(args [2]string, argsEscaped bool, w 
 //
 // [notifications]: https://docs.github.com/en/github/managing-subscriptions-and-notifications-on-github/about-notifications
 func (s *Server) handleOrgsCancelInvitationRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/invitations/{invitation_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -52505,7 +53832,8 @@ func (s *Server) handleOrgsCancelInvitationRequest(args [2]string, argsEscaped b
 					In:   "path",
 				}: params.InvitationID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -52550,6 +53878,9 @@ func (s *Server) handleOrgsCancelInvitationRequest(args [2]string, argsEscaped b
 //
 // GET /orgs/{org}/blocks/{username}
 func (s *Server) handleOrgsCheckBlockedUserRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/blocks/{username}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -52652,7 +53983,8 @@ func (s *Server) handleOrgsCheckBlockedUserRequest(args [2]string, argsEscaped b
 					In:   "path",
 				}: params.Username,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -52697,6 +54029,9 @@ func (s *Server) handleOrgsCheckBlockedUserRequest(args [2]string, argsEscaped b
 //
 // GET /orgs/{org}/members/{username}
 func (s *Server) handleOrgsCheckMembershipForUserRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/members/{username}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -52799,7 +54134,8 @@ func (s *Server) handleOrgsCheckMembershipForUserRequest(args [2]string, argsEsc
 					In:   "path",
 				}: params.Username,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -52844,6 +54180,9 @@ func (s *Server) handleOrgsCheckMembershipForUserRequest(args [2]string, argsEsc
 //
 // GET /orgs/{org}/public_members/{username}
 func (s *Server) handleOrgsCheckPublicMembershipForUserRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/public_members/{username}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -52946,7 +54285,8 @@ func (s *Server) handleOrgsCheckPublicMembershipForUserRequest(args [2]string, a
 					In:   "path",
 				}: params.Username,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -52996,6 +54336,9 @@ func (s *Server) handleOrgsCheckPublicMembershipForUserRequest(args [2]string, a
 //
 // [Converting an organization member to an outside collaborator]: https://help.github.com/articles/converting-an-organization-member-to-an-outside-collaborator/
 func (s *Server) handleOrgsConvertMemberToOutsideCollaboratorRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/outside_collaborators/{username}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -53098,7 +54441,8 @@ func (s *Server) handleOrgsConvertMemberToOutsideCollaboratorRequest(args [2]str
 					In:   "path",
 				}: params.Username,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -53152,6 +54496,9 @@ func (s *Server) handleOrgsConvertMemberToOutsideCollaboratorRequest(args [2]str
 // [Secondary rate limits]: https://docs.github.com/rest/overview/resources-in-the-rest-api#secondary-rate-limits
 // [Dealing with secondary rate limits]: https://docs.github.com/rest/guides/best-practices-for-integrators#dealing-with-secondary-rate-limits
 func (s *Server) handleOrgsCreateInvitationRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/invitations"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -53265,7 +54612,8 @@ func (s *Server) handleOrgsCreateInvitationRequest(args [1]string, argsEscaped b
 					In:   "path",
 				}: params.Org,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -53310,6 +54658,9 @@ func (s *Server) handleOrgsCreateInvitationRequest(args [1]string, argsEscaped b
 //
 // POST /orgs/{org}/hooks
 func (s *Server) handleOrgsCreateWebhookRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/hooks"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -53423,7 +54774,8 @@ func (s *Server) handleOrgsCreateWebhookRequest(args [1]string, argsEscaped bool
 					In:   "path",
 				}: params.Org,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -53468,6 +54820,9 @@ func (s *Server) handleOrgsCreateWebhookRequest(args [1]string, argsEscaped bool
 //
 // DELETE /orgs/{org}/hooks/{hook_id}
 func (s *Server) handleOrgsDeleteWebhookRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/hooks/{hook_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -53570,7 +54925,8 @@ func (s *Server) handleOrgsDeleteWebhookRequest(args [2]string, argsEscaped bool
 					In:   "path",
 				}: params.HookID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -53625,6 +54981,9 @@ func (s *Server) handleOrgsDeleteWebhookRequest(args [2]string, argsEscaped bool
 // [two-factor authentication]: https://help.github.com/articles/securing-your-account-with-two-factor-authentication-2fa/
 // [Authenticating with GitHub Apps]: https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/
 func (s *Server) handleOrgsGetRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -53723,7 +55082,8 @@ func (s *Server) handleOrgsGetRequest(args [1]string, argsEscaped bool, w http.R
 					In:   "path",
 				}: params.Org,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -53775,6 +55135,9 @@ func (s *Server) handleOrgsGetRequest(args [1]string, argsEscaped bool, w http.R
 //
 // [Reviewing the audit log for your organization]: https://docs.github.com/github/setting-up-and-managing-organizations-and-teams/reviewing-the-audit-log-for-your-organization
 func (s *Server) handleOrgsGetAuditLogRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/audit-log"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -53901,7 +55264,8 @@ func (s *Server) handleOrgsGetAuditLogRequest(args [1]string, argsEscaped bool, 
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -53946,6 +55310,9 @@ func (s *Server) handleOrgsGetAuditLogRequest(args [1]string, argsEscaped bool, 
 //
 // GET /user/memberships/orgs/{org}
 func (s *Server) handleOrgsGetMembershipForAuthenticatedUserRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/user/memberships/orgs/{org}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -54044,7 +55411,8 @@ func (s *Server) handleOrgsGetMembershipForAuthenticatedUserRequest(args [1]stri
 					In:   "path",
 				}: params.Org,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -54091,6 +55459,9 @@ func (s *Server) handleOrgsGetMembershipForAuthenticatedUserRequest(args [1]stri
 //
 // GET /orgs/{org}/memberships/{username}
 func (s *Server) handleOrgsGetMembershipForUserRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/memberships/{username}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -54193,7 +55564,8 @@ func (s *Server) handleOrgsGetMembershipForUserRequest(args [2]string, argsEscap
 					In:   "path",
 				}: params.Username,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -54241,6 +55613,9 @@ func (s *Server) handleOrgsGetMembershipForUserRequest(args [2]string, argsEscap
 //
 // GET /orgs/{org}/hooks/{hook_id}
 func (s *Server) handleOrgsGetWebhookRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/hooks/{hook_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -54343,7 +55718,8 @@ func (s *Server) handleOrgsGetWebhookRequest(args [2]string, argsEscaped bool, w
 					In:   "path",
 				}: params.HookID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -54394,6 +55770,9 @@ func (s *Server) handleOrgsGetWebhookRequest(args [2]string, argsEscaped bool, w
 //
 // GET /orgs/{org}/hooks/{hook_id}/config
 func (s *Server) handleOrgsGetWebhookConfigForOrgRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/hooks/{hook_id}/config"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -54496,7 +55875,8 @@ func (s *Server) handleOrgsGetWebhookConfigForOrgRequest(args [2]string, argsEsc
 					In:   "path",
 				}: params.HookID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -54541,6 +55921,9 @@ func (s *Server) handleOrgsGetWebhookConfigForOrgRequest(args [2]string, argsEsc
 //
 // GET /orgs/{org}/hooks/{hook_id}/deliveries/{delivery_id}
 func (s *Server) handleOrgsGetWebhookDeliveryRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/hooks/{hook_id}/deliveries/{delivery_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -54647,7 +56030,8 @@ func (s *Server) handleOrgsGetWebhookDeliveryRequest(args [3]string, argsEscaped
 					In:   "path",
 				}: params.DeliveryID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -54697,6 +56081,9 @@ func (s *Server) handleOrgsGetWebhookDeliveryRequest(args [3]string, argsEscaped
 //
 // [Link header]: https://docs.github.com/rest/overview/resources-in-the-rest-api#link-header
 func (s *Server) handleOrgsListRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/organizations"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -54799,7 +56186,8 @@ func (s *Server) handleOrgsListRequest(args [0]string, argsEscaped bool, w http.
 					In:   "query",
 				}: params.PerPage,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -54844,6 +56232,9 @@ func (s *Server) handleOrgsListRequest(args [0]string, argsEscaped bool, w http.
 //
 // GET /orgs/{org}/blocks
 func (s *Server) handleOrgsListBlockedUsersRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/blocks"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -54942,7 +56333,8 @@ func (s *Server) handleOrgsListBlockedUsersRequest(args [1]string, argsEscaped b
 					In:   "path",
 				}: params.Org,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -54988,6 +56380,9 @@ func (s *Server) handleOrgsListBlockedUsersRequest(args [1]string, argsEscaped b
 //
 // GET /orgs/{org}/failed_invitations
 func (s *Server) handleOrgsListFailedInvitationsRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/failed_invitations"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -55094,7 +56489,8 @@ func (s *Server) handleOrgsListFailedInvitationsRequest(args [1]string, argsEsca
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -55146,6 +56542,9 @@ func (s *Server) handleOrgsListFailedInvitationsRequest(args [1]string, argsEsca
 //
 // GET /user/orgs
 func (s *Server) handleOrgsListForAuthenticatedUserRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/user/orgs"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -55248,7 +56647,8 @@ func (s *Server) handleOrgsListForAuthenticatedUserRequest(args [0]string, argsE
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -55300,6 +56700,9 @@ func (s *Server) handleOrgsListForAuthenticatedUserRequest(args [0]string, argsE
 // [public organization memberships]: https://help.github.com/articles/publicizing-or-concealing-organization-membership
 // [List organizations for the authenticated user]: https://docs.github.com/rest/reference/orgs#list-organizations-for-the-authenticated-user
 func (s *Server) handleOrgsListForUserRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/users/{username}/orgs"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -55406,7 +56809,8 @@ func (s *Server) handleOrgsListForUserRequest(args [1]string, argsEscaped bool, 
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -55452,6 +56856,9 @@ func (s *Server) handleOrgsListForUserRequest(args [1]string, argsEscaped bool, 
 //
 // GET /orgs/{org}/invitations/{invitation_id}/teams
 func (s *Server) handleOrgsListInvitationTeamsRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/invitations/{invitation_id}/teams"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -55562,7 +56969,8 @@ func (s *Server) handleOrgsListInvitationTeamsRequest(args [2]string, argsEscape
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -55608,6 +57016,9 @@ func (s *Server) handleOrgsListInvitationTeamsRequest(args [2]string, argsEscape
 //
 // GET /orgs/{org}/members
 func (s *Server) handleOrgsListMembersRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/members"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -55722,7 +57133,8 @@ func (s *Server) handleOrgsListMembersRequest(args [1]string, argsEscaped bool, 
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -55767,6 +57179,9 @@ func (s *Server) handleOrgsListMembersRequest(args [1]string, argsEscaped bool, 
 //
 // GET /user/memberships/orgs
 func (s *Server) handleOrgsListMembershipsForAuthenticatedUserRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/user/memberships/orgs"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -55873,7 +57288,8 @@ func (s *Server) handleOrgsListMembershipsForAuthenticatedUserRequest(args [0]st
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -55918,6 +57334,9 @@ func (s *Server) handleOrgsListMembershipsForAuthenticatedUserRequest(args [0]st
 //
 // GET /orgs/{org}/outside_collaborators
 func (s *Server) handleOrgsListOutsideCollaboratorsRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/outside_collaborators"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -56028,7 +57447,8 @@ func (s *Server) handleOrgsListOutsideCollaboratorsRequest(args [1]string, argsE
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -56076,6 +57496,9 @@ func (s *Server) handleOrgsListOutsideCollaboratorsRequest(args [1]string, argsE
 //
 // GET /orgs/{org}/invitations
 func (s *Server) handleOrgsListPendingInvitationsRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/invitations"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -56182,7 +57605,8 @@ func (s *Server) handleOrgsListPendingInvitationsRequest(args [1]string, argsEsc
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -56227,6 +57651,9 @@ func (s *Server) handleOrgsListPendingInvitationsRequest(args [1]string, argsEsc
 //
 // GET /orgs/{org}/public_members
 func (s *Server) handleOrgsListPublicMembersRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/public_members"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -56333,7 +57760,8 @@ func (s *Server) handleOrgsListPublicMembersRequest(args [1]string, argsEscaped 
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -56387,6 +57815,9 @@ func (s *Server) handleOrgsListPublicMembersRequest(args [1]string, argsEscaped 
 // [GitHub's products]: https://help.github.com/github/getting-started-with-github/githubs-products
 // [About authentication with SAML single sign-on]: https://help.github.com/en/articles/about-authentication-with-saml-single-sign-on
 func (s *Server) handleOrgsListSamlSSOAuthorizationsRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/credential-authorizations"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -56485,7 +57916,8 @@ func (s *Server) handleOrgsListSamlSSOAuthorizationsRequest(args [1]string, args
 					In:   "path",
 				}: params.Org,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -56530,6 +57962,9 @@ func (s *Server) handleOrgsListSamlSSOAuthorizationsRequest(args [1]string, args
 //
 // GET /orgs/{org}/hooks/{hook_id}/deliveries
 func (s *Server) handleOrgsListWebhookDeliveriesRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/hooks/{hook_id}/deliveries"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -56640,7 +58075,8 @@ func (s *Server) handleOrgsListWebhookDeliveriesRequest(args [2]string, argsEsca
 					In:   "query",
 				}: params.Cursor,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -56685,6 +58121,9 @@ func (s *Server) handleOrgsListWebhookDeliveriesRequest(args [2]string, argsEsca
 //
 // GET /orgs/{org}/hooks
 func (s *Server) handleOrgsListWebhooksRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/hooks"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -56791,7 +58230,8 @@ func (s *Server) handleOrgsListWebhooksRequest(args [1]string, argsEscaped bool,
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -56838,6 +58278,9 @@ func (s *Server) handleOrgsListWebhooksRequest(args [1]string, argsEscaped bool,
 //
 // [ping event]: https://docs.github.com/webhooks/#ping-event
 func (s *Server) handleOrgsPingWebhookRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/hooks/{hook_id}/pings"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -56940,7 +58383,8 @@ func (s *Server) handleOrgsPingWebhookRequest(args [2]string, argsEscaped bool, 
 					In:   "path",
 				}: params.HookID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -56985,6 +58429,9 @@ func (s *Server) handleOrgsPingWebhookRequest(args [2]string, argsEscaped bool, 
 //
 // POST /orgs/{org}/hooks/{hook_id}/deliveries/{delivery_id}/attempts
 func (s *Server) handleOrgsRedeliverWebhookDeliveryRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/hooks/{hook_id}/deliveries/{delivery_id}/attempts"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -57091,7 +58538,8 @@ func (s *Server) handleOrgsRedeliverWebhookDeliveryRequest(args [3]string, argsE
 					In:   "path",
 				}: params.DeliveryID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -57137,6 +58585,9 @@ func (s *Server) handleOrgsRedeliverWebhookDeliveryRequest(args [3]string, argsE
 //
 // DELETE /orgs/{org}/members/{username}
 func (s *Server) handleOrgsRemoveMemberRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/members/{username}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -57239,7 +58690,8 @@ func (s *Server) handleOrgsRemoveMemberRequest(args [2]string, argsEscaped bool,
 					In:   "path",
 				}: params.Username,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -57289,6 +58741,9 @@ func (s *Server) handleOrgsRemoveMemberRequest(args [2]string, argsEscaped bool,
 //
 // DELETE /orgs/{org}/memberships/{username}
 func (s *Server) handleOrgsRemoveMembershipForUserRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/memberships/{username}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -57391,7 +58846,8 @@ func (s *Server) handleOrgsRemoveMembershipForUserRequest(args [2]string, argsEs
 					In:   "path",
 				}: params.Username,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -57436,6 +58892,9 @@ func (s *Server) handleOrgsRemoveMembershipForUserRequest(args [2]string, argsEs
 //
 // DELETE /orgs/{org}/outside_collaborators/{username}
 func (s *Server) handleOrgsRemoveOutsideCollaboratorRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/outside_collaborators/{username}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -57538,7 +58997,8 @@ func (s *Server) handleOrgsRemoveOutsideCollaboratorRequest(args [2]string, args
 					In:   "path",
 				}: params.Username,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -57583,6 +59043,9 @@ func (s *Server) handleOrgsRemoveOutsideCollaboratorRequest(args [2]string, args
 //
 // DELETE /orgs/{org}/public_members/{username}
 func (s *Server) handleOrgsRemovePublicMembershipForAuthenticatedUserRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/public_members/{username}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -57685,7 +59148,8 @@ func (s *Server) handleOrgsRemovePublicMembershipForAuthenticatedUserRequest(arg
 					In:   "path",
 				}: params.Username,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -57738,6 +59202,9 @@ func (s *Server) handleOrgsRemovePublicMembershipForAuthenticatedUserRequest(arg
 //
 // [GitHub's products]: https://help.github.com/github/getting-started-with-github/githubs-products
 func (s *Server) handleOrgsRemoveSamlSSOAuthorizationRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/credential-authorizations/{credential_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -57840,7 +59307,8 @@ func (s *Server) handleOrgsRemoveSamlSSOAuthorizationRequest(args [2]string, arg
 					In:   "path",
 				}: params.CredentialID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -57902,6 +59370,9 @@ func (s *Server) handleOrgsRemoveSamlSSOAuthorizationRequest(args [2]string, arg
 //
 // [membership status]: https://docs.github.com/rest/reference/orgs#get-organization-membership-for-a-user
 func (s *Server) handleOrgsSetMembershipForUserRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/memberships/{username}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -58019,7 +59490,8 @@ func (s *Server) handleOrgsSetMembershipForUserRequest(args [2]string, argsEscap
 					In:   "path",
 				}: params.Username,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -58070,6 +59542,9 @@ func (s *Server) handleOrgsSetMembershipForUserRequest(args [2]string, argsEscap
 //
 // [HTTP verbs]: https://docs.github.com/rest/overview/resources-in-the-rest-api#http-verbs
 func (s *Server) handleOrgsSetPublicMembershipForAuthenticatedUserRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/public_members/{username}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -58172,7 +59647,8 @@ func (s *Server) handleOrgsSetPublicMembershipForAuthenticatedUserRequest(args [
 					In:   "path",
 				}: params.Username,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -58217,6 +59693,9 @@ func (s *Server) handleOrgsSetPublicMembershipForAuthenticatedUserRequest(args [
 //
 // DELETE /orgs/{org}/blocks/{username}
 func (s *Server) handleOrgsUnblockUserRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/blocks/{username}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -58319,7 +59798,8 @@ func (s *Server) handleOrgsUnblockUserRequest(args [2]string, argsEscaped bool, 
 					In:   "path",
 				}: params.Username,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -58364,6 +59844,9 @@ func (s *Server) handleOrgsUnblockUserRequest(args [2]string, argsEscaped bool, 
 //
 // PATCH /user/memberships/orgs/{org}
 func (s *Server) handleOrgsUpdateMembershipForAuthenticatedUserRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/user/memberships/orgs/{org}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -58477,7 +59960,8 @@ func (s *Server) handleOrgsUpdateMembershipForAuthenticatedUserRequest(args [1]s
 					In:   "path",
 				}: params.Org,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -58527,6 +60011,9 @@ func (s *Server) handleOrgsUpdateMembershipForAuthenticatedUserRequest(args [1]s
 //
 // PATCH /orgs/{org}/hooks/{hook_id}
 func (s *Server) handleOrgsUpdateWebhookRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/hooks/{hook_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -58644,7 +60131,8 @@ func (s *Server) handleOrgsUpdateWebhookRequest(args [2]string, argsEscaped bool
 					In:   "path",
 				}: params.HookID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -58695,6 +60183,9 @@ func (s *Server) handleOrgsUpdateWebhookRequest(args [2]string, argsEscaped bool
 //
 // PATCH /orgs/{org}/hooks/{hook_id}/config
 func (s *Server) handleOrgsUpdateWebhookConfigForOrgRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/hooks/{hook_id}/config"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -58812,7 +60303,8 @@ func (s *Server) handleOrgsUpdateWebhookConfigForOrgRequest(args [2]string, args
 					In:   "path",
 				}: params.HookID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -58863,6 +60355,9 @@ func (s *Server) handleOrgsUpdateWebhookConfigForOrgRequest(args [2]string, args
 //
 // DELETE /user/packages/{package_type}/{package_name}
 func (s *Server) handlePackagesDeletePackageForAuthenticatedUserRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/user/packages/{package_type}/{package_name}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -58965,7 +60460,8 @@ func (s *Server) handlePackagesDeletePackageForAuthenticatedUserRequest(args [2]
 					In:   "path",
 				}: params.PackageName,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -59019,6 +60515,9 @@ func (s *Server) handlePackagesDeletePackageForAuthenticatedUserRequest(args [2]
 //
 // DELETE /orgs/{org}/packages/{package_type}/{package_name}
 func (s *Server) handlePackagesDeletePackageForOrgRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/packages/{package_type}/{package_name}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -59125,7 +60624,8 @@ func (s *Server) handlePackagesDeletePackageForOrgRequest(args [3]string, argsEs
 					In:   "path",
 				}: params.Org,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -59179,6 +60679,9 @@ func (s *Server) handlePackagesDeletePackageForOrgRequest(args [3]string, argsEs
 //
 // DELETE /users/{username}/packages/{package_type}/{package_name}
 func (s *Server) handlePackagesDeletePackageForUserRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/users/{username}/packages/{package_type}/{package_name}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -59285,7 +60788,8 @@ func (s *Server) handlePackagesDeletePackageForUserRequest(args [3]string, argsE
 					In:   "path",
 				}: params.Username,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -59336,6 +60840,9 @@ func (s *Server) handlePackagesDeletePackageForUserRequest(args [3]string, argsE
 //
 // DELETE /user/packages/{package_type}/{package_name}/versions/{package_version_id}
 func (s *Server) handlePackagesDeletePackageVersionForAuthenticatedUserRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/user/packages/{package_type}/{package_name}/versions/{package_version_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -59442,7 +60949,8 @@ func (s *Server) handlePackagesDeletePackageVersionForAuthenticatedUserRequest(a
 					In:   "path",
 				}: params.PackageVersionID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -59496,6 +61004,9 @@ func (s *Server) handlePackagesDeletePackageVersionForAuthenticatedUserRequest(a
 //
 // DELETE /orgs/{org}/packages/{package_type}/{package_name}/versions/{package_version_id}
 func (s *Server) handlePackagesDeletePackageVersionForOrgRequest(args [4]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/packages/{package_type}/{package_name}/versions/{package_version_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -59606,7 +61117,8 @@ func (s *Server) handlePackagesDeletePackageVersionForOrgRequest(args [4]string,
 					In:   "path",
 				}: params.PackageVersionID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -59660,6 +61172,9 @@ func (s *Server) handlePackagesDeletePackageVersionForOrgRequest(args [4]string,
 //
 // DELETE /users/{username}/packages/{package_type}/{package_name}/versions/{package_version_id}
 func (s *Server) handlePackagesDeletePackageVersionForUserRequest(args [4]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/users/{username}/packages/{package_type}/{package_name}/versions/{package_version_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -59770,7 +61285,8 @@ func (s *Server) handlePackagesDeletePackageVersionForUserRequest(args [4]string
 					In:   "path",
 				}: params.PackageVersionID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -59818,6 +61334,9 @@ func (s *Server) handlePackagesDeletePackageVersionForUserRequest(args [4]string
 //
 // GET /user/packages/{package_type}/{package_name}/versions
 func (s *Server) handlePackagesGetAllPackageVersionsForPackageOwnedByAuthenticatedUserRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/user/packages/{package_type}/{package_name}/versions"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -59932,7 +61451,8 @@ func (s *Server) handlePackagesGetAllPackageVersionsForPackageOwnedByAuthenticat
 					In:   "query",
 				}: params.State,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -59980,6 +61500,9 @@ func (s *Server) handlePackagesGetAllPackageVersionsForPackageOwnedByAuthenticat
 //
 // GET /orgs/{org}/packages/{package_type}/{package_name}/versions
 func (s *Server) handlePackagesGetAllPackageVersionsForPackageOwnedByOrgRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/packages/{package_type}/{package_name}/versions"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -60098,7 +61621,8 @@ func (s *Server) handlePackagesGetAllPackageVersionsForPackageOwnedByOrgRequest(
 					In:   "query",
 				}: params.State,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -60146,6 +61670,9 @@ func (s *Server) handlePackagesGetAllPackageVersionsForPackageOwnedByOrgRequest(
 //
 // GET /users/{username}/packages/{package_type}/{package_name}/versions
 func (s *Server) handlePackagesGetAllPackageVersionsForPackageOwnedByUserRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/users/{username}/packages/{package_type}/{package_name}/versions"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -60252,7 +61779,8 @@ func (s *Server) handlePackagesGetAllPackageVersionsForPackageOwnedByUserRequest
 					In:   "path",
 				}: params.Username,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -60300,6 +61828,9 @@ func (s *Server) handlePackagesGetAllPackageVersionsForPackageOwnedByUserRequest
 //
 // GET /user/packages/{package_type}/{package_name}
 func (s *Server) handlePackagesGetPackageForAuthenticatedUserRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/user/packages/{package_type}/{package_name}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -60402,7 +61933,8 @@ func (s *Server) handlePackagesGetPackageForAuthenticatedUserRequest(args [2]str
 					In:   "path",
 				}: params.PackageName,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -60450,6 +61982,9 @@ func (s *Server) handlePackagesGetPackageForAuthenticatedUserRequest(args [2]str
 //
 // GET /orgs/{org}/packages/{package_type}/{package_name}
 func (s *Server) handlePackagesGetPackageForOrganizationRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/packages/{package_type}/{package_name}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -60556,7 +62091,8 @@ func (s *Server) handlePackagesGetPackageForOrganizationRequest(args [3]string, 
 					In:   "path",
 				}: params.Org,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -60604,6 +62140,9 @@ func (s *Server) handlePackagesGetPackageForOrganizationRequest(args [3]string, 
 //
 // GET /users/{username}/packages/{package_type}/{package_name}
 func (s *Server) handlePackagesGetPackageForUserRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/users/{username}/packages/{package_type}/{package_name}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -60710,7 +62249,8 @@ func (s *Server) handlePackagesGetPackageForUserRequest(args [3]string, argsEsca
 					In:   "path",
 				}: params.Username,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -60758,6 +62298,9 @@ func (s *Server) handlePackagesGetPackageForUserRequest(args [3]string, argsEsca
 //
 // GET /user/packages/{package_type}/{package_name}/versions/{package_version_id}
 func (s *Server) handlePackagesGetPackageVersionForAuthenticatedUserRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/user/packages/{package_type}/{package_name}/versions/{package_version_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -60864,7 +62407,8 @@ func (s *Server) handlePackagesGetPackageVersionForAuthenticatedUserRequest(args
 					In:   "path",
 				}: params.PackageVersionID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -60912,6 +62456,9 @@ func (s *Server) handlePackagesGetPackageVersionForAuthenticatedUserRequest(args
 //
 // GET /orgs/{org}/packages/{package_type}/{package_name}/versions/{package_version_id}
 func (s *Server) handlePackagesGetPackageVersionForOrganizationRequest(args [4]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/packages/{package_type}/{package_name}/versions/{package_version_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -61022,7 +62569,8 @@ func (s *Server) handlePackagesGetPackageVersionForOrganizationRequest(args [4]s
 					In:   "path",
 				}: params.PackageVersionID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -61071,6 +62619,9 @@ func (s *Server) handlePackagesGetPackageVersionForOrganizationRequest(args [4]s
 //
 // GET /users/{username}/packages/{package_type}/{package_name}/versions/{package_version_id}
 func (s *Server) handlePackagesGetPackageVersionForUserRequest(args [4]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/users/{username}/packages/{package_type}/{package_name}/versions/{package_version_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -61181,7 +62732,8 @@ func (s *Server) handlePackagesGetPackageVersionForUserRequest(args [4]string, a
 					In:   "path",
 				}: params.Username,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -61229,6 +62781,9 @@ func (s *Server) handlePackagesGetPackageVersionForUserRequest(args [4]string, a
 //
 // GET /user/packages
 func (s *Server) handlePackagesListPackagesForAuthenticatedUserRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/user/packages"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -61331,7 +62886,8 @@ func (s *Server) handlePackagesListPackagesForAuthenticatedUserRequest(args [0]s
 					In:   "query",
 				}: params.Visibility,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -61379,6 +62935,9 @@ func (s *Server) handlePackagesListPackagesForAuthenticatedUserRequest(args [0]s
 //
 // GET /orgs/{org}/packages
 func (s *Server) handlePackagesListPackagesForOrganizationRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/packages"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -61485,7 +63044,8 @@ func (s *Server) handlePackagesListPackagesForOrganizationRequest(args [1]string
 					In:   "query",
 				}: params.Visibility,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -61533,6 +63093,9 @@ func (s *Server) handlePackagesListPackagesForOrganizationRequest(args [1]string
 //
 // GET /users/{username}/packages
 func (s *Server) handlePackagesListPackagesForUserRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/users/{username}/packages"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -61639,7 +63202,8 @@ func (s *Server) handlePackagesListPackagesForUserRequest(args [1]string, argsEs
 					In:   "path",
 				}: params.Username,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -61696,6 +63260,9 @@ func (s *Server) handlePackagesListPackagesForUserRequest(args [1]string, argsEs
 //
 // POST /user/packages/{package_type}/{package_name}/restore
 func (s *Server) handlePackagesRestorePackageForAuthenticatedUserRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/user/packages/{package_type}/{package_name}/restore"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -61802,7 +63369,8 @@ func (s *Server) handlePackagesRestorePackageForAuthenticatedUserRequest(args [2
 					In:   "query",
 				}: params.Token,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -61862,6 +63430,9 @@ func (s *Server) handlePackagesRestorePackageForAuthenticatedUserRequest(args [2
 //
 // POST /orgs/{org}/packages/{package_type}/{package_name}/restore
 func (s *Server) handlePackagesRestorePackageForOrgRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/packages/{package_type}/{package_name}/restore"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -61972,7 +63543,8 @@ func (s *Server) handlePackagesRestorePackageForOrgRequest(args [3]string, argsE
 					In:   "query",
 				}: params.Token,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -62032,6 +63604,9 @@ func (s *Server) handlePackagesRestorePackageForOrgRequest(args [3]string, argsE
 //
 // POST /users/{username}/packages/{package_type}/{package_name}/restore
 func (s *Server) handlePackagesRestorePackageForUserRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/users/{username}/packages/{package_type}/{package_name}/restore"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -62142,7 +63717,8 @@ func (s *Server) handlePackagesRestorePackageForUserRequest(args [3]string, args
 					In:   "query",
 				}: params.Token,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -62199,6 +63775,9 @@ func (s *Server) handlePackagesRestorePackageForUserRequest(args [3]string, args
 //
 // POST /user/packages/{package_type}/{package_name}/versions/{package_version_id}/restore
 func (s *Server) handlePackagesRestorePackageVersionForAuthenticatedUserRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/user/packages/{package_type}/{package_name}/versions/{package_version_id}/restore"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -62305,7 +63884,8 @@ func (s *Server) handlePackagesRestorePackageVersionForAuthenticatedUserRequest(
 					In:   "path",
 				}: params.PackageVersionID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -62365,6 +63945,9 @@ func (s *Server) handlePackagesRestorePackageVersionForAuthenticatedUserRequest(
 //
 // POST /orgs/{org}/packages/{package_type}/{package_name}/versions/{package_version_id}/restore
 func (s *Server) handlePackagesRestorePackageVersionForOrgRequest(args [4]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/packages/{package_type}/{package_name}/versions/{package_version_id}/restore"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -62475,7 +64058,8 @@ func (s *Server) handlePackagesRestorePackageVersionForOrgRequest(args [4]string
 					In:   "path",
 				}: params.PackageVersionID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -62535,6 +64119,9 @@ func (s *Server) handlePackagesRestorePackageVersionForOrgRequest(args [4]string
 //
 // POST /users/{username}/packages/{package_type}/{package_name}/versions/{package_version_id}/restore
 func (s *Server) handlePackagesRestorePackageVersionForUserRequest(args [4]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/users/{username}/packages/{package_type}/{package_name}/versions/{package_version_id}/restore"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -62645,7 +64232,8 @@ func (s *Server) handlePackagesRestorePackageVersionForUserRequest(args [4]strin
 					In:   "path",
 				}: params.PackageVersionID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -62691,6 +64279,9 @@ func (s *Server) handlePackagesRestorePackageVersionForUserRequest(args [4]strin
 //
 // PUT /projects/{project_id}/collaborators/{username}
 func (s *Server) handleProjectsAddCollaboratorRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/projects/{project_id}/collaborators/{username}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -62808,7 +64399,8 @@ func (s *Server) handleProjectsAddCollaboratorRequest(args [2]string, argsEscape
 					In:   "path",
 				}: params.Username,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -62853,6 +64445,9 @@ func (s *Server) handleProjectsAddCollaboratorRequest(args [2]string, argsEscape
 //
 // POST /projects/{project_id}/columns
 func (s *Server) handleProjectsCreateColumnRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/projects/{project_id}/columns"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -62966,7 +64561,8 @@ func (s *Server) handleProjectsCreateColumnRequest(args [1]string, argsEscaped b
 					In:   "path",
 				}: params.ProjectID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -63011,6 +64607,9 @@ func (s *Server) handleProjectsCreateColumnRequest(args [1]string, argsEscaped b
 //
 // POST /user/projects
 func (s *Server) handleProjectsCreateForAuthenticatedUserRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/user/projects"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -63109,6 +64708,7 @@ func (s *Server) handleProjectsCreateForAuthenticatedUserRequest(args [0]string,
 			Body:             request,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -63156,6 +64756,9 @@ func (s *Server) handleProjectsCreateForAuthenticatedUserRequest(args [0]string,
 //
 // POST /orgs/{org}/projects
 func (s *Server) handleProjectsCreateForOrgRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/projects"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -63269,7 +64872,8 @@ func (s *Server) handleProjectsCreateForOrgRequest(args [1]string, argsEscaped b
 					In:   "path",
 				}: params.Org,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -63316,6 +64920,9 @@ func (s *Server) handleProjectsCreateForOrgRequest(args [1]string, argsEscaped b
 //
 // POST /repos/{owner}/{repo}/projects
 func (s *Server) handleProjectsCreateForRepoRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/projects"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -63433,7 +65040,8 @@ func (s *Server) handleProjectsCreateForRepoRequest(args [2]string, argsEscaped 
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -63478,6 +65086,9 @@ func (s *Server) handleProjectsCreateForRepoRequest(args [2]string, argsEscaped 
 //
 // DELETE /projects/{project_id}
 func (s *Server) handleProjectsDeleteRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/projects/{project_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -63576,7 +65187,8 @@ func (s *Server) handleProjectsDeleteRequest(args [1]string, argsEscaped bool, w
 					In:   "path",
 				}: params.ProjectID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -63621,6 +65233,9 @@ func (s *Server) handleProjectsDeleteRequest(args [1]string, argsEscaped bool, w
 //
 // DELETE /projects/columns/cards/{card_id}
 func (s *Server) handleProjectsDeleteCardRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/projects/columns/cards/{card_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -63719,7 +65334,8 @@ func (s *Server) handleProjectsDeleteCardRequest(args [1]string, argsEscaped boo
 					In:   "path",
 				}: params.CardID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -63764,6 +65380,9 @@ func (s *Server) handleProjectsDeleteCardRequest(args [1]string, argsEscaped boo
 //
 // DELETE /projects/columns/{column_id}
 func (s *Server) handleProjectsDeleteColumnRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/projects/columns/{column_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -63862,7 +65481,8 @@ func (s *Server) handleProjectsDeleteColumnRequest(args [1]string, argsEscaped b
 					In:   "path",
 				}: params.ColumnID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -63909,6 +65529,9 @@ func (s *Server) handleProjectsDeleteColumnRequest(args [1]string, argsEscaped b
 //
 // GET /projects/{project_id}
 func (s *Server) handleProjectsGetRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/projects/{project_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -64007,7 +65630,8 @@ func (s *Server) handleProjectsGetRequest(args [1]string, argsEscaped bool, w ht
 					In:   "path",
 				}: params.ProjectID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -64052,6 +65676,9 @@ func (s *Server) handleProjectsGetRequest(args [1]string, argsEscaped bool, w ht
 //
 // GET /projects/columns/cards/{card_id}
 func (s *Server) handleProjectsGetCardRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/projects/columns/cards/{card_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -64150,7 +65777,8 @@ func (s *Server) handleProjectsGetCardRequest(args [1]string, argsEscaped bool, 
 					In:   "path",
 				}: params.CardID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -64195,6 +65823,9 @@ func (s *Server) handleProjectsGetCardRequest(args [1]string, argsEscaped bool, 
 //
 // GET /projects/columns/{column_id}
 func (s *Server) handleProjectsGetColumnRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/projects/columns/{column_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -64293,7 +65924,8 @@ func (s *Server) handleProjectsGetColumnRequest(args [1]string, argsEscaped bool
 					In:   "path",
 				}: params.ColumnID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -64340,6 +65972,9 @@ func (s *Server) handleProjectsGetColumnRequest(args [1]string, argsEscaped bool
 //
 // GET /projects/{project_id}/collaborators/{username}/permission
 func (s *Server) handleProjectsGetPermissionForUserRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/projects/{project_id}/collaborators/{username}/permission"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -64442,7 +66077,8 @@ func (s *Server) handleProjectsGetPermissionForUserRequest(args [2]string, argsE
 					In:   "path",
 				}: params.Username,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -64487,6 +66123,9 @@ func (s *Server) handleProjectsGetPermissionForUserRequest(args [2]string, argsE
 //
 // GET /projects/columns/{column_id}/cards
 func (s *Server) handleProjectsListCardsRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/projects/columns/{column_id}/cards"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -64597,7 +66236,8 @@ func (s *Server) handleProjectsListCardsRequest(args [1]string, argsEscaped bool
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -64646,6 +66286,9 @@ func (s *Server) handleProjectsListCardsRequest(args [1]string, argsEscaped bool
 //
 // GET /projects/{project_id}/collaborators
 func (s *Server) handleProjectsListCollaboratorsRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/projects/{project_id}/collaborators"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -64756,7 +66399,8 @@ func (s *Server) handleProjectsListCollaboratorsRequest(args [1]string, argsEsca
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -64801,6 +66445,9 @@ func (s *Server) handleProjectsListCollaboratorsRequest(args [1]string, argsEsca
 //
 // GET /projects/{project_id}/columns
 func (s *Server) handleProjectsListColumnsRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/projects/{project_id}/columns"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -64907,7 +66554,8 @@ func (s *Server) handleProjectsListColumnsRequest(args [1]string, argsEscaped bo
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -64954,6 +66602,9 @@ func (s *Server) handleProjectsListColumnsRequest(args [1]string, argsEscaped bo
 //
 // GET /orgs/{org}/projects
 func (s *Server) handleProjectsListForOrgRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/projects"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -65064,7 +66715,8 @@ func (s *Server) handleProjectsListForOrgRequest(args [1]string, argsEscaped boo
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -65111,6 +66763,9 @@ func (s *Server) handleProjectsListForOrgRequest(args [1]string, argsEscaped boo
 //
 // GET /repos/{owner}/{repo}/projects
 func (s *Server) handleProjectsListForRepoRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/projects"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -65225,7 +66880,8 @@ func (s *Server) handleProjectsListForRepoRequest(args [2]string, argsEscaped bo
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -65270,6 +66926,9 @@ func (s *Server) handleProjectsListForRepoRequest(args [2]string, argsEscaped bo
 //
 // GET /users/{username}/projects
 func (s *Server) handleProjectsListForUserRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/users/{username}/projects"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -65380,7 +67039,8 @@ func (s *Server) handleProjectsListForUserRequest(args [1]string, argsEscaped bo
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -65425,6 +67085,9 @@ func (s *Server) handleProjectsListForUserRequest(args [1]string, argsEscaped bo
 //
 // POST /projects/columns/cards/{card_id}/moves
 func (s *Server) handleProjectsMoveCardRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/projects/columns/cards/{card_id}/moves"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -65538,7 +67201,8 @@ func (s *Server) handleProjectsMoveCardRequest(args [1]string, argsEscaped bool,
 					In:   "path",
 				}: params.CardID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -65583,6 +67247,9 @@ func (s *Server) handleProjectsMoveCardRequest(args [1]string, argsEscaped bool,
 //
 // POST /projects/columns/{column_id}/moves
 func (s *Server) handleProjectsMoveColumnRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/projects/columns/{column_id}/moves"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -65696,7 +67363,8 @@ func (s *Server) handleProjectsMoveColumnRequest(args [1]string, argsEscaped boo
 					In:   "path",
 				}: params.ColumnID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -65742,6 +67410,9 @@ func (s *Server) handleProjectsMoveColumnRequest(args [1]string, argsEscaped boo
 //
 // DELETE /projects/{project_id}/collaborators/{username}
 func (s *Server) handleProjectsRemoveCollaboratorRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/projects/{project_id}/collaborators/{username}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -65844,7 +67515,8 @@ func (s *Server) handleProjectsRemoveCollaboratorRequest(args [2]string, argsEsc
 					In:   "path",
 				}: params.Username,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -65891,6 +67563,9 @@ func (s *Server) handleProjectsRemoveCollaboratorRequest(args [2]string, argsEsc
 //
 // PATCH /projects/{project_id}
 func (s *Server) handleProjectsUpdateRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/projects/{project_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -66004,7 +67679,8 @@ func (s *Server) handleProjectsUpdateRequest(args [1]string, argsEscaped bool, w
 					In:   "path",
 				}: params.ProjectID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -66049,6 +67725,9 @@ func (s *Server) handleProjectsUpdateRequest(args [1]string, argsEscaped bool, w
 //
 // PATCH /projects/columns/cards/{card_id}
 func (s *Server) handleProjectsUpdateCardRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/projects/columns/cards/{card_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -66162,7 +67841,8 @@ func (s *Server) handleProjectsUpdateCardRequest(args [1]string, argsEscaped boo
 					In:   "path",
 				}: params.CardID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -66207,6 +67887,9 @@ func (s *Server) handleProjectsUpdateCardRequest(args [1]string, argsEscaped boo
 //
 // PATCH /projects/columns/{column_id}
 func (s *Server) handleProjectsUpdateColumnRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/projects/columns/{column_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -66320,7 +68003,8 @@ func (s *Server) handleProjectsUpdateColumnRequest(args [1]string, argsEscaped b
 					In:   "path",
 				}: params.ColumnID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -66365,6 +68049,9 @@ func (s *Server) handleProjectsUpdateColumnRequest(args [1]string, argsEscaped b
 //
 // GET /repos/{owner}/{repo}/pulls/{pull_number}/merge
 func (s *Server) handlePullsCheckIfMergedRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/pulls/{pull_number}/merge"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -66471,7 +68158,8 @@ func (s *Server) handlePullsCheckIfMergedRequest(args [3]string, argsEscaped boo
 					In:   "path",
 				}: params.PullNumber,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -66534,6 +68222,9 @@ func (s *Server) handlePullsCheckIfMergedRequest(args [3]string, argsEscaped boo
 // [Secondary rate limits]: https://docs.github.com/rest/overview/resources-in-the-rest-api#secondary-rate-limits
 // [Dealing with secondary rate limits]: https://docs.github.com/rest/guides/best-practices-for-integrators#dealing-with-rate-limits
 func (s *Server) handlePullsCreateRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/pulls"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -66651,7 +68342,8 @@ func (s *Server) handlePullsCreateRequest(args [2]string, argsEscaped bool, w ht
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -66706,6 +68398,9 @@ func (s *Server) handlePullsCreateRequest(args [2]string, argsEscaped bool, w ht
 // [Secondary rate limits]: https://docs.github.com/rest/overview/resources-in-the-rest-api#secondary-rate-limits
 // [Dealing with secondary rate limits]: https://docs.github.com/rest/guides/best-practices-for-integrators#dealing-with-secondary-rate-limits
 func (s *Server) handlePullsCreateReplyForReviewCommentRequest(args [4]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/pulls/{pull_number}/comments/{comment_id}/replies"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -66831,7 +68526,8 @@ func (s *Server) handlePullsCreateReplyForReviewCommentRequest(args [4]string, a
 					In:   "path",
 				}: params.CommentID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -66897,6 +68593,9 @@ func (s *Server) handlePullsCreateReplyForReviewCommentRequest(args [4]string, a
 // [media type]: https://docs.github.com/rest/overview/media-types#commits-commit-comparison-and-pull-requests
 // [single pull request]: https://docs.github.com/rest/reference/pulls#get-a-pull-request
 func (s *Server) handlePullsCreateReviewRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/pulls/{pull_number}/reviews"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -67018,7 +68717,8 @@ func (s *Server) handlePullsCreateReviewRequest(args [3]string, argsEscaped bool
 					In:   "path",
 				}: params.PullNumber,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -67085,6 +68785,9 @@ func (s *Server) handlePullsCreateReviewRequest(args [3]string, argsEscaped bool
 // [Secondary rate limits]: https://docs.github.com/rest/overview/resources-in-the-rest-api#secondary-rate-limits
 // [Dealing with secondary rate limits]: https://docs.github.com/rest/guides/best-practices-for-integrators#dealing-with-secondary-rate-limits
 func (s *Server) handlePullsCreateReviewCommentRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/pulls/{pull_number}/comments"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -67206,7 +68909,8 @@ func (s *Server) handlePullsCreateReviewCommentRequest(args [3]string, argsEscap
 					In:   "path",
 				}: params.PullNumber,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -67251,6 +68955,9 @@ func (s *Server) handlePullsCreateReviewCommentRequest(args [3]string, argsEscap
 //
 // DELETE /repos/{owner}/{repo}/pulls/{pull_number}/reviews/{review_id}
 func (s *Server) handlePullsDeletePendingReviewRequest(args [4]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/pulls/{pull_number}/reviews/{review_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -67361,7 +69068,8 @@ func (s *Server) handlePullsDeletePendingReviewRequest(args [4]string, argsEscap
 					In:   "path",
 				}: params.ReviewID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -67406,6 +69114,9 @@ func (s *Server) handlePullsDeletePendingReviewRequest(args [4]string, argsEscap
 //
 // DELETE /repos/{owner}/{repo}/pulls/comments/{comment_id}
 func (s *Server) handlePullsDeleteReviewCommentRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/pulls/comments/{comment_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -67512,7 +69223,8 @@ func (s *Server) handlePullsDeleteReviewCommentRequest(args [3]string, argsEscap
 					In:   "path",
 				}: params.CommentID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -67560,6 +69272,9 @@ func (s *Server) handlePullsDeleteReviewCommentRequest(args [3]string, argsEscap
 //
 // [protected branch]: https://docs.github.com/rest/reference/repos#branches
 func (s *Server) handlePullsDismissReviewRequest(args [4]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/pulls/{pull_number}/reviews/{review_id}/dismissals"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -67685,7 +69400,8 @@ func (s *Server) handlePullsDismissReviewRequest(args [4]string, argsEscaped boo
 					In:   "path",
 				}: params.ReviewID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -67767,6 +69483,9 @@ func (s *Server) handlePullsDismissReviewRequest(args [4]string, argsEscaped boo
 // [rebased]: https://help.github.com/articles/about-merge-methods-on-github/#rebasing-and-merging-your-commits
 // [media type]: https://docs.github.com/rest/overview/media-types/#commits-commit-comparison-and-pull-requests
 func (s *Server) handlePullsGetRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/pulls/{pull_number}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -67873,7 +69592,8 @@ func (s *Server) handlePullsGetRequest(args [3]string, argsEscaped bool, w http.
 					In:   "path",
 				}: params.PullNumber,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -67918,6 +69638,9 @@ func (s *Server) handlePullsGetRequest(args [3]string, argsEscaped bool, w http.
 //
 // GET /repos/{owner}/{repo}/pulls/{pull_number}/reviews/{review_id}
 func (s *Server) handlePullsGetReviewRequest(args [4]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/pulls/{pull_number}/reviews/{review_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -68028,7 +69751,8 @@ func (s *Server) handlePullsGetReviewRequest(args [4]string, argsEscaped bool, w
 					In:   "path",
 				}: params.ReviewID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -68073,6 +69797,9 @@ func (s *Server) handlePullsGetReviewRequest(args [4]string, argsEscaped bool, w
 //
 // GET /repos/{owner}/{repo}/pulls/comments/{comment_id}
 func (s *Server) handlePullsGetReviewCommentRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/pulls/comments/{comment_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -68179,7 +69906,8 @@ func (s *Server) handlePullsGetReviewCommentRequest(args [3]string, argsEscaped 
 					In:   "path",
 				}: params.CommentID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -68229,6 +69957,9 @@ func (s *Server) handlePullsGetReviewCommentRequest(args [3]string, argsEscaped 
 //
 // [GitHub's products]: https://help.github.com/github/getting-started-with-github/githubs-products
 func (s *Server) handlePullsListRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/pulls"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -68359,7 +70090,8 @@ func (s *Server) handlePullsListRequest(args [2]string, argsEscaped bool, w http
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -68404,6 +70136,9 @@ func (s *Server) handlePullsListRequest(args [2]string, argsEscaped bool, w http
 //
 // GET /repos/{owner}/{repo}/pulls/{pull_number}/reviews/{review_id}/comments
 func (s *Server) handlePullsListCommentsForReviewRequest(args [4]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/pulls/{pull_number}/reviews/{review_id}/comments"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -68522,7 +70257,8 @@ func (s *Server) handlePullsListCommentsForReviewRequest(args [4]string, argsEsc
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -68570,6 +70306,9 @@ func (s *Server) handlePullsListCommentsForReviewRequest(args [4]string, argsEsc
 //
 // [List commits]: https://docs.github.com/rest/reference/repos#list-commits
 func (s *Server) handlePullsListCommitsRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/pulls/{pull_number}/commits"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -68684,7 +70423,8 @@ func (s *Server) handlePullsListCommitsRequest(args [3]string, argsEscaped bool,
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -68730,6 +70470,9 @@ func (s *Server) handlePullsListCommitsRequest(args [3]string, argsEscaped bool,
 //
 // GET /repos/{owner}/{repo}/pulls/{pull_number}/files
 func (s *Server) handlePullsListFilesRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/pulls/{pull_number}/files"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -68844,7 +70587,8 @@ func (s *Server) handlePullsListFilesRequest(args [3]string, argsEscaped bool, w
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -68889,6 +70633,9 @@ func (s *Server) handlePullsListFilesRequest(args [3]string, argsEscaped bool, w
 //
 // GET /repos/{owner}/{repo}/pulls/{pull_number}/requested_reviewers
 func (s *Server) handlePullsListRequestedReviewersRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/pulls/{pull_number}/requested_reviewers"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -69003,7 +70750,8 @@ func (s *Server) handlePullsListRequestedReviewersRequest(args [3]string, argsEs
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -69049,6 +70797,9 @@ func (s *Server) handlePullsListRequestedReviewersRequest(args [3]string, argsEs
 //
 // GET /repos/{owner}/{repo}/pulls/{pull_number}/comments
 func (s *Server) handlePullsListReviewCommentsRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/pulls/{pull_number}/comments"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -69175,7 +70926,8 @@ func (s *Server) handlePullsListReviewCommentsRequest(args [3]string, argsEscape
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -69221,6 +70973,9 @@ func (s *Server) handlePullsListReviewCommentsRequest(args [3]string, argsEscape
 //
 // GET /repos/{owner}/{repo}/pulls/comments
 func (s *Server) handlePullsListReviewCommentsForRepoRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/pulls/comments"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -69343,7 +71098,8 @@ func (s *Server) handlePullsListReviewCommentsForRepoRequest(args [2]string, arg
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -69388,6 +71144,9 @@ func (s *Server) handlePullsListReviewCommentsForRepoRequest(args [2]string, arg
 //
 // GET /repos/{owner}/{repo}/pulls/{pull_number}/reviews
 func (s *Server) handlePullsListReviewsRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/pulls/{pull_number}/reviews"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -69502,7 +71261,8 @@ func (s *Server) handlePullsListReviewsRequest(args [3]string, argsEscaped bool,
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -69553,6 +71313,9 @@ func (s *Server) handlePullsListReviewsRequest(args [3]string, argsEscaped bool,
 // [Secondary rate limits]: https://docs.github.com/rest/overview/resources-in-the-rest-api#secondary-rate-limits
 // [Dealing with secondary rate limits]: https://docs.github.com/rest/guides/best-practices-for-integrators#dealing-with-secondary-rate-limits
 func (s *Server) handlePullsMergeRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/pulls/{pull_number}/merge"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -69674,7 +71437,8 @@ func (s *Server) handlePullsMergeRequest(args [3]string, argsEscaped bool, w htt
 					In:   "path",
 				}: params.PullNumber,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -69719,6 +71483,9 @@ func (s *Server) handlePullsMergeRequest(args [3]string, argsEscaped bool, w htt
 //
 // DELETE /repos/{owner}/{repo}/pulls/{pull_number}/requested_reviewers
 func (s *Server) handlePullsRemoveRequestedReviewersRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/pulls/{pull_number}/requested_reviewers"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -69840,7 +71607,8 @@ func (s *Server) handlePullsRemoveRequestedReviewersRequest(args [3]string, args
 					In:   "path",
 				}: params.PullNumber,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -69885,6 +71653,9 @@ func (s *Server) handlePullsRemoveRequestedReviewersRequest(args [3]string, args
 //
 // POST /repos/{owner}/{repo}/pulls/{pull_number}/reviews/{review_id}/events
 func (s *Server) handlePullsSubmitReviewRequest(args [4]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/pulls/{pull_number}/reviews/{review_id}/events"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -70010,7 +71781,8 @@ func (s *Server) handlePullsSubmitReviewRequest(args [4]string, argsEscaped bool
 					In:   "path",
 				}: params.ReviewID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -70064,6 +71836,9 @@ func (s *Server) handlePullsSubmitReviewRequest(args [4]string, argsEscaped bool
 //
 // [GitHub's products]: https://help.github.com/github/getting-started-with-github/githubs-products
 func (s *Server) handlePullsUpdateRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/pulls/{pull_number}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -70185,7 +71960,8 @@ func (s *Server) handlePullsUpdateRequest(args [3]string, argsEscaped bool, w ht
 					In:   "path",
 				}: params.PullNumber,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -70231,6 +72007,9 @@ func (s *Server) handlePullsUpdateRequest(args [3]string, argsEscaped bool, w ht
 //
 // PUT /repos/{owner}/{repo}/pulls/{pull_number}/update-branch
 func (s *Server) handlePullsUpdateBranchRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/pulls/{pull_number}/update-branch"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -70352,7 +72131,8 @@ func (s *Server) handlePullsUpdateBranchRequest(args [3]string, argsEscaped bool
 					In:   "path",
 				}: params.PullNumber,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -70397,6 +72177,9 @@ func (s *Server) handlePullsUpdateBranchRequest(args [3]string, argsEscaped bool
 //
 // PUT /repos/{owner}/{repo}/pulls/{pull_number}/reviews/{review_id}
 func (s *Server) handlePullsUpdateReviewRequest(args [4]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/pulls/{pull_number}/reviews/{review_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -70522,7 +72305,8 @@ func (s *Server) handlePullsUpdateReviewRequest(args [4]string, argsEscaped bool
 					In:   "path",
 				}: params.ReviewID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -70567,6 +72351,9 @@ func (s *Server) handlePullsUpdateReviewRequest(args [4]string, argsEscaped bool
 //
 // PATCH /repos/{owner}/{repo}/pulls/comments/{comment_id}
 func (s *Server) handlePullsUpdateReviewCommentRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/pulls/comments/{comment_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -70688,7 +72475,8 @@ func (s *Server) handlePullsUpdateReviewCommentRequest(args [3]string, argsEscap
 					In:   "path",
 				}: params.CommentID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -70737,6 +72525,9 @@ func (s *Server) handlePullsUpdateReviewCommentRequest(args [3]string, argsEscap
 //
 // GET /rate_limit
 func (s *Server) handleRateLimitGetRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/rate_limit"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -70816,6 +72607,7 @@ func (s *Server) handleRateLimitGetRequest(args [0]string, argsEscaped bool, w h
 			Body:             nil,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -70864,6 +72656,9 @@ func (s *Server) handleRateLimitGetRequest(args [0]string, argsEscaped bool, w h
 //
 // [commit comment]: https://docs.github.com/rest/reference/repos#comments
 func (s *Server) handleReactionsCreateForCommitCommentRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/comments/{comment_id}/reactions"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -70985,7 +72780,8 @@ func (s *Server) handleReactionsCreateForCommitCommentRequest(args [3]string, ar
 					In:   "path",
 				}: params.CommentID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -71033,6 +72829,9 @@ func (s *Server) handleReactionsCreateForCommitCommentRequest(args [3]string, ar
 //
 // [issue]: https://docs.github.com/rest/reference/issues/
 func (s *Server) handleReactionsCreateForIssueRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/issues/{issue_number}/reactions"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -71154,7 +72953,8 @@ func (s *Server) handleReactionsCreateForIssueRequest(args [3]string, argsEscape
 					In:   "path",
 				}: params.IssueNumber,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -71202,6 +73002,9 @@ func (s *Server) handleReactionsCreateForIssueRequest(args [3]string, argsEscape
 //
 // [issue comment]: https://docs.github.com/rest/reference/issues#comments
 func (s *Server) handleReactionsCreateForIssueCommentRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/issues/comments/{comment_id}/reactions"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -71323,7 +73126,8 @@ func (s *Server) handleReactionsCreateForIssueCommentRequest(args [3]string, arg
 					In:   "path",
 				}: params.CommentID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -71371,6 +73175,9 @@ func (s *Server) handleReactionsCreateForIssueCommentRequest(args [3]string, arg
 //
 // [pull request review comment]: https://docs.github.com/rest/reference/pulls#comments
 func (s *Server) handleReactionsCreateForPullRequestReviewCommentRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/pulls/comments/{comment_id}/reactions"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -71492,7 +73299,8 @@ func (s *Server) handleReactionsCreateForPullRequestReviewCommentRequest(args [3
 					In:   "path",
 				}: params.CommentID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -71540,6 +73348,9 @@ func (s *Server) handleReactionsCreateForPullRequestReviewCommentRequest(args [3
 //
 // [release]: https://docs.github.com/rest/reference/repos#releases
 func (s *Server) handleReactionsCreateForReleaseRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/releases/{release_id}/reactions"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -71661,7 +73472,8 @@ func (s *Server) handleReactionsCreateForReleaseRequest(args [3]string, argsEsca
 					In:   "path",
 				}: params.ReleaseID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -71714,6 +73526,9 @@ func (s *Server) handleReactionsCreateForReleaseRequest(args [3]string, argsEsca
 // [team discussion comment]: https://docs.github.com/rest/reference/teams#discussion-comments
 // [scope]: https://docs.github.com/apps/building-oauth-apps/understanding-scopes-for-oauth-apps/
 func (s *Server) handleReactionsCreateForTeamDiscussionCommentInOrgRequest(args [4]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/teams/{team_slug}/discussions/{discussion_number}/comments/{comment_number}/reactions"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -71839,7 +73654,8 @@ func (s *Server) handleReactionsCreateForTeamDiscussionCommentInOrgRequest(args 
 					In:   "path",
 				}: params.CommentNumber,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -71896,6 +73712,9 @@ func (s *Server) handleReactionsCreateForTeamDiscussionCommentInOrgRequest(args 
 // [team discussion comment]: https://docs.github.com/rest/reference/teams#discussion-comments
 // [scope]: https://docs.github.com/apps/building-oauth-apps/understanding-scopes-for-oauth-apps/
 func (s *Server) handleReactionsCreateForTeamDiscussionCommentLegacyRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/teams/{team_id}/discussions/{discussion_number}/comments/{comment_number}/reactions"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -72017,7 +73836,8 @@ func (s *Server) handleReactionsCreateForTeamDiscussionCommentLegacyRequest(args
 					In:   "path",
 				}: params.CommentNumber,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -72070,6 +73890,9 @@ func (s *Server) handleReactionsCreateForTeamDiscussionCommentLegacyRequest(args
 // [team discussion]: https://docs.github.com/rest/reference/teams#discussions
 // [scope]: https://docs.github.com/apps/building-oauth-apps/understanding-scopes-for-oauth-apps/
 func (s *Server) handleReactionsCreateForTeamDiscussionInOrgRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/teams/{team_slug}/discussions/{discussion_number}/reactions"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -72191,7 +74014,8 @@ func (s *Server) handleReactionsCreateForTeamDiscussionInOrgRequest(args [3]stri
 					In:   "path",
 				}: params.DiscussionNumber,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -72248,6 +74072,9 @@ func (s *Server) handleReactionsCreateForTeamDiscussionInOrgRequest(args [3]stri
 // [team discussion]: https://docs.github.com/rest/reference/teams#discussions
 // [scope]: https://docs.github.com/apps/building-oauth-apps/understanding-scopes-for-oauth-apps/
 func (s *Server) handleReactionsCreateForTeamDiscussionLegacyRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/teams/{team_id}/discussions/{discussion_number}/reactions"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -72365,7 +74192,8 @@ func (s *Server) handleReactionsCreateForTeamDiscussionLegacyRequest(args [2]str
 					In:   "path",
 				}: params.DiscussionNumber,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -72415,6 +74243,9 @@ func (s *Server) handleReactionsCreateForTeamDiscussionLegacyRequest(args [2]str
 //
 // [commit comment]: https://docs.github.com/rest/reference/repos#comments
 func (s *Server) handleReactionsDeleteForCommitCommentRequest(args [4]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/comments/{comment_id}/reactions/{reaction_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -72525,7 +74356,8 @@ func (s *Server) handleReactionsDeleteForCommitCommentRequest(args [4]string, ar
 					In:   "path",
 				}: params.ReactionID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -72575,6 +74407,9 @@ func (s *Server) handleReactionsDeleteForCommitCommentRequest(args [4]string, ar
 //
 // [issue]: https://docs.github.com/rest/reference/issues/
 func (s *Server) handleReactionsDeleteForIssueRequest(args [4]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/issues/{issue_number}/reactions/{reaction_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -72685,7 +74520,8 @@ func (s *Server) handleReactionsDeleteForIssueRequest(args [4]string, argsEscape
 					In:   "path",
 				}: params.ReactionID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -72735,6 +74571,9 @@ func (s *Server) handleReactionsDeleteForIssueRequest(args [4]string, argsEscape
 //
 // [issue comment]: https://docs.github.com/rest/reference/issues#comments
 func (s *Server) handleReactionsDeleteForIssueCommentRequest(args [4]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/issues/comments/{comment_id}/reactions/{reaction_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -72845,7 +74684,8 @@ func (s *Server) handleReactionsDeleteForIssueCommentRequest(args [4]string, arg
 					In:   "path",
 				}: params.ReactionID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -72895,6 +74735,9 @@ func (s *Server) handleReactionsDeleteForIssueCommentRequest(args [4]string, arg
 //
 // [pull request review comment]: https://docs.github.com/rest/reference/pulls#review-comments
 func (s *Server) handleReactionsDeleteForPullRequestCommentRequest(args [4]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/pulls/comments/{comment_id}/reactions/{reaction_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -73005,7 +74848,8 @@ func (s *Server) handleReactionsDeleteForPullRequestCommentRequest(args [4]strin
 					In:   "path",
 				}: params.ReactionID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -73057,6 +74901,9 @@ func (s *Server) handleReactionsDeleteForPullRequestCommentRequest(args [4]strin
 // [team discussion]: https://docs.github.com/rest/reference/teams#discussions
 // [scope]: https://docs.github.com/apps/building-oauth-apps/understanding-scopes-for-oauth-apps/
 func (s *Server) handleReactionsDeleteForTeamDiscussionRequest(args [4]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/teams/{team_slug}/discussions/{discussion_number}/reactions/{reaction_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -73167,7 +75014,8 @@ func (s *Server) handleReactionsDeleteForTeamDiscussionRequest(args [4]string, a
 					In:   "path",
 				}: params.ReactionID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -73219,6 +75067,9 @@ func (s *Server) handleReactionsDeleteForTeamDiscussionRequest(args [4]string, a
 // [team discussion comment]: https://docs.github.com/rest/reference/teams#discussion-comments
 // [scope]: https://docs.github.com/apps/building-oauth-apps/understanding-scopes-for-oauth-apps/
 func (s *Server) handleReactionsDeleteForTeamDiscussionCommentRequest(args [5]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/teams/{team_slug}/discussions/{discussion_number}/comments/{comment_number}/reactions/{reaction_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -73333,7 +75184,8 @@ func (s *Server) handleReactionsDeleteForTeamDiscussionCommentRequest(args [5]st
 					In:   "path",
 				}: params.ReactionID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -73390,6 +75242,9 @@ func (s *Server) handleReactionsDeleteForTeamDiscussionCommentRequest(args [5]st
 // [team discussion]: https://docs.github.com/rest/reference/teams#discussions
 // [team discussion comment]: https://docs.github.com/rest/reference/teams#discussion-comments
 func (s *Server) handleReactionsDeleteLegacyRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/reactions/{reaction_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -73488,7 +75343,8 @@ func (s *Server) handleReactionsDeleteLegacyRequest(args [1]string, argsEscaped 
 					In:   "path",
 				}: params.ReactionID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -73535,6 +75391,9 @@ func (s *Server) handleReactionsDeleteLegacyRequest(args [1]string, argsEscaped 
 //
 // [commit comment]: https://docs.github.com/rest/reference/repos#comments
 func (s *Server) handleReactionsListForCommitCommentRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/comments/{comment_id}/reactions"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -73653,7 +75512,8 @@ func (s *Server) handleReactionsListForCommitCommentRequest(args [3]string, args
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -73700,6 +75560,9 @@ func (s *Server) handleReactionsListForCommitCommentRequest(args [3]string, args
 //
 // [issue]: https://docs.github.com/rest/reference/issues
 func (s *Server) handleReactionsListForIssueRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/issues/{issue_number}/reactions"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -73818,7 +75681,8 @@ func (s *Server) handleReactionsListForIssueRequest(args [3]string, argsEscaped 
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -73865,6 +75729,9 @@ func (s *Server) handleReactionsListForIssueRequest(args [3]string, argsEscaped 
 //
 // [issue comment]: https://docs.github.com/rest/reference/issues#comments
 func (s *Server) handleReactionsListForIssueCommentRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/issues/comments/{comment_id}/reactions"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -73983,7 +75850,8 @@ func (s *Server) handleReactionsListForIssueCommentRequest(args [3]string, argsE
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -74030,6 +75898,9 @@ func (s *Server) handleReactionsListForIssueCommentRequest(args [3]string, argsE
 //
 // [pull request review comment]: https://docs.github.com/rest/reference/pulls#review-comments
 func (s *Server) handleReactionsListForPullRequestReviewCommentRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/pulls/comments/{comment_id}/reactions"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -74148,7 +76019,8 @@ func (s *Server) handleReactionsListForPullRequestReviewCommentRequest(args [3]s
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -74200,6 +76072,9 @@ func (s *Server) handleReactionsListForPullRequestReviewCommentRequest(args [3]s
 // [team discussion comment]: https://docs.github.com/rest/reference/teams#discussion-comments/
 // [scope]: https://docs.github.com/apps/building-oauth-apps/understanding-scopes-for-oauth-apps/
 func (s *Server) handleReactionsListForTeamDiscussionCommentInOrgRequest(args [4]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/teams/{team_slug}/discussions/{discussion_number}/comments/{comment_number}/reactions"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -74322,7 +76197,8 @@ func (s *Server) handleReactionsListForTeamDiscussionCommentInOrgRequest(args [4
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -74378,6 +76254,9 @@ func (s *Server) handleReactionsListForTeamDiscussionCommentInOrgRequest(args [4
 // [team discussion comment]: https://docs.github.com/rest/reference/teams#discussion-comments
 // [scope]: https://docs.github.com/apps/building-oauth-apps/understanding-scopes-for-oauth-apps/
 func (s *Server) handleReactionsListForTeamDiscussionCommentLegacyRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/teams/{team_id}/discussions/{discussion_number}/comments/{comment_number}/reactions"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -74496,7 +76375,8 @@ func (s *Server) handleReactionsListForTeamDiscussionCommentLegacyRequest(args [
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -74548,6 +76428,9 @@ func (s *Server) handleReactionsListForTeamDiscussionCommentLegacyRequest(args [
 // [team discussion]: https://docs.github.com/rest/reference/teams#discussions
 // [scope]: https://docs.github.com/apps/building-oauth-apps/understanding-scopes-for-oauth-apps/
 func (s *Server) handleReactionsListForTeamDiscussionInOrgRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/teams/{team_slug}/discussions/{discussion_number}/reactions"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -74666,7 +76549,8 @@ func (s *Server) handleReactionsListForTeamDiscussionInOrgRequest(args [3]string
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -74722,6 +76606,9 @@ func (s *Server) handleReactionsListForTeamDiscussionInOrgRequest(args [3]string
 // [team discussion]: https://docs.github.com/rest/reference/teams#discussions
 // [scope]: https://docs.github.com/apps/building-oauth-apps/understanding-scopes-for-oauth-apps/
 func (s *Server) handleReactionsListForTeamDiscussionLegacyRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/teams/{team_id}/discussions/{discussion_number}/reactions"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -74836,7 +76723,8 @@ func (s *Server) handleReactionsListForTeamDiscussionLegacyRequest(args [2]strin
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -74881,6 +76769,9 @@ func (s *Server) handleReactionsListForTeamDiscussionLegacyRequest(args [2]strin
 //
 // PATCH /user/repository_invitations/{invitation_id}
 func (s *Server) handleReposAcceptInvitationRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/user/repository_invitations/{invitation_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -74979,7 +76870,8 @@ func (s *Server) handleReposAcceptInvitationRequest(args [1]string, argsEscaped 
 					In:   "path",
 				}: params.InvitationID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -75036,6 +76928,9 @@ func (s *Server) handleReposAcceptInvitationRequest(args [1]string, argsEscaped 
 //
 // [GitHub's products]: https://help.github.com/github/getting-started-with-github/githubs-products
 func (s *Server) handleReposAddAppAccessRestrictionsRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/branches/{branch}/protection/restrictions/apps"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -75157,7 +77052,8 @@ func (s *Server) handleReposAddAppAccessRestrictionsRequest(args [3]string, args
 					In:   "path",
 				}: params.Branch,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -75226,6 +77122,9 @@ func (s *Server) handleReposAddAppAccessRestrictionsRequest(args [3]string, args
 // [HTTP verbs]: https://docs.github.com/rest/overview/resources-in-the-rest-api#http-verbs
 // [repository invitations API endpoints]: https://docs.github.com/rest/reference/repos#invitations
 func (s *Server) handleReposAddCollaboratorRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/collaborators/{username}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -75347,7 +77246,8 @@ func (s *Server) handleReposAddCollaboratorRequest(args [3]string, argsEscaped b
 					In:   "path",
 				}: params.Username,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -75397,6 +77297,9 @@ func (s *Server) handleReposAddCollaboratorRequest(args [3]string, argsEscaped b
 //
 // [GitHub's products]: https://help.github.com/github/getting-started-with-github/githubs-products
 func (s *Server) handleReposAddStatusCheckContextsRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/branches/{branch}/protection/required_status_checks/contexts"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -75518,7 +77421,8 @@ func (s *Server) handleReposAddStatusCheckContextsRequest(args [3]string, argsEs
 					In:   "path",
 				}: params.Branch,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -75575,6 +77479,9 @@ func (s *Server) handleReposAddStatusCheckContextsRequest(args [3]string, argsEs
 //
 // [GitHub's products]: https://help.github.com/github/getting-started-with-github/githubs-products
 func (s *Server) handleReposAddTeamAccessRestrictionsRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/branches/{branch}/protection/restrictions/teams"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -75696,7 +77603,8 @@ func (s *Server) handleReposAddTeamAccessRestrictionsRequest(args [3]string, arg
 					In:   "path",
 				}: params.Branch,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -75752,6 +77660,9 @@ func (s *Server) handleReposAddTeamAccessRestrictionsRequest(args [3]string, arg
 //
 // [GitHub's products]: https://help.github.com/github/getting-started-with-github/githubs-products
 func (s *Server) handleReposAddUserAccessRestrictionsRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/branches/{branch}/protection/restrictions/users"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -75873,7 +77784,8 @@ func (s *Server) handleReposAddUserAccessRestrictionsRequest(args [3]string, arg
 					In:   "path",
 				}: params.Branch,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -75923,6 +77835,9 @@ func (s *Server) handleReposAddUserAccessRestrictionsRequest(args [3]string, arg
 //
 // GET /repos/{owner}/{repo}/collaborators/{username}
 func (s *Server) handleReposCheckCollaboratorRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/collaborators/{username}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -76029,7 +77944,8 @@ func (s *Server) handleReposCheckCollaboratorRequest(args [3]string, argsEscaped
 					In:   "path",
 				}: params.Username,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -76078,6 +77994,9 @@ func (s *Server) handleReposCheckCollaboratorRequest(args [3]string, argsEscaped
 //
 // [About security alerts for vulnerable dependencies]: https://help.github.com/en/articles/about-security-alerts-for-vulnerable-dependencies
 func (s *Server) handleReposCheckVulnerabilityAlertsRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/vulnerability-alerts"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -76180,7 +78099,8 @@ func (s *Server) handleReposCheckVulnerabilityAlertsRequest(args [2]string, args
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -76282,6 +78202,9 @@ func (s *Server) handleReposCheckVulnerabilityAlertsRequest(args [2]string, args
 //
 // GET /repos/{owner}/{repo}/compare/{basehead}
 func (s *Server) handleReposCompareCommitsRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/compare/{basehead}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -76396,7 +78319,8 @@ func (s *Server) handleReposCompareCommitsRequest(args [3]string, argsEscaped bo
 					In:   "path",
 				}: params.Basehead,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -76441,6 +78365,9 @@ func (s *Server) handleReposCompareCommitsRequest(args [3]string, argsEscaped bo
 //
 // POST /repos/{owner}/{repo}/autolinks
 func (s *Server) handleReposCreateAutolinkRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/autolinks"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -76558,7 +78485,8 @@ func (s *Server) handleReposCreateAutolinkRequest(args [2]string, argsEscaped bo
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -76611,6 +78539,9 @@ func (s *Server) handleReposCreateAutolinkRequest(args [2]string, argsEscaped bo
 // [Secondary rate limits]: https://docs.github.com/rest/overview/resources-in-the-rest-api#secondary-rate-limits
 // [Dealing with secondary rate limits]: https://docs.github.com/rest/guides/best-practices-for-integrators#dealing-with-secondary-rate-limits
 func (s *Server) handleReposCreateCommitCommentRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/commits/{commit_sha}/comments"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -76732,7 +78663,8 @@ func (s *Server) handleReposCreateCommitCommentRequest(args [3]string, argsEscap
 					In:   "path",
 				}: params.CommitSha,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -76785,6 +78717,9 @@ func (s *Server) handleReposCreateCommitCommentRequest(args [3]string, argsEscap
 //
 // [GitHub's products]: https://help.github.com/github/getting-started-with-github/githubs-products
 func (s *Server) handleReposCreateCommitSignatureProtectionRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/branches/{branch}/protection/required_signatures"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -76891,7 +78826,8 @@ func (s *Server) handleReposCreateCommitSignatureProtectionRequest(args [3]strin
 					In:   "path",
 				}: params.Branch,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -76939,6 +78875,9 @@ func (s *Server) handleReposCreateCommitSignatureProtectionRequest(args [3]strin
 //
 // POST /repos/{owner}/{repo}/statuses/{sha}
 func (s *Server) handleReposCreateCommitStatusRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/statuses/{sha}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -77060,7 +78999,8 @@ func (s *Server) handleReposCreateCommitStatusRequest(args [3]string, argsEscape
 					In:   "path",
 				}: params.Sha,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -77105,6 +79045,9 @@ func (s *Server) handleReposCreateCommitStatusRequest(args [3]string, argsEscape
 //
 // POST /repos/{owner}/{repo}/keys
 func (s *Server) handleReposCreateDeployKeyRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/keys"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -77222,7 +79165,8 @@ func (s *Server) handleReposCreateDeployKeyRequest(args [2]string, argsEscaped b
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -77322,6 +79266,9 @@ func (s *Server) handleReposCreateDeployKeyRequest(args [2]string, argsEscaped b
 //
 // [commit statuses]: https://docs.github.com/rest/reference/repos#statuses
 func (s *Server) handleReposCreateDeploymentRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/deployments"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -77439,7 +79386,8 @@ func (s *Server) handleReposCreateDeploymentRequest(args [2]string, argsEscaped 
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -77487,6 +79435,9 @@ func (s *Server) handleReposCreateDeploymentRequest(args [2]string, argsEscaped 
 //
 // POST /repos/{owner}/{repo}/deployments/{deployment_id}/statuses
 func (s *Server) handleReposCreateDeploymentStatusRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/deployments/{deployment_id}/statuses"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -77608,7 +79559,8 @@ func (s *Server) handleReposCreateDeploymentStatusRequest(args [3]string, argsEs
 					In:   "path",
 				}: params.DeploymentID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -77672,6 +79624,9 @@ func (s *Server) handleReposCreateDeploymentStatusRequest(args [3]string, argsEs
 // [RepositoryDispatchEvent]: https://docs.github.com/webhooks/event-payloads/#repository_dispatch
 // [Creating a personal access token for the command line]: https://help.github.com/articles/creating-a-personal-access-token-for-the-command-line
 func (s *Server) handleReposCreateDispatchEventRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/dispatches"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -77789,7 +79744,8 @@ func (s *Server) handleReposCreateDispatchEventRequest(args [2]string, argsEscap
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -77844,6 +79800,9 @@ func (s *Server) handleReposCreateDispatchEventRequest(args [2]string, argsEscap
 //
 // [OAuth]: https://docs.github.com/apps/building-oauth-apps/understanding-scopes-for-oauth-apps/
 func (s *Server) handleReposCreateForAuthenticatedUserRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/user/repos"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -77942,6 +79901,7 @@ func (s *Server) handleReposCreateForAuthenticatedUserRequest(args [0]string, ar
 			Body:             request,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -77993,6 +79953,9 @@ func (s *Server) handleReposCreateForAuthenticatedUserRequest(args [0]string, ar
 //
 // [GitHub Support]: https://support.github.com/contact?tags=dotcom-rest-api
 func (s *Server) handleReposCreateForkRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/forks"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -78110,7 +80073,8 @@ func (s *Server) handleReposCreateForkRequest(args [2]string, argsEscaped bool, 
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -78166,6 +80130,9 @@ func (s *Server) handleReposCreateForkRequest(args [2]string, argsEscaped bool, 
 //
 // [OAuth]: https://docs.github.com/apps/building-oauth-apps/understanding-scopes-for-oauth-apps/
 func (s *Server) handleReposCreateInOrgRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/repos"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -78279,7 +80246,8 @@ func (s *Server) handleReposCreateInOrgRequest(args [1]string, argsEscaped bool,
 					In:   "path",
 				}: params.Org,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -78324,6 +80292,9 @@ func (s *Server) handleReposCreateInOrgRequest(args [1]string, argsEscaped bool,
 //
 // PUT /repos/{owner}/{repo}/contents/{path}
 func (s *Server) handleReposCreateOrUpdateFileContentsRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/contents/{path}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -78445,7 +80416,8 @@ func (s *Server) handleReposCreateOrUpdateFileContentsRequest(args [3]string, ar
 					In:   "path",
 				}: params.Path,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -78492,6 +80464,9 @@ func (s *Server) handleReposCreateOrUpdateFileContentsRequest(args [3]string, ar
 //
 // POST /repos/{owner}/{repo}/pages
 func (s *Server) handleReposCreatePagesSiteRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/pages"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -78609,7 +80584,8 @@ func (s *Server) handleReposCreatePagesSiteRequest(args [2]string, argsEscaped b
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -78662,6 +80638,9 @@ func (s *Server) handleReposCreatePagesSiteRequest(args [2]string, argsEscaped b
 // [Secondary rate limits]: https://docs.github.com/rest/overview/resources-in-the-rest-api#secondary-rate-limits
 // [Dealing with secondary rate limits]: https://docs.github.com/rest/guides/best-practices-for-integrators#dealing-with-secondary-rate-limits
 func (s *Server) handleReposCreateReleaseRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/releases"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -78779,7 +80758,8 @@ func (s *Server) handleReposCreateReleaseRequest(args [2]string, argsEscaped boo
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -78839,6 +80819,9 @@ func (s *Server) handleReposCreateReleaseRequest(args [2]string, argsEscaped boo
 // [Get a repository]: https://docs.github.com/rest/reference/repos#get-a-repository
 // [OAuth]: https://docs.github.com/apps/building-oauth-apps/understanding-scopes-for-oauth-apps/
 func (s *Server) handleReposCreateUsingTemplateRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{template_owner}/{template_repo}/generate"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -78956,7 +80939,8 @@ func (s *Server) handleReposCreateUsingTemplateRequest(args [2]string, argsEscap
 					In:   "path",
 				}: params.TemplateRepo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -79003,6 +80987,9 @@ func (s *Server) handleReposCreateUsingTemplateRequest(args [2]string, argsEscap
 //
 // POST /repos/{owner}/{repo}/hooks
 func (s *Server) handleReposCreateWebhookRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/hooks"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -79120,7 +81107,8 @@ func (s *Server) handleReposCreateWebhookRequest(args [2]string, argsEscaped boo
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -79165,6 +81153,9 @@ func (s *Server) handleReposCreateWebhookRequest(args [2]string, argsEscaped boo
 //
 // DELETE /user/repository_invitations/{invitation_id}
 func (s *Server) handleReposDeclineInvitationRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/user/repository_invitations/{invitation_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -79263,7 +81254,8 @@ func (s *Server) handleReposDeclineInvitationRequest(args [1]string, argsEscaped
 					In:   "path",
 				}: params.InvitationID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -79311,6 +81303,9 @@ func (s *Server) handleReposDeclineInvitationRequest(args [1]string, argsEscaped
 //
 // DELETE /repos/{owner}/{repo}
 func (s *Server) handleReposDeleteRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -79413,7 +81408,8 @@ func (s *Server) handleReposDeleteRequest(args [2]string, argsEscaped bool, w ht
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -79465,6 +81461,9 @@ func (s *Server) handleReposDeleteRequest(args [2]string, argsEscaped bool, w ht
 //
 // [GitHub's products]: https://help.github.com/github/getting-started-with-github/githubs-products
 func (s *Server) handleReposDeleteAccessRestrictionsRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/branches/{branch}/protection/restrictions"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -79571,7 +81570,8 @@ func (s *Server) handleReposDeleteAccessRestrictionsRequest(args [3]string, args
 					In:   "path",
 				}: params.Branch,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -79624,6 +81624,9 @@ func (s *Server) handleReposDeleteAccessRestrictionsRequest(args [3]string, args
 //
 // [GitHub's products]: https://help.github.com/github/getting-started-with-github/githubs-products
 func (s *Server) handleReposDeleteAdminBranchProtectionRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/branches/{branch}/protection/enforce_admins"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -79730,7 +81733,8 @@ func (s *Server) handleReposDeleteAdminBranchProtectionRequest(args [3]string, a
 					In:   "path",
 				}: params.Branch,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -79775,6 +81779,9 @@ func (s *Server) handleReposDeleteAdminBranchProtectionRequest(args [3]string, a
 //
 // DELETE /repos/{owner}/{repo}/environments/{environment_name}
 func (s *Server) handleReposDeleteAnEnvironmentRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/environments/{environment_name}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -79881,7 +81888,8 @@ func (s *Server) handleReposDeleteAnEnvironmentRequest(args [3]string, argsEscap
 					In:   "path",
 				}: params.EnvironmentName,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -79928,6 +81936,9 @@ func (s *Server) handleReposDeleteAnEnvironmentRequest(args [3]string, argsEscap
 //
 // DELETE /repos/{owner}/{repo}/autolinks/{autolink_id}
 func (s *Server) handleReposDeleteAutolinkRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/autolinks/{autolink_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -80034,7 +82045,8 @@ func (s *Server) handleReposDeleteAutolinkRequest(args [3]string, argsEscaped bo
 					In:   "path",
 				}: params.AutolinkID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -80084,6 +82096,9 @@ func (s *Server) handleReposDeleteAutolinkRequest(args [3]string, argsEscaped bo
 //
 // [GitHub's products]: https://help.github.com/github/getting-started-with-github/githubs-products
 func (s *Server) handleReposDeleteBranchProtectionRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/branches/{branch}/protection"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -80190,7 +82205,8 @@ func (s *Server) handleReposDeleteBranchProtectionRequest(args [3]string, argsEs
 					In:   "path",
 				}: params.Branch,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -80235,6 +82251,9 @@ func (s *Server) handleReposDeleteBranchProtectionRequest(args [3]string, argsEs
 //
 // DELETE /repos/{owner}/{repo}/comments/{comment_id}
 func (s *Server) handleReposDeleteCommitCommentRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/comments/{comment_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -80341,7 +82360,8 @@ func (s *Server) handleReposDeleteCommitCommentRequest(args [3]string, argsEscap
 					In:   "path",
 				}: params.CommentID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -80395,6 +82415,9 @@ func (s *Server) handleReposDeleteCommitCommentRequest(args [3]string, argsEscap
 //
 // [GitHub's products]: https://help.github.com/github/getting-started-with-github/githubs-products
 func (s *Server) handleReposDeleteCommitSignatureProtectionRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/branches/{branch}/protection/required_signatures"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -80501,7 +82524,8 @@ func (s *Server) handleReposDeleteCommitSignatureProtectionRequest(args [3]strin
 					In:   "path",
 				}: params.Branch,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -80546,6 +82570,9 @@ func (s *Server) handleReposDeleteCommitSignatureProtectionRequest(args [3]strin
 //
 // DELETE /repos/{owner}/{repo}/keys/{key_id}
 func (s *Server) handleReposDeleteDeployKeyRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/keys/{key_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -80652,7 +82679,8 @@ func (s *Server) handleReposDeleteDeployKeyRequest(args [3]string, argsEscaped b
 					In:   "path",
 				}: params.KeyID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -80709,6 +82737,9 @@ func (s *Server) handleReposDeleteDeployKeyRequest(args [3]string, argsEscaped b
 // [Create a deployment]: https://docs.github.com/rest/reference/repos/#create-a-deployment
 // [Create a deployment status]: https://docs.github.com/rest/reference/repos#create-a-deployment-status
 func (s *Server) handleReposDeleteDeploymentRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/deployments/{deployment_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -80815,7 +82846,8 @@ func (s *Server) handleReposDeleteDeploymentRequest(args [3]string, argsEscaped 
 					In:   "path",
 				}: params.DeploymentID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -80870,6 +82902,9 @@ func (s *Server) handleReposDeleteDeploymentRequest(args [3]string, argsEscaped 
 //
 // DELETE /repos/{owner}/{repo}/contents/{path}
 func (s *Server) handleReposDeleteFileRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/contents/{path}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -80991,7 +83026,8 @@ func (s *Server) handleReposDeleteFileRequest(args [3]string, argsEscaped bool, 
 					In:   "path",
 				}: params.Path,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -81036,6 +83072,9 @@ func (s *Server) handleReposDeleteFileRequest(args [3]string, argsEscaped bool, 
 //
 // DELETE /repos/{owner}/{repo}/invitations/{invitation_id}
 func (s *Server) handleReposDeleteInvitationRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/invitations/{invitation_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -81142,7 +83181,8 @@ func (s *Server) handleReposDeleteInvitationRequest(args [3]string, argsEscaped 
 					In:   "path",
 				}: params.InvitationID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -81187,6 +83227,9 @@ func (s *Server) handleReposDeleteInvitationRequest(args [3]string, argsEscaped 
 //
 // DELETE /repos/{owner}/{repo}/pages
 func (s *Server) handleReposDeletePagesSiteRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/pages"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -81289,7 +83332,8 @@ func (s *Server) handleReposDeletePagesSiteRequest(args [2]string, argsEscaped b
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -81339,6 +83383,9 @@ func (s *Server) handleReposDeletePagesSiteRequest(args [2]string, argsEscaped b
 //
 // [GitHub's products]: https://help.github.com/github/getting-started-with-github/githubs-products
 func (s *Server) handleReposDeletePullRequestReviewProtectionRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/branches/{branch}/protection/required_pull_request_reviews"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -81445,7 +83492,8 @@ func (s *Server) handleReposDeletePullRequestReviewProtectionRequest(args [3]str
 					In:   "path",
 				}: params.Branch,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -81490,6 +83538,9 @@ func (s *Server) handleReposDeletePullRequestReviewProtectionRequest(args [3]str
 //
 // DELETE /repos/{owner}/{repo}/releases/{release_id}
 func (s *Server) handleReposDeleteReleaseRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/releases/{release_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -81596,7 +83647,8 @@ func (s *Server) handleReposDeleteReleaseRequest(args [3]string, argsEscaped boo
 					In:   "path",
 				}: params.ReleaseID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -81641,6 +83693,9 @@ func (s *Server) handleReposDeleteReleaseRequest(args [3]string, argsEscaped boo
 //
 // DELETE /repos/{owner}/{repo}/releases/assets/{asset_id}
 func (s *Server) handleReposDeleteReleaseAssetRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/releases/assets/{asset_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -81747,7 +83802,8 @@ func (s *Server) handleReposDeleteReleaseAssetRequest(args [3]string, argsEscape
 					In:   "path",
 				}: params.AssetID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -81792,6 +83848,9 @@ func (s *Server) handleReposDeleteReleaseAssetRequest(args [3]string, argsEscape
 //
 // DELETE /repos/{owner}/{repo}/hooks/{hook_id}
 func (s *Server) handleReposDeleteWebhookRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/hooks/{hook_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -81898,7 +83957,8 @@ func (s *Server) handleReposDeleteWebhookRequest(args [3]string, argsEscaped boo
 					In:   "path",
 				}: params.HookID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -81946,6 +84006,9 @@ func (s *Server) handleReposDeleteWebhookRequest(args [3]string, argsEscaped boo
 //
 // [Configuring automated security fixes]: https://help.github.com/en/articles/configuring-automated-security-fixes
 func (s *Server) handleReposDisableAutomatedSecurityFixesRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/automated-security-fixes"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -82048,7 +84111,8 @@ func (s *Server) handleReposDisableAutomatedSecurityFixesRequest(args [2]string,
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -82093,6 +84157,9 @@ func (s *Server) handleReposDisableAutomatedSecurityFixesRequest(args [2]string,
 //
 // DELETE /repos/{owner}/{repo}/lfs
 func (s *Server) handleReposDisableLfsForRepoRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/lfs"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -82195,7 +84262,8 @@ func (s *Server) handleReposDisableLfsForRepoRequest(args [2]string, argsEscaped
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -82244,6 +84312,9 @@ func (s *Server) handleReposDisableLfsForRepoRequest(args [2]string, argsEscaped
 //
 // [About security alerts for vulnerable dependencies]: https://help.github.com/en/articles/about-security-alerts-for-vulnerable-dependencies
 func (s *Server) handleReposDisableVulnerabilityAlertsRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/vulnerability-alerts"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -82346,7 +84417,8 @@ func (s *Server) handleReposDisableVulnerabilityAlertsRequest(args [2]string, ar
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -82395,6 +84467,9 @@ func (s *Server) handleReposDisableVulnerabilityAlertsRequest(args [2]string, ar
 //
 // GET /repos/{owner}/{repo}/tarball/{ref}
 func (s *Server) handleReposDownloadTarballArchiveRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/tarball/{ref}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -82501,7 +84576,8 @@ func (s *Server) handleReposDownloadTarballArchiveRequest(args [3]string, argsEs
 					In:   "path",
 				}: params.Ref,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -82550,6 +84626,9 @@ func (s *Server) handleReposDownloadTarballArchiveRequest(args [3]string, argsEs
 //
 // GET /repos/{owner}/{repo}/zipball/{ref}
 func (s *Server) handleReposDownloadZipballArchiveRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/zipball/{ref}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -82656,7 +84735,8 @@ func (s *Server) handleReposDownloadZipballArchiveRequest(args [3]string, argsEs
 					In:   "path",
 				}: params.Ref,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -82704,6 +84784,9 @@ func (s *Server) handleReposDownloadZipballArchiveRequest(args [3]string, argsEs
 //
 // [Configuring automated security fixes]: https://help.github.com/en/articles/configuring-automated-security-fixes
 func (s *Server) handleReposEnableAutomatedSecurityFixesRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/automated-security-fixes"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -82806,7 +84889,8 @@ func (s *Server) handleReposEnableAutomatedSecurityFixesRequest(args [2]string, 
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -82851,6 +84935,9 @@ func (s *Server) handleReposEnableAutomatedSecurityFixesRequest(args [2]string, 
 //
 // PUT /repos/{owner}/{repo}/lfs
 func (s *Server) handleReposEnableLfsForRepoRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/lfs"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -82953,7 +85040,8 @@ func (s *Server) handleReposEnableLfsForRepoRequest(args [2]string, argsEscaped 
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -83002,6 +85090,9 @@ func (s *Server) handleReposEnableLfsForRepoRequest(args [2]string, argsEscaped 
 //
 // [About security alerts for vulnerable dependencies]: https://help.github.com/en/articles/about-security-alerts-for-vulnerable-dependencies
 func (s *Server) handleReposEnableVulnerabilityAlertsRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/vulnerability-alerts"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -83104,7 +85195,8 @@ func (s *Server) handleReposEnableVulnerabilityAlertsRequest(args [2]string, arg
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -83150,6 +85242,9 @@ func (s *Server) handleReposEnableVulnerabilityAlertsRequest(args [2]string, arg
 //
 // GET /repos/{owner}/{repo}
 func (s *Server) handleReposGetRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -83252,7 +85347,8 @@ func (s *Server) handleReposGetRequest(args [2]string, argsEscaped bool, w http.
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -83306,6 +85402,9 @@ func (s *Server) handleReposGetRequest(args [2]string, argsEscaped bool, w http.
 //
 // [GitHub's products]: https://help.github.com/github/getting-started-with-github/githubs-products
 func (s *Server) handleReposGetAccessRestrictionsRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/branches/{branch}/protection/restrictions"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -83412,7 +85511,8 @@ func (s *Server) handleReposGetAccessRestrictionsRequest(args [3]string, argsEsc
 					In:   "path",
 				}: params.Branch,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -83462,6 +85562,9 @@ func (s *Server) handleReposGetAccessRestrictionsRequest(args [3]string, argsEsc
 //
 // [GitHub's products]: https://help.github.com/github/getting-started-with-github/githubs-products
 func (s *Server) handleReposGetAdminBranchProtectionRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/branches/{branch}/protection/enforce_admins"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -83568,7 +85671,8 @@ func (s *Server) handleReposGetAdminBranchProtectionRequest(args [3]string, args
 					In:   "path",
 				}: params.Branch,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -83618,6 +85722,9 @@ func (s *Server) handleReposGetAdminBranchProtectionRequest(args [3]string, args
 //
 // [GitHub's products]: https://help.github.com/github/getting-started-with-github/githubs-products
 func (s *Server) handleReposGetAllStatusCheckContextsRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/branches/{branch}/protection/required_status_checks/contexts"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -83724,7 +85831,8 @@ func (s *Server) handleReposGetAllStatusCheckContextsRequest(args [3]string, arg
 					In:   "path",
 				}: params.Branch,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -83769,6 +85877,9 @@ func (s *Server) handleReposGetAllStatusCheckContextsRequest(args [3]string, arg
 //
 // GET /repos/{owner}/{repo}/topics
 func (s *Server) handleReposGetAllTopicsRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/topics"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -83879,7 +85990,8 @@ func (s *Server) handleReposGetAllTopicsRequest(args [2]string, argsEscaped bool
 					In:   "query",
 				}: params.PerPage,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -83932,6 +86044,9 @@ func (s *Server) handleReposGetAllTopicsRequest(args [2]string, argsEscaped bool
 //
 // [GitHub's products]: https://help.github.com/github/getting-started-with-github/githubs-products
 func (s *Server) handleReposGetAppsWithAccessToProtectedBranchRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/branches/{branch}/protection/restrictions/apps"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -84038,7 +86153,8 @@ func (s *Server) handleReposGetAppsWithAccessToProtectedBranchRequest(args [3]st
 					In:   "path",
 				}: params.Branch,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -84085,6 +86201,9 @@ func (s *Server) handleReposGetAppsWithAccessToProtectedBranchRequest(args [3]st
 //
 // GET /repos/{owner}/{repo}/autolinks/{autolink_id}
 func (s *Server) handleReposGetAutolinkRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/autolinks/{autolink_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -84191,7 +86310,8 @@ func (s *Server) handleReposGetAutolinkRequest(args [3]string, argsEscaped bool,
 					In:   "path",
 				}: params.AutolinkID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -84236,6 +86356,9 @@ func (s *Server) handleReposGetAutolinkRequest(args [3]string, argsEscaped bool,
 //
 // GET /repos/{owner}/{repo}/branches/{branch}
 func (s *Server) handleReposGetBranchRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/branches/{branch}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -84342,7 +86465,8 @@ func (s *Server) handleReposGetBranchRequest(args [3]string, argsEscaped bool, w
 					In:   "path",
 				}: params.Branch,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -84392,6 +86516,9 @@ func (s *Server) handleReposGetBranchRequest(args [3]string, argsEscaped bool, w
 //
 // [GitHub's products]: https://help.github.com/github/getting-started-with-github/githubs-products
 func (s *Server) handleReposGetBranchProtectionRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/branches/{branch}/protection"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -84498,7 +86625,8 @@ func (s *Server) handleReposGetBranchProtectionRequest(args [3]string, argsEscap
 					In:   "path",
 				}: params.Branch,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -84544,6 +86672,9 @@ func (s *Server) handleReposGetBranchProtectionRequest(args [3]string, argsEscap
 //
 // GET /repos/{owner}/{repo}/traffic/clones
 func (s *Server) handleReposGetClonesRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/traffic/clones"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -84650,7 +86781,8 @@ func (s *Server) handleReposGetClonesRequest(args [2]string, argsEscaped bool, w
 					In:   "query",
 				}: params.Per,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -84695,6 +86827,9 @@ func (s *Server) handleReposGetClonesRequest(args [2]string, argsEscaped bool, w
 //
 // GET /repos/{owner}/{repo}/stats/code_frequency
 func (s *Server) handleReposGetCodeFrequencyStatsRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/stats/code_frequency"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -84797,7 +86932,8 @@ func (s *Server) handleReposGetCodeFrequencyStatsRequest(args [2]string, argsEsc
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -84843,6 +86979,9 @@ func (s *Server) handleReposGetCodeFrequencyStatsRequest(args [2]string, argsEsc
 //
 // GET /repos/{owner}/{repo}/collaborators/{username}/permission
 func (s *Server) handleReposGetCollaboratorPermissionLevelRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/collaborators/{username}/permission"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -84949,7 +87088,8 @@ func (s *Server) handleReposGetCollaboratorPermissionLevelRequest(args [3]string
 					In:   "path",
 				}: params.Username,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -85006,6 +87146,9 @@ func (s *Server) handleReposGetCollaboratorPermissionLevelRequest(args [3]string
 //
 // [paginates]: https://docs.github.com/rest/overview/resources-in-the-rest-api#pagination
 func (s *Server) handleReposGetCombinedStatusForRefRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/commits/{ref}/status"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -85120,7 +87263,8 @@ func (s *Server) handleReposGetCombinedStatusForRefRequest(args [3]string, argsE
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -85209,6 +87353,9 @@ func (s *Server) handleReposGetCombinedStatusForRefRequest(args [3]string, argsE
 //
 // [media type]: https://docs.github.com/rest/overview/media-types/#commits-commit-comparison-and-pull-requests
 func (s *Server) handleReposGetCommitRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/commits/{ref}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -85323,7 +87470,8 @@ func (s *Server) handleReposGetCommitRequest(args [3]string, argsEscaped bool, w
 					In:   "path",
 				}: params.Ref,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -85369,6 +87517,9 @@ func (s *Server) handleReposGetCommitRequest(args [3]string, argsEscaped bool, w
 //
 // GET /repos/{owner}/{repo}/stats/commit_activity
 func (s *Server) handleReposGetCommitActivityStatsRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/stats/commit_activity"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -85471,7 +87622,8 @@ func (s *Server) handleReposGetCommitActivityStatsRequest(args [2]string, argsEs
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -85516,6 +87668,9 @@ func (s *Server) handleReposGetCommitActivityStatsRequest(args [2]string, argsEs
 //
 // GET /repos/{owner}/{repo}/comments/{comment_id}
 func (s *Server) handleReposGetCommitCommentRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/comments/{comment_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -85622,7 +87777,8 @@ func (s *Server) handleReposGetCommitCommentRequest(args [3]string, argsEscaped 
 					In:   "path",
 				}: params.CommentID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -85679,6 +87835,9 @@ func (s *Server) handleReposGetCommitCommentRequest(args [3]string, argsEscaped 
 // [GitHub's products]: https://help.github.com/github/getting-started-with-github/githubs-products
 // [Signing commits with GPG]: https://help.github.com/articles/signing-commits-with-gpg
 func (s *Server) handleReposGetCommitSignatureProtectionRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/branches/{branch}/protection/required_signatures"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -85785,7 +87944,8 @@ func (s *Server) handleReposGetCommitSignatureProtectionRequest(args [3]string, 
 					In:   "path",
 				}: params.Branch,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -85839,6 +87999,9 @@ func (s *Server) handleReposGetCommitSignatureProtectionRequest(args [3]string, 
 //
 // GET /repos/{owner}/{repo}/community/profile
 func (s *Server) handleReposGetCommunityProfileMetricsRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/community/profile"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -85941,7 +88104,8 @@ func (s *Server) handleReposGetCommunityProfileMetricsRequest(args [2]string, ar
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -85994,6 +88158,9 @@ func (s *Server) handleReposGetCommunityProfileMetricsRequest(args [2]string, ar
 //
 // [Unix timestamp]: http://en.wikipedia.org/wiki/Unix_time
 func (s *Server) handleReposGetContributorsStatsRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/stats/contributors"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -86096,7 +88263,8 @@ func (s *Server) handleReposGetContributorsStatsRequest(args [2]string, argsEsca
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -86141,6 +88309,9 @@ func (s *Server) handleReposGetContributorsStatsRequest(args [2]string, argsEsca
 //
 // GET /repos/{owner}/{repo}/keys/{key_id}
 func (s *Server) handleReposGetDeployKeyRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/keys/{key_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -86247,7 +88418,8 @@ func (s *Server) handleReposGetDeployKeyRequest(args [3]string, argsEscaped bool
 					In:   "path",
 				}: params.KeyID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -86292,6 +88464,9 @@ func (s *Server) handleReposGetDeployKeyRequest(args [3]string, argsEscaped bool
 //
 // GET /repos/{owner}/{repo}/deployments/{deployment_id}
 func (s *Server) handleReposGetDeploymentRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/deployments/{deployment_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -86398,7 +88573,8 @@ func (s *Server) handleReposGetDeploymentRequest(args [3]string, argsEscaped boo
 					In:   "path",
 				}: params.DeploymentID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -86443,6 +88619,9 @@ func (s *Server) handleReposGetDeploymentRequest(args [3]string, argsEscaped boo
 //
 // GET /repos/{owner}/{repo}/deployments/{deployment_id}/statuses/{status_id}
 func (s *Server) handleReposGetDeploymentStatusRequest(args [4]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/deployments/{deployment_id}/statuses/{status_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -86553,7 +88732,8 @@ func (s *Server) handleReposGetDeploymentStatusRequest(args [4]string, argsEscap
 					In:   "path",
 				}: params.StatusID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -86598,6 +88778,9 @@ func (s *Server) handleReposGetDeploymentStatusRequest(args [4]string, argsEscap
 //
 // GET /repos/{owner}/{repo}/pages/builds/latest
 func (s *Server) handleReposGetLatestPagesBuildRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/pages/builds/latest"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -86700,7 +88883,8 @@ func (s *Server) handleReposGetLatestPagesBuildRequest(args [2]string, argsEscap
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -86749,6 +88933,9 @@ func (s *Server) handleReposGetLatestPagesBuildRequest(args [2]string, argsEscap
 //
 // GET /repos/{owner}/{repo}/releases/latest
 func (s *Server) handleReposGetLatestReleaseRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/releases/latest"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -86851,7 +89038,8 @@ func (s *Server) handleReposGetLatestReleaseRequest(args [2]string, argsEscaped 
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -86896,6 +89084,9 @@ func (s *Server) handleReposGetLatestReleaseRequest(args [2]string, argsEscaped 
 //
 // GET /repos/{owner}/{repo}/pages
 func (s *Server) handleReposGetPagesRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/pages"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -86998,7 +89189,8 @@ func (s *Server) handleReposGetPagesRequest(args [2]string, argsEscaped bool, w 
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -87043,6 +89235,9 @@ func (s *Server) handleReposGetPagesRequest(args [2]string, argsEscaped bool, w 
 //
 // GET /repos/{owner}/{repo}/pages/builds/{build_id}
 func (s *Server) handleReposGetPagesBuildRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/pages/builds/{build_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -87149,7 +89344,8 @@ func (s *Server) handleReposGetPagesBuildRequest(args [3]string, argsEscaped boo
 					In:   "path",
 				}: params.BuildID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -87202,6 +89398,9 @@ func (s *Server) handleReposGetPagesBuildRequest(args [3]string, argsEscaped boo
 //
 // GET /repos/{owner}/{repo}/pages/health
 func (s *Server) handleReposGetPagesHealthCheckRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/pages/health"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -87304,7 +89503,8 @@ func (s *Server) handleReposGetPagesHealthCheckRequest(args [2]string, argsEscap
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -87353,6 +89553,9 @@ func (s *Server) handleReposGetPagesHealthCheckRequest(args [2]string, argsEscap
 //
 // GET /repos/{owner}/{repo}/stats/participation
 func (s *Server) handleReposGetParticipationStatsRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/stats/participation"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -87455,7 +89658,8 @@ func (s *Server) handleReposGetParticipationStatsRequest(args [2]string, argsEsc
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -87505,6 +89709,9 @@ func (s *Server) handleReposGetParticipationStatsRequest(args [2]string, argsEsc
 //
 // [GitHub's products]: https://help.github.com/github/getting-started-with-github/githubs-products
 func (s *Server) handleReposGetPullRequestReviewProtectionRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/branches/{branch}/protection/required_pull_request_reviews"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -87611,7 +89818,8 @@ func (s *Server) handleReposGetPullRequestReviewProtectionRequest(args [3]string
 					In:   "path",
 				}: params.Branch,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -87663,6 +89871,9 @@ func (s *Server) handleReposGetPullRequestReviewProtectionRequest(args [3]string
 //
 // GET /repos/{owner}/{repo}/stats/punch_card
 func (s *Server) handleReposGetPunchCardStatsRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/stats/punch_card"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -87765,7 +89976,8 @@ func (s *Server) handleReposGetPunchCardStatsRequest(args [2]string, argsEscaped
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -87814,6 +90026,9 @@ func (s *Server) handleReposGetPunchCardStatsRequest(args [2]string, argsEscaped
 //
 // [custom media types]: https://docs.github.com/rest/reference/repos#custom-media-types
 func (s *Server) handleReposGetReadmeRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/readme"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -87920,7 +90135,8 @@ func (s *Server) handleReposGetReadmeRequest(args [2]string, argsEscaped bool, w
 					In:   "query",
 				}: params.Ref,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -87969,6 +90185,9 @@ func (s *Server) handleReposGetReadmeRequest(args [2]string, argsEscaped bool, w
 //
 // [custom media types]: https://docs.github.com/rest/reference/repos#custom-media-types
 func (s *Server) handleReposGetReadmeInDirectoryRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/readme/{dir}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -88079,7 +90298,8 @@ func (s *Server) handleReposGetReadmeInDirectoryRequest(args [3]string, argsEsca
 					In:   "query",
 				}: params.Ref,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -88127,6 +90347,9 @@ func (s *Server) handleReposGetReadmeInDirectoryRequest(args [3]string, argsEsca
 //
 // [hypermedia resource]: https://docs.github.com/rest/overview/resources-in-the-rest-api#hypermedia
 func (s *Server) handleReposGetReleaseRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/releases/{release_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -88233,7 +90456,8 @@ func (s *Server) handleReposGetReleaseRequest(args [3]string, argsEscaped bool, 
 					In:   "path",
 				}: params.ReleaseID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -88282,6 +90506,9 @@ func (s *Server) handleReposGetReleaseRequest(args [3]string, argsEscaped bool, 
 //
 // [application/octet-stream]: https://docs.github.com/rest/overview/media-types
 func (s *Server) handleReposGetReleaseAssetRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/releases/assets/{asset_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -88388,7 +90615,8 @@ func (s *Server) handleReposGetReleaseAssetRequest(args [3]string, argsEscaped b
 					In:   "path",
 				}: params.AssetID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -88433,6 +90661,9 @@ func (s *Server) handleReposGetReleaseAssetRequest(args [3]string, argsEscaped b
 //
 // GET /repos/{owner}/{repo}/releases/tags/{tag}
 func (s *Server) handleReposGetReleaseByTagRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/releases/tags/{tag}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -88539,7 +90770,8 @@ func (s *Server) handleReposGetReleaseByTagRequest(args [3]string, argsEscaped b
 					In:   "path",
 				}: params.Tag,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -88589,6 +90821,9 @@ func (s *Server) handleReposGetReleaseByTagRequest(args [3]string, argsEscaped b
 //
 // [GitHub's products]: https://help.github.com/github/getting-started-with-github/githubs-products
 func (s *Server) handleReposGetStatusChecksProtectionRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/branches/{branch}/protection/required_status_checks"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -88695,7 +90930,8 @@ func (s *Server) handleReposGetStatusChecksProtectionRequest(args [3]string, arg
 					In:   "path",
 				}: params.Branch,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -88747,6 +90983,9 @@ func (s *Server) handleReposGetStatusChecksProtectionRequest(args [3]string, arg
 //
 // [GitHub's products]: https://help.github.com/github/getting-started-with-github/githubs-products
 func (s *Server) handleReposGetTeamsWithAccessToProtectedBranchRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/branches/{branch}/protection/restrictions/teams"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -88853,7 +91092,8 @@ func (s *Server) handleReposGetTeamsWithAccessToProtectedBranchRequest(args [3]s
 					In:   "path",
 				}: params.Branch,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -88898,6 +91138,9 @@ func (s *Server) handleReposGetTeamsWithAccessToProtectedBranchRequest(args [3]s
 //
 // GET /repos/{owner}/{repo}/traffic/popular/paths
 func (s *Server) handleReposGetTopPathsRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/traffic/popular/paths"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -89000,7 +91243,8 @@ func (s *Server) handleReposGetTopPathsRequest(args [2]string, argsEscaped bool,
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -89045,6 +91289,9 @@ func (s *Server) handleReposGetTopPathsRequest(args [2]string, argsEscaped bool,
 //
 // GET /repos/{owner}/{repo}/traffic/popular/referrers
 func (s *Server) handleReposGetTopReferrersRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/traffic/popular/referrers"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -89147,7 +91394,8 @@ func (s *Server) handleReposGetTopReferrersRequest(args [2]string, argsEscaped b
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -89199,6 +91447,9 @@ func (s *Server) handleReposGetTopReferrersRequest(args [2]string, argsEscaped b
 //
 // [GitHub's products]: https://help.github.com/github/getting-started-with-github/githubs-products
 func (s *Server) handleReposGetUsersWithAccessToProtectedBranchRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/branches/{branch}/protection/restrictions/users"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -89305,7 +91556,8 @@ func (s *Server) handleReposGetUsersWithAccessToProtectedBranchRequest(args [3]s
 					In:   "path",
 				}: params.Branch,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -89351,6 +91603,9 @@ func (s *Server) handleReposGetUsersWithAccessToProtectedBranchRequest(args [3]s
 //
 // GET /repos/{owner}/{repo}/traffic/views
 func (s *Server) handleReposGetViewsRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/traffic/views"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -89457,7 +91712,8 @@ func (s *Server) handleReposGetViewsRequest(args [2]string, argsEscaped bool, w 
 					In:   "query",
 				}: params.Per,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -89505,6 +91761,9 @@ func (s *Server) handleReposGetViewsRequest(args [2]string, argsEscaped bool, w 
 //
 // GET /repos/{owner}/{repo}/hooks/{hook_id}
 func (s *Server) handleReposGetWebhookRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/hooks/{hook_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -89611,7 +91870,8 @@ func (s *Server) handleReposGetWebhookRequest(args [3]string, argsEscaped bool, 
 					In:   "path",
 				}: params.HookID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -89662,6 +91922,9 @@ func (s *Server) handleReposGetWebhookRequest(args [3]string, argsEscaped bool, 
 //
 // GET /repos/{owner}/{repo}/hooks/{hook_id}/config
 func (s *Server) handleReposGetWebhookConfigForRepoRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/hooks/{hook_id}/config"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -89768,7 +92031,8 @@ func (s *Server) handleReposGetWebhookConfigForRepoRequest(args [3]string, argsE
 					In:   "path",
 				}: params.HookID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -89813,6 +92077,9 @@ func (s *Server) handleReposGetWebhookConfigForRepoRequest(args [3]string, argsE
 //
 // GET /repos/{owner}/{repo}/hooks/{hook_id}/deliveries/{delivery_id}
 func (s *Server) handleReposGetWebhookDeliveryRequest(args [4]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/hooks/{hook_id}/deliveries/{delivery_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -89923,7 +92190,8 @@ func (s *Server) handleReposGetWebhookDeliveryRequest(args [4]string, argsEscape
 					In:   "path",
 				}: params.DeliveryID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -89970,6 +92238,9 @@ func (s *Server) handleReposGetWebhookDeliveryRequest(args [4]string, argsEscape
 //
 // GET /repos/{owner}/{repo}/autolinks
 func (s *Server) handleReposListAutolinksRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/autolinks"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -90076,7 +92347,8 @@ func (s *Server) handleReposListAutolinksRequest(args [2]string, argsEscaped boo
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -90121,6 +92393,9 @@ func (s *Server) handleReposListAutolinksRequest(args [2]string, argsEscaped boo
 //
 // GET /repos/{owner}/{repo}/branches
 func (s *Server) handleReposListBranchesRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/branches"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -90235,7 +92510,8 @@ func (s *Server) handleReposListBranchesRequest(args [2]string, argsEscaped bool
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -90287,6 +92563,9 @@ func (s *Server) handleReposListBranchesRequest(args [2]string, argsEscaped bool
 //
 // [GitHub's products]: https://help.github.com/github/getting-started-with-github/githubs-products
 func (s *Server) handleReposListBranchesForHeadCommitRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/commits/{commit_sha}/branches-where-head"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -90393,7 +92672,8 @@ func (s *Server) handleReposListBranchesForHeadCommitRequest(args [3]string, arg
 					In:   "path",
 				}: params.CommitSha,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -90443,6 +92723,9 @@ func (s *Server) handleReposListBranchesForHeadCommitRequest(args [3]string, arg
 //
 // GET /repos/{owner}/{repo}/collaborators
 func (s *Server) handleReposListCollaboratorsRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/collaborators"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -90557,7 +92840,8 @@ func (s *Server) handleReposListCollaboratorsRequest(args [2]string, argsEscaped
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -90602,6 +92886,9 @@ func (s *Server) handleReposListCollaboratorsRequest(args [2]string, argsEscaped
 //
 // GET /repos/{owner}/{repo}/commits/{commit_sha}/comments
 func (s *Server) handleReposListCommentsForCommitRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/commits/{commit_sha}/comments"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -90716,7 +93003,8 @@ func (s *Server) handleReposListCommentsForCommitRequest(args [3]string, argsEsc
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -90767,6 +93055,9 @@ func (s *Server) handleReposListCommentsForCommitRequest(args [3]string, argsEsc
 // [these custom media types]: https://docs.github.com/rest/reference/repos#custom-media-types
 // [here]: https://docs.github.com/rest/overview/media-types/
 func (s *Server) handleReposListCommitCommentsForRepoRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/comments"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -90877,7 +93168,8 @@ func (s *Server) handleReposListCommitCommentsForRepoRequest(args [2]string, arg
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -90926,6 +93218,9 @@ func (s *Server) handleReposListCommitCommentsForRepoRequest(args [2]string, arg
 //
 // GET /repos/{owner}/{repo}/commits/{ref}/statuses
 func (s *Server) handleReposListCommitStatusesForRefRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/commits/{ref}/statuses"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -91040,7 +93335,8 @@ func (s *Server) handleReposListCommitStatusesForRefRequest(args [3]string, args
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -91113,6 +93409,9 @@ func (s *Server) handleReposListCommitStatusesForRefRequest(args [3]string, args
 //
 // GET /repos/{owner}/{repo}/commits
 func (s *Server) handleReposListCommitsRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/commits"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -91243,7 +93542,8 @@ func (s *Server) handleReposListCommitsRequest(args [2]string, argsEscaped bool,
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -91295,6 +93595,9 @@ func (s *Server) handleReposListCommitsRequest(args [2]string, argsEscaped bool,
 //
 // GET /repos/{owner}/{repo}/contributors
 func (s *Server) handleReposListContributorsRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/contributors"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -91409,7 +93712,8 @@ func (s *Server) handleReposListContributorsRequest(args [2]string, argsEscaped 
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -91454,6 +93758,9 @@ func (s *Server) handleReposListContributorsRequest(args [2]string, argsEscaped 
 //
 // GET /repos/{owner}/{repo}/keys
 func (s *Server) handleReposListDeployKeysRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/keys"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -91564,7 +93871,8 @@ func (s *Server) handleReposListDeployKeysRequest(args [2]string, argsEscaped bo
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -91609,6 +93917,9 @@ func (s *Server) handleReposListDeployKeysRequest(args [2]string, argsEscaped bo
 //
 // GET /repos/{owner}/{repo}/deployments/{deployment_id}/statuses
 func (s *Server) handleReposListDeploymentStatusesRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/deployments/{deployment_id}/statuses"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -91723,7 +94034,8 @@ func (s *Server) handleReposListDeploymentStatusesRequest(args [3]string, argsEs
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -91768,6 +94080,9 @@ func (s *Server) handleReposListDeploymentStatusesRequest(args [3]string, argsEs
 //
 // GET /repos/{owner}/{repo}/deployments
 func (s *Server) handleReposListDeploymentsRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/deployments"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -91894,7 +94209,8 @@ func (s *Server) handleReposListDeploymentsRequest(args [2]string, argsEscaped b
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -91943,6 +94259,9 @@ func (s *Server) handleReposListDeploymentsRequest(args [2]string, argsEscaped b
 //
 // GET /user/repos
 func (s *Server) handleReposListForAuthenticatedUserRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/user/repos"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -92073,7 +94392,8 @@ func (s *Server) handleReposListForAuthenticatedUserRequest(args [0]string, args
 					In:   "query",
 				}: params.Before,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -92118,6 +94438,9 @@ func (s *Server) handleReposListForAuthenticatedUserRequest(args [0]string, args
 //
 // GET /orgs/{org}/repos
 func (s *Server) handleReposListForOrgRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/repos"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -92236,7 +94559,8 @@ func (s *Server) handleReposListForOrgRequest(args [1]string, argsEscaped bool, 
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -92282,6 +94606,9 @@ func (s *Server) handleReposListForOrgRequest(args [1]string, argsEscaped bool, 
 //
 // GET /users/{username}/repos
 func (s *Server) handleReposListForUserRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/users/{username}/repos"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -92400,7 +94727,8 @@ func (s *Server) handleReposListForUserRequest(args [1]string, argsEscaped bool,
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -92445,6 +94773,9 @@ func (s *Server) handleReposListForUserRequest(args [1]string, argsEscaped bool,
 //
 // GET /repos/{owner}/{repo}/forks
 func (s *Server) handleReposListForksRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/forks"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -92559,7 +94890,8 @@ func (s *Server) handleReposListForksRequest(args [2]string, argsEscaped bool, w
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -92605,6 +94937,9 @@ func (s *Server) handleReposListForksRequest(args [2]string, argsEscaped bool, w
 //
 // GET /repos/{owner}/{repo}/invitations
 func (s *Server) handleReposListInvitationsRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/invitations"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -92715,7 +95050,8 @@ func (s *Server) handleReposListInvitationsRequest(args [2]string, argsEscaped b
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -92761,6 +95097,9 @@ func (s *Server) handleReposListInvitationsRequest(args [2]string, argsEscaped b
 //
 // GET /user/repository_invitations
 func (s *Server) handleReposListInvitationsForAuthenticatedUserRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/user/repository_invitations"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -92863,7 +95202,8 @@ func (s *Server) handleReposListInvitationsForAuthenticatedUserRequest(args [0]s
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -92909,6 +95249,9 @@ func (s *Server) handleReposListInvitationsForAuthenticatedUserRequest(args [0]s
 //
 // GET /repos/{owner}/{repo}/languages
 func (s *Server) handleReposListLanguagesRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/languages"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -93011,7 +95354,8 @@ func (s *Server) handleReposListLanguagesRequest(args [2]string, argsEscaped boo
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -93056,6 +95400,9 @@ func (s *Server) handleReposListLanguagesRequest(args [2]string, argsEscaped boo
 //
 // GET /repos/{owner}/{repo}/pages/builds
 func (s *Server) handleReposListPagesBuildsRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/pages/builds"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -93166,7 +95513,8 @@ func (s *Server) handleReposListPagesBuildsRequest(args [2]string, argsEscaped b
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -93220,6 +95568,9 @@ func (s *Server) handleReposListPagesBuildsRequest(args [2]string, argsEscaped b
 //
 // [Link header]: https://docs.github.com/rest/overview/resources-in-the-rest-api#link-header
 func (s *Server) handleReposListPublicRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repositories"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -93318,7 +95669,8 @@ func (s *Server) handleReposListPublicRequest(args [0]string, argsEscaped bool, 
 					In:   "query",
 				}: params.Since,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -93370,6 +95722,9 @@ func (s *Server) handleReposListPublicRequest(args [0]string, argsEscaped bool, 
 //
 // [List pull requests]: https://docs.github.com/rest/reference/pulls#list-pull-requests
 func (s *Server) handleReposListPullRequestsAssociatedWithCommitRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/commits/{commit_sha}/pulls"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -93484,7 +95839,8 @@ func (s *Server) handleReposListPullRequestsAssociatedWithCommitRequest(args [3]
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -93529,6 +95885,9 @@ func (s *Server) handleReposListPullRequestsAssociatedWithCommitRequest(args [3]
 //
 // GET /repos/{owner}/{repo}/releases/{release_id}/assets
 func (s *Server) handleReposListReleaseAssetsRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/releases/{release_id}/assets"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -93643,7 +96002,8 @@ func (s *Server) handleReposListReleaseAssetsRequest(args [3]string, argsEscaped
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -93694,6 +96054,9 @@ func (s *Server) handleReposListReleaseAssetsRequest(args [3]string, argsEscaped
 //
 // [Repository Tags API]: https://docs.github.com/rest/reference/repos#list-repository-tags
 func (s *Server) handleReposListReleasesRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/releases"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -93804,7 +96167,8 @@ func (s *Server) handleReposListReleasesRequest(args [2]string, argsEscaped bool
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -93849,6 +96213,9 @@ func (s *Server) handleReposListReleasesRequest(args [2]string, argsEscaped bool
 //
 // GET /repos/{owner}/{repo}/tags
 func (s *Server) handleReposListTagsRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/tags"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -93959,7 +96326,8 @@ func (s *Server) handleReposListTagsRequest(args [2]string, argsEscaped bool, w 
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -94004,6 +96372,9 @@ func (s *Server) handleReposListTagsRequest(args [2]string, argsEscaped bool, w 
 //
 // GET /repos/{owner}/{repo}/teams
 func (s *Server) handleReposListTeamsRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/teams"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -94114,7 +96485,8 @@ func (s *Server) handleReposListTeamsRequest(args [2]string, argsEscaped bool, w
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -94159,6 +96531,9 @@ func (s *Server) handleReposListTeamsRequest(args [2]string, argsEscaped bool, w
 //
 // GET /repos/{owner}/{repo}/hooks/{hook_id}/deliveries
 func (s *Server) handleReposListWebhookDeliveriesRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/hooks/{hook_id}/deliveries"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -94273,7 +96648,8 @@ func (s *Server) handleReposListWebhookDeliveriesRequest(args [3]string, argsEsc
 					In:   "query",
 				}: params.Cursor,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -94318,6 +96694,9 @@ func (s *Server) handleReposListWebhookDeliveriesRequest(args [3]string, argsEsc
 //
 // GET /repos/{owner}/{repo}/hooks
 func (s *Server) handleReposListWebhooksRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/hooks"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -94428,7 +96807,8 @@ func (s *Server) handleReposListWebhooksRequest(args [2]string, argsEscaped bool
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -94473,6 +96853,9 @@ func (s *Server) handleReposListWebhooksRequest(args [2]string, argsEscaped bool
 //
 // POST /repos/{owner}/{repo}/merges
 func (s *Server) handleReposMergeRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/merges"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -94590,7 +96973,8 @@ func (s *Server) handleReposMergeRequest(args [2]string, argsEscaped bool, w htt
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -94637,6 +97021,9 @@ func (s *Server) handleReposMergeRequest(args [2]string, argsEscaped bool, w htt
 //
 // POST /repos/{owner}/{repo}/merge-upstream
 func (s *Server) handleReposMergeUpstreamRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/merge-upstream"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -94754,7 +97141,8 @@ func (s *Server) handleReposMergeUpstreamRequest(args [2]string, argsEscaped boo
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -94801,6 +97189,9 @@ func (s *Server) handleReposMergeUpstreamRequest(args [2]string, argsEscaped boo
 //
 // [ping event]: https://docs.github.com/webhooks/#ping-event
 func (s *Server) handleReposPingWebhookRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/hooks/{hook_id}/pings"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -94907,7 +97298,8 @@ func (s *Server) handleReposPingWebhookRequest(args [3]string, argsEscaped bool,
 					In:   "path",
 				}: params.HookID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -94952,6 +97344,9 @@ func (s *Server) handleReposPingWebhookRequest(args [3]string, argsEscaped bool,
 //
 // POST /repos/{owner}/{repo}/hooks/{hook_id}/deliveries/{delivery_id}/attempts
 func (s *Server) handleReposRedeliverWebhookDeliveryRequest(args [4]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/hooks/{hook_id}/deliveries/{delivery_id}/attempts"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -95062,7 +97457,8 @@ func (s *Server) handleReposRedeliverWebhookDeliveryRequest(args [4]string, args
 					In:   "path",
 				}: params.DeliveryID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -95119,6 +97515,9 @@ func (s *Server) handleReposRedeliverWebhookDeliveryRequest(args [4]string, args
 //
 // [GitHub's products]: https://help.github.com/github/getting-started-with-github/githubs-products
 func (s *Server) handleReposRemoveAppAccessRestrictionsRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/branches/{branch}/protection/restrictions/apps"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -95240,7 +97639,8 @@ func (s *Server) handleReposRemoveAppAccessRestrictionsRequest(args [3]string, a
 					In:   "path",
 				}: params.Branch,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -95285,6 +97685,9 @@ func (s *Server) handleReposRemoveAppAccessRestrictionsRequest(args [3]string, a
 //
 // DELETE /repos/{owner}/{repo}/collaborators/{username}
 func (s *Server) handleReposRemoveCollaboratorRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/collaborators/{username}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -95391,7 +97794,8 @@ func (s *Server) handleReposRemoveCollaboratorRequest(args [3]string, argsEscape
 					In:   "path",
 				}: params.Username,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -95441,6 +97845,9 @@ func (s *Server) handleReposRemoveCollaboratorRequest(args [3]string, argsEscape
 //
 // [GitHub's products]: https://help.github.com/github/getting-started-with-github/githubs-products
 func (s *Server) handleReposRemoveStatusCheckContextsRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/branches/{branch}/protection/required_status_checks/contexts"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -95562,7 +97969,8 @@ func (s *Server) handleReposRemoveStatusCheckContextsRequest(args [3]string, arg
 					In:   "path",
 				}: params.Branch,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -95612,6 +98020,9 @@ func (s *Server) handleReposRemoveStatusCheckContextsRequest(args [3]string, arg
 //
 // [GitHub's products]: https://help.github.com/github/getting-started-with-github/githubs-products
 func (s *Server) handleReposRemoveStatusCheckProtectionRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/branches/{branch}/protection/required_status_checks"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -95718,7 +98129,8 @@ func (s *Server) handleReposRemoveStatusCheckProtectionRequest(args [3]string, a
 					In:   "path",
 				}: params.Branch,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -95775,6 +98187,9 @@ func (s *Server) handleReposRemoveStatusCheckProtectionRequest(args [3]string, a
 //
 // [GitHub's products]: https://help.github.com/github/getting-started-with-github/githubs-products
 func (s *Server) handleReposRemoveTeamAccessRestrictionsRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/branches/{branch}/protection/restrictions/teams"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -95896,7 +98311,8 @@ func (s *Server) handleReposRemoveTeamAccessRestrictionsRequest(args [3]string, 
 					In:   "path",
 				}: params.Branch,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -95952,6 +98368,9 @@ func (s *Server) handleReposRemoveTeamAccessRestrictionsRequest(args [3]string, 
 //
 // [GitHub's products]: https://help.github.com/github/getting-started-with-github/githubs-products
 func (s *Server) handleReposRemoveUserAccessRestrictionsRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/branches/{branch}/protection/restrictions/users"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -96073,7 +98492,8 @@ func (s *Server) handleReposRemoveUserAccessRestrictionsRequest(args [3]string, 
 					In:   "path",
 				}: params.Branch,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -96137,6 +98557,9 @@ func (s *Server) handleReposRemoveUserAccessRestrictionsRequest(args [3]string, 
 //
 // [Renaming a branch]: https://docs.github.com/github/administering-a-repository/renaming-a-branch
 func (s *Server) handleReposRenameBranchRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/branches/{branch}/rename"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -96258,7 +98681,8 @@ func (s *Server) handleReposRenameBranchRequest(args [3]string, argsEscaped bool
 					In:   "path",
 				}: params.Branch,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -96303,6 +98727,9 @@ func (s *Server) handleReposRenameBranchRequest(args [3]string, argsEscaped bool
 //
 // PUT /repos/{owner}/{repo}/topics
 func (s *Server) handleReposReplaceAllTopicsRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/topics"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -96420,7 +98847,8 @@ func (s *Server) handleReposReplaceAllTopicsRequest(args [2]string, argsEscaped 
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -96471,6 +98899,9 @@ func (s *Server) handleReposReplaceAllTopicsRequest(args [2]string, argsEscaped 
 //
 // POST /repos/{owner}/{repo}/pages/builds
 func (s *Server) handleReposRequestPagesBuildRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/pages/builds"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -96573,7 +99004,8 @@ func (s *Server) handleReposRequestPagesBuildRequest(args [2]string, argsEscaped
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -96626,6 +99058,9 @@ func (s *Server) handleReposRequestPagesBuildRequest(args [2]string, argsEscaped
 //
 // [GitHub's products]: https://help.github.com/github/getting-started-with-github/githubs-products
 func (s *Server) handleReposSetAdminBranchProtectionRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/branches/{branch}/protection/enforce_admins"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -96732,7 +99167,8 @@ func (s *Server) handleReposSetAdminBranchProtectionRequest(args [3]string, args
 					In:   "path",
 				}: params.Branch,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -96791,6 +99227,9 @@ func (s *Server) handleReposSetAdminBranchProtectionRequest(args [3]string, args
 //
 // [GitHub's products]: https://help.github.com/github/getting-started-with-github/githubs-products
 func (s *Server) handleReposSetAppAccessRestrictionsRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/branches/{branch}/protection/restrictions/apps"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -96912,7 +99351,8 @@ func (s *Server) handleReposSetAppAccessRestrictionsRequest(args [3]string, args
 					In:   "path",
 				}: params.Branch,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -96962,6 +99402,9 @@ func (s *Server) handleReposSetAppAccessRestrictionsRequest(args [3]string, args
 //
 // [GitHub's products]: https://help.github.com/github/getting-started-with-github/githubs-products
 func (s *Server) handleReposSetStatusCheckContextsRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/branches/{branch}/protection/required_status_checks/contexts"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -97083,7 +99526,8 @@ func (s *Server) handleReposSetStatusCheckContextsRequest(args [3]string, argsEs
 					In:   "path",
 				}: params.Branch,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -97141,6 +99585,9 @@ func (s *Server) handleReposSetStatusCheckContextsRequest(args [3]string, argsEs
 //
 // [GitHub's products]: https://help.github.com/github/getting-started-with-github/githubs-products
 func (s *Server) handleReposSetTeamAccessRestrictionsRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/branches/{branch}/protection/restrictions/teams"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -97262,7 +99709,8 @@ func (s *Server) handleReposSetTeamAccessRestrictionsRequest(args [3]string, arg
 					In:   "path",
 				}: params.Branch,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -97319,6 +99767,9 @@ func (s *Server) handleReposSetTeamAccessRestrictionsRequest(args [3]string, arg
 //
 // [GitHub's products]: https://help.github.com/github/getting-started-with-github/githubs-products
 func (s *Server) handleReposSetUserAccessRestrictionsRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/branches/{branch}/protection/restrictions/users"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -97440,7 +99891,8 @@ func (s *Server) handleReposSetUserAccessRestrictionsRequest(args [3]string, arg
 					In:   "path",
 				}: params.Branch,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -97489,6 +99941,9 @@ func (s *Server) handleReposSetUserAccessRestrictionsRequest(args [3]string, arg
 //
 // POST /repos/{owner}/{repo}/hooks/{hook_id}/tests
 func (s *Server) handleReposTestPushWebhookRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/hooks/{hook_id}/tests"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -97595,7 +100050,8 @@ func (s *Server) handleReposTestPushWebhookRequest(args [3]string, argsEscaped b
 					In:   "path",
 				}: params.HookID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -97645,6 +100101,9 @@ func (s *Server) handleReposTestPushWebhookRequest(args [3]string, argsEscaped b
 //
 // [about repository transfers]: https://help.github.com/articles/about-repository-transfers/
 func (s *Server) handleReposTransferRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/transfer"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -97762,7 +100221,8 @@ func (s *Server) handleReposTransferRequest(args [2]string, argsEscaped bool, w 
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -97809,6 +100269,9 @@ func (s *Server) handleReposTransferRequest(args [2]string, argsEscaped bool, w 
 //
 // [Replace all repository topics]: https://docs.github.com/rest/reference/repos#replace-all-repository-topics
 func (s *Server) handleReposUpdateRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -97926,7 +100389,8 @@ func (s *Server) handleReposUpdateRequest(args [2]string, argsEscaped bool, w ht
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -97982,6 +100446,9 @@ func (s *Server) handleReposUpdateRequest(args [2]string, argsEscaped bool, w ht
 //
 // [GitHub's products]: https://help.github.com/github/getting-started-with-github/githubs-products
 func (s *Server) handleReposUpdateBranchProtectionRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/branches/{branch}/protection"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -98103,7 +100570,8 @@ func (s *Server) handleReposUpdateBranchProtectionRequest(args [3]string, argsEs
 					In:   "path",
 				}: params.Branch,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -98148,6 +100616,9 @@ func (s *Server) handleReposUpdateBranchProtectionRequest(args [3]string, argsEs
 //
 // PATCH /repos/{owner}/{repo}/comments/{comment_id}
 func (s *Server) handleReposUpdateCommitCommentRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/comments/{comment_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -98269,7 +100740,8 @@ func (s *Server) handleReposUpdateCommitCommentRequest(args [3]string, argsEscap
 					In:   "path",
 				}: params.CommentID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -98314,6 +100786,9 @@ func (s *Server) handleReposUpdateCommitCommentRequest(args [3]string, argsEscap
 //
 // PATCH /repos/{owner}/{repo}/invitations/{invitation_id}
 func (s *Server) handleReposUpdateInvitationRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/invitations/{invitation_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -98435,7 +100910,8 @@ func (s *Server) handleReposUpdateInvitationRequest(args [3]string, argsEscaped 
 					In:   "path",
 				}: params.InvitationID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -98490,6 +100966,9 @@ func (s *Server) handleReposUpdateInvitationRequest(args [3]string, argsEscaped 
 //
 // [GitHub's products]: https://help.github.com/github/getting-started-with-github/githubs-products
 func (s *Server) handleReposUpdatePullRequestReviewProtectionRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/branches/{branch}/protection/required_pull_request_reviews"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -98611,7 +101090,8 @@ func (s *Server) handleReposUpdatePullRequestReviewProtectionRequest(args [3]str
 					In:   "path",
 				}: params.Branch,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -98656,6 +101136,9 @@ func (s *Server) handleReposUpdatePullRequestReviewProtectionRequest(args [3]str
 //
 // PATCH /repos/{owner}/{repo}/releases/{release_id}
 func (s *Server) handleReposUpdateReleaseRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/releases/{release_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -98777,7 +101260,8 @@ func (s *Server) handleReposUpdateReleaseRequest(args [3]string, argsEscaped boo
 					In:   "path",
 				}: params.ReleaseID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -98822,6 +101306,9 @@ func (s *Server) handleReposUpdateReleaseRequest(args [3]string, argsEscaped boo
 //
 // PATCH /repos/{owner}/{repo}/releases/assets/{asset_id}
 func (s *Server) handleReposUpdateReleaseAssetRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/releases/assets/{asset_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -98943,7 +101430,8 @@ func (s *Server) handleReposUpdateReleaseAssetRequest(args [3]string, argsEscape
 					In:   "path",
 				}: params.AssetID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -98996,6 +101484,9 @@ func (s *Server) handleReposUpdateReleaseAssetRequest(args [3]string, argsEscape
 //
 // [GitHub's products]: https://help.github.com/github/getting-started-with-github/githubs-products
 func (s *Server) handleReposUpdateStatusCheckProtectionRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/branches/{branch}/protection/required_status_checks"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -99117,7 +101608,8 @@ func (s *Server) handleReposUpdateStatusCheckProtectionRequest(args [3]string, a
 					In:   "path",
 				}: params.Branch,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -99166,6 +101658,9 @@ func (s *Server) handleReposUpdateStatusCheckProtectionRequest(args [3]string, a
 //
 // PATCH /repos/{owner}/{repo}/hooks/{hook_id}
 func (s *Server) handleReposUpdateWebhookRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/hooks/{hook_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -99287,7 +101782,8 @@ func (s *Server) handleReposUpdateWebhookRequest(args [3]string, argsEscaped boo
 					In:   "path",
 				}: params.HookID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -99338,6 +101834,9 @@ func (s *Server) handleReposUpdateWebhookRequest(args [3]string, argsEscaped boo
 //
 // PATCH /repos/{owner}/{repo}/hooks/{hook_id}/config
 func (s *Server) handleReposUpdateWebhookConfigForRepoRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/hooks/{hook_id}/config"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -99459,7 +101958,8 @@ func (s *Server) handleReposUpdateWebhookConfigForRepoRequest(args [3]string, ar
 					In:   "path",
 				}: params.HookID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -99537,6 +102037,9 @@ func (s *Server) handleReposUpdateWebhookConfigForRepoRequest(args [3]string, ar
 // [List assets for a release]: https://docs.github.com/rest/reference/repos#list-assets-for-a-release
 // [GitHub Support]: https://support.github.com/contact?tags=dotcom-rest-api
 func (s *Server) handleReposUploadReleaseAssetRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/releases/{release_id}/assets"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -99666,7 +102169,8 @@ func (s *Server) handleReposUploadReleaseAssetRequest(args [3]string, argsEscape
 					In:   "query",
 				}: params.Label,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -99711,6 +102215,9 @@ func (s *Server) handleReposUploadReleaseAssetRequest(args [3]string, argsEscape
 //
 // DELETE /scim/v2/organizations/{org}/Users/{scim_user_id}
 func (s *Server) handleScimDeleteUserFromOrgRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/scim/v2/organizations/{org}/Users/{scim_user_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -99813,7 +102320,8 @@ func (s *Server) handleScimDeleteUserFromOrgRequest(args [2]string, argsEscaped 
 					In:   "path",
 				}: params.ScimUserID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -99858,6 +102366,9 @@ func (s *Server) handleScimDeleteUserFromOrgRequest(args [2]string, argsEscaped 
 //
 // GET /scim/v2/organizations/{org}/Users/{scim_user_id}
 func (s *Server) handleScimGetProvisioningInformationForUserRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/scim/v2/organizations/{org}/Users/{scim_user_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -99960,7 +102471,8 @@ func (s *Server) handleScimGetProvisioningInformationForUserRequest(args [2]stri
 					In:   "path",
 				}: params.ScimUserID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -100038,6 +102550,9 @@ func (s *Server) handleScimGetProvisioningInformationForUserRequest(args [2]stri
 //
 // GET /scim/v2/organizations/{org}/Users
 func (s *Server) handleScimListProvisionedIdentitiesRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/scim/v2/organizations/{org}/Users"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -100148,7 +102663,8 @@ func (s *Server) handleScimListProvisionedIdentitiesRequest(args [1]string, args
 					In:   "query",
 				}: params.Filter,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -100193,6 +102709,9 @@ func (s *Server) handleScimListProvisionedIdentitiesRequest(args [1]string, args
 //
 // POST /scim/v2/organizations/{org}/Users
 func (s *Server) handleScimProvisionAndInviteUserRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/scim/v2/organizations/{org}/Users"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -100306,7 +102825,8 @@ func (s *Server) handleScimProvisionAndInviteUserRequest(args [1]string, argsEsc
 					In:   "path",
 				}: params.Org,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -100361,6 +102881,9 @@ func (s *Server) handleScimProvisionAndInviteUserRequest(args [1]string, argsEsc
 //
 // [Update an attribute for a SCIM user]: https://docs.github.com/rest/reference/scim#update-an-attribute-for-a-scim-user
 func (s *Server) handleScimSetInformationForProvisionedUserRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/scim/v2/organizations/{org}/Users/{scim_user_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -100478,7 +103001,8 @@ func (s *Server) handleScimSetInformationForProvisionedUserRequest(args [2]strin
 					In:   "path",
 				}: params.ScimUserID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -100544,6 +103068,9 @@ func (s *Server) handleScimSetInformationForProvisionedUserRequest(args [2]strin
 //
 // [SCIM specification]: https://tools.ietf.org/html/rfc7644#section-3.5.2
 func (s *Server) handleScimUpdateAttributeForUserRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/scim/v2/organizations/{org}/Users/{scim_user_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -100661,7 +103188,8 @@ func (s *Server) handleScimUpdateAttributeForUserRequest(args [2]string, argsEsc
 					In:   "path",
 				}: params.ScimUserID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -100733,6 +103261,9 @@ func (s *Server) handleScimUpdateAttributeForUserRequest(args [2]string, argsEsc
 // [language:go]: https://github.com/search?utf8=%E2%9C%93&q=language%3Ago&type=Code
 // [amazing language:go]: https://github.com/search?utf8=%E2%9C%93&q=amazing+language%3Ago&type=Code
 func (s *Server) handleSearchCodeRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/search/code"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -100847,7 +103378,8 @@ func (s *Server) handleSearchCodeRequest(args [0]string, argsEscaped bool, w htt
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -100906,6 +103438,9 @@ func (s *Server) handleSearchCodeRequest(args [0]string, argsEscaped bool, w htt
 // [Text matchmetadata]: https://docs.github.com/rest/reference/search#text-match-metadata
 // [octocat/Spoon-Knife]: https://github.com/octocat/Spoon-Knife
 func (s *Server) handleSearchCommitsRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/search/commits"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -101020,7 +103555,8 @@ func (s *Server) handleSearchCommitsRequest(args [0]string, argsEscaped bool, w 
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -101089,6 +103625,9 @@ func (s *Server) handleSearchCommitsRequest(args [0]string, argsEscaped bool, w 
 // [user-to-server]: https://docs.github.com/developers/apps/identifying-and-authorizing-users-for-github-apps#user-to-server-requests
 // [Searching only issues or pull requests]: https://docs.github.com/github/searching-for-information-on-github/searching-issues-and-pull-requests#search-only-issues-or-pull-requests
 func (s *Server) handleSearchIssuesAndPullRequestsRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/search/issues"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -101203,7 +103742,8 @@ func (s *Server) handleSearchIssuesAndPullRequestsRequest(args [0]string, argsEs
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -101263,6 +103803,9 @@ func (s *Server) handleSearchIssuesAndPullRequestsRequest(args [0]string, argsEs
 // [per page]: https://docs.github.com/rest/overview/resources-in-the-rest-api#pagination
 // [Text match metadata]: https://docs.github.com/rest/reference/search#text-match-metadata
 func (s *Server) handleSearchLabelsRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/search/labels"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -101381,7 +103924,8 @@ func (s *Server) handleSearchLabelsRequest(args [0]string, argsEscaped bool, w h
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -101448,6 +103992,9 @@ func (s *Server) handleSearchLabelsRequest(args [0]string, argsEscaped bool, w h
 // [per page]: https://docs.github.com/rest/overview/resources-in-the-rest-api#pagination
 // [Text match metadata]: https://docs.github.com/rest/reference/search#text-match-metadata
 func (s *Server) handleSearchReposRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/search/repositories"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -101562,7 +104109,8 @@ func (s *Server) handleSearchReposRequest(args [0]string, argsEscaped bool, w ht
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -101625,6 +104173,9 @@ func (s *Server) handleSearchReposRequest(args [0]string, argsEscaped bool, w ht
 // [Searching topics]: https://help.github.com/articles/searching-topics/
 // [Text match metadata]: https://docs.github.com/rest/reference/search#text-match-metadata
 func (s *Server) handleSearchTopicsRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/search/topics"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -101731,7 +104282,8 @@ func (s *Server) handleSearchTopicsRequest(args [0]string, argsEscaped bool, w h
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -101791,6 +104343,9 @@ func (s *Server) handleSearchTopicsRequest(args [0]string, argsEscaped bool, w h
 // [per page]: https://docs.github.com/rest/overview/resources-in-the-rest-api#pagination
 // [Text match metadata]: https://docs.github.com/rest/reference/search#text-match-metadata
 func (s *Server) handleSearchUsersRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/search/users"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -101905,7 +104460,8 @@ func (s *Server) handleSearchUsersRequest(args [0]string, argsEscaped bool, w ht
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -101954,6 +104510,9 @@ func (s *Server) handleSearchUsersRequest(args [0]string, argsEscaped bool, w ht
 //
 // GET /repos/{owner}/{repo}/secret-scanning/alerts/{alert_number}
 func (s *Server) handleSecretScanningGetAlertRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/secret-scanning/alerts/{alert_number}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -102060,7 +104619,8 @@ func (s *Server) handleSecretScanningGetAlertRequest(args [3]string, argsEscaped
 					In:   "path",
 				}: params.AlertNumber,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -102109,6 +104669,9 @@ func (s *Server) handleSecretScanningGetAlertRequest(args [3]string, argsEscaped
 //
 // GET /orgs/{org}/secret-scanning/alerts
 func (s *Server) handleSecretScanningListAlertsForOrgRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/secret-scanning/alerts"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -102223,7 +104786,8 @@ func (s *Server) handleSecretScanningListAlertsForOrgRequest(args [1]string, arg
 					In:   "query",
 				}: params.PerPage,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -102272,6 +104836,9 @@ func (s *Server) handleSecretScanningListAlertsForOrgRequest(args [1]string, arg
 //
 // GET /repos/{owner}/{repo}/secret-scanning/alerts
 func (s *Server) handleSecretScanningListAlertsForRepoRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/secret-scanning/alerts"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -102390,7 +104957,8 @@ func (s *Server) handleSecretScanningListAlertsForRepoRequest(args [2]string, ar
 					In:   "query",
 				}: params.PerPage,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -102439,6 +105007,9 @@ func (s *Server) handleSecretScanningListAlertsForRepoRequest(args [2]string, ar
 //
 // PATCH /repos/{owner}/{repo}/secret-scanning/alerts/{alert_number}
 func (s *Server) handleSecretScanningUpdateAlertRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/repos/{owner}/{repo}/secret-scanning/alerts/{alert_number}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -102560,7 +105131,8 @@ func (s *Server) handleSecretScanningUpdateAlertRequest(args [3]string, argsEsca
 					In:   "path",
 				}: params.AlertNumber,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -102632,6 +105204,9 @@ func (s *Server) handleSecretScanningUpdateAlertRequest(args [3]string, argsEsca
 // [Synchronizing teams between your identity provider and GitHub]: https://help.github.com/articles/synchronizing-teams-between-your-identity-provider-and-github/
 // [HTTP verbs]: https://docs.github.com/rest/overview/resources-in-the-rest-api#http-verbs
 func (s *Server) handleTeamsAddMemberLegacyRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/teams/{team_id}/members/{username}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -102734,7 +105309,8 @@ func (s *Server) handleTeamsAddMemberLegacyRequest(args [2]string, argsEscaped b
 					In:   "path",
 				}: params.Username,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -102806,6 +105382,9 @@ func (s *Server) handleTeamsAddMemberLegacyRequest(args [2]string, argsEscaped b
 // [GitHub's products]: https://help.github.com/github/getting-started-with-github/githubs-products
 // [Synchronizing teams between your identity provider and GitHub]: https://help.github.com/articles/synchronizing-teams-between-your-identity-provider-and-github/
 func (s *Server) handleTeamsAddOrUpdateMembershipForUserInOrgRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/teams/{team_slug}/memberships/{username}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -102927,7 +105506,8 @@ func (s *Server) handleTeamsAddOrUpdateMembershipForUserInOrgRequest(args [3]str
 					In:   "path",
 				}: params.Username,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -103004,6 +105584,9 @@ func (s *Server) handleTeamsAddOrUpdateMembershipForUserInOrgRequest(args [3]str
 // [GitHub's products]: https://help.github.com/github/getting-started-with-github/githubs-products
 // [Synchronizing teams between your identity provider and GitHub]: https://help.github.com/articles/synchronizing-teams-between-your-identity-provider-and-github/
 func (s *Server) handleTeamsAddOrUpdateMembershipForUserLegacyRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/teams/{team_id}/memberships/{username}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -103121,7 +105704,8 @@ func (s *Server) handleTeamsAddOrUpdateMembershipForUserLegacyRequest(args [2]st
 					In:   "path",
 				}: params.Username,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -103171,6 +105755,9 @@ func (s *Server) handleTeamsAddOrUpdateMembershipForUserLegacyRequest(args [2]st
 //
 // PUT /orgs/{org}/teams/{team_slug}/projects/{project_id}
 func (s *Server) handleTeamsAddOrUpdateProjectPermissionsInOrgRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/teams/{team_slug}/projects/{project_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -103292,7 +105879,8 @@ func (s *Server) handleTeamsAddOrUpdateProjectPermissionsInOrgRequest(args [3]st
 					In:   "path",
 				}: params.ProjectID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -103347,6 +105935,9 @@ func (s *Server) handleTeamsAddOrUpdateProjectPermissionsInOrgRequest(args [3]st
 //
 // [Add or update team project permissions]: https://docs.github.com/rest/reference/teams#add-or-update-team-project-permissions
 func (s *Server) handleTeamsAddOrUpdateProjectPermissionsLegacyRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/teams/{team_id}/projects/{project_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -103464,7 +106055,8 @@ func (s *Server) handleTeamsAddOrUpdateProjectPermissionsLegacyRequest(args [2]s
 					In:   "path",
 				}: params.ProjectID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -103524,6 +106116,9 @@ func (s *Server) handleTeamsAddOrUpdateProjectPermissionsLegacyRequest(args [2]s
 // [HTTP verbs]: https://docs.github.com/rest/overview/resources-in-the-rest-api#http-verbs
 // [Repository permission levels for an organization]: https://help.github.com/en/github/setting-up-and-managing-organizations-and-teams/repository-permission-levels-for-an-organization#permission-levels-for-repositories-owned-by-an-organization
 func (s *Server) handleTeamsAddOrUpdateRepoPermissionsInOrgRequest(args [4]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/teams/{team_slug}/repos/{owner}/{repo}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -103649,7 +106244,8 @@ func (s *Server) handleTeamsAddOrUpdateRepoPermissionsInOrgRequest(args [4]strin
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -103710,6 +106306,9 @@ func (s *Server) handleTeamsAddOrUpdateRepoPermissionsInOrgRequest(args [4]strin
 // [Add or update team repository permissions]: https://docs.github.com/rest/reference/teams#add-or-update-team-repository-permissions
 // [HTTP verbs]: https://docs.github.com/rest/overview/resources-in-the-rest-api#http-verbs
 func (s *Server) handleTeamsAddOrUpdateRepoPermissionsLegacyRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/teams/{team_id}/repos/{owner}/{repo}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -103831,7 +106430,8 @@ func (s *Server) handleTeamsAddOrUpdateRepoPermissionsLegacyRequest(args [3]stri
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -103880,6 +106480,9 @@ func (s *Server) handleTeamsAddOrUpdateRepoPermissionsLegacyRequest(args [3]stri
 //
 // GET /orgs/{org}/teams/{team_slug}/projects/{project_id}
 func (s *Server) handleTeamsCheckPermissionsForProjectInOrgRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/teams/{team_slug}/projects/{project_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -103986,7 +106589,8 @@ func (s *Server) handleTeamsCheckPermissionsForProjectInOrgRequest(args [3]strin
 					In:   "path",
 				}: params.ProjectID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -104040,6 +106644,9 @@ func (s *Server) handleTeamsCheckPermissionsForProjectInOrgRequest(args [3]strin
 //
 // [Check team permissions for a project]: https://docs.github.com/rest/reference/teams#check-team-permissions-for-a-project
 func (s *Server) handleTeamsCheckPermissionsForProjectLegacyRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/teams/{team_id}/projects/{project_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -104142,7 +106749,8 @@ func (s *Server) handleTeamsCheckPermissionsForProjectLegacyRequest(args [2]stri
 					In:   "path",
 				}: params.ProjectID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -104200,6 +106808,9 @@ func (s *Server) handleTeamsCheckPermissionsForProjectLegacyRequest(args [2]stri
 //
 // [media type]: https://docs.github.com/rest/overview/media-types/
 func (s *Server) handleTeamsCheckPermissionsForRepoInOrgRequest(args [4]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/teams/{team_slug}/repos/{owner}/{repo}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -104310,7 +106921,8 @@ func (s *Server) handleTeamsCheckPermissionsForRepoInOrgRequest(args [4]string, 
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -104367,6 +106979,9 @@ func (s *Server) handleTeamsCheckPermissionsForRepoInOrgRequest(args [4]string, 
 // [Check team permissions for a repository]: https://docs.github.com/rest/reference/teams#check-team-permissions-for-a-repository
 // [media type]: https://docs.github.com/rest/overview/media-types/
 func (s *Server) handleTeamsCheckPermissionsForRepoLegacyRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/teams/{team_id}/repos/{owner}/{repo}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -104473,7 +107088,8 @@ func (s *Server) handleTeamsCheckPermissionsForRepoLegacyRequest(args [3]string,
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -104526,6 +107142,9 @@ func (s *Server) handleTeamsCheckPermissionsForRepoLegacyRequest(args [3]string,
 // [Setting team creation permissions]: https://help.github.com/en/articles/setting-team-creation-permissions-in-your-organization
 // [About teams]: https://help.github.com/en/github/setting-up-and-managing-organizations-and-teams/about-teams
 func (s *Server) handleTeamsCreateRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/teams"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -104639,7 +107258,8 @@ func (s *Server) handleTeamsCreateRequest(args [1]string, argsEscaped bool, w ht
 					In:   "path",
 				}: params.Org,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -104697,6 +107317,9 @@ func (s *Server) handleTeamsCreateRequest(args [1]string, argsEscaped bool, w ht
 // [Secondary rate limits]: https://docs.github.com/rest/overview/resources-in-the-rest-api#secondary-rate-limits
 // [Dealing with secondary rate limits]: https://docs.github.com/rest/guides/best-practices-for-integrators#dealing-with-secondary-rate-limits
 func (s *Server) handleTeamsCreateDiscussionCommentInOrgRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/teams/{team_slug}/discussions/{discussion_number}/comments"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -104818,7 +107441,8 @@ func (s *Server) handleTeamsCreateDiscussionCommentInOrgRequest(args [3]string, 
 					In:   "path",
 				}: params.DiscussionNumber,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -104879,6 +107503,9 @@ func (s *Server) handleTeamsCreateDiscussionCommentInOrgRequest(args [3]string, 
 // [Secondary rate limits]: https://docs.github.com/rest/overview/resources-in-the-rest-api#secondary-rate-limits
 // [Dealing with secondary rate limits]: https://docs.github.com/rest/guides/best-practices-for-integrators#dealing-with-secondary-rate-limits
 func (s *Server) handleTeamsCreateDiscussionCommentLegacyRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/teams/{team_id}/discussions/{discussion_number}/comments"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -104996,7 +107623,8 @@ func (s *Server) handleTeamsCreateDiscussionCommentLegacyRequest(args [2]string,
 					In:   "path",
 				}: params.DiscussionNumber,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -105054,6 +107682,9 @@ func (s *Server) handleTeamsCreateDiscussionCommentLegacyRequest(args [2]string,
 // [Secondary rate limits]: https://docs.github.com/rest/overview/resources-in-the-rest-api#secondary-rate-limits
 // [Dealing with secondary rate limits]: https://docs.github.com/rest/guides/best-practices-for-integrators#dealing-with-secondary-rate-limits
 func (s *Server) handleTeamsCreateDiscussionInOrgRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/teams/{team_slug}/discussions"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -105171,7 +107802,8 @@ func (s *Server) handleTeamsCreateDiscussionInOrgRequest(args [2]string, argsEsc
 					In:   "path",
 				}: params.TeamSlug,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -105232,6 +107864,9 @@ func (s *Server) handleTeamsCreateDiscussionInOrgRequest(args [2]string, argsEsc
 // [Secondary rate limits]: https://docs.github.com/rest/overview/resources-in-the-rest-api#secondary-rate-limits
 // [Dealing with secondary rate limits]: https://docs.github.com/rest/guides/best-practices-for-integrators#dealing-with-secondary-rate-limits
 func (s *Server) handleTeamsCreateDiscussionLegacyRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/teams/{team_id}/discussions"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -105345,7 +107980,8 @@ func (s *Server) handleTeamsCreateDiscussionLegacyRequest(args [1]string, argsEs
 					In:   "path",
 				}: params.TeamID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -105400,6 +108036,9 @@ func (s *Server) handleTeamsCreateDiscussionLegacyRequest(args [1]string, argsEs
 //
 // [GitHub's products]: https://help.github.com/github/getting-started-with-github/githubs-products
 func (s *Server) handleTeamsCreateOrUpdateIdpGroupConnectionsInOrgRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/teams/{team_slug}/team-sync/group-mappings"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -105517,7 +108156,8 @@ func (s *Server) handleTeamsCreateOrUpdateIdpGroupConnectionsInOrgRequest(args [
 					In:   "path",
 				}: params.TeamSlug,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -105576,6 +108216,9 @@ func (s *Server) handleTeamsCreateOrUpdateIdpGroupConnectionsInOrgRequest(args [
 // [Create or update IdP group connections]: https://docs.github.com/rest/reference/teams#create-or-update-idp-group-connections
 // [GitHub's products]: https://help.github.com/github/getting-started-with-github/githubs-products
 func (s *Server) handleTeamsCreateOrUpdateIdpGroupConnectionsLegacyRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/teams/{team_id}/team-sync/group-mappings"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -105689,7 +108332,8 @@ func (s *Server) handleTeamsCreateOrUpdateIdpGroupConnectionsLegacyRequest(args 
 					In:   "path",
 				}: params.TeamID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -105739,6 +108383,9 @@ func (s *Server) handleTeamsCreateOrUpdateIdpGroupConnectionsLegacyRequest(args 
 //
 // [scope]: https://docs.github.com/apps/building-oauth-apps/understanding-scopes-for-oauth-apps/
 func (s *Server) handleTeamsDeleteDiscussionCommentInOrgRequest(args [4]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/teams/{team_slug}/discussions/{discussion_number}/comments/{comment_number}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -105849,7 +108496,8 @@ func (s *Server) handleTeamsDeleteDiscussionCommentInOrgRequest(args [4]string, 
 					In:   "path",
 				}: params.CommentNumber,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -105902,6 +108550,9 @@ func (s *Server) handleTeamsDeleteDiscussionCommentInOrgRequest(args [4]string, 
 // [Delete a discussion comment]: https://docs.github.com/rest/reference/teams#delete-a-discussion-comment
 // [scope]: https://docs.github.com/apps/building-oauth-apps/understanding-scopes-for-oauth-apps/
 func (s *Server) handleTeamsDeleteDiscussionCommentLegacyRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/teams/{team_id}/discussions/{discussion_number}/comments/{comment_number}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -106008,7 +108659,8 @@ func (s *Server) handleTeamsDeleteDiscussionCommentLegacyRequest(args [3]string,
 					In:   "path",
 				}: params.CommentNumber,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -106058,6 +108710,9 @@ func (s *Server) handleTeamsDeleteDiscussionCommentLegacyRequest(args [3]string,
 //
 // [scope]: https://docs.github.com/apps/building-oauth-apps/understanding-scopes-for-oauth-apps/
 func (s *Server) handleTeamsDeleteDiscussionInOrgRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/teams/{team_slug}/discussions/{discussion_number}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -106164,7 +108819,8 @@ func (s *Server) handleTeamsDeleteDiscussionInOrgRequest(args [3]string, argsEsc
 					In:   "path",
 				}: params.DiscussionNumber,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -106217,6 +108873,9 @@ func (s *Server) handleTeamsDeleteDiscussionInOrgRequest(args [3]string, argsEsc
 // [Delete a discussion]: https://docs.github.com/rest/reference/teams#delete-a-discussion
 // [scope]: https://docs.github.com/apps/building-oauth-apps/understanding-scopes-for-oauth-apps/
 func (s *Server) handleTeamsDeleteDiscussionLegacyRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/teams/{team_id}/discussions/{discussion_number}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -106319,7 +108978,8 @@ func (s *Server) handleTeamsDeleteDiscussionLegacyRequest(args [2]string, argsEs
 					In:   "path",
 				}: params.DiscussionNumber,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -106369,6 +109029,9 @@ func (s *Server) handleTeamsDeleteDiscussionLegacyRequest(args [2]string, argsEs
 //
 // DELETE /orgs/{org}/teams/{team_slug}
 func (s *Server) handleTeamsDeleteInOrgRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/teams/{team_slug}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -106471,7 +109134,8 @@ func (s *Server) handleTeamsDeleteInOrgRequest(args [2]string, argsEscaped bool,
 					In:   "path",
 				}: params.TeamSlug,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -106525,6 +109189,9 @@ func (s *Server) handleTeamsDeleteInOrgRequest(args [2]string, argsEscaped bool,
 //
 // [Delete a team]: https://docs.github.com/rest/reference/teams#delete-a-team
 func (s *Server) handleTeamsDeleteLegacyRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/teams/{team_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -106623,7 +109290,8 @@ func (s *Server) handleTeamsDeleteLegacyRequest(args [1]string, argsEscaped bool
 					In:   "path",
 				}: params.TeamID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -106671,6 +109339,9 @@ func (s *Server) handleTeamsDeleteLegacyRequest(args [1]string, argsEscaped bool
 //
 // GET /orgs/{org}/teams/{team_slug}
 func (s *Server) handleTeamsGetByNameRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/teams/{team_slug}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -106773,7 +109444,8 @@ func (s *Server) handleTeamsGetByNameRequest(args [2]string, argsEscaped bool, w
 					In:   "path",
 				}: params.TeamSlug,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -106824,6 +109496,9 @@ func (s *Server) handleTeamsGetByNameRequest(args [2]string, argsEscaped bool, w
 //
 // [scope]: https://docs.github.com/apps/building-oauth-apps/understanding-scopes-for-oauth-apps/
 func (s *Server) handleTeamsGetDiscussionCommentInOrgRequest(args [4]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/teams/{team_slug}/discussions/{discussion_number}/comments/{comment_number}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -106934,7 +109609,8 @@ func (s *Server) handleTeamsGetDiscussionCommentInOrgRequest(args [4]string, arg
 					In:   "path",
 				}: params.CommentNumber,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -106988,6 +109664,9 @@ func (s *Server) handleTeamsGetDiscussionCommentInOrgRequest(args [4]string, arg
 // [Get a discussion comment]: https://docs.github.com/rest/reference/teams#get-a-discussion-comment
 // [scope]: https://docs.github.com/apps/building-oauth-apps/understanding-scopes-for-oauth-apps/
 func (s *Server) handleTeamsGetDiscussionCommentLegacyRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/teams/{team_id}/discussions/{discussion_number}/comments/{comment_number}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -107094,7 +109773,8 @@ func (s *Server) handleTeamsGetDiscussionCommentLegacyRequest(args [3]string, ar
 					In:   "path",
 				}: params.CommentNumber,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -107145,6 +109825,9 @@ func (s *Server) handleTeamsGetDiscussionCommentLegacyRequest(args [3]string, ar
 //
 // [scope]: https://docs.github.com/apps/building-oauth-apps/understanding-scopes-for-oauth-apps/
 func (s *Server) handleTeamsGetDiscussionInOrgRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/teams/{team_slug}/discussions/{discussion_number}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -107251,7 +109934,8 @@ func (s *Server) handleTeamsGetDiscussionInOrgRequest(args [3]string, argsEscape
 					In:   "path",
 				}: params.DiscussionNumber,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -107305,6 +109989,9 @@ func (s *Server) handleTeamsGetDiscussionInOrgRequest(args [3]string, argsEscape
 // [Get a discussion]: https://docs.github.com/rest/reference/teams#get-a-discussion
 // [scope]: https://docs.github.com/apps/building-oauth-apps/understanding-scopes-for-oauth-apps/
 func (s *Server) handleTeamsGetDiscussionLegacyRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/teams/{team_id}/discussions/{discussion_number}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -107407,7 +110094,8 @@ func (s *Server) handleTeamsGetDiscussionLegacyRequest(args [2]string, argsEscap
 					In:   "path",
 				}: params.DiscussionNumber,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -107457,6 +110145,9 @@ func (s *Server) handleTeamsGetDiscussionLegacyRequest(args [2]string, argsEscap
 //
 // [Get a team by name]: https://docs.github.com/rest/reference/teams#get-a-team-by-name
 func (s *Server) handleTeamsGetLegacyRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/teams/{team_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -107555,7 +110246,8 @@ func (s *Server) handleTeamsGetLegacyRequest(args [1]string, argsEscaped bool, w
 					In:   "path",
 				}: params.TeamID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -107609,6 +110301,9 @@ func (s *Server) handleTeamsGetLegacyRequest(args [1]string, argsEscaped bool, w
 //
 // [Get team membership for a user]: https://docs.github.com/rest/reference/teams#get-team-membership-for-a-user
 func (s *Server) handleTeamsGetMemberLegacyRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/teams/{team_id}/members/{username}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -107711,7 +110406,8 @@ func (s *Server) handleTeamsGetMemberLegacyRequest(args [2]string, argsEscaped b
 					In:   "path",
 				}: params.Username,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -107768,6 +110464,9 @@ func (s *Server) handleTeamsGetMemberLegacyRequest(args [2]string, argsEscaped b
 //
 // [Create a team]: https://docs.github.com/rest/reference/teams#create-a-team
 func (s *Server) handleTeamsGetMembershipForUserInOrgRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/teams/{team_slug}/memberships/{username}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -107874,7 +110573,8 @@ func (s *Server) handleTeamsGetMembershipForUserInOrgRequest(args [3]string, arg
 					In:   "path",
 				}: params.Username,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -107934,6 +110634,9 @@ func (s *Server) handleTeamsGetMembershipForUserInOrgRequest(args [3]string, arg
 // [Get team membership for a user]: https://docs.github.com/rest/reference/teams#get-team-membership-for-a-user
 // [Create a team]: https://docs.github.com/rest/reference/teams#create-a-team
 func (s *Server) handleTeamsGetMembershipForUserLegacyRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/teams/{team_id}/memberships/{username}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -108036,7 +110739,8 @@ func (s *Server) handleTeamsGetMembershipForUserLegacyRequest(args [2]string, ar
 					In:   "path",
 				}: params.Username,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -108081,6 +110785,9 @@ func (s *Server) handleTeamsGetMembershipForUserLegacyRequest(args [2]string, ar
 //
 // GET /orgs/{org}/teams
 func (s *Server) handleTeamsListRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/teams"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -108187,7 +110894,8 @@ func (s *Server) handleTeamsListRequest(args [1]string, argsEscaped bool, w http
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -108235,6 +110943,9 @@ func (s *Server) handleTeamsListRequest(args [1]string, argsEscaped bool, w http
 //
 // GET /orgs/{org}/teams/{team_slug}/teams
 func (s *Server) handleTeamsListChildInOrgRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/teams/{team_slug}/teams"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -108345,7 +111056,8 @@ func (s *Server) handleTeamsListChildInOrgRequest(args [2]string, argsEscaped bo
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -108395,6 +111107,9 @@ func (s *Server) handleTeamsListChildInOrgRequest(args [2]string, argsEscaped bo
 //
 // [List child teams]: https://docs.github.com/rest/reference/teams#list-child-teams
 func (s *Server) handleTeamsListChildLegacyRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/teams/{team_id}/teams"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -108501,7 +111216,8 @@ func (s *Server) handleTeamsListChildLegacyRequest(args [1]string, argsEscaped b
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -108551,6 +111267,9 @@ func (s *Server) handleTeamsListChildLegacyRequest(args [1]string, argsEscaped b
 //
 // [scope]: https://docs.github.com/apps/building-oauth-apps/understanding-scopes-for-oauth-apps/
 func (s *Server) handleTeamsListDiscussionCommentsInOrgRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/teams/{team_slug}/discussions/{discussion_number}/comments"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -108669,7 +111388,8 @@ func (s *Server) handleTeamsListDiscussionCommentsInOrgRequest(args [3]string, a
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -108722,6 +111442,9 @@ func (s *Server) handleTeamsListDiscussionCommentsInOrgRequest(args [3]string, a
 // [List discussion comments]: https://docs.github.com/rest/reference/teams#list-discussion-comments
 // [scope]: https://docs.github.com/apps/building-oauth-apps/understanding-scopes-for-oauth-apps/
 func (s *Server) handleTeamsListDiscussionCommentsLegacyRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/teams/{team_id}/discussions/{discussion_number}/comments"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -108836,7 +111559,8 @@ func (s *Server) handleTeamsListDiscussionCommentsLegacyRequest(args [2]string, 
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -108886,6 +111610,9 @@ func (s *Server) handleTeamsListDiscussionCommentsLegacyRequest(args [2]string, 
 //
 // [scope]: https://docs.github.com/apps/building-oauth-apps/understanding-scopes-for-oauth-apps/
 func (s *Server) handleTeamsListDiscussionsInOrgRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/teams/{team_slug}/discussions"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -109004,7 +111731,8 @@ func (s *Server) handleTeamsListDiscussionsInOrgRequest(args [2]string, argsEsca
 					In:   "query",
 				}: params.Pinned,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -109057,6 +111785,9 @@ func (s *Server) handleTeamsListDiscussionsInOrgRequest(args [2]string, argsEsca
 // [List discussions]: https://docs.github.com/rest/reference/teams#list-discussions
 // [scope]: https://docs.github.com/apps/building-oauth-apps/understanding-scopes-for-oauth-apps/
 func (s *Server) handleTeamsListDiscussionsLegacyRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/teams/{team_id}/discussions"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -109167,7 +111898,8 @@ func (s *Server) handleTeamsListDiscussionsLegacyRequest(args [1]string, argsEsc
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -109216,6 +111948,9 @@ func (s *Server) handleTeamsListDiscussionsLegacyRequest(args [1]string, argsEsc
 // [scope]: https://docs.github.com/apps/building-oauth-apps/understanding-scopes-for-oauth-apps/
 // [OAuth]: https://docs.github.com/apps/building-oauth-apps/
 func (s *Server) handleTeamsListForAuthenticatedUserRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/user/teams"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -109318,7 +112053,8 @@ func (s *Server) handleTeamsListForAuthenticatedUserRequest(args [0]string, args
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -109374,6 +112110,9 @@ func (s *Server) handleTeamsListForAuthenticatedUserRequest(args [0]string, args
 // [List IdP groups for a team]: https://docs.github.com/rest/reference/teams#list-idp-groups-for-a-team
 // [GitHub's products]: https://help.github.com/github/getting-started-with-github/githubs-products
 func (s *Server) handleTeamsListIdpGroupsForLegacyRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/teams/{team_id}/team-sync/group-mappings"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -109472,7 +112211,8 @@ func (s *Server) handleTeamsListIdpGroupsForLegacyRequest(args [1]string, argsEs
 					In:   "path",
 				}: params.TeamID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -109525,6 +112265,9 @@ func (s *Server) handleTeamsListIdpGroupsForLegacyRequest(args [1]string, argsEs
 // [GitHub's products]: https://help.github.com/github/getting-started-with-github/githubs-products
 // [Offset and Cursor Pagination explained]: https://dev.to/jackmarchant/offset-and-cursor-pagination-explained-b89
 func (s *Server) handleTeamsListIdpGroupsForOrgRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/team-sync/groups"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -109631,7 +112374,8 @@ func (s *Server) handleTeamsListIdpGroupsForOrgRequest(args [1]string, argsEscap
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -109684,6 +112428,9 @@ func (s *Server) handleTeamsListIdpGroupsForOrgRequest(args [1]string, argsEscap
 //
 // [GitHub's products]: https://help.github.com/github/getting-started-with-github/githubs-products
 func (s *Server) handleTeamsListIdpGroupsInOrgRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/teams/{team_slug}/team-sync/group-mappings"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -109786,7 +112533,8 @@ func (s *Server) handleTeamsListIdpGroupsInOrgRequest(args [2]string, argsEscape
 					In:   "path",
 				}: params.TeamSlug,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -109833,6 +112581,9 @@ func (s *Server) handleTeamsListIdpGroupsInOrgRequest(args [2]string, argsEscape
 //
 // GET /orgs/{org}/teams/{team_slug}/members
 func (s *Server) handleTeamsListMembersInOrgRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/teams/{team_slug}/members"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -109947,7 +112698,8 @@ func (s *Server) handleTeamsListMembersInOrgRequest(args [2]string, argsEscaped 
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -109999,6 +112751,9 @@ func (s *Server) handleTeamsListMembersInOrgRequest(args [2]string, argsEscaped 
 //
 // [List team members]: https://docs.github.com/rest/reference/teams#list-team-members
 func (s *Server) handleTeamsListMembersLegacyRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/teams/{team_id}/members"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -110109,7 +112864,8 @@ func (s *Server) handleTeamsListMembersLegacyRequest(args [1]string, argsEscaped
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -110160,6 +112916,9 @@ func (s *Server) handleTeamsListMembersLegacyRequest(args [1]string, argsEscaped
 //
 // GET /orgs/{org}/teams/{team_slug}/invitations
 func (s *Server) handleTeamsListPendingInvitationsInOrgRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/teams/{team_slug}/invitations"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -110270,7 +113029,8 @@ func (s *Server) handleTeamsListPendingInvitationsInOrgRequest(args [2]string, a
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -110325,6 +113085,9 @@ func (s *Server) handleTeamsListPendingInvitationsInOrgRequest(args [2]string, a
 //
 // [List pending team invitations]: https://docs.github.com/rest/reference/teams#list-pending-team-invitations
 func (s *Server) handleTeamsListPendingInvitationsLegacyRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/teams/{team_id}/invitations"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -110431,7 +113194,8 @@ func (s *Server) handleTeamsListPendingInvitationsLegacyRequest(args [1]string, 
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -110479,6 +113243,9 @@ func (s *Server) handleTeamsListPendingInvitationsLegacyRequest(args [1]string, 
 //
 // GET /orgs/{org}/teams/{team_slug}/projects
 func (s *Server) handleTeamsListProjectsInOrgRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/teams/{team_slug}/projects"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -110589,7 +113356,8 @@ func (s *Server) handleTeamsListProjectsInOrgRequest(args [2]string, argsEscaped
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -110641,6 +113409,9 @@ func (s *Server) handleTeamsListProjectsInOrgRequest(args [2]string, argsEscaped
 //
 // [List team projects]: https://docs.github.com/rest/reference/teams#list-team-projects
 func (s *Server) handleTeamsListProjectsLegacyRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/teams/{team_id}/projects"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -110747,7 +113518,8 @@ func (s *Server) handleTeamsListProjectsLegacyRequest(args [1]string, argsEscape
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -110795,6 +113567,9 @@ func (s *Server) handleTeamsListProjectsLegacyRequest(args [1]string, argsEscape
 //
 // GET /orgs/{org}/teams/{team_slug}/repos
 func (s *Server) handleTeamsListReposInOrgRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/teams/{team_slug}/repos"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -110905,7 +113680,8 @@ func (s *Server) handleTeamsListReposInOrgRequest(args [2]string, argsEscaped bo
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -110955,6 +113731,9 @@ func (s *Server) handleTeamsListReposInOrgRequest(args [2]string, argsEscaped bo
 //
 // [List team repositories]: https://docs.github.com/rest/reference/teams#list-team-repositories
 func (s *Server) handleTeamsListReposLegacyRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/teams/{team_id}/repos"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -111061,7 +113840,8 @@ func (s *Server) handleTeamsListReposLegacyRequest(args [1]string, argsEscaped b
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -111129,6 +113909,9 @@ func (s *Server) handleTeamsListReposLegacyRequest(args [1]string, argsEscaped b
 // [GitHub's products]: https://help.github.com/github/getting-started-with-github/githubs-products
 // [Synchronizing teams between your identity provider and GitHub]: https://help.github.com/articles/synchronizing-teams-between-your-identity-provider-and-github/
 func (s *Server) handleTeamsRemoveMemberLegacyRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/teams/{team_id}/members/{username}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -111231,7 +114014,8 @@ func (s *Server) handleTeamsRemoveMemberLegacyRequest(args [2]string, argsEscape
 					In:   "path",
 				}: params.Username,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -111294,6 +114078,9 @@ func (s *Server) handleTeamsRemoveMemberLegacyRequest(args [2]string, argsEscape
 // [GitHub's products]: https://help.github.com/github/getting-started-with-github/githubs-products
 // [Synchronizing teams between your identity provider and GitHub]: https://help.github.com/articles/synchronizing-teams-between-your-identity-provider-and-github/
 func (s *Server) handleTeamsRemoveMembershipForUserInOrgRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/teams/{team_slug}/memberships/{username}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -111400,7 +114187,8 @@ func (s *Server) handleTeamsRemoveMembershipForUserInOrgRequest(args [3]string, 
 					In:   "path",
 				}: params.Username,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -111466,6 +114254,9 @@ func (s *Server) handleTeamsRemoveMembershipForUserInOrgRequest(args [3]string, 
 // [GitHub's products]: https://help.github.com/github/getting-started-with-github/githubs-products
 // [Synchronizing teams between your identity provider and GitHub]: https://help.github.com/articles/synchronizing-teams-between-your-identity-provider-and-github/
 func (s *Server) handleTeamsRemoveMembershipForUserLegacyRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/teams/{team_id}/memberships/{username}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -111568,7 +114359,8 @@ func (s *Server) handleTeamsRemoveMembershipForUserLegacyRequest(args [2]string,
 					In:   "path",
 				}: params.Username,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -111619,6 +114411,9 @@ func (s *Server) handleTeamsRemoveMembershipForUserLegacyRequest(args [2]string,
 //
 // DELETE /orgs/{org}/teams/{team_slug}/projects/{project_id}
 func (s *Server) handleTeamsRemoveProjectInOrgRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/teams/{team_slug}/projects/{project_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -111725,7 +114520,8 @@ func (s *Server) handleTeamsRemoveProjectInOrgRequest(args [3]string, argsEscape
 					In:   "path",
 				}: params.ProjectID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -111780,6 +114576,9 @@ func (s *Server) handleTeamsRemoveProjectInOrgRequest(args [3]string, argsEscape
 //
 // [Remove a project from a team]: https://docs.github.com/rest/reference/teams#remove-a-project-from-a-team
 func (s *Server) handleTeamsRemoveProjectLegacyRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/teams/{team_id}/projects/{project_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -111882,7 +114681,8 @@ func (s *Server) handleTeamsRemoveProjectLegacyRequest(args [2]string, argsEscap
 					In:   "path",
 				}: params.ProjectID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -111933,6 +114733,9 @@ func (s *Server) handleTeamsRemoveProjectLegacyRequest(args [2]string, argsEscap
 //
 // DELETE /orgs/{org}/teams/{team_slug}/repos/{owner}/{repo}
 func (s *Server) handleTeamsRemoveRepoInOrgRequest(args [4]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/teams/{team_slug}/repos/{owner}/{repo}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -112043,7 +114846,8 @@ func (s *Server) handleTeamsRemoveRepoInOrgRequest(args [4]string, argsEscaped b
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -112098,6 +114902,9 @@ func (s *Server) handleTeamsRemoveRepoInOrgRequest(args [4]string, argsEscaped b
 //
 // [Remove a repository from a team]: https://docs.github.com/rest/reference/teams#remove-a-repository-from-a-team
 func (s *Server) handleTeamsRemoveRepoLegacyRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/teams/{team_id}/repos/{owner}/{repo}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -112204,7 +115011,8 @@ func (s *Server) handleTeamsRemoveRepoLegacyRequest(args [3]string, argsEscaped 
 					In:   "path",
 				}: params.Repo,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -112255,6 +115063,9 @@ func (s *Server) handleTeamsRemoveRepoLegacyRequest(args [3]string, argsEscaped 
 //
 // [scope]: https://docs.github.com/apps/building-oauth-apps/understanding-scopes-for-oauth-apps/
 func (s *Server) handleTeamsUpdateDiscussionCommentInOrgRequest(args [4]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/teams/{team_slug}/discussions/{discussion_number}/comments/{comment_number}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -112380,7 +115191,8 @@ func (s *Server) handleTeamsUpdateDiscussionCommentInOrgRequest(args [4]string, 
 					In:   "path",
 				}: params.CommentNumber,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -112434,6 +115246,9 @@ func (s *Server) handleTeamsUpdateDiscussionCommentInOrgRequest(args [4]string, 
 // [Update a discussion comment]: https://docs.github.com/rest/reference/teams#update-a-discussion-comment
 // [scope]: https://docs.github.com/apps/building-oauth-apps/understanding-scopes-for-oauth-apps/
 func (s *Server) handleTeamsUpdateDiscussionCommentLegacyRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/teams/{team_id}/discussions/{discussion_number}/comments/{comment_number}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -112555,7 +115370,8 @@ func (s *Server) handleTeamsUpdateDiscussionCommentLegacyRequest(args [3]string,
 					In:   "path",
 				}: params.CommentNumber,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -112606,6 +115422,9 @@ func (s *Server) handleTeamsUpdateDiscussionCommentLegacyRequest(args [3]string,
 //
 // [scope]: https://docs.github.com/apps/building-oauth-apps/understanding-scopes-for-oauth-apps/
 func (s *Server) handleTeamsUpdateDiscussionInOrgRequest(args [3]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/teams/{team_slug}/discussions/{discussion_number}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -112727,7 +115546,8 @@ func (s *Server) handleTeamsUpdateDiscussionInOrgRequest(args [3]string, argsEsc
 					In:   "path",
 				}: params.DiscussionNumber,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -112781,6 +115601,9 @@ func (s *Server) handleTeamsUpdateDiscussionInOrgRequest(args [3]string, argsEsc
 // [Update a discussion]: https://docs.github.com/rest/reference/teams#update-a-discussion
 // [scope]: https://docs.github.com/apps/building-oauth-apps/understanding-scopes-for-oauth-apps/
 func (s *Server) handleTeamsUpdateDiscussionLegacyRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/teams/{team_id}/discussions/{discussion_number}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -112898,7 +115721,8 @@ func (s *Server) handleTeamsUpdateDiscussionLegacyRequest(args [2]string, argsEs
 					In:   "path",
 				}: params.DiscussionNumber,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -112946,6 +115770,9 @@ func (s *Server) handleTeamsUpdateDiscussionLegacyRequest(args [2]string, argsEs
 //
 // PATCH /orgs/{org}/teams/{team_slug}
 func (s *Server) handleTeamsUpdateInOrgRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/orgs/{org}/teams/{team_slug}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -113063,7 +115890,8 @@ func (s *Server) handleTeamsUpdateInOrgRequest(args [2]string, argsEscaped bool,
 					In:   "path",
 				}: params.TeamSlug,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -113117,6 +115945,9 @@ func (s *Server) handleTeamsUpdateInOrgRequest(args [2]string, argsEscaped bool,
 //
 // [Update a team]: https://docs.github.com/rest/reference/teams#update-a-team
 func (s *Server) handleTeamsUpdateLegacyRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/teams/{team_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -113230,7 +116061,8 @@ func (s *Server) handleTeamsUpdateLegacyRequest(args [1]string, argsEscaped bool
 					In:   "path",
 				}: params.TeamID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -113275,6 +116107,9 @@ func (s *Server) handleTeamsUpdateLegacyRequest(args [1]string, argsEscaped bool
 //
 // POST /user/emails
 func (s *Server) handleUsersAddEmailForAuthenticatedRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/user/emails"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -113373,6 +116208,7 @@ func (s *Server) handleUsersAddEmailForAuthenticatedRequest(args [0]string, args
 			Body:             request,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -113418,6 +116254,9 @@ func (s *Server) handleUsersAddEmailForAuthenticatedRequest(args [0]string, args
 //
 // PUT /user/blocks/{username}
 func (s *Server) handleUsersBlockRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/user/blocks/{username}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -113516,7 +116355,8 @@ func (s *Server) handleUsersBlockRequest(args [1]string, argsEscaped bool, w htt
 					In:   "path",
 				}: params.Username,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -113561,6 +116401,9 @@ func (s *Server) handleUsersBlockRequest(args [1]string, argsEscaped bool, w htt
 //
 // GET /user/blocks/{username}
 func (s *Server) handleUsersCheckBlockedRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/user/blocks/{username}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -113659,7 +116502,8 @@ func (s *Server) handleUsersCheckBlockedRequest(args [1]string, argsEscaped bool
 					In:   "path",
 				}: params.Username,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -113704,6 +116548,9 @@ func (s *Server) handleUsersCheckBlockedRequest(args [1]string, argsEscaped bool
 //
 // GET /users/{username}/following/{target_user}
 func (s *Server) handleUsersCheckFollowingForUserRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/users/{username}/following/{target_user}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -113806,7 +116653,8 @@ func (s *Server) handleUsersCheckFollowingForUserRequest(args [2]string, argsEsc
 					In:   "path",
 				}: params.TargetUser,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -113851,6 +116699,9 @@ func (s *Server) handleUsersCheckFollowingForUserRequest(args [2]string, argsEsc
 //
 // GET /user/following/{username}
 func (s *Server) handleUsersCheckPersonIsFollowedByAuthenticatedRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/user/following/{username}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -113949,7 +116800,8 @@ func (s *Server) handleUsersCheckPersonIsFollowedByAuthenticatedRequest(args [1]
 					In:   "path",
 				}: params.Username,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -113997,6 +116849,9 @@ func (s *Server) handleUsersCheckPersonIsFollowedByAuthenticatedRequest(args [1]
 //
 // [scope]: https://docs.github.com/apps/building-oauth-apps/understanding-scopes-for-oauth-apps/
 func (s *Server) handleUsersCreateGpgKeyForAuthenticatedRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/user/gpg_keys"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -114095,6 +116950,7 @@ func (s *Server) handleUsersCreateGpgKeyForAuthenticatedRequest(args [0]string, 
 			Body:             request,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -114143,6 +116999,9 @@ func (s *Server) handleUsersCreateGpgKeyForAuthenticatedRequest(args [0]string, 
 //
 // [scope]: https://docs.github.com/apps/building-oauth-apps/understanding-scopes-for-oauth-apps/
 func (s *Server) handleUsersCreatePublicSSHKeyForAuthenticatedRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/user/keys"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -114241,6 +117100,7 @@ func (s *Server) handleUsersCreatePublicSSHKeyForAuthenticatedRequest(args [0]st
 			Body:             request,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -114286,6 +117146,9 @@ func (s *Server) handleUsersCreatePublicSSHKeyForAuthenticatedRequest(args [0]st
 //
 // DELETE /user/emails
 func (s *Server) handleUsersDeleteEmailForAuthenticatedRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/user/emails"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -114384,6 +117247,7 @@ func (s *Server) handleUsersDeleteEmailForAuthenticatedRequest(args [0]string, a
 			Body:             request,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -114432,6 +117296,9 @@ func (s *Server) handleUsersDeleteEmailForAuthenticatedRequest(args [0]string, a
 //
 // [scope]: https://docs.github.com/apps/building-oauth-apps/understanding-scopes-for-oauth-apps/
 func (s *Server) handleUsersDeleteGpgKeyForAuthenticatedRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/user/gpg_keys/{gpg_key_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -114530,7 +117397,8 @@ func (s *Server) handleUsersDeleteGpgKeyForAuthenticatedRequest(args [1]string, 
 					In:   "path",
 				}: params.GpgKeyID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -114578,6 +117446,9 @@ func (s *Server) handleUsersDeleteGpgKeyForAuthenticatedRequest(args [1]string, 
 //
 // [scope]: https://docs.github.com/apps/building-oauth-apps/understanding-scopes-for-oauth-apps/
 func (s *Server) handleUsersDeletePublicSSHKeyForAuthenticatedRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/user/keys/{key_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -114676,7 +117547,8 @@ func (s *Server) handleUsersDeletePublicSSHKeyForAuthenticatedRequest(args [1]st
 					In:   "path",
 				}: params.KeyID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -114727,6 +117599,9 @@ func (s *Server) handleUsersDeletePublicSSHKeyForAuthenticatedRequest(args [1]st
 //
 // [HTTP verbs]: https://docs.github.com/rest/overview/resources-in-the-rest-api#http-verbs
 func (s *Server) handleUsersFollowRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/user/following/{username}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -114825,7 +117700,8 @@ func (s *Server) handleUsersFollowRequest(args [1]string, argsEscaped bool, w ht
 					In:   "path",
 				}: params.Username,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -114874,6 +117750,9 @@ func (s *Server) handleUsersFollowRequest(args [1]string, argsEscaped bool, w ht
 //
 // GET /user
 func (s *Server) handleUsersGetAuthenticatedRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/user"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -114953,6 +117832,7 @@ func (s *Server) handleUsersGetAuthenticatedRequest(args [0]string, argsEscaped 
 			Body:             nil,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -115017,6 +117897,9 @@ func (s *Server) handleUsersGetAuthenticatedRequest(args [0]string, argsEscaped 
 // [Authentication]: https://docs.github.com/rest/overview/resources-in-the-rest-api#authentication
 // [Emails API]: https://docs.github.com/rest/reference/users#emails
 func (s *Server) handleUsersGetByUsernameRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/users/{username}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -115115,7 +117998,8 @@ func (s *Server) handleUsersGetByUsernameRequest(args [1]string, argsEscaped boo
 					In:   "path",
 				}: params.Username,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -115169,6 +118053,9 @@ func (s *Server) handleUsersGetByUsernameRequest(args [1]string, argsEscaped boo
 //
 // GET /users/{username}/hovercard
 func (s *Server) handleUsersGetContextForUserRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/users/{username}/hovercard"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -115275,7 +118162,8 @@ func (s *Server) handleUsersGetContextForUserRequest(args [1]string, argsEscaped
 					In:   "query",
 				}: params.SubjectID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -115323,6 +118211,9 @@ func (s *Server) handleUsersGetContextForUserRequest(args [1]string, argsEscaped
 //
 // [scope]: https://docs.github.com/apps/building-oauth-apps/understanding-scopes-for-oauth-apps/
 func (s *Server) handleUsersGetGpgKeyForAuthenticatedRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/user/gpg_keys/{gpg_key_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -115421,7 +118312,8 @@ func (s *Server) handleUsersGetGpgKeyForAuthenticatedRequest(args [1]string, arg
 					In:   "path",
 				}: params.GpgKeyID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -115469,6 +118361,9 @@ func (s *Server) handleUsersGetGpgKeyForAuthenticatedRequest(args [1]string, arg
 //
 // [scope]: https://docs.github.com/apps/building-oauth-apps/understanding-scopes-for-oauth-apps/
 func (s *Server) handleUsersGetPublicSSHKeyForAuthenticatedRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/user/keys/{key_id}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -115567,7 +118462,8 @@ func (s *Server) handleUsersGetPublicSSHKeyForAuthenticatedRequest(args [1]strin
 					In:   "path",
 				}: params.KeyID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -115618,6 +118514,9 @@ func (s *Server) handleUsersGetPublicSSHKeyForAuthenticatedRequest(args [1]strin
 //
 // [Link header]: https://docs.github.com/rest/overview/resources-in-the-rest-api#link-header
 func (s *Server) handleUsersListRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/users"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -115720,7 +118619,8 @@ func (s *Server) handleUsersListRequest(args [0]string, argsEscaped bool, w http
 					In:   "query",
 				}: params.PerPage,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -115765,6 +118665,9 @@ func (s *Server) handleUsersListRequest(args [0]string, argsEscaped bool, w http
 //
 // GET /user/blocks
 func (s *Server) handleUsersListBlockedByAuthenticatedRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/user/blocks"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -115844,6 +118747,7 @@ func (s *Server) handleUsersListBlockedByAuthenticatedRequest(args [0]string, ar
 			Body:             nil,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -115890,6 +118794,9 @@ func (s *Server) handleUsersListBlockedByAuthenticatedRequest(args [0]string, ar
 //
 // GET /user/emails
 func (s *Server) handleUsersListEmailsForAuthenticatedRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/user/emails"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -115992,7 +118899,8 @@ func (s *Server) handleUsersListEmailsForAuthenticatedRequest(args [0]string, ar
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -116037,6 +118945,9 @@ func (s *Server) handleUsersListEmailsForAuthenticatedRequest(args [0]string, ar
 //
 // GET /user/following
 func (s *Server) handleUsersListFollowedByAuthenticatedRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/user/following"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -116139,7 +119050,8 @@ func (s *Server) handleUsersListFollowedByAuthenticatedRequest(args [0]string, a
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -116184,6 +119096,9 @@ func (s *Server) handleUsersListFollowedByAuthenticatedRequest(args [0]string, a
 //
 // GET /user/followers
 func (s *Server) handleUsersListFollowersForAuthenticatedUserRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/user/followers"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -116286,7 +119201,8 @@ func (s *Server) handleUsersListFollowersForAuthenticatedUserRequest(args [0]str
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -116331,6 +119247,9 @@ func (s *Server) handleUsersListFollowersForAuthenticatedUserRequest(args [0]str
 //
 // GET /users/{username}/followers
 func (s *Server) handleUsersListFollowersForUserRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/users/{username}/followers"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -116437,7 +119356,8 @@ func (s *Server) handleUsersListFollowersForUserRequest(args [1]string, argsEsca
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -116482,6 +119402,9 @@ func (s *Server) handleUsersListFollowersForUserRequest(args [1]string, argsEsca
 //
 // GET /users/{username}/following
 func (s *Server) handleUsersListFollowingForUserRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/users/{username}/following"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -116588,7 +119511,8 @@ func (s *Server) handleUsersListFollowingForUserRequest(args [1]string, argsEsca
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -116636,6 +119560,9 @@ func (s *Server) handleUsersListFollowingForUserRequest(args [1]string, argsEsca
 //
 // [scope]: https://docs.github.com/apps/building-oauth-apps/understanding-scopes-for-oauth-apps/
 func (s *Server) handleUsersListGpgKeysForAuthenticatedRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/user/gpg_keys"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -116738,7 +119665,8 @@ func (s *Server) handleUsersListGpgKeysForAuthenticatedRequest(args [0]string, a
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -116783,6 +119711,9 @@ func (s *Server) handleUsersListGpgKeysForAuthenticatedRequest(args [0]string, a
 //
 // GET /users/{username}/gpg_keys
 func (s *Server) handleUsersListGpgKeysForUserRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/users/{username}/gpg_keys"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -116889,7 +119820,8 @@ func (s *Server) handleUsersListGpgKeysForUserRequest(args [1]string, argsEscape
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -116938,6 +119870,9 @@ func (s *Server) handleUsersListGpgKeysForUserRequest(args [1]string, argsEscape
 //
 // [Set primary email visibility for the authenticated user]: https://docs.github.com/rest/reference/users#set-primary-email-visibility-for-the-authenticated-user
 func (s *Server) handleUsersListPublicEmailsForAuthenticatedRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/user/public_emails"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -117040,7 +119975,8 @@ func (s *Server) handleUsersListPublicEmailsForAuthenticatedRequest(args [0]stri
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -117085,6 +120021,9 @@ func (s *Server) handleUsersListPublicEmailsForAuthenticatedRequest(args [0]stri
 //
 // GET /users/{username}/keys
 func (s *Server) handleUsersListPublicKeysForUserRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/users/{username}/keys"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -117191,7 +120130,8 @@ func (s *Server) handleUsersListPublicKeysForUserRequest(args [1]string, argsEsc
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -117239,6 +120179,9 @@ func (s *Server) handleUsersListPublicKeysForUserRequest(args [1]string, argsEsc
 //
 // [scope]: https://docs.github.com/apps/building-oauth-apps/understanding-scopes-for-oauth-apps/
 func (s *Server) handleUsersListPublicSSHKeysForAuthenticatedRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/user/keys"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -117341,7 +120284,8 @@ func (s *Server) handleUsersListPublicSSHKeysForAuthenticatedRequest(args [0]str
 					In:   "query",
 				}: params.Page,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -117386,6 +120330,9 @@ func (s *Server) handleUsersListPublicSSHKeysForAuthenticatedRequest(args [0]str
 //
 // PATCH /user/email/visibility
 func (s *Server) handleUsersSetPrimaryEmailVisibilityForAuthenticatedRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/user/email/visibility"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -117484,6 +120431,7 @@ func (s *Server) handleUsersSetPrimaryEmailVisibilityForAuthenticatedRequest(arg
 			Body:             request,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 
@@ -117529,6 +120477,9 @@ func (s *Server) handleUsersSetPrimaryEmailVisibilityForAuthenticatedRequest(arg
 //
 // DELETE /user/blocks/{username}
 func (s *Server) handleUsersUnblockRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/user/blocks/{username}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -117627,7 +120578,8 @@ func (s *Server) handleUsersUnblockRequest(args [1]string, argsEscaped bool, w h
 					In:   "path",
 				}: params.Username,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -117673,6 +120625,9 @@ func (s *Server) handleUsersUnblockRequest(args [1]string, argsEscaped bool, w h
 //
 // DELETE /user/following/{username}
 func (s *Server) handleUsersUnfollowRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/user/following/{username}"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -117771,7 +120726,8 @@ func (s *Server) handleUsersUnfollowRequest(args [1]string, argsEscaped bool, w 
 					In:   "path",
 				}: params.Username,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -117818,6 +120774,9 @@ func (s *Server) handleUsersUnfollowRequest(args [1]string, argsEscaped bool, w 
 //
 // PATCH /user
 func (s *Server) handleUsersUpdateAuthenticatedRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/user"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -117916,6 +120875,7 @@ func (s *Server) handleUsersUpdateAuthenticatedRequest(args [0]string, argsEscap
 			Body:             request,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 

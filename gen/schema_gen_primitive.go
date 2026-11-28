@@ -46,6 +46,13 @@ func (g *schemaGen) enum(name string, t *ir.Type, schema *jsonschema.Schema) (*i
 			case "date", "time", "date-time", "http-date":
 				return nil, errors.Wrapf(&ErrNotImplemented{"enum format"}, "format %q", f)
 			}
+
+			if t.Primitive != ir.String {
+				// Formatted types like uuid.UUID, netip.Addr or []byte can't
+				// have constants. Enum values already restrict the format, so
+				// such enum is generated as a string type.
+				t = ir.Primitive(ir.String, schema)
+			}
 		}
 	}
 
@@ -162,6 +169,9 @@ func (g *schemaGen) parseSimple(schema *jsonschema.Schema) *ir.Type {
 		// Fallback to default.
 		t = mapping[schema.Type][""]
 	}
+	if t == ir.UUID && g.stdUUID {
+		t = ir.StdUUID
+	}
 
 	return ir.Primitive(t, schema)
 }
@@ -188,6 +198,7 @@ func TypeFormatMapping() map[jsonschema.SchemaType]map[string]ir.PrimitiveType {
 			"unix-nano":    ir.Time,
 			"unix-micro":   ir.Time,
 			"unix-milli":   ir.Time,
+			"unixtime":     ir.Time,
 		},
 		jsonschema.Number: {
 			"float":   ir.Float32,
@@ -235,6 +246,7 @@ func TypeFormatMapping() map[jsonschema.SchemaType]map[string]ir.PrimitiveType {
 			"unix-nano":    ir.Time,
 			"unix-micro":   ir.Time,
 			"unix-milli":   ir.Time,
+			"unixtime":     ir.Time,
 			// See https://github.com/ogen-go/ogen/issues/957.
 			"float32": ir.Float32,
 			"float64": ir.Float64,
