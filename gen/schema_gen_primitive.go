@@ -46,6 +46,13 @@ func (g *schemaGen) enum(name string, t *ir.Type, schema *jsonschema.Schema) (*i
 			case "date", "time", "date-time", "http-date":
 				return nil, errors.Wrapf(&ErrNotImplemented{"enum format"}, "format %q", f)
 			}
+
+			if t.Primitive != ir.String {
+				// Formatted types like uuid.UUID, netip.Addr or []byte can't
+				// have constants. Enum values already restrict the format, so
+				// such enum is generated as a string type.
+				t = ir.Primitive(ir.String, schema)
+			}
 		}
 	}
 

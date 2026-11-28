@@ -48,7 +48,8 @@ func (t *Type) IsBase64Stream() bool {
 }
 
 func (t Type) uriFormat() string {
-	if s := t.Schema; s != nil {
+	if s := t.Schema; s != nil && t.Primitive != String {
+		// Format is ignored for string types, like enums of formatted strings.
 		switch f := s.Format; f {
 		case "time", "date":
 			return naming.Capitalize(f)
