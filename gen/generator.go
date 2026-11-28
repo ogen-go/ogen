@@ -1,6 +1,7 @@
 package gen
 
 import (
+	"fmt"
 	"os"
 	"path/filepath"
 	"slices"
@@ -393,6 +394,49 @@ func (g *Generator) Types() map[string]*ir.Type {
 // Operations returns generated operations.
 func (g *Generator) Operations() []*ir.Operation {
 	return g.operations
+}
+
+// MediaTypes returns media type constants for content types of all responses.
+func (g *Generator) MediaTypes() ([]*ir.MediaType, error) {
+	seen := map[ir.ContentType]struct{}{}
+	collect := func(r *ir.Response) {
+		if r == nil {
+			return
+		}
+		for ct := range r.Contents {
+			seen[ct] = struct{}{}
+		}
+	}
+	for _, op := range slices.Concat(g.operations, g.webhooks) {
+		resp := op.Responses
+		for _, r := range resp.StatusCode {
+			collect(r)
+		}
+		for _, r := range resp.Pattern {
+			collect(r)
+		}
+		collect(resp.Default)
+	}
+
+	contentTypes := xmaps.SortedKeys(seen)
+	names := make(map[string]int, len(contentTypes))
+	result := make([]*ir.MediaType, 0, len(contentTypes))
+	for _, ct := range contentTypes {
+		name, err := g.namer().pascalNonEmpty(string(ct))
+		if err != nil {
+			return nil, errors.Wrapf(err, "media type %q", ct)
+		}
+		// Different content types may have the same name, e.g. "a/b+c" and "a/b-c".
+		names[name]++
+		if n := names[name]; n > 1 {
+			name = fmt.Sprintf("%s%d", name, n)
+		}
+		result = append(result, &ir.MediaType{
+			Name:  name,
+			Value: ct,
+		})
+	}
+	return result, nil
 }
 
 // Webhooks returns generated webhooks.

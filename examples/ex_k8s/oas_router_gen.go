@@ -15,96 +15,96 @@ var (
 		"GET": "Authorization",
 	}
 	rn61AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn62AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn148AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn421AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn150AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn151AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn153AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn154AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn155AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn2AllowedHeaders = map[string]string{
-		"GET":   "Authorization",
-		"PATCH": "Authorization,Content-Type",
+		"GET":   "Accept,Authorization",
+		"PATCH": "Accept,Authorization,Content-Type",
 	}
 	rn156AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn319AllowedHeaders = map[string]string{
-		"GET":   "Authorization",
-		"PATCH": "Authorization,Content-Type",
+		"GET":   "Accept,Authorization",
+		"PATCH": "Accept,Authorization,Content-Type",
 	}
 	rn157AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn321AllowedHeaders = map[string]string{
-		"GET":   "Authorization",
-		"PATCH": "Authorization,Content-Type",
+		"GET":   "Accept,Authorization",
+		"PATCH": "Accept,Authorization,Content-Type",
 	}
 	rn159AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn323AllowedHeaders = map[string]string{
-		"GET":   "Authorization",
-		"PATCH": "Authorization,Content-Type",
+		"GET":   "Accept,Authorization",
+		"PATCH": "Accept,Authorization,Content-Type",
 	}
 	rn160AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn325AllowedHeaders = map[string]string{
-		"GET":   "Authorization",
-		"PATCH": "Authorization,Content-Type",
+		"GET":   "Accept,Authorization",
+		"PATCH": "Accept,Authorization,Content-Type",
 	}
 	rn162AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn327AllowedHeaders = map[string]string{
-		"GET":   "Authorization",
-		"PATCH": "Authorization,Content-Type",
+		"GET":   "Accept,Authorization",
+		"PATCH": "Accept,Authorization,Content-Type",
 	}
 	rn328AllowedHeaders = map[string]string{
-		"GET":   "Authorization",
-		"PATCH": "Authorization,Content-Type",
+		"GET":   "Accept,Authorization",
+		"PATCH": "Accept,Authorization,Content-Type",
 	}
 	rn163AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn4AllowedHeaders = map[string]string{
-		"GET":   "Authorization",
-		"PATCH": "Authorization,Content-Type",
+		"GET":   "Accept,Authorization",
+		"PATCH": "Accept,Authorization,Content-Type",
 	}
 	rn21AllowedHeaders = map[string]string{
 		"GET":  "Authorization",
 		"POST": "Authorization",
 	}
 	rn330AllowedHeaders = map[string]string{
-		"GET":   "Authorization",
-		"PATCH": "Authorization,Content-Type",
+		"GET":   "Accept,Authorization",
+		"PATCH": "Accept,Authorization,Content-Type",
 	}
 	rn22AllowedHeaders = map[string]string{
 		"GET":  "Authorization",
 		"POST": "Authorization",
 	}
 	rn422AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn24AllowedHeaders = map[string]string{
 		"GET":  "Authorization",
@@ -129,62 +129,62 @@ var (
 		"PUT":     "Authorization",
 	}
 	rn331AllowedHeaders = map[string]string{
-		"GET":   "Authorization",
-		"PATCH": "Authorization,Content-Type",
+		"GET":   "Accept,Authorization",
+		"PATCH": "Accept,Authorization,Content-Type",
 	}
 	rn165AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn333AllowedHeaders = map[string]string{
-		"GET":   "Authorization",
-		"PATCH": "Authorization,Content-Type",
+		"GET":   "Accept,Authorization",
+		"PATCH": "Accept,Authorization,Content-Type",
 	}
 	rn166AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn335AllowedHeaders = map[string]string{
-		"GET":   "Authorization",
-		"PATCH": "Authorization,Content-Type",
+		"GET":   "Accept,Authorization",
+		"PATCH": "Accept,Authorization,Content-Type",
 	}
 	rn336AllowedHeaders = map[string]string{
-		"GET":   "Authorization",
-		"PATCH": "Authorization,Content-Type",
+		"GET":   "Accept,Authorization",
+		"PATCH": "Accept,Authorization,Content-Type",
 	}
 	rn338AllowedHeaders = map[string]string{
-		"GET":   "Authorization",
-		"PATCH": "Authorization,Content-Type",
+		"GET":   "Accept,Authorization",
+		"PATCH": "Accept,Authorization,Content-Type",
 	}
 	rn168AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn340AllowedHeaders = map[string]string{
-		"GET":   "Authorization",
-		"PATCH": "Authorization,Content-Type",
+		"GET":   "Accept,Authorization",
+		"PATCH": "Accept,Authorization,Content-Type",
 	}
 	rn341AllowedHeaders = map[string]string{
-		"GET":   "Authorization",
-		"PATCH": "Authorization,Content-Type",
+		"GET":   "Accept,Authorization",
+		"PATCH": "Accept,Authorization,Content-Type",
 	}
 	rn170AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn343AllowedHeaders = map[string]string{
-		"GET":   "Authorization",
-		"PATCH": "Authorization,Content-Type",
+		"GET":   "Accept,Authorization",
+		"PATCH": "Accept,Authorization,Content-Type",
 	}
 	rn173AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn345AllowedHeaders = map[string]string{
-		"GET":   "Authorization",
-		"PATCH": "Authorization,Content-Type",
+		"GET":   "Accept,Authorization",
+		"PATCH": "Accept,Authorization,Content-Type",
 	}
 	rn171AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn10AllowedHeaders = map[string]string{
-		"GET":   "Authorization",
-		"PATCH": "Authorization,Content-Type",
+		"GET":   "Accept,Authorization",
+		"PATCH": "Accept,Authorization,Content-Type",
 	}
 	rn11AllowedHeaders = map[string]string{
 		"DELETE":  "Authorization",
@@ -205,19 +205,19 @@ var (
 		"PUT":     "Authorization",
 	}
 	rn347AllowedHeaders = map[string]string{
-		"GET":   "Authorization",
-		"PATCH": "Authorization,Content-Type",
+		"GET":   "Accept,Authorization",
+		"PATCH": "Accept,Authorization,Content-Type",
 	}
 	rn317AllowedHeaders = map[string]string{
-		"GET":   "Authorization",
-		"PATCH": "Authorization,Content-Type",
+		"GET":   "Accept,Authorization",
+		"PATCH": "Accept,Authorization,Content-Type",
 	}
 	rn174AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn16AllowedHeaders = map[string]string{
-		"GET":   "Authorization",
-		"PATCH": "Authorization,Content-Type",
+		"GET":   "Accept,Authorization",
+		"PATCH": "Accept,Authorization,Content-Type",
 	}
 	rn17AllowedHeaders = map[string]string{
 		"DELETE":  "Authorization",
@@ -238,1171 +238,1171 @@ var (
 		"PUT":     "Authorization",
 	}
 	rn349AllowedHeaders = map[string]string{
-		"GET":   "Authorization",
-		"PATCH": "Authorization,Content-Type",
+		"GET":   "Accept,Authorization",
+		"PATCH": "Accept,Authorization,Content-Type",
 	}
 	rn177AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn175AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn351AllowedHeaders = map[string]string{
-		"GET":   "Authorization",
-		"PATCH": "Authorization,Content-Type",
+		"GET":   "Accept,Authorization",
+		"PATCH": "Accept,Authorization,Content-Type",
 	}
 	rn352AllowedHeaders = map[string]string{
-		"GET":   "Authorization",
-		"PATCH": "Authorization,Content-Type",
+		"GET":   "Accept,Authorization",
+		"PATCH": "Accept,Authorization,Content-Type",
 	}
 	rn179AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn181AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn182AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn184AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn185AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn187AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn189AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn512AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn514AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn516AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn517AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn520AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn519AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn523AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn522AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn527AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn526AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn531AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn530AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn534AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn533AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn537AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn536AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn541AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn540AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn545AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn544AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn548AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn547AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn552AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn551AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn555AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn554AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn562AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn561AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn563AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn558AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn567AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn566AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn571AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn572AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn569AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn574AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn576AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn577AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn579AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn580AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn582AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn584AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn26AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn27AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn28AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn101AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn262AllowedHeaders = map[string]string{
-		"GET":   "Authorization",
-		"PATCH": "Authorization,Content-Type",
+		"GET":   "Accept,Authorization",
+		"PATCH": "Accept,Authorization,Content-Type",
 	}
 	rn102AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn264AllowedHeaders = map[string]string{
-		"GET":   "Authorization",
-		"PATCH": "Authorization,Content-Type",
+		"GET":   "Accept,Authorization",
+		"PATCH": "Accept,Authorization,Content-Type",
 	}
 	rn425AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn424AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn429AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn428AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn30AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn31AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn103AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn266AllowedHeaders = map[string]string{
-		"GET":   "Authorization",
-		"PATCH": "Authorization,Content-Type",
+		"GET":   "Accept,Authorization",
+		"PATCH": "Accept,Authorization,Content-Type",
 	}
 	rn267AllowedHeaders = map[string]string{
-		"GET":   "Authorization",
-		"PATCH": "Authorization,Content-Type",
+		"GET":   "Accept,Authorization",
+		"PATCH": "Accept,Authorization,Content-Type",
 	}
 	rn432AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn431AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn33AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn34AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn104AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn269AllowedHeaders = map[string]string{
-		"GET":   "Authorization",
-		"PATCH": "Authorization,Content-Type",
+		"GET":   "Accept,Authorization",
+		"PATCH": "Accept,Authorization,Content-Type",
 	}
 	rn270AllowedHeaders = map[string]string{
-		"GET":   "Authorization",
-		"PATCH": "Authorization,Content-Type",
+		"GET":   "Accept,Authorization",
+		"PATCH": "Accept,Authorization,Content-Type",
 	}
 	rn435AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn434AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn36AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn37AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn105AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn106AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn108AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn111AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn272AllowedHeaders = map[string]string{
-		"GET":   "Authorization",
-		"PATCH": "Authorization,Content-Type",
+		"GET":   "Accept,Authorization",
+		"PATCH": "Accept,Authorization,Content-Type",
 	}
 	rn113AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn274AllowedHeaders = map[string]string{
-		"GET":   "Authorization",
-		"PATCH": "Authorization,Content-Type",
+		"GET":   "Accept,Authorization",
+		"PATCH": "Accept,Authorization,Content-Type",
 	}
 	rn275AllowedHeaders = map[string]string{
-		"GET":   "Authorization",
-		"PATCH": "Authorization,Content-Type",
+		"GET":   "Accept,Authorization",
+		"PATCH": "Accept,Authorization,Content-Type",
 	}
 	rn115AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn277AllowedHeaders = map[string]string{
-		"GET":   "Authorization",
-		"PATCH": "Authorization,Content-Type",
+		"GET":   "Accept,Authorization",
+		"PATCH": "Accept,Authorization,Content-Type",
 	}
 	rn278AllowedHeaders = map[string]string{
-		"GET":   "Authorization",
-		"PATCH": "Authorization,Content-Type",
+		"GET":   "Accept,Authorization",
+		"PATCH": "Accept,Authorization,Content-Type",
 	}
 	rn280AllowedHeaders = map[string]string{
-		"GET":   "Authorization",
-		"PATCH": "Authorization,Content-Type",
+		"GET":   "Accept,Authorization",
+		"PATCH": "Accept,Authorization,Content-Type",
 	}
 	rn116AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn282AllowedHeaders = map[string]string{
-		"GET":   "Authorization",
-		"PATCH": "Authorization,Content-Type",
+		"GET":   "Accept,Authorization",
+		"PATCH": "Accept,Authorization,Content-Type",
 	}
 	rn283AllowedHeaders = map[string]string{
-		"GET":   "Authorization",
-		"PATCH": "Authorization,Content-Type",
+		"GET":   "Accept,Authorization",
+		"PATCH": "Accept,Authorization,Content-Type",
 	}
 	rn285AllowedHeaders = map[string]string{
-		"GET":   "Authorization",
-		"PATCH": "Authorization,Content-Type",
+		"GET":   "Accept,Authorization",
+		"PATCH": "Accept,Authorization,Content-Type",
 	}
 	rn117AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn287AllowedHeaders = map[string]string{
-		"GET":   "Authorization",
-		"PATCH": "Authorization,Content-Type",
+		"GET":   "Accept,Authorization",
+		"PATCH": "Accept,Authorization,Content-Type",
 	}
 	rn288AllowedHeaders = map[string]string{
-		"GET":   "Authorization",
-		"PATCH": "Authorization,Content-Type",
+		"GET":   "Accept,Authorization",
+		"PATCH": "Accept,Authorization,Content-Type",
 	}
 	rn290AllowedHeaders = map[string]string{
-		"GET":   "Authorization",
-		"PATCH": "Authorization,Content-Type",
+		"GET":   "Accept,Authorization",
+		"PATCH": "Accept,Authorization,Content-Type",
 	}
 	rn118AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn119AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn436AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn438AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn440AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn445AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn444AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn449AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn448AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn453AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn452AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn456AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn455AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn459AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn458AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn460AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn461AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn38AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn39AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn41AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn42AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn44AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn45AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn120AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn123AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn292AllowedHeaders = map[string]string{
-		"GET":   "Authorization",
-		"PATCH": "Authorization,Content-Type",
+		"GET":   "Accept,Authorization",
+		"PATCH": "Accept,Authorization,Content-Type",
 	}
 	rn293AllowedHeaders = map[string]string{
-		"GET":   "Authorization",
-		"PATCH": "Authorization,Content-Type",
+		"GET":   "Accept,Authorization",
+		"PATCH": "Accept,Authorization,Content-Type",
 	}
 	rn462AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn468AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn467AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn47AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn124AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn127AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn295AllowedHeaders = map[string]string{
-		"GET":   "Authorization",
-		"PATCH": "Authorization,Content-Type",
+		"GET":   "Accept,Authorization",
+		"PATCH": "Accept,Authorization,Content-Type",
 	}
 	rn296AllowedHeaders = map[string]string{
-		"GET":   "Authorization",
-		"PATCH": "Authorization,Content-Type",
+		"GET":   "Accept,Authorization",
+		"PATCH": "Accept,Authorization,Content-Type",
 	}
 	rn469AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn475AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn474AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn49AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn128AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn131AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn298AllowedHeaders = map[string]string{
-		"GET":   "Authorization",
-		"PATCH": "Authorization,Content-Type",
+		"GET":   "Accept,Authorization",
+		"PATCH": "Accept,Authorization,Content-Type",
 	}
 	rn299AllowedHeaders = map[string]string{
-		"GET":   "Authorization",
-		"PATCH": "Authorization,Content-Type",
+		"GET":   "Accept,Authorization",
+		"PATCH": "Accept,Authorization,Content-Type",
 	}
 	rn476AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn482AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn481AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn50AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn51AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn132AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn133AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn136AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn301AllowedHeaders = map[string]string{
-		"GET":   "Authorization",
-		"PATCH": "Authorization,Content-Type",
+		"GET":   "Accept,Authorization",
+		"PATCH": "Accept,Authorization,Content-Type",
 	}
 	rn302AllowedHeaders = map[string]string{
-		"GET":   "Authorization",
-		"PATCH": "Authorization,Content-Type",
+		"GET":   "Accept,Authorization",
+		"PATCH": "Accept,Authorization,Content-Type",
 	}
 	rn138AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn304AllowedHeaders = map[string]string{
-		"GET":   "Authorization",
-		"PATCH": "Authorization,Content-Type",
+		"GET":   "Accept,Authorization",
+		"PATCH": "Accept,Authorization,Content-Type",
 	}
 	rn305AllowedHeaders = map[string]string{
-		"GET":   "Authorization",
-		"PATCH": "Authorization,Content-Type",
+		"GET":   "Accept,Authorization",
+		"PATCH": "Accept,Authorization,Content-Type",
 	}
 	rn483AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn485AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn490AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn489AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn494AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn493AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn53AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn139AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn142AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn307AllowedHeaders = map[string]string{
-		"GET":   "Authorization",
-		"PATCH": "Authorization,Content-Type",
+		"GET":   "Accept,Authorization",
+		"PATCH": "Accept,Authorization,Content-Type",
 	}
 	rn308AllowedHeaders = map[string]string{
-		"GET":   "Authorization",
-		"PATCH": "Authorization,Content-Type",
+		"GET":   "Accept,Authorization",
+		"PATCH": "Accept,Authorization,Content-Type",
 	}
 	rn495AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn501AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn500AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn54AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn55AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn143AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn310AllowedHeaders = map[string]string{
-		"GET":   "Authorization",
-		"PATCH": "Authorization,Content-Type",
+		"GET":   "Accept,Authorization",
+		"PATCH": "Accept,Authorization,Content-Type",
 	}
 	rn311AllowedHeaders = map[string]string{
-		"GET":   "Authorization",
-		"PATCH": "Authorization,Content-Type",
+		"GET":   "Accept,Authorization",
+		"PATCH": "Accept,Authorization,Content-Type",
 	}
 	rn313AllowedHeaders = map[string]string{
-		"GET":   "Authorization",
-		"PATCH": "Authorization,Content-Type",
+		"GET":   "Accept,Authorization",
+		"PATCH": "Accept,Authorization,Content-Type",
 	}
 	rn504AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn503AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn59AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn60AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn144AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn147AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn315AllowedHeaders = map[string]string{
-		"GET":   "Authorization",
-		"PATCH": "Authorization,Content-Type",
+		"GET":   "Accept,Authorization",
+		"PATCH": "Accept,Authorization,Content-Type",
 	}
 	rn505AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn511AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn510AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn63AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn64AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn190AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn193AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn354AllowedHeaders = map[string]string{
-		"GET":   "Authorization",
-		"PATCH": "Authorization,Content-Type",
+		"GET":   "Accept,Authorization",
+		"PATCH": "Accept,Authorization,Content-Type",
 	}
 	rn585AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn591AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn590AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn66AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn194AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn197AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn356AllowedHeaders = map[string]string{
-		"GET":   "Authorization",
-		"PATCH": "Authorization,Content-Type",
+		"GET":   "Accept,Authorization",
+		"PATCH": "Accept,Authorization,Content-Type",
 	}
 	rn592AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn598AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn597AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn67AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn68AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn198AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn201AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn358AllowedHeaders = map[string]string{
-		"GET":   "Authorization",
-		"PATCH": "Authorization,Content-Type",
+		"GET":   "Accept,Authorization",
+		"PATCH": "Accept,Authorization,Content-Type",
 	}
 	rn599AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn605AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn604AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn70AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn202AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn205AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn360AllowedHeaders = map[string]string{
-		"GET":   "Authorization",
-		"PATCH": "Authorization,Content-Type",
+		"GET":   "Accept,Authorization",
+		"PATCH": "Accept,Authorization,Content-Type",
 	}
 	rn606AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn612AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn611AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn71AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn72AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn206AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn362AllowedHeaders = map[string]string{
-		"GET":   "Authorization",
-		"PATCH": "Authorization,Content-Type",
+		"GET":   "Accept,Authorization",
+		"PATCH": "Accept,Authorization,Content-Type",
 	}
 	rn363AllowedHeaders = map[string]string{
-		"GET":   "Authorization",
-		"PATCH": "Authorization,Content-Type",
+		"GET":   "Accept,Authorization",
+		"PATCH": "Accept,Authorization,Content-Type",
 	}
 	rn207AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn365AllowedHeaders = map[string]string{
-		"GET":   "Authorization",
-		"PATCH": "Authorization,Content-Type",
+		"GET":   "Accept,Authorization",
+		"PATCH": "Accept,Authorization,Content-Type",
 	}
 	rn366AllowedHeaders = map[string]string{
-		"GET":   "Authorization",
-		"PATCH": "Authorization,Content-Type",
+		"GET":   "Accept,Authorization",
+		"PATCH": "Accept,Authorization,Content-Type",
 	}
 	rn615AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn614AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn619AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn618AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn74AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn208AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn368AllowedHeaders = map[string]string{
-		"GET":   "Authorization",
-		"PATCH": "Authorization,Content-Type",
+		"GET":   "Accept,Authorization",
+		"PATCH": "Accept,Authorization,Content-Type",
 	}
 	rn369AllowedHeaders = map[string]string{
-		"GET":   "Authorization",
-		"PATCH": "Authorization,Content-Type",
+		"GET":   "Accept,Authorization",
+		"PATCH": "Accept,Authorization,Content-Type",
 	}
 	rn209AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn371AllowedHeaders = map[string]string{
-		"GET":   "Authorization",
-		"PATCH": "Authorization,Content-Type",
+		"GET":   "Accept,Authorization",
+		"PATCH": "Accept,Authorization,Content-Type",
 	}
 	rn372AllowedHeaders = map[string]string{
-		"GET":   "Authorization",
-		"PATCH": "Authorization,Content-Type",
+		"GET":   "Accept,Authorization",
+		"PATCH": "Accept,Authorization,Content-Type",
 	}
 	rn622AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn621AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn626AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn625AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn75AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn76AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn210AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn374AllowedHeaders = map[string]string{
-		"GET":   "Authorization",
-		"PATCH": "Authorization,Content-Type",
+		"GET":   "Accept,Authorization",
+		"PATCH": "Accept,Authorization,Content-Type",
 	}
 	rn375AllowedHeaders = map[string]string{
-		"GET":   "Authorization",
-		"PATCH": "Authorization,Content-Type",
+		"GET":   "Accept,Authorization",
+		"PATCH": "Accept,Authorization,Content-Type",
 	}
 	rn629AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn628AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn77AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn78AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn211AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn377AllowedHeaders = map[string]string{
-		"GET":   "Authorization",
-		"PATCH": "Authorization,Content-Type",
+		"GET":   "Accept,Authorization",
+		"PATCH": "Accept,Authorization,Content-Type",
 	}
 	rn213AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn216AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn379AllowedHeaders = map[string]string{
-		"GET":   "Authorization",
-		"PATCH": "Authorization,Content-Type",
+		"GET":   "Accept,Authorization",
+		"PATCH": "Accept,Authorization,Content-Type",
 	}
 	rn380AllowedHeaders = map[string]string{
-		"GET":   "Authorization",
-		"PATCH": "Authorization,Content-Type",
+		"GET":   "Accept,Authorization",
+		"PATCH": "Accept,Authorization,Content-Type",
 	}
 	rn218AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn382AllowedHeaders = map[string]string{
-		"GET":   "Authorization",
-		"PATCH": "Authorization,Content-Type",
+		"GET":   "Accept,Authorization",
+		"PATCH": "Accept,Authorization,Content-Type",
 	}
 	rn220AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn632AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn631AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn634AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn640AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn639AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn644AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn643AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn646AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn80AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn81AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn221AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn384AllowedHeaders = map[string]string{
-		"GET":   "Authorization",
-		"PATCH": "Authorization,Content-Type",
+		"GET":   "Accept,Authorization",
+		"PATCH": "Accept,Authorization,Content-Type",
 	}
 	rn649AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn648AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn83AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn222AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn386AllowedHeaders = map[string]string{
-		"GET":   "Authorization",
-		"PATCH": "Authorization,Content-Type",
+		"GET":   "Accept,Authorization",
+		"PATCH": "Accept,Authorization,Content-Type",
 	}
 	rn652AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn651AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn84AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn223AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn388AllowedHeaders = map[string]string{
-		"GET":   "Authorization",
-		"PATCH": "Authorization,Content-Type",
+		"GET":   "Accept,Authorization",
+		"PATCH": "Accept,Authorization,Content-Type",
 	}
 	rn655AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn654AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn85AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn86AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn226AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn390AllowedHeaders = map[string]string{
-		"GET":   "Authorization",
-		"PATCH": "Authorization,Content-Type",
+		"GET":   "Accept,Authorization",
+		"PATCH": "Accept,Authorization,Content-Type",
 	}
 	rn391AllowedHeaders = map[string]string{
-		"GET":   "Authorization",
-		"PATCH": "Authorization,Content-Type",
+		"GET":   "Accept,Authorization",
+		"PATCH": "Accept,Authorization,Content-Type",
 	}
 	rn227AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn660AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn659AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn662AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn88AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn230AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn393AllowedHeaders = map[string]string{
-		"GET":   "Authorization",
-		"PATCH": "Authorization,Content-Type",
+		"GET":   "Accept,Authorization",
+		"PATCH": "Accept,Authorization,Content-Type",
 	}
 	rn394AllowedHeaders = map[string]string{
-		"GET":   "Authorization",
-		"PATCH": "Authorization,Content-Type",
+		"GET":   "Accept,Authorization",
+		"PATCH": "Accept,Authorization,Content-Type",
 	}
 	rn231AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn233AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn396AllowedHeaders = map[string]string{
-		"GET":   "Authorization",
-		"PATCH": "Authorization,Content-Type",
+		"GET":   "Accept,Authorization",
+		"PATCH": "Accept,Authorization,Content-Type",
 	}
 	rn667AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn666AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn669AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn673AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn672AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn89AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn90AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn236AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn400AllowedHeaders = map[string]string{
-		"GET":   "Authorization",
-		"PATCH": "Authorization,Content-Type",
+		"GET":   "Accept,Authorization",
+		"PATCH": "Accept,Authorization,Content-Type",
 	}
 	rn234AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn398AllowedHeaders = map[string]string{
-		"GET":   "Authorization",
-		"PATCH": "Authorization,Content-Type",
+		"GET":   "Accept,Authorization",
+		"PATCH": "Accept,Authorization,Content-Type",
 	}
 	rn241AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn404AllowedHeaders = map[string]string{
-		"GET":   "Authorization",
-		"PATCH": "Authorization,Content-Type",
+		"GET":   "Accept,Authorization",
+		"PATCH": "Accept,Authorization,Content-Type",
 	}
 	rn239AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn402AllowedHeaders = map[string]string{
-		"GET":   "Authorization",
-		"PATCH": "Authorization,Content-Type",
+		"GET":   "Accept,Authorization",
+		"PATCH": "Accept,Authorization,Content-Type",
 	}
 	rn242AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn244AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn679AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn678AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn680AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn675AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn689AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn688AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn690AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn685AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn691AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn693AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn91AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn92AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn245AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn406AllowedHeaders = map[string]string{
-		"GET":   "Authorization",
-		"PATCH": "Authorization,Content-Type",
+		"GET":   "Accept,Authorization",
+		"PATCH": "Accept,Authorization,Content-Type",
 	}
 	rn696AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn695AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn96AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn97AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn246AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn408AllowedHeaders = map[string]string{
-		"GET":   "Authorization",
-		"PATCH": "Authorization,Content-Type",
+		"GET":   "Accept,Authorization",
+		"PATCH": "Accept,Authorization,Content-Type",
 	}
 	rn248AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn410AllowedHeaders = map[string]string{
-		"GET":   "Authorization",
-		"PATCH": "Authorization,Content-Type",
+		"GET":   "Accept,Authorization",
+		"PATCH": "Accept,Authorization,Content-Type",
 	}
 	rn249AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn412AllowedHeaders = map[string]string{
-		"GET":   "Authorization",
-		"PATCH": "Authorization,Content-Type",
+		"GET":   "Accept,Authorization",
+		"PATCH": "Accept,Authorization,Content-Type",
 	}
 	rn250AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn414AllowedHeaders = map[string]string{
-		"GET":   "Authorization",
-		"PATCH": "Authorization,Content-Type",
+		"GET":   "Accept,Authorization",
+		"PATCH": "Accept,Authorization,Content-Type",
 	}
 	rn415AllowedHeaders = map[string]string{
-		"GET":   "Authorization",
-		"PATCH": "Authorization,Content-Type",
+		"GET":   "Accept,Authorization",
+		"PATCH": "Accept,Authorization,Content-Type",
 	}
 	rn699AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn698AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn703AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn702AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn707AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn706AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn710AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn709AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn99AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn251AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn254AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn417AllowedHeaders = map[string]string{
-		"GET":   "Authorization",
-		"PATCH": "Authorization,Content-Type",
+		"GET":   "Accept,Authorization",
+		"PATCH": "Accept,Authorization,Content-Type",
 	}
 	rn711AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn717AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn716AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn100AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn255AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn258AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn419AllowedHeaders = map[string]string{
-		"GET":   "Authorization",
-		"PATCH": "Authorization,Content-Type",
+		"GET":   "Accept,Authorization",
+		"PATCH": "Accept,Authorization,Content-Type",
 	}
 	rn718AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn724AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn723AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn259AllowedHeaders = map[string]string{
 		"GET": "Authorization",

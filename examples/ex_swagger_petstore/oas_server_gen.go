@@ -13,19 +13,19 @@ type Handler interface {
 	// Add a new pet to the store.
 	//
 	// POST /pet
-	AddPet(ctx context.Context, req *Pet) (AddPetRes, error)
+	AddPet(ctx context.Context, req *Pet, params AddPetParams) (AddPetRes, error)
 	// CreateUser implements createUser operation.
 	//
 	// This can only be done by the logged in user.
 	//
 	// POST /user
-	CreateUser(ctx context.Context, req CreateUserReq) (CreateUserRes, error)
+	CreateUser(ctx context.Context, req CreateUserReq, params CreateUserParams) (CreateUserRes, error)
 	// CreateUsersWithListInput implements createUsersWithListInput operation.
 	//
 	// Creates list of users with given input array.
 	//
 	// POST /user/createWithList
-	CreateUsersWithListInput(ctx context.Context, req []User) (CreateUsersWithListInputRes, error)
+	CreateUsersWithListInput(ctx context.Context, req []User, params CreateUsersWithListInputParams) (CreateUsersWithListInputRes, error)
 	// DeleteOrder implements deleteOrder operation.
 	//
 	// For valid response try integer IDs with value < 1000. Anything above 1000 or non-integers will
@@ -104,7 +104,7 @@ type Handler interface {
 	// Update an existing pet by Id.
 	//
 	// PUT /pet
-	UpdatePet(ctx context.Context, req *Pet) (UpdatePetRes, error)
+	UpdatePet(ctx context.Context, req *Pet, params UpdatePetParams) (UpdatePetRes, error)
 	// UpdatePetWithForm implements updatePetWithForm operation.
 	//
 	// Updates a pet resource based on the form data.

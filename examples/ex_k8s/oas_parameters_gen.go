@@ -8,6 +8,7 @@ import (
 
 	"github.com/go-faster/errors"
 	"github.com/ogen-go/ogen/conv"
+	ht "github.com/ogen-go/ogen/http"
 	"github.com/ogen-go/ogen/middleware"
 	"github.com/ogen-go/ogen/ogenerrors"
 	"github.com/ogen-go/ogen/uri"
@@ -9682,6 +9683,2436 @@ func decodeConnectCoreV1PutNodeProxyWithPathParams(args [2]string, argsEscaped b
 	return params, nil
 }
 
+// GetAPIVersionsParams is parameters of getAPIVersions operation.
+type GetAPIVersionsParams struct {
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
+}
+
+func unpackGetAPIVersionsParams(packed middleware.Parameters) (params GetAPIVersionsParams) {
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
+	return params
+}
+
+func decodeGetAPIVersionsParams(args [0]string, argsEscaped bool, r *http.Request) (params GetAPIVersionsParams, _ error) {
+	h := uri.NewHeaderDecoder(r.Header)
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
+	return params, nil
+}
+
+// GetAdmissionregistrationAPIGroupParams is parameters of getAdmissionregistrationAPIGroup operation.
+type GetAdmissionregistrationAPIGroupParams struct {
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
+}
+
+func unpackGetAdmissionregistrationAPIGroupParams(packed middleware.Parameters) (params GetAdmissionregistrationAPIGroupParams) {
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
+	return params
+}
+
+func decodeGetAdmissionregistrationAPIGroupParams(args [0]string, argsEscaped bool, r *http.Request) (params GetAdmissionregistrationAPIGroupParams, _ error) {
+	h := uri.NewHeaderDecoder(r.Header)
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
+	return params, nil
+}
+
+// GetAdmissionregistrationV1APIResourcesParams is parameters of getAdmissionregistrationV1APIResources operation.
+type GetAdmissionregistrationV1APIResourcesParams struct {
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
+}
+
+func unpackGetAdmissionregistrationV1APIResourcesParams(packed middleware.Parameters) (params GetAdmissionregistrationV1APIResourcesParams) {
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
+	return params
+}
+
+func decodeGetAdmissionregistrationV1APIResourcesParams(args [0]string, argsEscaped bool, r *http.Request) (params GetAdmissionregistrationV1APIResourcesParams, _ error) {
+	h := uri.NewHeaderDecoder(r.Header)
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
+	return params, nil
+}
+
+// GetApiextensionsAPIGroupParams is parameters of getApiextensionsAPIGroup operation.
+type GetApiextensionsAPIGroupParams struct {
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
+}
+
+func unpackGetApiextensionsAPIGroupParams(packed middleware.Parameters) (params GetApiextensionsAPIGroupParams) {
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
+	return params
+}
+
+func decodeGetApiextensionsAPIGroupParams(args [0]string, argsEscaped bool, r *http.Request) (params GetApiextensionsAPIGroupParams, _ error) {
+	h := uri.NewHeaderDecoder(r.Header)
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
+	return params, nil
+}
+
+// GetApiextensionsV1APIResourcesParams is parameters of getApiextensionsV1APIResources operation.
+type GetApiextensionsV1APIResourcesParams struct {
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
+}
+
+func unpackGetApiextensionsV1APIResourcesParams(packed middleware.Parameters) (params GetApiextensionsV1APIResourcesParams) {
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
+	return params
+}
+
+func decodeGetApiextensionsV1APIResourcesParams(args [0]string, argsEscaped bool, r *http.Request) (params GetApiextensionsV1APIResourcesParams, _ error) {
+	h := uri.NewHeaderDecoder(r.Header)
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
+	return params, nil
+}
+
+// GetApiregistrationAPIGroupParams is parameters of getApiregistrationAPIGroup operation.
+type GetApiregistrationAPIGroupParams struct {
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
+}
+
+func unpackGetApiregistrationAPIGroupParams(packed middleware.Parameters) (params GetApiregistrationAPIGroupParams) {
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
+	return params
+}
+
+func decodeGetApiregistrationAPIGroupParams(args [0]string, argsEscaped bool, r *http.Request) (params GetApiregistrationAPIGroupParams, _ error) {
+	h := uri.NewHeaderDecoder(r.Header)
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
+	return params, nil
+}
+
+// GetApiregistrationV1APIResourcesParams is parameters of getApiregistrationV1APIResources operation.
+type GetApiregistrationV1APIResourcesParams struct {
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
+}
+
+func unpackGetApiregistrationV1APIResourcesParams(packed middleware.Parameters) (params GetApiregistrationV1APIResourcesParams) {
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
+	return params
+}
+
+func decodeGetApiregistrationV1APIResourcesParams(args [0]string, argsEscaped bool, r *http.Request) (params GetApiregistrationV1APIResourcesParams, _ error) {
+	h := uri.NewHeaderDecoder(r.Header)
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
+	return params, nil
+}
+
+// GetAppsAPIGroupParams is parameters of getAppsAPIGroup operation.
+type GetAppsAPIGroupParams struct {
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
+}
+
+func unpackGetAppsAPIGroupParams(packed middleware.Parameters) (params GetAppsAPIGroupParams) {
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
+	return params
+}
+
+func decodeGetAppsAPIGroupParams(args [0]string, argsEscaped bool, r *http.Request) (params GetAppsAPIGroupParams, _ error) {
+	h := uri.NewHeaderDecoder(r.Header)
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
+	return params, nil
+}
+
+// GetAppsV1APIResourcesParams is parameters of getAppsV1APIResources operation.
+type GetAppsV1APIResourcesParams struct {
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
+}
+
+func unpackGetAppsV1APIResourcesParams(packed middleware.Parameters) (params GetAppsV1APIResourcesParams) {
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
+	return params
+}
+
+func decodeGetAppsV1APIResourcesParams(args [0]string, argsEscaped bool, r *http.Request) (params GetAppsV1APIResourcesParams, _ error) {
+	h := uri.NewHeaderDecoder(r.Header)
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
+	return params, nil
+}
+
+// GetAuthenticationAPIGroupParams is parameters of getAuthenticationAPIGroup operation.
+type GetAuthenticationAPIGroupParams struct {
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
+}
+
+func unpackGetAuthenticationAPIGroupParams(packed middleware.Parameters) (params GetAuthenticationAPIGroupParams) {
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
+	return params
+}
+
+func decodeGetAuthenticationAPIGroupParams(args [0]string, argsEscaped bool, r *http.Request) (params GetAuthenticationAPIGroupParams, _ error) {
+	h := uri.NewHeaderDecoder(r.Header)
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
+	return params, nil
+}
+
+// GetAuthenticationV1APIResourcesParams is parameters of getAuthenticationV1APIResources operation.
+type GetAuthenticationV1APIResourcesParams struct {
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
+}
+
+func unpackGetAuthenticationV1APIResourcesParams(packed middleware.Parameters) (params GetAuthenticationV1APIResourcesParams) {
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
+	return params
+}
+
+func decodeGetAuthenticationV1APIResourcesParams(args [0]string, argsEscaped bool, r *http.Request) (params GetAuthenticationV1APIResourcesParams, _ error) {
+	h := uri.NewHeaderDecoder(r.Header)
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
+	return params, nil
+}
+
+// GetAuthorizationAPIGroupParams is parameters of getAuthorizationAPIGroup operation.
+type GetAuthorizationAPIGroupParams struct {
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
+}
+
+func unpackGetAuthorizationAPIGroupParams(packed middleware.Parameters) (params GetAuthorizationAPIGroupParams) {
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
+	return params
+}
+
+func decodeGetAuthorizationAPIGroupParams(args [0]string, argsEscaped bool, r *http.Request) (params GetAuthorizationAPIGroupParams, _ error) {
+	h := uri.NewHeaderDecoder(r.Header)
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
+	return params, nil
+}
+
+// GetAuthorizationV1APIResourcesParams is parameters of getAuthorizationV1APIResources operation.
+type GetAuthorizationV1APIResourcesParams struct {
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
+}
+
+func unpackGetAuthorizationV1APIResourcesParams(packed middleware.Parameters) (params GetAuthorizationV1APIResourcesParams) {
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
+	return params
+}
+
+func decodeGetAuthorizationV1APIResourcesParams(args [0]string, argsEscaped bool, r *http.Request) (params GetAuthorizationV1APIResourcesParams, _ error) {
+	h := uri.NewHeaderDecoder(r.Header)
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
+	return params, nil
+}
+
+// GetAutoscalingAPIGroupParams is parameters of getAutoscalingAPIGroup operation.
+type GetAutoscalingAPIGroupParams struct {
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
+}
+
+func unpackGetAutoscalingAPIGroupParams(packed middleware.Parameters) (params GetAutoscalingAPIGroupParams) {
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
+	return params
+}
+
+func decodeGetAutoscalingAPIGroupParams(args [0]string, argsEscaped bool, r *http.Request) (params GetAutoscalingAPIGroupParams, _ error) {
+	h := uri.NewHeaderDecoder(r.Header)
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
+	return params, nil
+}
+
+// GetAutoscalingV1APIResourcesParams is parameters of getAutoscalingV1APIResources operation.
+type GetAutoscalingV1APIResourcesParams struct {
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
+}
+
+func unpackGetAutoscalingV1APIResourcesParams(packed middleware.Parameters) (params GetAutoscalingV1APIResourcesParams) {
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
+	return params
+}
+
+func decodeGetAutoscalingV1APIResourcesParams(args [0]string, argsEscaped bool, r *http.Request) (params GetAutoscalingV1APIResourcesParams, _ error) {
+	h := uri.NewHeaderDecoder(r.Header)
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
+	return params, nil
+}
+
+// GetAutoscalingV2beta1APIResourcesParams is parameters of getAutoscalingV2beta1APIResources operation.
+type GetAutoscalingV2beta1APIResourcesParams struct {
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
+}
+
+func unpackGetAutoscalingV2beta1APIResourcesParams(packed middleware.Parameters) (params GetAutoscalingV2beta1APIResourcesParams) {
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
+	return params
+}
+
+func decodeGetAutoscalingV2beta1APIResourcesParams(args [0]string, argsEscaped bool, r *http.Request) (params GetAutoscalingV2beta1APIResourcesParams, _ error) {
+	h := uri.NewHeaderDecoder(r.Header)
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
+	return params, nil
+}
+
+// GetAutoscalingV2beta2APIResourcesParams is parameters of getAutoscalingV2beta2APIResources operation.
+type GetAutoscalingV2beta2APIResourcesParams struct {
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
+}
+
+func unpackGetAutoscalingV2beta2APIResourcesParams(packed middleware.Parameters) (params GetAutoscalingV2beta2APIResourcesParams) {
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
+	return params
+}
+
+func decodeGetAutoscalingV2beta2APIResourcesParams(args [0]string, argsEscaped bool, r *http.Request) (params GetAutoscalingV2beta2APIResourcesParams, _ error) {
+	h := uri.NewHeaderDecoder(r.Header)
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
+	return params, nil
+}
+
+// GetBatchAPIGroupParams is parameters of getBatchAPIGroup operation.
+type GetBatchAPIGroupParams struct {
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
+}
+
+func unpackGetBatchAPIGroupParams(packed middleware.Parameters) (params GetBatchAPIGroupParams) {
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
+	return params
+}
+
+func decodeGetBatchAPIGroupParams(args [0]string, argsEscaped bool, r *http.Request) (params GetBatchAPIGroupParams, _ error) {
+	h := uri.NewHeaderDecoder(r.Header)
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
+	return params, nil
+}
+
+// GetBatchV1APIResourcesParams is parameters of getBatchV1APIResources operation.
+type GetBatchV1APIResourcesParams struct {
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
+}
+
+func unpackGetBatchV1APIResourcesParams(packed middleware.Parameters) (params GetBatchV1APIResourcesParams) {
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
+	return params
+}
+
+func decodeGetBatchV1APIResourcesParams(args [0]string, argsEscaped bool, r *http.Request) (params GetBatchV1APIResourcesParams, _ error) {
+	h := uri.NewHeaderDecoder(r.Header)
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
+	return params, nil
+}
+
+// GetBatchV1beta1APIResourcesParams is parameters of getBatchV1beta1APIResources operation.
+type GetBatchV1beta1APIResourcesParams struct {
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
+}
+
+func unpackGetBatchV1beta1APIResourcesParams(packed middleware.Parameters) (params GetBatchV1beta1APIResourcesParams) {
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
+	return params
+}
+
+func decodeGetBatchV1beta1APIResourcesParams(args [0]string, argsEscaped bool, r *http.Request) (params GetBatchV1beta1APIResourcesParams, _ error) {
+	h := uri.NewHeaderDecoder(r.Header)
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
+	return params, nil
+}
+
+// GetCertificatesAPIGroupParams is parameters of getCertificatesAPIGroup operation.
+type GetCertificatesAPIGroupParams struct {
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
+}
+
+func unpackGetCertificatesAPIGroupParams(packed middleware.Parameters) (params GetCertificatesAPIGroupParams) {
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
+	return params
+}
+
+func decodeGetCertificatesAPIGroupParams(args [0]string, argsEscaped bool, r *http.Request) (params GetCertificatesAPIGroupParams, _ error) {
+	h := uri.NewHeaderDecoder(r.Header)
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
+	return params, nil
+}
+
+// GetCertificatesV1APIResourcesParams is parameters of getCertificatesV1APIResources operation.
+type GetCertificatesV1APIResourcesParams struct {
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
+}
+
+func unpackGetCertificatesV1APIResourcesParams(packed middleware.Parameters) (params GetCertificatesV1APIResourcesParams) {
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
+	return params
+}
+
+func decodeGetCertificatesV1APIResourcesParams(args [0]string, argsEscaped bool, r *http.Request) (params GetCertificatesV1APIResourcesParams, _ error) {
+	h := uri.NewHeaderDecoder(r.Header)
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
+	return params, nil
+}
+
+// GetCoordinationAPIGroupParams is parameters of getCoordinationAPIGroup operation.
+type GetCoordinationAPIGroupParams struct {
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
+}
+
+func unpackGetCoordinationAPIGroupParams(packed middleware.Parameters) (params GetCoordinationAPIGroupParams) {
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
+	return params
+}
+
+func decodeGetCoordinationAPIGroupParams(args [0]string, argsEscaped bool, r *http.Request) (params GetCoordinationAPIGroupParams, _ error) {
+	h := uri.NewHeaderDecoder(r.Header)
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
+	return params, nil
+}
+
+// GetCoordinationV1APIResourcesParams is parameters of getCoordinationV1APIResources operation.
+type GetCoordinationV1APIResourcesParams struct {
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
+}
+
+func unpackGetCoordinationV1APIResourcesParams(packed middleware.Parameters) (params GetCoordinationV1APIResourcesParams) {
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
+	return params
+}
+
+func decodeGetCoordinationV1APIResourcesParams(args [0]string, argsEscaped bool, r *http.Request) (params GetCoordinationV1APIResourcesParams, _ error) {
+	h := uri.NewHeaderDecoder(r.Header)
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
+	return params, nil
+}
+
+// GetCoreAPIVersionsParams is parameters of getCoreAPIVersions operation.
+type GetCoreAPIVersionsParams struct {
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
+}
+
+func unpackGetCoreAPIVersionsParams(packed middleware.Parameters) (params GetCoreAPIVersionsParams) {
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
+	return params
+}
+
+func decodeGetCoreAPIVersionsParams(args [0]string, argsEscaped bool, r *http.Request) (params GetCoreAPIVersionsParams, _ error) {
+	h := uri.NewHeaderDecoder(r.Header)
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
+	return params, nil
+}
+
+// GetCoreV1APIResourcesParams is parameters of getCoreV1APIResources operation.
+type GetCoreV1APIResourcesParams struct {
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
+}
+
+func unpackGetCoreV1APIResourcesParams(packed middleware.Parameters) (params GetCoreV1APIResourcesParams) {
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
+	return params
+}
+
+func decodeGetCoreV1APIResourcesParams(args [0]string, argsEscaped bool, r *http.Request) (params GetCoreV1APIResourcesParams, _ error) {
+	h := uri.NewHeaderDecoder(r.Header)
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
+	return params, nil
+}
+
+// GetDiscoveryAPIGroupParams is parameters of getDiscoveryAPIGroup operation.
+type GetDiscoveryAPIGroupParams struct {
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
+}
+
+func unpackGetDiscoveryAPIGroupParams(packed middleware.Parameters) (params GetDiscoveryAPIGroupParams) {
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
+	return params
+}
+
+func decodeGetDiscoveryAPIGroupParams(args [0]string, argsEscaped bool, r *http.Request) (params GetDiscoveryAPIGroupParams, _ error) {
+	h := uri.NewHeaderDecoder(r.Header)
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
+	return params, nil
+}
+
+// GetDiscoveryV1APIResourcesParams is parameters of getDiscoveryV1APIResources operation.
+type GetDiscoveryV1APIResourcesParams struct {
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
+}
+
+func unpackGetDiscoveryV1APIResourcesParams(packed middleware.Parameters) (params GetDiscoveryV1APIResourcesParams) {
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
+	return params
+}
+
+func decodeGetDiscoveryV1APIResourcesParams(args [0]string, argsEscaped bool, r *http.Request) (params GetDiscoveryV1APIResourcesParams, _ error) {
+	h := uri.NewHeaderDecoder(r.Header)
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
+	return params, nil
+}
+
+// GetDiscoveryV1beta1APIResourcesParams is parameters of getDiscoveryV1beta1APIResources operation.
+type GetDiscoveryV1beta1APIResourcesParams struct {
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
+}
+
+func unpackGetDiscoveryV1beta1APIResourcesParams(packed middleware.Parameters) (params GetDiscoveryV1beta1APIResourcesParams) {
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
+	return params
+}
+
+func decodeGetDiscoveryV1beta1APIResourcesParams(args [0]string, argsEscaped bool, r *http.Request) (params GetDiscoveryV1beta1APIResourcesParams, _ error) {
+	h := uri.NewHeaderDecoder(r.Header)
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
+	return params, nil
+}
+
+// GetEventsAPIGroupParams is parameters of getEventsAPIGroup operation.
+type GetEventsAPIGroupParams struct {
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
+}
+
+func unpackGetEventsAPIGroupParams(packed middleware.Parameters) (params GetEventsAPIGroupParams) {
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
+	return params
+}
+
+func decodeGetEventsAPIGroupParams(args [0]string, argsEscaped bool, r *http.Request) (params GetEventsAPIGroupParams, _ error) {
+	h := uri.NewHeaderDecoder(r.Header)
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
+	return params, nil
+}
+
+// GetEventsV1APIResourcesParams is parameters of getEventsV1APIResources operation.
+type GetEventsV1APIResourcesParams struct {
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
+}
+
+func unpackGetEventsV1APIResourcesParams(packed middleware.Parameters) (params GetEventsV1APIResourcesParams) {
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
+	return params
+}
+
+func decodeGetEventsV1APIResourcesParams(args [0]string, argsEscaped bool, r *http.Request) (params GetEventsV1APIResourcesParams, _ error) {
+	h := uri.NewHeaderDecoder(r.Header)
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
+	return params, nil
+}
+
+// GetEventsV1beta1APIResourcesParams is parameters of getEventsV1beta1APIResources operation.
+type GetEventsV1beta1APIResourcesParams struct {
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
+}
+
+func unpackGetEventsV1beta1APIResourcesParams(packed middleware.Parameters) (params GetEventsV1beta1APIResourcesParams) {
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
+	return params
+}
+
+func decodeGetEventsV1beta1APIResourcesParams(args [0]string, argsEscaped bool, r *http.Request) (params GetEventsV1beta1APIResourcesParams, _ error) {
+	h := uri.NewHeaderDecoder(r.Header)
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
+	return params, nil
+}
+
+// GetFlowcontrolApiserverAPIGroupParams is parameters of getFlowcontrolApiserverAPIGroup operation.
+type GetFlowcontrolApiserverAPIGroupParams struct {
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
+}
+
+func unpackGetFlowcontrolApiserverAPIGroupParams(packed middleware.Parameters) (params GetFlowcontrolApiserverAPIGroupParams) {
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
+	return params
+}
+
+func decodeGetFlowcontrolApiserverAPIGroupParams(args [0]string, argsEscaped bool, r *http.Request) (params GetFlowcontrolApiserverAPIGroupParams, _ error) {
+	h := uri.NewHeaderDecoder(r.Header)
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
+	return params, nil
+}
+
+// GetFlowcontrolApiserverV1beta1APIResourcesParams is parameters of getFlowcontrolApiserverV1beta1APIResources operation.
+type GetFlowcontrolApiserverV1beta1APIResourcesParams struct {
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
+}
+
+func unpackGetFlowcontrolApiserverV1beta1APIResourcesParams(packed middleware.Parameters) (params GetFlowcontrolApiserverV1beta1APIResourcesParams) {
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
+	return params
+}
+
+func decodeGetFlowcontrolApiserverV1beta1APIResourcesParams(args [0]string, argsEscaped bool, r *http.Request) (params GetFlowcontrolApiserverV1beta1APIResourcesParams, _ error) {
+	h := uri.NewHeaderDecoder(r.Header)
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
+	return params, nil
+}
+
+// GetFlowcontrolApiserverV1beta2APIResourcesParams is parameters of getFlowcontrolApiserverV1beta2APIResources operation.
+type GetFlowcontrolApiserverV1beta2APIResourcesParams struct {
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
+}
+
+func unpackGetFlowcontrolApiserverV1beta2APIResourcesParams(packed middleware.Parameters) (params GetFlowcontrolApiserverV1beta2APIResourcesParams) {
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
+	return params
+}
+
+func decodeGetFlowcontrolApiserverV1beta2APIResourcesParams(args [0]string, argsEscaped bool, r *http.Request) (params GetFlowcontrolApiserverV1beta2APIResourcesParams, _ error) {
+	h := uri.NewHeaderDecoder(r.Header)
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
+	return params, nil
+}
+
+// GetInternalApiserverAPIGroupParams is parameters of getInternalApiserverAPIGroup operation.
+type GetInternalApiserverAPIGroupParams struct {
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
+}
+
+func unpackGetInternalApiserverAPIGroupParams(packed middleware.Parameters) (params GetInternalApiserverAPIGroupParams) {
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
+	return params
+}
+
+func decodeGetInternalApiserverAPIGroupParams(args [0]string, argsEscaped bool, r *http.Request) (params GetInternalApiserverAPIGroupParams, _ error) {
+	h := uri.NewHeaderDecoder(r.Header)
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
+	return params, nil
+}
+
+// GetInternalApiserverV1alpha1APIResourcesParams is parameters of getInternalApiserverV1alpha1APIResources operation.
+type GetInternalApiserverV1alpha1APIResourcesParams struct {
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
+}
+
+func unpackGetInternalApiserverV1alpha1APIResourcesParams(packed middleware.Parameters) (params GetInternalApiserverV1alpha1APIResourcesParams) {
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
+	return params
+}
+
+func decodeGetInternalApiserverV1alpha1APIResourcesParams(args [0]string, argsEscaped bool, r *http.Request) (params GetInternalApiserverV1alpha1APIResourcesParams, _ error) {
+	h := uri.NewHeaderDecoder(r.Header)
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
+	return params, nil
+}
+
+// GetNetworkingAPIGroupParams is parameters of getNetworkingAPIGroup operation.
+type GetNetworkingAPIGroupParams struct {
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
+}
+
+func unpackGetNetworkingAPIGroupParams(packed middleware.Parameters) (params GetNetworkingAPIGroupParams) {
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
+	return params
+}
+
+func decodeGetNetworkingAPIGroupParams(args [0]string, argsEscaped bool, r *http.Request) (params GetNetworkingAPIGroupParams, _ error) {
+	h := uri.NewHeaderDecoder(r.Header)
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
+	return params, nil
+}
+
+// GetNetworkingV1APIResourcesParams is parameters of getNetworkingV1APIResources operation.
+type GetNetworkingV1APIResourcesParams struct {
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
+}
+
+func unpackGetNetworkingV1APIResourcesParams(packed middleware.Parameters) (params GetNetworkingV1APIResourcesParams) {
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
+	return params
+}
+
+func decodeGetNetworkingV1APIResourcesParams(args [0]string, argsEscaped bool, r *http.Request) (params GetNetworkingV1APIResourcesParams, _ error) {
+	h := uri.NewHeaderDecoder(r.Header)
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
+	return params, nil
+}
+
+// GetNodeAPIGroupParams is parameters of getNodeAPIGroup operation.
+type GetNodeAPIGroupParams struct {
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
+}
+
+func unpackGetNodeAPIGroupParams(packed middleware.Parameters) (params GetNodeAPIGroupParams) {
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
+	return params
+}
+
+func decodeGetNodeAPIGroupParams(args [0]string, argsEscaped bool, r *http.Request) (params GetNodeAPIGroupParams, _ error) {
+	h := uri.NewHeaderDecoder(r.Header)
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
+	return params, nil
+}
+
+// GetNodeV1APIResourcesParams is parameters of getNodeV1APIResources operation.
+type GetNodeV1APIResourcesParams struct {
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
+}
+
+func unpackGetNodeV1APIResourcesParams(packed middleware.Parameters) (params GetNodeV1APIResourcesParams) {
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
+	return params
+}
+
+func decodeGetNodeV1APIResourcesParams(args [0]string, argsEscaped bool, r *http.Request) (params GetNodeV1APIResourcesParams, _ error) {
+	h := uri.NewHeaderDecoder(r.Header)
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
+	return params, nil
+}
+
+// GetNodeV1alpha1APIResourcesParams is parameters of getNodeV1alpha1APIResources operation.
+type GetNodeV1alpha1APIResourcesParams struct {
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
+}
+
+func unpackGetNodeV1alpha1APIResourcesParams(packed middleware.Parameters) (params GetNodeV1alpha1APIResourcesParams) {
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
+	return params
+}
+
+func decodeGetNodeV1alpha1APIResourcesParams(args [0]string, argsEscaped bool, r *http.Request) (params GetNodeV1alpha1APIResourcesParams, _ error) {
+	h := uri.NewHeaderDecoder(r.Header)
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
+	return params, nil
+}
+
+// GetNodeV1beta1APIResourcesParams is parameters of getNodeV1beta1APIResources operation.
+type GetNodeV1beta1APIResourcesParams struct {
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
+}
+
+func unpackGetNodeV1beta1APIResourcesParams(packed middleware.Parameters) (params GetNodeV1beta1APIResourcesParams) {
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
+	return params
+}
+
+func decodeGetNodeV1beta1APIResourcesParams(args [0]string, argsEscaped bool, r *http.Request) (params GetNodeV1beta1APIResourcesParams, _ error) {
+	h := uri.NewHeaderDecoder(r.Header)
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
+	return params, nil
+}
+
+// GetPolicyAPIGroupParams is parameters of getPolicyAPIGroup operation.
+type GetPolicyAPIGroupParams struct {
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
+}
+
+func unpackGetPolicyAPIGroupParams(packed middleware.Parameters) (params GetPolicyAPIGroupParams) {
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
+	return params
+}
+
+func decodeGetPolicyAPIGroupParams(args [0]string, argsEscaped bool, r *http.Request) (params GetPolicyAPIGroupParams, _ error) {
+	h := uri.NewHeaderDecoder(r.Header)
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
+	return params, nil
+}
+
+// GetPolicyV1APIResourcesParams is parameters of getPolicyV1APIResources operation.
+type GetPolicyV1APIResourcesParams struct {
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
+}
+
+func unpackGetPolicyV1APIResourcesParams(packed middleware.Parameters) (params GetPolicyV1APIResourcesParams) {
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
+	return params
+}
+
+func decodeGetPolicyV1APIResourcesParams(args [0]string, argsEscaped bool, r *http.Request) (params GetPolicyV1APIResourcesParams, _ error) {
+	h := uri.NewHeaderDecoder(r.Header)
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
+	return params, nil
+}
+
+// GetPolicyV1beta1APIResourcesParams is parameters of getPolicyV1beta1APIResources operation.
+type GetPolicyV1beta1APIResourcesParams struct {
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
+}
+
+func unpackGetPolicyV1beta1APIResourcesParams(packed middleware.Parameters) (params GetPolicyV1beta1APIResourcesParams) {
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
+	return params
+}
+
+func decodeGetPolicyV1beta1APIResourcesParams(args [0]string, argsEscaped bool, r *http.Request) (params GetPolicyV1beta1APIResourcesParams, _ error) {
+	h := uri.NewHeaderDecoder(r.Header)
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
+	return params, nil
+}
+
+// GetRbacAuthorizationAPIGroupParams is parameters of getRbacAuthorizationAPIGroup operation.
+type GetRbacAuthorizationAPIGroupParams struct {
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
+}
+
+func unpackGetRbacAuthorizationAPIGroupParams(packed middleware.Parameters) (params GetRbacAuthorizationAPIGroupParams) {
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
+	return params
+}
+
+func decodeGetRbacAuthorizationAPIGroupParams(args [0]string, argsEscaped bool, r *http.Request) (params GetRbacAuthorizationAPIGroupParams, _ error) {
+	h := uri.NewHeaderDecoder(r.Header)
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
+	return params, nil
+}
+
+// GetRbacAuthorizationV1APIResourcesParams is parameters of getRbacAuthorizationV1APIResources operation.
+type GetRbacAuthorizationV1APIResourcesParams struct {
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
+}
+
+func unpackGetRbacAuthorizationV1APIResourcesParams(packed middleware.Parameters) (params GetRbacAuthorizationV1APIResourcesParams) {
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
+	return params
+}
+
+func decodeGetRbacAuthorizationV1APIResourcesParams(args [0]string, argsEscaped bool, r *http.Request) (params GetRbacAuthorizationV1APIResourcesParams, _ error) {
+	h := uri.NewHeaderDecoder(r.Header)
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
+	return params, nil
+}
+
+// GetSchedulingAPIGroupParams is parameters of getSchedulingAPIGroup operation.
+type GetSchedulingAPIGroupParams struct {
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
+}
+
+func unpackGetSchedulingAPIGroupParams(packed middleware.Parameters) (params GetSchedulingAPIGroupParams) {
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
+	return params
+}
+
+func decodeGetSchedulingAPIGroupParams(args [0]string, argsEscaped bool, r *http.Request) (params GetSchedulingAPIGroupParams, _ error) {
+	h := uri.NewHeaderDecoder(r.Header)
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
+	return params, nil
+}
+
+// GetSchedulingV1APIResourcesParams is parameters of getSchedulingV1APIResources operation.
+type GetSchedulingV1APIResourcesParams struct {
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
+}
+
+func unpackGetSchedulingV1APIResourcesParams(packed middleware.Parameters) (params GetSchedulingV1APIResourcesParams) {
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
+	return params
+}
+
+func decodeGetSchedulingV1APIResourcesParams(args [0]string, argsEscaped bool, r *http.Request) (params GetSchedulingV1APIResourcesParams, _ error) {
+	h := uri.NewHeaderDecoder(r.Header)
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
+	return params, nil
+}
+
+// GetStorageAPIGroupParams is parameters of getStorageAPIGroup operation.
+type GetStorageAPIGroupParams struct {
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
+}
+
+func unpackGetStorageAPIGroupParams(packed middleware.Parameters) (params GetStorageAPIGroupParams) {
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
+	return params
+}
+
+func decodeGetStorageAPIGroupParams(args [0]string, argsEscaped bool, r *http.Request) (params GetStorageAPIGroupParams, _ error) {
+	h := uri.NewHeaderDecoder(r.Header)
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
+	return params, nil
+}
+
+// GetStorageV1APIResourcesParams is parameters of getStorageV1APIResources operation.
+type GetStorageV1APIResourcesParams struct {
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
+}
+
+func unpackGetStorageV1APIResourcesParams(packed middleware.Parameters) (params GetStorageV1APIResourcesParams) {
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
+	return params
+}
+
+func decodeGetStorageV1APIResourcesParams(args [0]string, argsEscaped bool, r *http.Request) (params GetStorageV1APIResourcesParams, _ error) {
+	h := uri.NewHeaderDecoder(r.Header)
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
+	return params, nil
+}
+
+// GetStorageV1alpha1APIResourcesParams is parameters of getStorageV1alpha1APIResources operation.
+type GetStorageV1alpha1APIResourcesParams struct {
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
+}
+
+func unpackGetStorageV1alpha1APIResourcesParams(packed middleware.Parameters) (params GetStorageV1alpha1APIResourcesParams) {
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
+	return params
+}
+
+func decodeGetStorageV1alpha1APIResourcesParams(args [0]string, argsEscaped bool, r *http.Request) (params GetStorageV1alpha1APIResourcesParams, _ error) {
+	h := uri.NewHeaderDecoder(r.Header)
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
+	return params, nil
+}
+
+// GetStorageV1beta1APIResourcesParams is parameters of getStorageV1beta1APIResources operation.
+type GetStorageV1beta1APIResourcesParams struct {
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
+}
+
+func unpackGetStorageV1beta1APIResourcesParams(packed middleware.Parameters) (params GetStorageV1beta1APIResourcesParams) {
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
+	return params
+}
+
+func decodeGetStorageV1beta1APIResourcesParams(args [0]string, argsEscaped bool, r *http.Request) (params GetStorageV1beta1APIResourcesParams, _ error) {
+	h := uri.NewHeaderDecoder(r.Header)
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
+	return params, nil
+}
+
 // ListAdmissionregistrationV1MutatingWebhookConfigurationParams is parameters of listAdmissionregistrationV1MutatingWebhookConfiguration operation.
 type ListAdmissionregistrationV1MutatingWebhookConfigurationParams struct {
 	// AllowWatchBookmarks requests watch events with type "BOOKMARK". Servers that do not implement
@@ -9744,6 +12175,8 @@ type ListAdmissionregistrationV1MutatingWebhookConfigurationParams struct {
 	Watch OptBool `json:",omitempty,omitzero"`
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackListAdmissionregistrationV1MutatingWebhookConfigurationParams(packed middleware.Parameters) (params ListAdmissionregistrationV1MutatingWebhookConfigurationParams) {
@@ -9837,11 +12270,21 @@ func unpackListAdmissionregistrationV1MutatingWebhookConfigurationParams(packed 
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeListAdmissionregistrationV1MutatingWebhookConfigurationParams(args [0]string, argsEscaped bool, r *http.Request) (params ListAdmissionregistrationV1MutatingWebhookConfigurationParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -10252,6 +12695,27 @@ func decodeListAdmissionregistrationV1MutatingWebhookConfigurationParams(args [0
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -10317,6 +12781,8 @@ type ListAdmissionregistrationV1ValidatingWebhookConfigurationParams struct {
 	Watch OptBool `json:",omitempty,omitzero"`
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackListAdmissionregistrationV1ValidatingWebhookConfigurationParams(packed middleware.Parameters) (params ListAdmissionregistrationV1ValidatingWebhookConfigurationParams) {
@@ -10410,11 +12876,21 @@ func unpackListAdmissionregistrationV1ValidatingWebhookConfigurationParams(packe
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeListAdmissionregistrationV1ValidatingWebhookConfigurationParams(args [0]string, argsEscaped bool, r *http.Request) (params ListAdmissionregistrationV1ValidatingWebhookConfigurationParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -10825,6 +13301,27 @@ func decodeListAdmissionregistrationV1ValidatingWebhookConfigurationParams(args 
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -10890,6 +13387,8 @@ type ListApiextensionsV1CustomResourceDefinitionParams struct {
 	Watch OptBool `json:",omitempty,omitzero"`
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackListApiextensionsV1CustomResourceDefinitionParams(packed middleware.Parameters) (params ListApiextensionsV1CustomResourceDefinitionParams) {
@@ -10983,11 +13482,21 @@ func unpackListApiextensionsV1CustomResourceDefinitionParams(packed middleware.P
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeListApiextensionsV1CustomResourceDefinitionParams(args [0]string, argsEscaped bool, r *http.Request) (params ListApiextensionsV1CustomResourceDefinitionParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -11398,6 +13907,27 @@ func decodeListApiextensionsV1CustomResourceDefinitionParams(args [0]string, arg
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -11463,6 +13993,8 @@ type ListApiregistrationV1APIServiceParams struct {
 	Watch OptBool `json:",omitempty,omitzero"`
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackListApiregistrationV1APIServiceParams(packed middleware.Parameters) (params ListApiregistrationV1APIServiceParams) {
@@ -11556,11 +14088,21 @@ func unpackListApiregistrationV1APIServiceParams(packed middleware.Parameters) (
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeListApiregistrationV1APIServiceParams(args [0]string, argsEscaped bool, r *http.Request) (params ListApiregistrationV1APIServiceParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -11971,6 +14513,27 @@ func decodeListApiregistrationV1APIServiceParams(args [0]string, argsEscaped boo
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -12036,6 +14599,8 @@ type ListAppsV1ControllerRevisionForAllNamespacesParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackListAppsV1ControllerRevisionForAllNamespacesParams(packed middleware.Parameters) (params ListAppsV1ControllerRevisionForAllNamespacesParams) {
@@ -12129,11 +14694,21 @@ func unpackListAppsV1ControllerRevisionForAllNamespacesParams(packed middleware.
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeListAppsV1ControllerRevisionForAllNamespacesParams(args [0]string, argsEscaped bool, r *http.Request) (params ListAppsV1ControllerRevisionForAllNamespacesParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -12544,6 +15119,27 @@ func decodeListAppsV1ControllerRevisionForAllNamespacesParams(args [0]string, ar
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -12609,6 +15205,8 @@ type ListAppsV1DaemonSetForAllNamespacesParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackListAppsV1DaemonSetForAllNamespacesParams(packed middleware.Parameters) (params ListAppsV1DaemonSetForAllNamespacesParams) {
@@ -12702,11 +15300,21 @@ func unpackListAppsV1DaemonSetForAllNamespacesParams(packed middleware.Parameter
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeListAppsV1DaemonSetForAllNamespacesParams(args [0]string, argsEscaped bool, r *http.Request) (params ListAppsV1DaemonSetForAllNamespacesParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -13117,6 +15725,27 @@ func decodeListAppsV1DaemonSetForAllNamespacesParams(args [0]string, argsEscaped
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -13182,6 +15811,8 @@ type ListAppsV1DeploymentForAllNamespacesParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackListAppsV1DeploymentForAllNamespacesParams(packed middleware.Parameters) (params ListAppsV1DeploymentForAllNamespacesParams) {
@@ -13275,11 +15906,21 @@ func unpackListAppsV1DeploymentForAllNamespacesParams(packed middleware.Paramete
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeListAppsV1DeploymentForAllNamespacesParams(args [0]string, argsEscaped bool, r *http.Request) (params ListAppsV1DeploymentForAllNamespacesParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -13690,6 +16331,27 @@ func decodeListAppsV1DeploymentForAllNamespacesParams(args [0]string, argsEscape
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -13757,6 +16419,8 @@ type ListAppsV1NamespacedControllerRevisionParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackListAppsV1NamespacedControllerRevisionParams(packed middleware.Parameters) (params ListAppsV1NamespacedControllerRevisionParams) {
@@ -13857,11 +16521,21 @@ func unpackListAppsV1NamespacedControllerRevisionParams(packed middleware.Parame
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeListAppsV1NamespacedControllerRevisionParams(args [1]string, argsEscaped bool, r *http.Request) (params ListAppsV1NamespacedControllerRevisionParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -14317,6 +16991,27 @@ func decodeListAppsV1NamespacedControllerRevisionParams(args [1]string, argsEsca
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -14384,6 +17079,8 @@ type ListAppsV1NamespacedDaemonSetParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackListAppsV1NamespacedDaemonSetParams(packed middleware.Parameters) (params ListAppsV1NamespacedDaemonSetParams) {
@@ -14484,11 +17181,21 @@ func unpackListAppsV1NamespacedDaemonSetParams(packed middleware.Parameters) (pa
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeListAppsV1NamespacedDaemonSetParams(args [1]string, argsEscaped bool, r *http.Request) (params ListAppsV1NamespacedDaemonSetParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -14944,6 +17651,27 @@ func decodeListAppsV1NamespacedDaemonSetParams(args [1]string, argsEscaped bool,
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -15011,6 +17739,8 @@ type ListAppsV1NamespacedDeploymentParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackListAppsV1NamespacedDeploymentParams(packed middleware.Parameters) (params ListAppsV1NamespacedDeploymentParams) {
@@ -15111,11 +17841,21 @@ func unpackListAppsV1NamespacedDeploymentParams(packed middleware.Parameters) (p
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeListAppsV1NamespacedDeploymentParams(args [1]string, argsEscaped bool, r *http.Request) (params ListAppsV1NamespacedDeploymentParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -15571,6 +18311,27 @@ func decodeListAppsV1NamespacedDeploymentParams(args [1]string, argsEscaped bool
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -15638,6 +18399,8 @@ type ListAppsV1NamespacedReplicaSetParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackListAppsV1NamespacedReplicaSetParams(packed middleware.Parameters) (params ListAppsV1NamespacedReplicaSetParams) {
@@ -15738,11 +18501,21 @@ func unpackListAppsV1NamespacedReplicaSetParams(packed middleware.Parameters) (p
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeListAppsV1NamespacedReplicaSetParams(args [1]string, argsEscaped bool, r *http.Request) (params ListAppsV1NamespacedReplicaSetParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -16198,6 +18971,27 @@ func decodeListAppsV1NamespacedReplicaSetParams(args [1]string, argsEscaped bool
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -16265,6 +19059,8 @@ type ListAppsV1NamespacedStatefulSetParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackListAppsV1NamespacedStatefulSetParams(packed middleware.Parameters) (params ListAppsV1NamespacedStatefulSetParams) {
@@ -16365,11 +19161,21 @@ func unpackListAppsV1NamespacedStatefulSetParams(packed middleware.Parameters) (
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeListAppsV1NamespacedStatefulSetParams(args [1]string, argsEscaped bool, r *http.Request) (params ListAppsV1NamespacedStatefulSetParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -16825,6 +19631,27 @@ func decodeListAppsV1NamespacedStatefulSetParams(args [1]string, argsEscaped boo
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -16890,6 +19717,8 @@ type ListAppsV1ReplicaSetForAllNamespacesParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackListAppsV1ReplicaSetForAllNamespacesParams(packed middleware.Parameters) (params ListAppsV1ReplicaSetForAllNamespacesParams) {
@@ -16983,11 +19812,21 @@ func unpackListAppsV1ReplicaSetForAllNamespacesParams(packed middleware.Paramete
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeListAppsV1ReplicaSetForAllNamespacesParams(args [0]string, argsEscaped bool, r *http.Request) (params ListAppsV1ReplicaSetForAllNamespacesParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -17398,6 +20237,27 @@ func decodeListAppsV1ReplicaSetForAllNamespacesParams(args [0]string, argsEscape
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -17463,6 +20323,8 @@ type ListAppsV1StatefulSetForAllNamespacesParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackListAppsV1StatefulSetForAllNamespacesParams(packed middleware.Parameters) (params ListAppsV1StatefulSetForAllNamespacesParams) {
@@ -17556,11 +20418,21 @@ func unpackListAppsV1StatefulSetForAllNamespacesParams(packed middleware.Paramet
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeListAppsV1StatefulSetForAllNamespacesParams(args [0]string, argsEscaped bool, r *http.Request) (params ListAppsV1StatefulSetForAllNamespacesParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -17971,6 +20843,27 @@ func decodeListAppsV1StatefulSetForAllNamespacesParams(args [0]string, argsEscap
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -18036,6 +20929,8 @@ type ListAutoscalingV1HorizontalPodAutoscalerForAllNamespacesParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackListAutoscalingV1HorizontalPodAutoscalerForAllNamespacesParams(packed middleware.Parameters) (params ListAutoscalingV1HorizontalPodAutoscalerForAllNamespacesParams) {
@@ -18129,11 +21024,21 @@ func unpackListAutoscalingV1HorizontalPodAutoscalerForAllNamespacesParams(packed
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeListAutoscalingV1HorizontalPodAutoscalerForAllNamespacesParams(args [0]string, argsEscaped bool, r *http.Request) (params ListAutoscalingV1HorizontalPodAutoscalerForAllNamespacesParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -18544,6 +21449,27 @@ func decodeListAutoscalingV1HorizontalPodAutoscalerForAllNamespacesParams(args [
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -18611,6 +21537,8 @@ type ListAutoscalingV1NamespacedHorizontalPodAutoscalerParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackListAutoscalingV1NamespacedHorizontalPodAutoscalerParams(packed middleware.Parameters) (params ListAutoscalingV1NamespacedHorizontalPodAutoscalerParams) {
@@ -18711,11 +21639,21 @@ func unpackListAutoscalingV1NamespacedHorizontalPodAutoscalerParams(packed middl
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeListAutoscalingV1NamespacedHorizontalPodAutoscalerParams(args [1]string, argsEscaped bool, r *http.Request) (params ListAutoscalingV1NamespacedHorizontalPodAutoscalerParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -19171,6 +22109,27 @@ func decodeListAutoscalingV1NamespacedHorizontalPodAutoscalerParams(args [1]stri
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -19236,6 +22195,8 @@ type ListAutoscalingV2beta1HorizontalPodAutoscalerForAllNamespacesParams struct 
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackListAutoscalingV2beta1HorizontalPodAutoscalerForAllNamespacesParams(packed middleware.Parameters) (params ListAutoscalingV2beta1HorizontalPodAutoscalerForAllNamespacesParams) {
@@ -19329,11 +22290,21 @@ func unpackListAutoscalingV2beta1HorizontalPodAutoscalerForAllNamespacesParams(p
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeListAutoscalingV2beta1HorizontalPodAutoscalerForAllNamespacesParams(args [0]string, argsEscaped bool, r *http.Request) (params ListAutoscalingV2beta1HorizontalPodAutoscalerForAllNamespacesParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -19744,6 +22715,27 @@ func decodeListAutoscalingV2beta1HorizontalPodAutoscalerForAllNamespacesParams(a
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -19811,6 +22803,8 @@ type ListAutoscalingV2beta1NamespacedHorizontalPodAutoscalerParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackListAutoscalingV2beta1NamespacedHorizontalPodAutoscalerParams(packed middleware.Parameters) (params ListAutoscalingV2beta1NamespacedHorizontalPodAutoscalerParams) {
@@ -19911,11 +22905,21 @@ func unpackListAutoscalingV2beta1NamespacedHorizontalPodAutoscalerParams(packed 
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeListAutoscalingV2beta1NamespacedHorizontalPodAutoscalerParams(args [1]string, argsEscaped bool, r *http.Request) (params ListAutoscalingV2beta1NamespacedHorizontalPodAutoscalerParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -20371,6 +23375,27 @@ func decodeListAutoscalingV2beta1NamespacedHorizontalPodAutoscalerParams(args [1
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -20436,6 +23461,8 @@ type ListAutoscalingV2beta2HorizontalPodAutoscalerForAllNamespacesParams struct 
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackListAutoscalingV2beta2HorizontalPodAutoscalerForAllNamespacesParams(packed middleware.Parameters) (params ListAutoscalingV2beta2HorizontalPodAutoscalerForAllNamespacesParams) {
@@ -20529,11 +23556,21 @@ func unpackListAutoscalingV2beta2HorizontalPodAutoscalerForAllNamespacesParams(p
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeListAutoscalingV2beta2HorizontalPodAutoscalerForAllNamespacesParams(args [0]string, argsEscaped bool, r *http.Request) (params ListAutoscalingV2beta2HorizontalPodAutoscalerForAllNamespacesParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -20944,6 +23981,27 @@ func decodeListAutoscalingV2beta2HorizontalPodAutoscalerForAllNamespacesParams(a
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -21011,6 +24069,8 @@ type ListAutoscalingV2beta2NamespacedHorizontalPodAutoscalerParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackListAutoscalingV2beta2NamespacedHorizontalPodAutoscalerParams(packed middleware.Parameters) (params ListAutoscalingV2beta2NamespacedHorizontalPodAutoscalerParams) {
@@ -21111,11 +24171,21 @@ func unpackListAutoscalingV2beta2NamespacedHorizontalPodAutoscalerParams(packed 
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeListAutoscalingV2beta2NamespacedHorizontalPodAutoscalerParams(args [1]string, argsEscaped bool, r *http.Request) (params ListAutoscalingV2beta2NamespacedHorizontalPodAutoscalerParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -21571,6 +24641,27 @@ func decodeListAutoscalingV2beta2NamespacedHorizontalPodAutoscalerParams(args [1
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -21636,6 +24727,8 @@ type ListBatchV1CronJobForAllNamespacesParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackListBatchV1CronJobForAllNamespacesParams(packed middleware.Parameters) (params ListBatchV1CronJobForAllNamespacesParams) {
@@ -21729,11 +24822,21 @@ func unpackListBatchV1CronJobForAllNamespacesParams(packed middleware.Parameters
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeListBatchV1CronJobForAllNamespacesParams(args [0]string, argsEscaped bool, r *http.Request) (params ListBatchV1CronJobForAllNamespacesParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -22144,6 +25247,27 @@ func decodeListBatchV1CronJobForAllNamespacesParams(args [0]string, argsEscaped 
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -22209,6 +25333,8 @@ type ListBatchV1JobForAllNamespacesParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackListBatchV1JobForAllNamespacesParams(packed middleware.Parameters) (params ListBatchV1JobForAllNamespacesParams) {
@@ -22302,11 +25428,21 @@ func unpackListBatchV1JobForAllNamespacesParams(packed middleware.Parameters) (p
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeListBatchV1JobForAllNamespacesParams(args [0]string, argsEscaped bool, r *http.Request) (params ListBatchV1JobForAllNamespacesParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -22717,6 +25853,27 @@ func decodeListBatchV1JobForAllNamespacesParams(args [0]string, argsEscaped bool
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -22784,6 +25941,8 @@ type ListBatchV1NamespacedCronJobParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackListBatchV1NamespacedCronJobParams(packed middleware.Parameters) (params ListBatchV1NamespacedCronJobParams) {
@@ -22884,11 +26043,21 @@ func unpackListBatchV1NamespacedCronJobParams(packed middleware.Parameters) (par
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeListBatchV1NamespacedCronJobParams(args [1]string, argsEscaped bool, r *http.Request) (params ListBatchV1NamespacedCronJobParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -23344,6 +26513,27 @@ func decodeListBatchV1NamespacedCronJobParams(args [1]string, argsEscaped bool, 
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -23411,6 +26601,8 @@ type ListBatchV1NamespacedJobParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackListBatchV1NamespacedJobParams(packed middleware.Parameters) (params ListBatchV1NamespacedJobParams) {
@@ -23511,11 +26703,21 @@ func unpackListBatchV1NamespacedJobParams(packed middleware.Parameters) (params 
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeListBatchV1NamespacedJobParams(args [1]string, argsEscaped bool, r *http.Request) (params ListBatchV1NamespacedJobParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -23971,6 +27173,27 @@ func decodeListBatchV1NamespacedJobParams(args [1]string, argsEscaped bool, r *h
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -24036,6 +27259,8 @@ type ListBatchV1beta1CronJobForAllNamespacesParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackListBatchV1beta1CronJobForAllNamespacesParams(packed middleware.Parameters) (params ListBatchV1beta1CronJobForAllNamespacesParams) {
@@ -24129,11 +27354,21 @@ func unpackListBatchV1beta1CronJobForAllNamespacesParams(packed middleware.Param
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeListBatchV1beta1CronJobForAllNamespacesParams(args [0]string, argsEscaped bool, r *http.Request) (params ListBatchV1beta1CronJobForAllNamespacesParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -24544,6 +27779,27 @@ func decodeListBatchV1beta1CronJobForAllNamespacesParams(args [0]string, argsEsc
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -24611,6 +27867,8 @@ type ListBatchV1beta1NamespacedCronJobParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackListBatchV1beta1NamespacedCronJobParams(packed middleware.Parameters) (params ListBatchV1beta1NamespacedCronJobParams) {
@@ -24711,11 +27969,21 @@ func unpackListBatchV1beta1NamespacedCronJobParams(packed middleware.Parameters)
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeListBatchV1beta1NamespacedCronJobParams(args [1]string, argsEscaped bool, r *http.Request) (params ListBatchV1beta1NamespacedCronJobParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -25171,6 +28439,27 @@ func decodeListBatchV1beta1NamespacedCronJobParams(args [1]string, argsEscaped b
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -25236,6 +28525,8 @@ type ListCertificatesV1CertificateSigningRequestParams struct {
 	Watch OptBool `json:",omitempty,omitzero"`
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackListCertificatesV1CertificateSigningRequestParams(packed middleware.Parameters) (params ListCertificatesV1CertificateSigningRequestParams) {
@@ -25329,11 +28620,21 @@ func unpackListCertificatesV1CertificateSigningRequestParams(packed middleware.P
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeListCertificatesV1CertificateSigningRequestParams(args [0]string, argsEscaped bool, r *http.Request) (params ListCertificatesV1CertificateSigningRequestParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -25744,6 +29045,27 @@ func decodeListCertificatesV1CertificateSigningRequestParams(args [0]string, arg
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -25809,6 +29131,8 @@ type ListCoordinationV1LeaseForAllNamespacesParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackListCoordinationV1LeaseForAllNamespacesParams(packed middleware.Parameters) (params ListCoordinationV1LeaseForAllNamespacesParams) {
@@ -25902,11 +29226,21 @@ func unpackListCoordinationV1LeaseForAllNamespacesParams(packed middleware.Param
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeListCoordinationV1LeaseForAllNamespacesParams(args [0]string, argsEscaped bool, r *http.Request) (params ListCoordinationV1LeaseForAllNamespacesParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -26317,6 +29651,27 @@ func decodeListCoordinationV1LeaseForAllNamespacesParams(args [0]string, argsEsc
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -26384,6 +29739,8 @@ type ListCoordinationV1NamespacedLeaseParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackListCoordinationV1NamespacedLeaseParams(packed middleware.Parameters) (params ListCoordinationV1NamespacedLeaseParams) {
@@ -26484,11 +29841,21 @@ func unpackListCoordinationV1NamespacedLeaseParams(packed middleware.Parameters)
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeListCoordinationV1NamespacedLeaseParams(args [1]string, argsEscaped bool, r *http.Request) (params ListCoordinationV1NamespacedLeaseParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -26944,6 +30311,27 @@ func decodeListCoordinationV1NamespacedLeaseParams(args [1]string, argsEscaped b
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -27009,6 +30397,8 @@ type ListCoreV1ComponentStatusParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackListCoreV1ComponentStatusParams(packed middleware.Parameters) (params ListCoreV1ComponentStatusParams) {
@@ -27102,11 +30492,21 @@ func unpackListCoreV1ComponentStatusParams(packed middleware.Parameters) (params
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeListCoreV1ComponentStatusParams(args [0]string, argsEscaped bool, r *http.Request) (params ListCoreV1ComponentStatusParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -27517,6 +30917,27 @@ func decodeListCoreV1ComponentStatusParams(args [0]string, argsEscaped bool, r *
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -27582,6 +31003,8 @@ type ListCoreV1ConfigMapForAllNamespacesParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackListCoreV1ConfigMapForAllNamespacesParams(packed middleware.Parameters) (params ListCoreV1ConfigMapForAllNamespacesParams) {
@@ -27675,11 +31098,21 @@ func unpackListCoreV1ConfigMapForAllNamespacesParams(packed middleware.Parameter
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeListCoreV1ConfigMapForAllNamespacesParams(args [0]string, argsEscaped bool, r *http.Request) (params ListCoreV1ConfigMapForAllNamespacesParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -28090,6 +31523,27 @@ func decodeListCoreV1ConfigMapForAllNamespacesParams(args [0]string, argsEscaped
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -28155,6 +31609,8 @@ type ListCoreV1EndpointsForAllNamespacesParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackListCoreV1EndpointsForAllNamespacesParams(packed middleware.Parameters) (params ListCoreV1EndpointsForAllNamespacesParams) {
@@ -28248,11 +31704,21 @@ func unpackListCoreV1EndpointsForAllNamespacesParams(packed middleware.Parameter
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeListCoreV1EndpointsForAllNamespacesParams(args [0]string, argsEscaped bool, r *http.Request) (params ListCoreV1EndpointsForAllNamespacesParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -28663,6 +32129,27 @@ func decodeListCoreV1EndpointsForAllNamespacesParams(args [0]string, argsEscaped
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -28728,6 +32215,8 @@ type ListCoreV1EventForAllNamespacesParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackListCoreV1EventForAllNamespacesParams(packed middleware.Parameters) (params ListCoreV1EventForAllNamespacesParams) {
@@ -28821,11 +32310,21 @@ func unpackListCoreV1EventForAllNamespacesParams(packed middleware.Parameters) (
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeListCoreV1EventForAllNamespacesParams(args [0]string, argsEscaped bool, r *http.Request) (params ListCoreV1EventForAllNamespacesParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -29236,6 +32735,27 @@ func decodeListCoreV1EventForAllNamespacesParams(args [0]string, argsEscaped boo
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -29301,6 +32821,8 @@ type ListCoreV1LimitRangeForAllNamespacesParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackListCoreV1LimitRangeForAllNamespacesParams(packed middleware.Parameters) (params ListCoreV1LimitRangeForAllNamespacesParams) {
@@ -29394,11 +32916,21 @@ func unpackListCoreV1LimitRangeForAllNamespacesParams(packed middleware.Paramete
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeListCoreV1LimitRangeForAllNamespacesParams(args [0]string, argsEscaped bool, r *http.Request) (params ListCoreV1LimitRangeForAllNamespacesParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -29809,6 +33341,27 @@ func decodeListCoreV1LimitRangeForAllNamespacesParams(args [0]string, argsEscape
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -29874,6 +33427,8 @@ type ListCoreV1NamespaceParams struct {
 	Watch OptBool `json:",omitempty,omitzero"`
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackListCoreV1NamespaceParams(packed middleware.Parameters) (params ListCoreV1NamespaceParams) {
@@ -29967,11 +33522,21 @@ func unpackListCoreV1NamespaceParams(packed middleware.Parameters) (params ListC
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeListCoreV1NamespaceParams(args [0]string, argsEscaped bool, r *http.Request) (params ListCoreV1NamespaceParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -30382,6 +33947,27 @@ func decodeListCoreV1NamespaceParams(args [0]string, argsEscaped bool, r *http.R
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -30449,6 +34035,8 @@ type ListCoreV1NamespacedConfigMapParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackListCoreV1NamespacedConfigMapParams(packed middleware.Parameters) (params ListCoreV1NamespacedConfigMapParams) {
@@ -30549,11 +34137,21 @@ func unpackListCoreV1NamespacedConfigMapParams(packed middleware.Parameters) (pa
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeListCoreV1NamespacedConfigMapParams(args [1]string, argsEscaped bool, r *http.Request) (params ListCoreV1NamespacedConfigMapParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -31009,6 +34607,27 @@ func decodeListCoreV1NamespacedConfigMapParams(args [1]string, argsEscaped bool,
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -31076,6 +34695,8 @@ type ListCoreV1NamespacedEndpointsParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackListCoreV1NamespacedEndpointsParams(packed middleware.Parameters) (params ListCoreV1NamespacedEndpointsParams) {
@@ -31176,11 +34797,21 @@ func unpackListCoreV1NamespacedEndpointsParams(packed middleware.Parameters) (pa
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeListCoreV1NamespacedEndpointsParams(args [1]string, argsEscaped bool, r *http.Request) (params ListCoreV1NamespacedEndpointsParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -31636,6 +35267,27 @@ func decodeListCoreV1NamespacedEndpointsParams(args [1]string, argsEscaped bool,
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -31703,6 +35355,8 @@ type ListCoreV1NamespacedEventParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackListCoreV1NamespacedEventParams(packed middleware.Parameters) (params ListCoreV1NamespacedEventParams) {
@@ -31803,11 +35457,21 @@ func unpackListCoreV1NamespacedEventParams(packed middleware.Parameters) (params
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeListCoreV1NamespacedEventParams(args [1]string, argsEscaped bool, r *http.Request) (params ListCoreV1NamespacedEventParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -32263,6 +35927,27 @@ func decodeListCoreV1NamespacedEventParams(args [1]string, argsEscaped bool, r *
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -32330,6 +36015,8 @@ type ListCoreV1NamespacedLimitRangeParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackListCoreV1NamespacedLimitRangeParams(packed middleware.Parameters) (params ListCoreV1NamespacedLimitRangeParams) {
@@ -32430,11 +36117,21 @@ func unpackListCoreV1NamespacedLimitRangeParams(packed middleware.Parameters) (p
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeListCoreV1NamespacedLimitRangeParams(args [1]string, argsEscaped bool, r *http.Request) (params ListCoreV1NamespacedLimitRangeParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -32890,6 +36587,27 @@ func decodeListCoreV1NamespacedLimitRangeParams(args [1]string, argsEscaped bool
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -32957,6 +36675,8 @@ type ListCoreV1NamespacedPersistentVolumeClaimParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackListCoreV1NamespacedPersistentVolumeClaimParams(packed middleware.Parameters) (params ListCoreV1NamespacedPersistentVolumeClaimParams) {
@@ -33057,11 +36777,21 @@ func unpackListCoreV1NamespacedPersistentVolumeClaimParams(packed middleware.Par
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeListCoreV1NamespacedPersistentVolumeClaimParams(args [1]string, argsEscaped bool, r *http.Request) (params ListCoreV1NamespacedPersistentVolumeClaimParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -33517,6 +37247,27 @@ func decodeListCoreV1NamespacedPersistentVolumeClaimParams(args [1]string, argsE
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -33584,6 +37335,8 @@ type ListCoreV1NamespacedPodParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackListCoreV1NamespacedPodParams(packed middleware.Parameters) (params ListCoreV1NamespacedPodParams) {
@@ -33684,11 +37437,21 @@ func unpackListCoreV1NamespacedPodParams(packed middleware.Parameters) (params L
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeListCoreV1NamespacedPodParams(args [1]string, argsEscaped bool, r *http.Request) (params ListCoreV1NamespacedPodParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -34144,6 +37907,27 @@ func decodeListCoreV1NamespacedPodParams(args [1]string, argsEscaped bool, r *ht
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -34211,6 +37995,8 @@ type ListCoreV1NamespacedPodTemplateParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackListCoreV1NamespacedPodTemplateParams(packed middleware.Parameters) (params ListCoreV1NamespacedPodTemplateParams) {
@@ -34311,11 +38097,21 @@ func unpackListCoreV1NamespacedPodTemplateParams(packed middleware.Parameters) (
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeListCoreV1NamespacedPodTemplateParams(args [1]string, argsEscaped bool, r *http.Request) (params ListCoreV1NamespacedPodTemplateParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -34771,6 +38567,27 @@ func decodeListCoreV1NamespacedPodTemplateParams(args [1]string, argsEscaped boo
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -34838,6 +38655,8 @@ type ListCoreV1NamespacedReplicationControllerParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackListCoreV1NamespacedReplicationControllerParams(packed middleware.Parameters) (params ListCoreV1NamespacedReplicationControllerParams) {
@@ -34938,11 +38757,21 @@ func unpackListCoreV1NamespacedReplicationControllerParams(packed middleware.Par
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeListCoreV1NamespacedReplicationControllerParams(args [1]string, argsEscaped bool, r *http.Request) (params ListCoreV1NamespacedReplicationControllerParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -35398,6 +39227,27 @@ func decodeListCoreV1NamespacedReplicationControllerParams(args [1]string, argsE
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -35465,6 +39315,8 @@ type ListCoreV1NamespacedResourceQuotaParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackListCoreV1NamespacedResourceQuotaParams(packed middleware.Parameters) (params ListCoreV1NamespacedResourceQuotaParams) {
@@ -35565,11 +39417,21 @@ func unpackListCoreV1NamespacedResourceQuotaParams(packed middleware.Parameters)
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeListCoreV1NamespacedResourceQuotaParams(args [1]string, argsEscaped bool, r *http.Request) (params ListCoreV1NamespacedResourceQuotaParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -36025,6 +39887,27 @@ func decodeListCoreV1NamespacedResourceQuotaParams(args [1]string, argsEscaped b
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -36092,6 +39975,8 @@ type ListCoreV1NamespacedSecretParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackListCoreV1NamespacedSecretParams(packed middleware.Parameters) (params ListCoreV1NamespacedSecretParams) {
@@ -36192,11 +40077,21 @@ func unpackListCoreV1NamespacedSecretParams(packed middleware.Parameters) (param
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeListCoreV1NamespacedSecretParams(args [1]string, argsEscaped bool, r *http.Request) (params ListCoreV1NamespacedSecretParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -36652,6 +40547,27 @@ func decodeListCoreV1NamespacedSecretParams(args [1]string, argsEscaped bool, r 
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -36719,6 +40635,8 @@ type ListCoreV1NamespacedServiceParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackListCoreV1NamespacedServiceParams(packed middleware.Parameters) (params ListCoreV1NamespacedServiceParams) {
@@ -36819,11 +40737,21 @@ func unpackListCoreV1NamespacedServiceParams(packed middleware.Parameters) (para
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeListCoreV1NamespacedServiceParams(args [1]string, argsEscaped bool, r *http.Request) (params ListCoreV1NamespacedServiceParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -37279,6 +41207,27 @@ func decodeListCoreV1NamespacedServiceParams(args [1]string, argsEscaped bool, r
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -37346,6 +41295,8 @@ type ListCoreV1NamespacedServiceAccountParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackListCoreV1NamespacedServiceAccountParams(packed middleware.Parameters) (params ListCoreV1NamespacedServiceAccountParams) {
@@ -37446,11 +41397,21 @@ func unpackListCoreV1NamespacedServiceAccountParams(packed middleware.Parameters
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeListCoreV1NamespacedServiceAccountParams(args [1]string, argsEscaped bool, r *http.Request) (params ListCoreV1NamespacedServiceAccountParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -37906,6 +41867,27 @@ func decodeListCoreV1NamespacedServiceAccountParams(args [1]string, argsEscaped 
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -37971,6 +41953,8 @@ type ListCoreV1NodeParams struct {
 	Watch OptBool `json:",omitempty,omitzero"`
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackListCoreV1NodeParams(packed middleware.Parameters) (params ListCoreV1NodeParams) {
@@ -38064,11 +42048,21 @@ func unpackListCoreV1NodeParams(packed middleware.Parameters) (params ListCoreV1
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeListCoreV1NodeParams(args [0]string, argsEscaped bool, r *http.Request) (params ListCoreV1NodeParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -38479,6 +42473,27 @@ func decodeListCoreV1NodeParams(args [0]string, argsEscaped bool, r *http.Reques
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -38544,6 +42559,8 @@ type ListCoreV1PersistentVolumeParams struct {
 	Watch OptBool `json:",omitempty,omitzero"`
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackListCoreV1PersistentVolumeParams(packed middleware.Parameters) (params ListCoreV1PersistentVolumeParams) {
@@ -38637,11 +42654,21 @@ func unpackListCoreV1PersistentVolumeParams(packed middleware.Parameters) (param
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeListCoreV1PersistentVolumeParams(args [0]string, argsEscaped bool, r *http.Request) (params ListCoreV1PersistentVolumeParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -39052,6 +43079,27 @@ func decodeListCoreV1PersistentVolumeParams(args [0]string, argsEscaped bool, r 
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -39117,6 +43165,8 @@ type ListCoreV1PersistentVolumeClaimForAllNamespacesParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackListCoreV1PersistentVolumeClaimForAllNamespacesParams(packed middleware.Parameters) (params ListCoreV1PersistentVolumeClaimForAllNamespacesParams) {
@@ -39210,11 +43260,21 @@ func unpackListCoreV1PersistentVolumeClaimForAllNamespacesParams(packed middlewa
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeListCoreV1PersistentVolumeClaimForAllNamespacesParams(args [0]string, argsEscaped bool, r *http.Request) (params ListCoreV1PersistentVolumeClaimForAllNamespacesParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -39625,6 +43685,27 @@ func decodeListCoreV1PersistentVolumeClaimForAllNamespacesParams(args [0]string,
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -39690,6 +43771,8 @@ type ListCoreV1PodForAllNamespacesParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackListCoreV1PodForAllNamespacesParams(packed middleware.Parameters) (params ListCoreV1PodForAllNamespacesParams) {
@@ -39783,11 +43866,21 @@ func unpackListCoreV1PodForAllNamespacesParams(packed middleware.Parameters) (pa
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeListCoreV1PodForAllNamespacesParams(args [0]string, argsEscaped bool, r *http.Request) (params ListCoreV1PodForAllNamespacesParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -40198,6 +44291,27 @@ func decodeListCoreV1PodForAllNamespacesParams(args [0]string, argsEscaped bool,
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -40263,6 +44377,8 @@ type ListCoreV1PodTemplateForAllNamespacesParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackListCoreV1PodTemplateForAllNamespacesParams(packed middleware.Parameters) (params ListCoreV1PodTemplateForAllNamespacesParams) {
@@ -40356,11 +44472,21 @@ func unpackListCoreV1PodTemplateForAllNamespacesParams(packed middleware.Paramet
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeListCoreV1PodTemplateForAllNamespacesParams(args [0]string, argsEscaped bool, r *http.Request) (params ListCoreV1PodTemplateForAllNamespacesParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -40771,6 +44897,27 @@ func decodeListCoreV1PodTemplateForAllNamespacesParams(args [0]string, argsEscap
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -40836,6 +44983,8 @@ type ListCoreV1ReplicationControllerForAllNamespacesParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackListCoreV1ReplicationControllerForAllNamespacesParams(packed middleware.Parameters) (params ListCoreV1ReplicationControllerForAllNamespacesParams) {
@@ -40929,11 +45078,21 @@ func unpackListCoreV1ReplicationControllerForAllNamespacesParams(packed middlewa
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeListCoreV1ReplicationControllerForAllNamespacesParams(args [0]string, argsEscaped bool, r *http.Request) (params ListCoreV1ReplicationControllerForAllNamespacesParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -41344,6 +45503,27 @@ func decodeListCoreV1ReplicationControllerForAllNamespacesParams(args [0]string,
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -41409,6 +45589,8 @@ type ListCoreV1ResourceQuotaForAllNamespacesParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackListCoreV1ResourceQuotaForAllNamespacesParams(packed middleware.Parameters) (params ListCoreV1ResourceQuotaForAllNamespacesParams) {
@@ -41502,11 +45684,21 @@ func unpackListCoreV1ResourceQuotaForAllNamespacesParams(packed middleware.Param
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeListCoreV1ResourceQuotaForAllNamespacesParams(args [0]string, argsEscaped bool, r *http.Request) (params ListCoreV1ResourceQuotaForAllNamespacesParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -41917,6 +46109,27 @@ func decodeListCoreV1ResourceQuotaForAllNamespacesParams(args [0]string, argsEsc
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -41982,6 +46195,8 @@ type ListCoreV1SecretForAllNamespacesParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackListCoreV1SecretForAllNamespacesParams(packed middleware.Parameters) (params ListCoreV1SecretForAllNamespacesParams) {
@@ -42075,11 +46290,21 @@ func unpackListCoreV1SecretForAllNamespacesParams(packed middleware.Parameters) 
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeListCoreV1SecretForAllNamespacesParams(args [0]string, argsEscaped bool, r *http.Request) (params ListCoreV1SecretForAllNamespacesParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -42490,6 +46715,27 @@ func decodeListCoreV1SecretForAllNamespacesParams(args [0]string, argsEscaped bo
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -42555,6 +46801,8 @@ type ListCoreV1ServiceAccountForAllNamespacesParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackListCoreV1ServiceAccountForAllNamespacesParams(packed middleware.Parameters) (params ListCoreV1ServiceAccountForAllNamespacesParams) {
@@ -42648,11 +46896,21 @@ func unpackListCoreV1ServiceAccountForAllNamespacesParams(packed middleware.Para
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeListCoreV1ServiceAccountForAllNamespacesParams(args [0]string, argsEscaped bool, r *http.Request) (params ListCoreV1ServiceAccountForAllNamespacesParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -43063,6 +47321,27 @@ func decodeListCoreV1ServiceAccountForAllNamespacesParams(args [0]string, argsEs
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -43128,6 +47407,8 @@ type ListCoreV1ServiceForAllNamespacesParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackListCoreV1ServiceForAllNamespacesParams(packed middleware.Parameters) (params ListCoreV1ServiceForAllNamespacesParams) {
@@ -43221,11 +47502,21 @@ func unpackListCoreV1ServiceForAllNamespacesParams(packed middleware.Parameters)
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeListCoreV1ServiceForAllNamespacesParams(args [0]string, argsEscaped bool, r *http.Request) (params ListCoreV1ServiceForAllNamespacesParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -43636,6 +47927,27 @@ func decodeListCoreV1ServiceForAllNamespacesParams(args [0]string, argsEscaped b
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -43701,6 +48013,8 @@ type ListDiscoveryV1EndpointSliceForAllNamespacesParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackListDiscoveryV1EndpointSliceForAllNamespacesParams(packed middleware.Parameters) (params ListDiscoveryV1EndpointSliceForAllNamespacesParams) {
@@ -43794,11 +48108,21 @@ func unpackListDiscoveryV1EndpointSliceForAllNamespacesParams(packed middleware.
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeListDiscoveryV1EndpointSliceForAllNamespacesParams(args [0]string, argsEscaped bool, r *http.Request) (params ListDiscoveryV1EndpointSliceForAllNamespacesParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -44209,6 +48533,27 @@ func decodeListDiscoveryV1EndpointSliceForAllNamespacesParams(args [0]string, ar
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -44276,6 +48621,8 @@ type ListDiscoveryV1NamespacedEndpointSliceParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackListDiscoveryV1NamespacedEndpointSliceParams(packed middleware.Parameters) (params ListDiscoveryV1NamespacedEndpointSliceParams) {
@@ -44376,11 +48723,21 @@ func unpackListDiscoveryV1NamespacedEndpointSliceParams(packed middleware.Parame
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeListDiscoveryV1NamespacedEndpointSliceParams(args [1]string, argsEscaped bool, r *http.Request) (params ListDiscoveryV1NamespacedEndpointSliceParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -44836,6 +49193,27 @@ func decodeListDiscoveryV1NamespacedEndpointSliceParams(args [1]string, argsEsca
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -44901,6 +49279,8 @@ type ListDiscoveryV1beta1EndpointSliceForAllNamespacesParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackListDiscoveryV1beta1EndpointSliceForAllNamespacesParams(packed middleware.Parameters) (params ListDiscoveryV1beta1EndpointSliceForAllNamespacesParams) {
@@ -44994,11 +49374,21 @@ func unpackListDiscoveryV1beta1EndpointSliceForAllNamespacesParams(packed middle
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeListDiscoveryV1beta1EndpointSliceForAllNamespacesParams(args [0]string, argsEscaped bool, r *http.Request) (params ListDiscoveryV1beta1EndpointSliceForAllNamespacesParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -45409,6 +49799,27 @@ func decodeListDiscoveryV1beta1EndpointSliceForAllNamespacesParams(args [0]strin
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -45476,6 +49887,8 @@ type ListDiscoveryV1beta1NamespacedEndpointSliceParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackListDiscoveryV1beta1NamespacedEndpointSliceParams(packed middleware.Parameters) (params ListDiscoveryV1beta1NamespacedEndpointSliceParams) {
@@ -45576,11 +49989,21 @@ func unpackListDiscoveryV1beta1NamespacedEndpointSliceParams(packed middleware.P
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeListDiscoveryV1beta1NamespacedEndpointSliceParams(args [1]string, argsEscaped bool, r *http.Request) (params ListDiscoveryV1beta1NamespacedEndpointSliceParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -46036,6 +50459,27 @@ func decodeListDiscoveryV1beta1NamespacedEndpointSliceParams(args [1]string, arg
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -46101,6 +50545,8 @@ type ListEventsV1EventForAllNamespacesParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackListEventsV1EventForAllNamespacesParams(packed middleware.Parameters) (params ListEventsV1EventForAllNamespacesParams) {
@@ -46194,11 +50640,21 @@ func unpackListEventsV1EventForAllNamespacesParams(packed middleware.Parameters)
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeListEventsV1EventForAllNamespacesParams(args [0]string, argsEscaped bool, r *http.Request) (params ListEventsV1EventForAllNamespacesParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -46609,6 +51065,27 @@ func decodeListEventsV1EventForAllNamespacesParams(args [0]string, argsEscaped b
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -46676,6 +51153,8 @@ type ListEventsV1NamespacedEventParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackListEventsV1NamespacedEventParams(packed middleware.Parameters) (params ListEventsV1NamespacedEventParams) {
@@ -46776,11 +51255,21 @@ func unpackListEventsV1NamespacedEventParams(packed middleware.Parameters) (para
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeListEventsV1NamespacedEventParams(args [1]string, argsEscaped bool, r *http.Request) (params ListEventsV1NamespacedEventParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -47236,6 +51725,27 @@ func decodeListEventsV1NamespacedEventParams(args [1]string, argsEscaped bool, r
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -47301,6 +51811,8 @@ type ListEventsV1beta1EventForAllNamespacesParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackListEventsV1beta1EventForAllNamespacesParams(packed middleware.Parameters) (params ListEventsV1beta1EventForAllNamespacesParams) {
@@ -47394,11 +51906,21 @@ func unpackListEventsV1beta1EventForAllNamespacesParams(packed middleware.Parame
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeListEventsV1beta1EventForAllNamespacesParams(args [0]string, argsEscaped bool, r *http.Request) (params ListEventsV1beta1EventForAllNamespacesParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -47809,6 +52331,27 @@ func decodeListEventsV1beta1EventForAllNamespacesParams(args [0]string, argsEsca
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -47876,6 +52419,8 @@ type ListEventsV1beta1NamespacedEventParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackListEventsV1beta1NamespacedEventParams(packed middleware.Parameters) (params ListEventsV1beta1NamespacedEventParams) {
@@ -47976,11 +52521,21 @@ func unpackListEventsV1beta1NamespacedEventParams(packed middleware.Parameters) 
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeListEventsV1beta1NamespacedEventParams(args [1]string, argsEscaped bool, r *http.Request) (params ListEventsV1beta1NamespacedEventParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -48436,6 +52991,27 @@ func decodeListEventsV1beta1NamespacedEventParams(args [1]string, argsEscaped bo
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -48501,6 +53077,8 @@ type ListFlowcontrolApiserverV1beta1FlowSchemaParams struct {
 	Watch OptBool `json:",omitempty,omitzero"`
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackListFlowcontrolApiserverV1beta1FlowSchemaParams(packed middleware.Parameters) (params ListFlowcontrolApiserverV1beta1FlowSchemaParams) {
@@ -48594,11 +53172,21 @@ func unpackListFlowcontrolApiserverV1beta1FlowSchemaParams(packed middleware.Par
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeListFlowcontrolApiserverV1beta1FlowSchemaParams(args [0]string, argsEscaped bool, r *http.Request) (params ListFlowcontrolApiserverV1beta1FlowSchemaParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -49009,6 +53597,27 @@ func decodeListFlowcontrolApiserverV1beta1FlowSchemaParams(args [0]string, argsE
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -49074,6 +53683,8 @@ type ListFlowcontrolApiserverV1beta1PriorityLevelConfigurationParams struct {
 	Watch OptBool `json:",omitempty,omitzero"`
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackListFlowcontrolApiserverV1beta1PriorityLevelConfigurationParams(packed middleware.Parameters) (params ListFlowcontrolApiserverV1beta1PriorityLevelConfigurationParams) {
@@ -49167,11 +53778,21 @@ func unpackListFlowcontrolApiserverV1beta1PriorityLevelConfigurationParams(packe
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeListFlowcontrolApiserverV1beta1PriorityLevelConfigurationParams(args [0]string, argsEscaped bool, r *http.Request) (params ListFlowcontrolApiserverV1beta1PriorityLevelConfigurationParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -49582,6 +54203,27 @@ func decodeListFlowcontrolApiserverV1beta1PriorityLevelConfigurationParams(args 
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -49647,6 +54289,8 @@ type ListFlowcontrolApiserverV1beta2FlowSchemaParams struct {
 	Watch OptBool `json:",omitempty,omitzero"`
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackListFlowcontrolApiserverV1beta2FlowSchemaParams(packed middleware.Parameters) (params ListFlowcontrolApiserverV1beta2FlowSchemaParams) {
@@ -49740,11 +54384,21 @@ func unpackListFlowcontrolApiserverV1beta2FlowSchemaParams(packed middleware.Par
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeListFlowcontrolApiserverV1beta2FlowSchemaParams(args [0]string, argsEscaped bool, r *http.Request) (params ListFlowcontrolApiserverV1beta2FlowSchemaParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -50155,6 +54809,27 @@ func decodeListFlowcontrolApiserverV1beta2FlowSchemaParams(args [0]string, argsE
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -50220,6 +54895,8 @@ type ListFlowcontrolApiserverV1beta2PriorityLevelConfigurationParams struct {
 	Watch OptBool `json:",omitempty,omitzero"`
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackListFlowcontrolApiserverV1beta2PriorityLevelConfigurationParams(packed middleware.Parameters) (params ListFlowcontrolApiserverV1beta2PriorityLevelConfigurationParams) {
@@ -50313,11 +54990,21 @@ func unpackListFlowcontrolApiserverV1beta2PriorityLevelConfigurationParams(packe
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeListFlowcontrolApiserverV1beta2PriorityLevelConfigurationParams(args [0]string, argsEscaped bool, r *http.Request) (params ListFlowcontrolApiserverV1beta2PriorityLevelConfigurationParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -50728,6 +55415,27 @@ func decodeListFlowcontrolApiserverV1beta2PriorityLevelConfigurationParams(args 
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -50793,6 +55501,8 @@ type ListInternalApiserverV1alpha1StorageVersionParams struct {
 	Watch OptBool `json:",omitempty,omitzero"`
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackListInternalApiserverV1alpha1StorageVersionParams(packed middleware.Parameters) (params ListInternalApiserverV1alpha1StorageVersionParams) {
@@ -50886,11 +55596,21 @@ func unpackListInternalApiserverV1alpha1StorageVersionParams(packed middleware.P
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeListInternalApiserverV1alpha1StorageVersionParams(args [0]string, argsEscaped bool, r *http.Request) (params ListInternalApiserverV1alpha1StorageVersionParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -51301,6 +56021,27 @@ func decodeListInternalApiserverV1alpha1StorageVersionParams(args [0]string, arg
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -51366,6 +56107,8 @@ type ListNetworkingV1IngressClassParams struct {
 	Watch OptBool `json:",omitempty,omitzero"`
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackListNetworkingV1IngressClassParams(packed middleware.Parameters) (params ListNetworkingV1IngressClassParams) {
@@ -51459,11 +56202,21 @@ func unpackListNetworkingV1IngressClassParams(packed middleware.Parameters) (par
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeListNetworkingV1IngressClassParams(args [0]string, argsEscaped bool, r *http.Request) (params ListNetworkingV1IngressClassParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -51874,6 +56627,27 @@ func decodeListNetworkingV1IngressClassParams(args [0]string, argsEscaped bool, 
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -51939,6 +56713,8 @@ type ListNetworkingV1IngressForAllNamespacesParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackListNetworkingV1IngressForAllNamespacesParams(packed middleware.Parameters) (params ListNetworkingV1IngressForAllNamespacesParams) {
@@ -52032,11 +56808,21 @@ func unpackListNetworkingV1IngressForAllNamespacesParams(packed middleware.Param
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeListNetworkingV1IngressForAllNamespacesParams(args [0]string, argsEscaped bool, r *http.Request) (params ListNetworkingV1IngressForAllNamespacesParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -52447,6 +57233,27 @@ func decodeListNetworkingV1IngressForAllNamespacesParams(args [0]string, argsEsc
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -52514,6 +57321,8 @@ type ListNetworkingV1NamespacedIngressParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackListNetworkingV1NamespacedIngressParams(packed middleware.Parameters) (params ListNetworkingV1NamespacedIngressParams) {
@@ -52614,11 +57423,21 @@ func unpackListNetworkingV1NamespacedIngressParams(packed middleware.Parameters)
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeListNetworkingV1NamespacedIngressParams(args [1]string, argsEscaped bool, r *http.Request) (params ListNetworkingV1NamespacedIngressParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -53074,6 +57893,27 @@ func decodeListNetworkingV1NamespacedIngressParams(args [1]string, argsEscaped b
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -53141,6 +57981,8 @@ type ListNetworkingV1NamespacedNetworkPolicyParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackListNetworkingV1NamespacedNetworkPolicyParams(packed middleware.Parameters) (params ListNetworkingV1NamespacedNetworkPolicyParams) {
@@ -53241,11 +58083,21 @@ func unpackListNetworkingV1NamespacedNetworkPolicyParams(packed middleware.Param
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeListNetworkingV1NamespacedNetworkPolicyParams(args [1]string, argsEscaped bool, r *http.Request) (params ListNetworkingV1NamespacedNetworkPolicyParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -53701,6 +58553,27 @@ func decodeListNetworkingV1NamespacedNetworkPolicyParams(args [1]string, argsEsc
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -53766,6 +58639,8 @@ type ListNetworkingV1NetworkPolicyForAllNamespacesParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackListNetworkingV1NetworkPolicyForAllNamespacesParams(packed middleware.Parameters) (params ListNetworkingV1NetworkPolicyForAllNamespacesParams) {
@@ -53859,11 +58734,21 @@ func unpackListNetworkingV1NetworkPolicyForAllNamespacesParams(packed middleware
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeListNetworkingV1NetworkPolicyForAllNamespacesParams(args [0]string, argsEscaped bool, r *http.Request) (params ListNetworkingV1NetworkPolicyForAllNamespacesParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -54274,6 +59159,27 @@ func decodeListNetworkingV1NetworkPolicyForAllNamespacesParams(args [0]string, a
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -54339,6 +59245,8 @@ type ListNodeV1RuntimeClassParams struct {
 	Watch OptBool `json:",omitempty,omitzero"`
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackListNodeV1RuntimeClassParams(packed middleware.Parameters) (params ListNodeV1RuntimeClassParams) {
@@ -54432,11 +59340,21 @@ func unpackListNodeV1RuntimeClassParams(packed middleware.Parameters) (params Li
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeListNodeV1RuntimeClassParams(args [0]string, argsEscaped bool, r *http.Request) (params ListNodeV1RuntimeClassParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -54847,6 +59765,27 @@ func decodeListNodeV1RuntimeClassParams(args [0]string, argsEscaped bool, r *htt
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -54912,6 +59851,8 @@ type ListNodeV1alpha1RuntimeClassParams struct {
 	Watch OptBool `json:",omitempty,omitzero"`
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackListNodeV1alpha1RuntimeClassParams(packed middleware.Parameters) (params ListNodeV1alpha1RuntimeClassParams) {
@@ -55005,11 +59946,21 @@ func unpackListNodeV1alpha1RuntimeClassParams(packed middleware.Parameters) (par
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeListNodeV1alpha1RuntimeClassParams(args [0]string, argsEscaped bool, r *http.Request) (params ListNodeV1alpha1RuntimeClassParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -55420,6 +60371,27 @@ func decodeListNodeV1alpha1RuntimeClassParams(args [0]string, argsEscaped bool, 
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -55485,6 +60457,8 @@ type ListNodeV1beta1RuntimeClassParams struct {
 	Watch OptBool `json:",omitempty,omitzero"`
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackListNodeV1beta1RuntimeClassParams(packed middleware.Parameters) (params ListNodeV1beta1RuntimeClassParams) {
@@ -55578,11 +60552,21 @@ func unpackListNodeV1beta1RuntimeClassParams(packed middleware.Parameters) (para
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeListNodeV1beta1RuntimeClassParams(args [0]string, argsEscaped bool, r *http.Request) (params ListNodeV1beta1RuntimeClassParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -55993,6 +60977,27 @@ func decodeListNodeV1beta1RuntimeClassParams(args [0]string, argsEscaped bool, r
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -56060,6 +61065,8 @@ type ListPolicyV1NamespacedPodDisruptionBudgetParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackListPolicyV1NamespacedPodDisruptionBudgetParams(packed middleware.Parameters) (params ListPolicyV1NamespacedPodDisruptionBudgetParams) {
@@ -56160,11 +61167,21 @@ func unpackListPolicyV1NamespacedPodDisruptionBudgetParams(packed middleware.Par
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeListPolicyV1NamespacedPodDisruptionBudgetParams(args [1]string, argsEscaped bool, r *http.Request) (params ListPolicyV1NamespacedPodDisruptionBudgetParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -56620,6 +61637,27 @@ func decodeListPolicyV1NamespacedPodDisruptionBudgetParams(args [1]string, argsE
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -56685,6 +61723,8 @@ type ListPolicyV1PodDisruptionBudgetForAllNamespacesParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackListPolicyV1PodDisruptionBudgetForAllNamespacesParams(packed middleware.Parameters) (params ListPolicyV1PodDisruptionBudgetForAllNamespacesParams) {
@@ -56778,11 +61818,21 @@ func unpackListPolicyV1PodDisruptionBudgetForAllNamespacesParams(packed middlewa
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeListPolicyV1PodDisruptionBudgetForAllNamespacesParams(args [0]string, argsEscaped bool, r *http.Request) (params ListPolicyV1PodDisruptionBudgetForAllNamespacesParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -57193,6 +62243,27 @@ func decodeListPolicyV1PodDisruptionBudgetForAllNamespacesParams(args [0]string,
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -57260,6 +62331,8 @@ type ListPolicyV1beta1NamespacedPodDisruptionBudgetParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackListPolicyV1beta1NamespacedPodDisruptionBudgetParams(packed middleware.Parameters) (params ListPolicyV1beta1NamespacedPodDisruptionBudgetParams) {
@@ -57360,11 +62433,21 @@ func unpackListPolicyV1beta1NamespacedPodDisruptionBudgetParams(packed middlewar
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeListPolicyV1beta1NamespacedPodDisruptionBudgetParams(args [1]string, argsEscaped bool, r *http.Request) (params ListPolicyV1beta1NamespacedPodDisruptionBudgetParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -57820,6 +62903,27 @@ func decodeListPolicyV1beta1NamespacedPodDisruptionBudgetParams(args [1]string, 
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -57885,6 +62989,8 @@ type ListPolicyV1beta1PodDisruptionBudgetForAllNamespacesParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackListPolicyV1beta1PodDisruptionBudgetForAllNamespacesParams(packed middleware.Parameters) (params ListPolicyV1beta1PodDisruptionBudgetForAllNamespacesParams) {
@@ -57978,11 +63084,21 @@ func unpackListPolicyV1beta1PodDisruptionBudgetForAllNamespacesParams(packed mid
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeListPolicyV1beta1PodDisruptionBudgetForAllNamespacesParams(args [0]string, argsEscaped bool, r *http.Request) (params ListPolicyV1beta1PodDisruptionBudgetForAllNamespacesParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -58393,6 +63509,27 @@ func decodeListPolicyV1beta1PodDisruptionBudgetForAllNamespacesParams(args [0]st
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -58458,6 +63595,8 @@ type ListPolicyV1beta1PodSecurityPolicyParams struct {
 	Watch OptBool `json:",omitempty,omitzero"`
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackListPolicyV1beta1PodSecurityPolicyParams(packed middleware.Parameters) (params ListPolicyV1beta1PodSecurityPolicyParams) {
@@ -58551,11 +63690,21 @@ func unpackListPolicyV1beta1PodSecurityPolicyParams(packed middleware.Parameters
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeListPolicyV1beta1PodSecurityPolicyParams(args [0]string, argsEscaped bool, r *http.Request) (params ListPolicyV1beta1PodSecurityPolicyParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -58966,6 +64115,27 @@ func decodeListPolicyV1beta1PodSecurityPolicyParams(args [0]string, argsEscaped 
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -59031,6 +64201,8 @@ type ListRbacAuthorizationV1ClusterRoleParams struct {
 	Watch OptBool `json:",omitempty,omitzero"`
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackListRbacAuthorizationV1ClusterRoleParams(packed middleware.Parameters) (params ListRbacAuthorizationV1ClusterRoleParams) {
@@ -59124,11 +64296,21 @@ func unpackListRbacAuthorizationV1ClusterRoleParams(packed middleware.Parameters
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeListRbacAuthorizationV1ClusterRoleParams(args [0]string, argsEscaped bool, r *http.Request) (params ListRbacAuthorizationV1ClusterRoleParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -59539,6 +64721,27 @@ func decodeListRbacAuthorizationV1ClusterRoleParams(args [0]string, argsEscaped 
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -59604,6 +64807,8 @@ type ListRbacAuthorizationV1ClusterRoleBindingParams struct {
 	Watch OptBool `json:",omitempty,omitzero"`
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackListRbacAuthorizationV1ClusterRoleBindingParams(packed middleware.Parameters) (params ListRbacAuthorizationV1ClusterRoleBindingParams) {
@@ -59697,11 +64902,21 @@ func unpackListRbacAuthorizationV1ClusterRoleBindingParams(packed middleware.Par
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeListRbacAuthorizationV1ClusterRoleBindingParams(args [0]string, argsEscaped bool, r *http.Request) (params ListRbacAuthorizationV1ClusterRoleBindingParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -60112,6 +65327,27 @@ func decodeListRbacAuthorizationV1ClusterRoleBindingParams(args [0]string, argsE
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -60179,6 +65415,8 @@ type ListRbacAuthorizationV1NamespacedRoleParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackListRbacAuthorizationV1NamespacedRoleParams(packed middleware.Parameters) (params ListRbacAuthorizationV1NamespacedRoleParams) {
@@ -60279,11 +65517,21 @@ func unpackListRbacAuthorizationV1NamespacedRoleParams(packed middleware.Paramet
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeListRbacAuthorizationV1NamespacedRoleParams(args [1]string, argsEscaped bool, r *http.Request) (params ListRbacAuthorizationV1NamespacedRoleParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -60739,6 +65987,27 @@ func decodeListRbacAuthorizationV1NamespacedRoleParams(args [1]string, argsEscap
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -60806,6 +66075,8 @@ type ListRbacAuthorizationV1NamespacedRoleBindingParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackListRbacAuthorizationV1NamespacedRoleBindingParams(packed middleware.Parameters) (params ListRbacAuthorizationV1NamespacedRoleBindingParams) {
@@ -60906,11 +66177,21 @@ func unpackListRbacAuthorizationV1NamespacedRoleBindingParams(packed middleware.
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeListRbacAuthorizationV1NamespacedRoleBindingParams(args [1]string, argsEscaped bool, r *http.Request) (params ListRbacAuthorizationV1NamespacedRoleBindingParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -61366,6 +66647,27 @@ func decodeListRbacAuthorizationV1NamespacedRoleBindingParams(args [1]string, ar
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -61431,6 +66733,8 @@ type ListRbacAuthorizationV1RoleBindingForAllNamespacesParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackListRbacAuthorizationV1RoleBindingForAllNamespacesParams(packed middleware.Parameters) (params ListRbacAuthorizationV1RoleBindingForAllNamespacesParams) {
@@ -61524,11 +66828,21 @@ func unpackListRbacAuthorizationV1RoleBindingForAllNamespacesParams(packed middl
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeListRbacAuthorizationV1RoleBindingForAllNamespacesParams(args [0]string, argsEscaped bool, r *http.Request) (params ListRbacAuthorizationV1RoleBindingForAllNamespacesParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -61939,6 +67253,27 @@ func decodeListRbacAuthorizationV1RoleBindingForAllNamespacesParams(args [0]stri
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -62004,6 +67339,8 @@ type ListRbacAuthorizationV1RoleForAllNamespacesParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackListRbacAuthorizationV1RoleForAllNamespacesParams(packed middleware.Parameters) (params ListRbacAuthorizationV1RoleForAllNamespacesParams) {
@@ -62097,11 +67434,21 @@ func unpackListRbacAuthorizationV1RoleForAllNamespacesParams(packed middleware.P
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeListRbacAuthorizationV1RoleForAllNamespacesParams(args [0]string, argsEscaped bool, r *http.Request) (params ListRbacAuthorizationV1RoleForAllNamespacesParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -62512,6 +67859,27 @@ func decodeListRbacAuthorizationV1RoleForAllNamespacesParams(args [0]string, arg
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -62577,6 +67945,8 @@ type ListSchedulingV1PriorityClassParams struct {
 	Watch OptBool `json:",omitempty,omitzero"`
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackListSchedulingV1PriorityClassParams(packed middleware.Parameters) (params ListSchedulingV1PriorityClassParams) {
@@ -62670,11 +68040,21 @@ func unpackListSchedulingV1PriorityClassParams(packed middleware.Parameters) (pa
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeListSchedulingV1PriorityClassParams(args [0]string, argsEscaped bool, r *http.Request) (params ListSchedulingV1PriorityClassParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -63085,6 +68465,27 @@ func decodeListSchedulingV1PriorityClassParams(args [0]string, argsEscaped bool,
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -63150,6 +68551,8 @@ type ListStorageV1CSIDriverParams struct {
 	Watch OptBool `json:",omitempty,omitzero"`
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackListStorageV1CSIDriverParams(packed middleware.Parameters) (params ListStorageV1CSIDriverParams) {
@@ -63243,11 +68646,21 @@ func unpackListStorageV1CSIDriverParams(packed middleware.Parameters) (params Li
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeListStorageV1CSIDriverParams(args [0]string, argsEscaped bool, r *http.Request) (params ListStorageV1CSIDriverParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -63658,6 +69071,27 @@ func decodeListStorageV1CSIDriverParams(args [0]string, argsEscaped bool, r *htt
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -63723,6 +69157,8 @@ type ListStorageV1CSINodeParams struct {
 	Watch OptBool `json:",omitempty,omitzero"`
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackListStorageV1CSINodeParams(packed middleware.Parameters) (params ListStorageV1CSINodeParams) {
@@ -63816,11 +69252,21 @@ func unpackListStorageV1CSINodeParams(packed middleware.Parameters) (params List
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeListStorageV1CSINodeParams(args [0]string, argsEscaped bool, r *http.Request) (params ListStorageV1CSINodeParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -64231,6 +69677,27 @@ func decodeListStorageV1CSINodeParams(args [0]string, argsEscaped bool, r *http.
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -64296,6 +69763,8 @@ type ListStorageV1StorageClassParams struct {
 	Watch OptBool `json:",omitempty,omitzero"`
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackListStorageV1StorageClassParams(packed middleware.Parameters) (params ListStorageV1StorageClassParams) {
@@ -64389,11 +69858,21 @@ func unpackListStorageV1StorageClassParams(packed middleware.Parameters) (params
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeListStorageV1StorageClassParams(args [0]string, argsEscaped bool, r *http.Request) (params ListStorageV1StorageClassParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -64804,6 +70283,27 @@ func decodeListStorageV1StorageClassParams(args [0]string, argsEscaped bool, r *
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -64869,6 +70369,8 @@ type ListStorageV1VolumeAttachmentParams struct {
 	Watch OptBool `json:",omitempty,omitzero"`
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackListStorageV1VolumeAttachmentParams(packed middleware.Parameters) (params ListStorageV1VolumeAttachmentParams) {
@@ -64962,11 +70464,21 @@ func unpackListStorageV1VolumeAttachmentParams(packed middleware.Parameters) (pa
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeListStorageV1VolumeAttachmentParams(args [0]string, argsEscaped bool, r *http.Request) (params ListStorageV1VolumeAttachmentParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -65377,6 +70889,27 @@ func decodeListStorageV1VolumeAttachmentParams(args [0]string, argsEscaped bool,
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -65442,6 +70975,8 @@ type ListStorageV1alpha1CSIStorageCapacityForAllNamespacesParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackListStorageV1alpha1CSIStorageCapacityForAllNamespacesParams(packed middleware.Parameters) (params ListStorageV1alpha1CSIStorageCapacityForAllNamespacesParams) {
@@ -65535,11 +71070,21 @@ func unpackListStorageV1alpha1CSIStorageCapacityForAllNamespacesParams(packed mi
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeListStorageV1alpha1CSIStorageCapacityForAllNamespacesParams(args [0]string, argsEscaped bool, r *http.Request) (params ListStorageV1alpha1CSIStorageCapacityForAllNamespacesParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -65950,6 +71495,27 @@ func decodeListStorageV1alpha1CSIStorageCapacityForAllNamespacesParams(args [0]s
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -66017,6 +71583,8 @@ type ListStorageV1alpha1NamespacedCSIStorageCapacityParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackListStorageV1alpha1NamespacedCSIStorageCapacityParams(packed middleware.Parameters) (params ListStorageV1alpha1NamespacedCSIStorageCapacityParams) {
@@ -66117,11 +71685,21 @@ func unpackListStorageV1alpha1NamespacedCSIStorageCapacityParams(packed middlewa
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeListStorageV1alpha1NamespacedCSIStorageCapacityParams(args [1]string, argsEscaped bool, r *http.Request) (params ListStorageV1alpha1NamespacedCSIStorageCapacityParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -66577,6 +72155,27 @@ func decodeListStorageV1alpha1NamespacedCSIStorageCapacityParams(args [1]string,
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -66642,6 +72241,8 @@ type ListStorageV1beta1CSIStorageCapacityForAllNamespacesParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackListStorageV1beta1CSIStorageCapacityForAllNamespacesParams(packed middleware.Parameters) (params ListStorageV1beta1CSIStorageCapacityForAllNamespacesParams) {
@@ -66735,11 +72336,21 @@ func unpackListStorageV1beta1CSIStorageCapacityForAllNamespacesParams(packed mid
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeListStorageV1beta1CSIStorageCapacityForAllNamespacesParams(args [0]string, argsEscaped bool, r *http.Request) (params ListStorageV1beta1CSIStorageCapacityForAllNamespacesParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -67150,6 +72761,27 @@ func decodeListStorageV1beta1CSIStorageCapacityForAllNamespacesParams(args [0]st
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -67217,6 +72849,8 @@ type ListStorageV1beta1NamespacedCSIStorageCapacityParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackListStorageV1beta1NamespacedCSIStorageCapacityParams(packed middleware.Parameters) (params ListStorageV1beta1NamespacedCSIStorageCapacityParams) {
@@ -67317,11 +72951,21 @@ func unpackListStorageV1beta1NamespacedCSIStorageCapacityParams(packed middlewar
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeListStorageV1beta1NamespacedCSIStorageCapacityParams(args [1]string, argsEscaped bool, r *http.Request) (params ListStorageV1beta1NamespacedCSIStorageCapacityParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -67777,6 +73421,27 @@ func decodeListStorageV1beta1NamespacedCSIStorageCapacityParams(args [1]string, 
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -67865,6 +73530,8 @@ type PatchAdmissionregistrationV1MutatingWebhookConfigurationParams struct {
 	Name string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackPatchAdmissionregistrationV1MutatingWebhookConfigurationParams(packed middleware.Parameters) (params PatchAdmissionregistrationV1MutatingWebhookConfigurationParams) {
@@ -67911,11 +73578,21 @@ func unpackPatchAdmissionregistrationV1MutatingWebhookConfigurationParams(packed
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodePatchAdmissionregistrationV1MutatingWebhookConfigurationParams(args [1]string, argsEscaped bool, r *http.Request) (params PatchAdmissionregistrationV1MutatingWebhookConfigurationParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: dryRun.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -68125,6 +73802,27 @@ func decodePatchAdmissionregistrationV1MutatingWebhookConfigurationParams(args [
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -68147,6 +73845,8 @@ type PatchAdmissionregistrationV1ValidatingWebhookConfigurationParams struct {
 	Name string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackPatchAdmissionregistrationV1ValidatingWebhookConfigurationParams(packed middleware.Parameters) (params PatchAdmissionregistrationV1ValidatingWebhookConfigurationParams) {
@@ -68193,11 +73893,21 @@ func unpackPatchAdmissionregistrationV1ValidatingWebhookConfigurationParams(pack
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodePatchAdmissionregistrationV1ValidatingWebhookConfigurationParams(args [1]string, argsEscaped bool, r *http.Request) (params PatchAdmissionregistrationV1ValidatingWebhookConfigurationParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: dryRun.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -68407,6 +74117,27 @@ func decodePatchAdmissionregistrationV1ValidatingWebhookConfigurationParams(args
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -68429,6 +74160,8 @@ type PatchApiextensionsV1CustomResourceDefinitionParams struct {
 	Name string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackPatchApiextensionsV1CustomResourceDefinitionParams(packed middleware.Parameters) (params PatchApiextensionsV1CustomResourceDefinitionParams) {
@@ -68475,11 +74208,21 @@ func unpackPatchApiextensionsV1CustomResourceDefinitionParams(packed middleware.
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodePatchApiextensionsV1CustomResourceDefinitionParams(args [1]string, argsEscaped bool, r *http.Request) (params PatchApiextensionsV1CustomResourceDefinitionParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: dryRun.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -68689,6 +74432,27 @@ func decodePatchApiextensionsV1CustomResourceDefinitionParams(args [1]string, ar
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -68711,6 +74475,8 @@ type PatchApiextensionsV1CustomResourceDefinitionStatusParams struct {
 	Name string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackPatchApiextensionsV1CustomResourceDefinitionStatusParams(packed middleware.Parameters) (params PatchApiextensionsV1CustomResourceDefinitionStatusParams) {
@@ -68757,11 +74523,21 @@ func unpackPatchApiextensionsV1CustomResourceDefinitionStatusParams(packed middl
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodePatchApiextensionsV1CustomResourceDefinitionStatusParams(args [1]string, argsEscaped bool, r *http.Request) (params PatchApiextensionsV1CustomResourceDefinitionStatusParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: dryRun.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -68971,6 +74747,27 @@ func decodePatchApiextensionsV1CustomResourceDefinitionStatusParams(args [1]stri
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -68993,6 +74790,8 @@ type PatchApiregistrationV1APIServiceParams struct {
 	Name string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackPatchApiregistrationV1APIServiceParams(packed middleware.Parameters) (params PatchApiregistrationV1APIServiceParams) {
@@ -69039,11 +74838,21 @@ func unpackPatchApiregistrationV1APIServiceParams(packed middleware.Parameters) 
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodePatchApiregistrationV1APIServiceParams(args [1]string, argsEscaped bool, r *http.Request) (params PatchApiregistrationV1APIServiceParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: dryRun.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -69253,6 +75062,27 @@ func decodePatchApiregistrationV1APIServiceParams(args [1]string, argsEscaped bo
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -69275,6 +75105,8 @@ type PatchApiregistrationV1APIServiceStatusParams struct {
 	Name string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackPatchApiregistrationV1APIServiceStatusParams(packed middleware.Parameters) (params PatchApiregistrationV1APIServiceStatusParams) {
@@ -69321,11 +75153,21 @@ func unpackPatchApiregistrationV1APIServiceStatusParams(packed middleware.Parame
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodePatchApiregistrationV1APIServiceStatusParams(args [1]string, argsEscaped bool, r *http.Request) (params PatchApiregistrationV1APIServiceStatusParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: dryRun.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -69535,6 +75377,27 @@ func decodePatchApiregistrationV1APIServiceStatusParams(args [1]string, argsEsca
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -69559,6 +75422,8 @@ type PatchAppsV1NamespacedControllerRevisionParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackPatchAppsV1NamespacedControllerRevisionParams(packed middleware.Parameters) (params PatchAppsV1NamespacedControllerRevisionParams) {
@@ -69612,11 +75477,21 @@ func unpackPatchAppsV1NamespacedControllerRevisionParams(packed middleware.Param
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodePatchAppsV1NamespacedControllerRevisionParams(args [2]string, argsEscaped bool, r *http.Request) (params PatchAppsV1NamespacedControllerRevisionParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: dryRun.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -69871,6 +75746,27 @@ func decodePatchAppsV1NamespacedControllerRevisionParams(args [2]string, argsEsc
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -69895,6 +75791,8 @@ type PatchAppsV1NamespacedDaemonSetParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackPatchAppsV1NamespacedDaemonSetParams(packed middleware.Parameters) (params PatchAppsV1NamespacedDaemonSetParams) {
@@ -69948,11 +75846,21 @@ func unpackPatchAppsV1NamespacedDaemonSetParams(packed middleware.Parameters) (p
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodePatchAppsV1NamespacedDaemonSetParams(args [2]string, argsEscaped bool, r *http.Request) (params PatchAppsV1NamespacedDaemonSetParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: dryRun.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -70207,6 +76115,27 @@ func decodePatchAppsV1NamespacedDaemonSetParams(args [2]string, argsEscaped bool
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -70231,6 +76160,8 @@ type PatchAppsV1NamespacedDaemonSetStatusParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackPatchAppsV1NamespacedDaemonSetStatusParams(packed middleware.Parameters) (params PatchAppsV1NamespacedDaemonSetStatusParams) {
@@ -70284,11 +76215,21 @@ func unpackPatchAppsV1NamespacedDaemonSetStatusParams(packed middleware.Paramete
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodePatchAppsV1NamespacedDaemonSetStatusParams(args [2]string, argsEscaped bool, r *http.Request) (params PatchAppsV1NamespacedDaemonSetStatusParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: dryRun.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -70543,6 +76484,27 @@ func decodePatchAppsV1NamespacedDaemonSetStatusParams(args [2]string, argsEscape
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -70567,6 +76529,8 @@ type PatchAppsV1NamespacedDeploymentParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackPatchAppsV1NamespacedDeploymentParams(packed middleware.Parameters) (params PatchAppsV1NamespacedDeploymentParams) {
@@ -70620,11 +76584,21 @@ func unpackPatchAppsV1NamespacedDeploymentParams(packed middleware.Parameters) (
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodePatchAppsV1NamespacedDeploymentParams(args [2]string, argsEscaped bool, r *http.Request) (params PatchAppsV1NamespacedDeploymentParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: dryRun.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -70879,6 +76853,27 @@ func decodePatchAppsV1NamespacedDeploymentParams(args [2]string, argsEscaped boo
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -70903,6 +76898,8 @@ type PatchAppsV1NamespacedDeploymentScaleParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackPatchAppsV1NamespacedDeploymentScaleParams(packed middleware.Parameters) (params PatchAppsV1NamespacedDeploymentScaleParams) {
@@ -70956,11 +76953,21 @@ func unpackPatchAppsV1NamespacedDeploymentScaleParams(packed middleware.Paramete
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodePatchAppsV1NamespacedDeploymentScaleParams(args [2]string, argsEscaped bool, r *http.Request) (params PatchAppsV1NamespacedDeploymentScaleParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: dryRun.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -71215,6 +77222,27 @@ func decodePatchAppsV1NamespacedDeploymentScaleParams(args [2]string, argsEscape
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -71239,6 +77267,8 @@ type PatchAppsV1NamespacedDeploymentStatusParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackPatchAppsV1NamespacedDeploymentStatusParams(packed middleware.Parameters) (params PatchAppsV1NamespacedDeploymentStatusParams) {
@@ -71292,11 +77322,21 @@ func unpackPatchAppsV1NamespacedDeploymentStatusParams(packed middleware.Paramet
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodePatchAppsV1NamespacedDeploymentStatusParams(args [2]string, argsEscaped bool, r *http.Request) (params PatchAppsV1NamespacedDeploymentStatusParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: dryRun.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -71551,6 +77591,27 @@ func decodePatchAppsV1NamespacedDeploymentStatusParams(args [2]string, argsEscap
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -71575,6 +77636,8 @@ type PatchAppsV1NamespacedReplicaSetParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackPatchAppsV1NamespacedReplicaSetParams(packed middleware.Parameters) (params PatchAppsV1NamespacedReplicaSetParams) {
@@ -71628,11 +77691,21 @@ func unpackPatchAppsV1NamespacedReplicaSetParams(packed middleware.Parameters) (
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodePatchAppsV1NamespacedReplicaSetParams(args [2]string, argsEscaped bool, r *http.Request) (params PatchAppsV1NamespacedReplicaSetParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: dryRun.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -71887,6 +77960,27 @@ func decodePatchAppsV1NamespacedReplicaSetParams(args [2]string, argsEscaped boo
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -71911,6 +78005,8 @@ type PatchAppsV1NamespacedReplicaSetScaleParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackPatchAppsV1NamespacedReplicaSetScaleParams(packed middleware.Parameters) (params PatchAppsV1NamespacedReplicaSetScaleParams) {
@@ -71964,11 +78060,21 @@ func unpackPatchAppsV1NamespacedReplicaSetScaleParams(packed middleware.Paramete
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodePatchAppsV1NamespacedReplicaSetScaleParams(args [2]string, argsEscaped bool, r *http.Request) (params PatchAppsV1NamespacedReplicaSetScaleParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: dryRun.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -72223,6 +78329,27 @@ func decodePatchAppsV1NamespacedReplicaSetScaleParams(args [2]string, argsEscape
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -72247,6 +78374,8 @@ type PatchAppsV1NamespacedReplicaSetStatusParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackPatchAppsV1NamespacedReplicaSetStatusParams(packed middleware.Parameters) (params PatchAppsV1NamespacedReplicaSetStatusParams) {
@@ -72300,11 +78429,21 @@ func unpackPatchAppsV1NamespacedReplicaSetStatusParams(packed middleware.Paramet
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodePatchAppsV1NamespacedReplicaSetStatusParams(args [2]string, argsEscaped bool, r *http.Request) (params PatchAppsV1NamespacedReplicaSetStatusParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: dryRun.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -72559,6 +78698,27 @@ func decodePatchAppsV1NamespacedReplicaSetStatusParams(args [2]string, argsEscap
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -72583,6 +78743,8 @@ type PatchAppsV1NamespacedStatefulSetParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackPatchAppsV1NamespacedStatefulSetParams(packed middleware.Parameters) (params PatchAppsV1NamespacedStatefulSetParams) {
@@ -72636,11 +78798,21 @@ func unpackPatchAppsV1NamespacedStatefulSetParams(packed middleware.Parameters) 
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodePatchAppsV1NamespacedStatefulSetParams(args [2]string, argsEscaped bool, r *http.Request) (params PatchAppsV1NamespacedStatefulSetParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: dryRun.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -72895,6 +79067,27 @@ func decodePatchAppsV1NamespacedStatefulSetParams(args [2]string, argsEscaped bo
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -72919,6 +79112,8 @@ type PatchAppsV1NamespacedStatefulSetScaleParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackPatchAppsV1NamespacedStatefulSetScaleParams(packed middleware.Parameters) (params PatchAppsV1NamespacedStatefulSetScaleParams) {
@@ -72972,11 +79167,21 @@ func unpackPatchAppsV1NamespacedStatefulSetScaleParams(packed middleware.Paramet
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodePatchAppsV1NamespacedStatefulSetScaleParams(args [2]string, argsEscaped bool, r *http.Request) (params PatchAppsV1NamespacedStatefulSetScaleParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: dryRun.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -73231,6 +79436,27 @@ func decodePatchAppsV1NamespacedStatefulSetScaleParams(args [2]string, argsEscap
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -73255,6 +79481,8 @@ type PatchAppsV1NamespacedStatefulSetStatusParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackPatchAppsV1NamespacedStatefulSetStatusParams(packed middleware.Parameters) (params PatchAppsV1NamespacedStatefulSetStatusParams) {
@@ -73308,11 +79536,21 @@ func unpackPatchAppsV1NamespacedStatefulSetStatusParams(packed middleware.Parame
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodePatchAppsV1NamespacedStatefulSetStatusParams(args [2]string, argsEscaped bool, r *http.Request) (params PatchAppsV1NamespacedStatefulSetStatusParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: dryRun.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -73567,6 +79805,27 @@ func decodePatchAppsV1NamespacedStatefulSetStatusParams(args [2]string, argsEsca
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -73591,6 +79850,8 @@ type PatchAutoscalingV1NamespacedHorizontalPodAutoscalerParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackPatchAutoscalingV1NamespacedHorizontalPodAutoscalerParams(packed middleware.Parameters) (params PatchAutoscalingV1NamespacedHorizontalPodAutoscalerParams) {
@@ -73644,11 +79905,21 @@ func unpackPatchAutoscalingV1NamespacedHorizontalPodAutoscalerParams(packed midd
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodePatchAutoscalingV1NamespacedHorizontalPodAutoscalerParams(args [2]string, argsEscaped bool, r *http.Request) (params PatchAutoscalingV1NamespacedHorizontalPodAutoscalerParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: dryRun.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -73903,6 +80174,27 @@ func decodePatchAutoscalingV1NamespacedHorizontalPodAutoscalerParams(args [2]str
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -73927,6 +80219,8 @@ type PatchAutoscalingV1NamespacedHorizontalPodAutoscalerStatusParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackPatchAutoscalingV1NamespacedHorizontalPodAutoscalerStatusParams(packed middleware.Parameters) (params PatchAutoscalingV1NamespacedHorizontalPodAutoscalerStatusParams) {
@@ -73980,11 +80274,21 @@ func unpackPatchAutoscalingV1NamespacedHorizontalPodAutoscalerStatusParams(packe
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodePatchAutoscalingV1NamespacedHorizontalPodAutoscalerStatusParams(args [2]string, argsEscaped bool, r *http.Request) (params PatchAutoscalingV1NamespacedHorizontalPodAutoscalerStatusParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: dryRun.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -74239,6 +80543,27 @@ func decodePatchAutoscalingV1NamespacedHorizontalPodAutoscalerStatusParams(args 
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -74263,6 +80588,8 @@ type PatchAutoscalingV2beta1NamespacedHorizontalPodAutoscalerParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackPatchAutoscalingV2beta1NamespacedHorizontalPodAutoscalerParams(packed middleware.Parameters) (params PatchAutoscalingV2beta1NamespacedHorizontalPodAutoscalerParams) {
@@ -74316,11 +80643,21 @@ func unpackPatchAutoscalingV2beta1NamespacedHorizontalPodAutoscalerParams(packed
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodePatchAutoscalingV2beta1NamespacedHorizontalPodAutoscalerParams(args [2]string, argsEscaped bool, r *http.Request) (params PatchAutoscalingV2beta1NamespacedHorizontalPodAutoscalerParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: dryRun.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -74575,6 +80912,27 @@ func decodePatchAutoscalingV2beta1NamespacedHorizontalPodAutoscalerParams(args [
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -74599,6 +80957,8 @@ type PatchAutoscalingV2beta1NamespacedHorizontalPodAutoscalerStatusParams struct
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackPatchAutoscalingV2beta1NamespacedHorizontalPodAutoscalerStatusParams(packed middleware.Parameters) (params PatchAutoscalingV2beta1NamespacedHorizontalPodAutoscalerStatusParams) {
@@ -74652,11 +81012,21 @@ func unpackPatchAutoscalingV2beta1NamespacedHorizontalPodAutoscalerStatusParams(
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodePatchAutoscalingV2beta1NamespacedHorizontalPodAutoscalerStatusParams(args [2]string, argsEscaped bool, r *http.Request) (params PatchAutoscalingV2beta1NamespacedHorizontalPodAutoscalerStatusParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: dryRun.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -74911,6 +81281,27 @@ func decodePatchAutoscalingV2beta1NamespacedHorizontalPodAutoscalerStatusParams(
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -74935,6 +81326,8 @@ type PatchAutoscalingV2beta2NamespacedHorizontalPodAutoscalerParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackPatchAutoscalingV2beta2NamespacedHorizontalPodAutoscalerParams(packed middleware.Parameters) (params PatchAutoscalingV2beta2NamespacedHorizontalPodAutoscalerParams) {
@@ -74988,11 +81381,21 @@ func unpackPatchAutoscalingV2beta2NamespacedHorizontalPodAutoscalerParams(packed
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodePatchAutoscalingV2beta2NamespacedHorizontalPodAutoscalerParams(args [2]string, argsEscaped bool, r *http.Request) (params PatchAutoscalingV2beta2NamespacedHorizontalPodAutoscalerParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: dryRun.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -75247,6 +81650,27 @@ func decodePatchAutoscalingV2beta2NamespacedHorizontalPodAutoscalerParams(args [
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -75271,6 +81695,8 @@ type PatchAutoscalingV2beta2NamespacedHorizontalPodAutoscalerStatusParams struct
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackPatchAutoscalingV2beta2NamespacedHorizontalPodAutoscalerStatusParams(packed middleware.Parameters) (params PatchAutoscalingV2beta2NamespacedHorizontalPodAutoscalerStatusParams) {
@@ -75324,11 +81750,21 @@ func unpackPatchAutoscalingV2beta2NamespacedHorizontalPodAutoscalerStatusParams(
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodePatchAutoscalingV2beta2NamespacedHorizontalPodAutoscalerStatusParams(args [2]string, argsEscaped bool, r *http.Request) (params PatchAutoscalingV2beta2NamespacedHorizontalPodAutoscalerStatusParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: dryRun.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -75583,6 +82019,27 @@ func decodePatchAutoscalingV2beta2NamespacedHorizontalPodAutoscalerStatusParams(
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -75607,6 +82064,8 @@ type PatchBatchV1NamespacedCronJobParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackPatchBatchV1NamespacedCronJobParams(packed middleware.Parameters) (params PatchBatchV1NamespacedCronJobParams) {
@@ -75660,11 +82119,21 @@ func unpackPatchBatchV1NamespacedCronJobParams(packed middleware.Parameters) (pa
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodePatchBatchV1NamespacedCronJobParams(args [2]string, argsEscaped bool, r *http.Request) (params PatchBatchV1NamespacedCronJobParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: dryRun.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -75919,6 +82388,27 @@ func decodePatchBatchV1NamespacedCronJobParams(args [2]string, argsEscaped bool,
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -75943,6 +82433,8 @@ type PatchBatchV1NamespacedCronJobStatusParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackPatchBatchV1NamespacedCronJobStatusParams(packed middleware.Parameters) (params PatchBatchV1NamespacedCronJobStatusParams) {
@@ -75996,11 +82488,21 @@ func unpackPatchBatchV1NamespacedCronJobStatusParams(packed middleware.Parameter
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodePatchBatchV1NamespacedCronJobStatusParams(args [2]string, argsEscaped bool, r *http.Request) (params PatchBatchV1NamespacedCronJobStatusParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: dryRun.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -76255,6 +82757,27 @@ func decodePatchBatchV1NamespacedCronJobStatusParams(args [2]string, argsEscaped
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -76279,6 +82802,8 @@ type PatchBatchV1NamespacedJobParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackPatchBatchV1NamespacedJobParams(packed middleware.Parameters) (params PatchBatchV1NamespacedJobParams) {
@@ -76332,11 +82857,21 @@ func unpackPatchBatchV1NamespacedJobParams(packed middleware.Parameters) (params
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodePatchBatchV1NamespacedJobParams(args [2]string, argsEscaped bool, r *http.Request) (params PatchBatchV1NamespacedJobParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: dryRun.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -76591,6 +83126,27 @@ func decodePatchBatchV1NamespacedJobParams(args [2]string, argsEscaped bool, r *
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -76615,6 +83171,8 @@ type PatchBatchV1NamespacedJobStatusParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackPatchBatchV1NamespacedJobStatusParams(packed middleware.Parameters) (params PatchBatchV1NamespacedJobStatusParams) {
@@ -76668,11 +83226,21 @@ func unpackPatchBatchV1NamespacedJobStatusParams(packed middleware.Parameters) (
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodePatchBatchV1NamespacedJobStatusParams(args [2]string, argsEscaped bool, r *http.Request) (params PatchBatchV1NamespacedJobStatusParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: dryRun.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -76927,6 +83495,27 @@ func decodePatchBatchV1NamespacedJobStatusParams(args [2]string, argsEscaped boo
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -76951,6 +83540,8 @@ type PatchBatchV1beta1NamespacedCronJobParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackPatchBatchV1beta1NamespacedCronJobParams(packed middleware.Parameters) (params PatchBatchV1beta1NamespacedCronJobParams) {
@@ -77004,11 +83595,21 @@ func unpackPatchBatchV1beta1NamespacedCronJobParams(packed middleware.Parameters
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodePatchBatchV1beta1NamespacedCronJobParams(args [2]string, argsEscaped bool, r *http.Request) (params PatchBatchV1beta1NamespacedCronJobParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: dryRun.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -77263,6 +83864,27 @@ func decodePatchBatchV1beta1NamespacedCronJobParams(args [2]string, argsEscaped 
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -77287,6 +83909,8 @@ type PatchBatchV1beta1NamespacedCronJobStatusParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackPatchBatchV1beta1NamespacedCronJobStatusParams(packed middleware.Parameters) (params PatchBatchV1beta1NamespacedCronJobStatusParams) {
@@ -77340,11 +83964,21 @@ func unpackPatchBatchV1beta1NamespacedCronJobStatusParams(packed middleware.Para
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodePatchBatchV1beta1NamespacedCronJobStatusParams(args [2]string, argsEscaped bool, r *http.Request) (params PatchBatchV1beta1NamespacedCronJobStatusParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: dryRun.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -77599,6 +84233,27 @@ func decodePatchBatchV1beta1NamespacedCronJobStatusParams(args [2]string, argsEs
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -77621,6 +84276,8 @@ type PatchCertificatesV1CertificateSigningRequestParams struct {
 	Name string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackPatchCertificatesV1CertificateSigningRequestParams(packed middleware.Parameters) (params PatchCertificatesV1CertificateSigningRequestParams) {
@@ -77667,11 +84324,21 @@ func unpackPatchCertificatesV1CertificateSigningRequestParams(packed middleware.
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodePatchCertificatesV1CertificateSigningRequestParams(args [1]string, argsEscaped bool, r *http.Request) (params PatchCertificatesV1CertificateSigningRequestParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: dryRun.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -77881,6 +84548,27 @@ func decodePatchCertificatesV1CertificateSigningRequestParams(args [1]string, ar
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -77903,6 +84591,8 @@ type PatchCertificatesV1CertificateSigningRequestApprovalParams struct {
 	Name string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackPatchCertificatesV1CertificateSigningRequestApprovalParams(packed middleware.Parameters) (params PatchCertificatesV1CertificateSigningRequestApprovalParams) {
@@ -77949,11 +84639,21 @@ func unpackPatchCertificatesV1CertificateSigningRequestApprovalParams(packed mid
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodePatchCertificatesV1CertificateSigningRequestApprovalParams(args [1]string, argsEscaped bool, r *http.Request) (params PatchCertificatesV1CertificateSigningRequestApprovalParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: dryRun.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -78163,6 +84863,27 @@ func decodePatchCertificatesV1CertificateSigningRequestApprovalParams(args [1]st
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -78185,6 +84906,8 @@ type PatchCertificatesV1CertificateSigningRequestStatusParams struct {
 	Name string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackPatchCertificatesV1CertificateSigningRequestStatusParams(packed middleware.Parameters) (params PatchCertificatesV1CertificateSigningRequestStatusParams) {
@@ -78231,11 +84954,21 @@ func unpackPatchCertificatesV1CertificateSigningRequestStatusParams(packed middl
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodePatchCertificatesV1CertificateSigningRequestStatusParams(args [1]string, argsEscaped bool, r *http.Request) (params PatchCertificatesV1CertificateSigningRequestStatusParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: dryRun.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -78445,6 +85178,27 @@ func decodePatchCertificatesV1CertificateSigningRequestStatusParams(args [1]stri
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -78469,6 +85223,8 @@ type PatchCoordinationV1NamespacedLeaseParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackPatchCoordinationV1NamespacedLeaseParams(packed middleware.Parameters) (params PatchCoordinationV1NamespacedLeaseParams) {
@@ -78522,11 +85278,21 @@ func unpackPatchCoordinationV1NamespacedLeaseParams(packed middleware.Parameters
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodePatchCoordinationV1NamespacedLeaseParams(args [2]string, argsEscaped bool, r *http.Request) (params PatchCoordinationV1NamespacedLeaseParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: dryRun.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -78781,6 +85547,27 @@ func decodePatchCoordinationV1NamespacedLeaseParams(args [2]string, argsEscaped 
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -78803,6 +85590,8 @@ type PatchCoreV1NamespaceParams struct {
 	Name string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackPatchCoreV1NamespaceParams(packed middleware.Parameters) (params PatchCoreV1NamespaceParams) {
@@ -78849,11 +85638,21 @@ func unpackPatchCoreV1NamespaceParams(packed middleware.Parameters) (params Patc
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodePatchCoreV1NamespaceParams(args [1]string, argsEscaped bool, r *http.Request) (params PatchCoreV1NamespaceParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: dryRun.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -79063,6 +85862,27 @@ func decodePatchCoreV1NamespaceParams(args [1]string, argsEscaped bool, r *http.
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -79085,6 +85905,8 @@ type PatchCoreV1NamespaceStatusParams struct {
 	Name string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackPatchCoreV1NamespaceStatusParams(packed middleware.Parameters) (params PatchCoreV1NamespaceStatusParams) {
@@ -79131,11 +85953,21 @@ func unpackPatchCoreV1NamespaceStatusParams(packed middleware.Parameters) (param
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodePatchCoreV1NamespaceStatusParams(args [1]string, argsEscaped bool, r *http.Request) (params PatchCoreV1NamespaceStatusParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: dryRun.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -79345,6 +86177,27 @@ func decodePatchCoreV1NamespaceStatusParams(args [1]string, argsEscaped bool, r 
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -79369,6 +86222,8 @@ type PatchCoreV1NamespacedConfigMapParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackPatchCoreV1NamespacedConfigMapParams(packed middleware.Parameters) (params PatchCoreV1NamespacedConfigMapParams) {
@@ -79422,11 +86277,21 @@ func unpackPatchCoreV1NamespacedConfigMapParams(packed middleware.Parameters) (p
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodePatchCoreV1NamespacedConfigMapParams(args [2]string, argsEscaped bool, r *http.Request) (params PatchCoreV1NamespacedConfigMapParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: dryRun.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -79681,6 +86546,27 @@ func decodePatchCoreV1NamespacedConfigMapParams(args [2]string, argsEscaped bool
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -79705,6 +86591,8 @@ type PatchCoreV1NamespacedEndpointsParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackPatchCoreV1NamespacedEndpointsParams(packed middleware.Parameters) (params PatchCoreV1NamespacedEndpointsParams) {
@@ -79758,11 +86646,21 @@ func unpackPatchCoreV1NamespacedEndpointsParams(packed middleware.Parameters) (p
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodePatchCoreV1NamespacedEndpointsParams(args [2]string, argsEscaped bool, r *http.Request) (params PatchCoreV1NamespacedEndpointsParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: dryRun.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -80017,6 +86915,27 @@ func decodePatchCoreV1NamespacedEndpointsParams(args [2]string, argsEscaped bool
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -80041,6 +86960,8 @@ type PatchCoreV1NamespacedEventParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackPatchCoreV1NamespacedEventParams(packed middleware.Parameters) (params PatchCoreV1NamespacedEventParams) {
@@ -80094,11 +87015,21 @@ func unpackPatchCoreV1NamespacedEventParams(packed middleware.Parameters) (param
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodePatchCoreV1NamespacedEventParams(args [2]string, argsEscaped bool, r *http.Request) (params PatchCoreV1NamespacedEventParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: dryRun.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -80353,6 +87284,27 @@ func decodePatchCoreV1NamespacedEventParams(args [2]string, argsEscaped bool, r 
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -80377,6 +87329,8 @@ type PatchCoreV1NamespacedLimitRangeParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackPatchCoreV1NamespacedLimitRangeParams(packed middleware.Parameters) (params PatchCoreV1NamespacedLimitRangeParams) {
@@ -80430,11 +87384,21 @@ func unpackPatchCoreV1NamespacedLimitRangeParams(packed middleware.Parameters) (
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodePatchCoreV1NamespacedLimitRangeParams(args [2]string, argsEscaped bool, r *http.Request) (params PatchCoreV1NamespacedLimitRangeParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: dryRun.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -80689,6 +87653,27 @@ func decodePatchCoreV1NamespacedLimitRangeParams(args [2]string, argsEscaped boo
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -80713,6 +87698,8 @@ type PatchCoreV1NamespacedPersistentVolumeClaimParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackPatchCoreV1NamespacedPersistentVolumeClaimParams(packed middleware.Parameters) (params PatchCoreV1NamespacedPersistentVolumeClaimParams) {
@@ -80766,11 +87753,21 @@ func unpackPatchCoreV1NamespacedPersistentVolumeClaimParams(packed middleware.Pa
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodePatchCoreV1NamespacedPersistentVolumeClaimParams(args [2]string, argsEscaped bool, r *http.Request) (params PatchCoreV1NamespacedPersistentVolumeClaimParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: dryRun.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -81025,6 +88022,27 @@ func decodePatchCoreV1NamespacedPersistentVolumeClaimParams(args [2]string, args
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -81049,6 +88067,8 @@ type PatchCoreV1NamespacedPersistentVolumeClaimStatusParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackPatchCoreV1NamespacedPersistentVolumeClaimStatusParams(packed middleware.Parameters) (params PatchCoreV1NamespacedPersistentVolumeClaimStatusParams) {
@@ -81102,11 +88122,21 @@ func unpackPatchCoreV1NamespacedPersistentVolumeClaimStatusParams(packed middlew
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodePatchCoreV1NamespacedPersistentVolumeClaimStatusParams(args [2]string, argsEscaped bool, r *http.Request) (params PatchCoreV1NamespacedPersistentVolumeClaimStatusParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: dryRun.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -81361,6 +88391,27 @@ func decodePatchCoreV1NamespacedPersistentVolumeClaimStatusParams(args [2]string
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -81385,6 +88436,8 @@ type PatchCoreV1NamespacedPodParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackPatchCoreV1NamespacedPodParams(packed middleware.Parameters) (params PatchCoreV1NamespacedPodParams) {
@@ -81438,11 +88491,21 @@ func unpackPatchCoreV1NamespacedPodParams(packed middleware.Parameters) (params 
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodePatchCoreV1NamespacedPodParams(args [2]string, argsEscaped bool, r *http.Request) (params PatchCoreV1NamespacedPodParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: dryRun.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -81697,6 +88760,27 @@ func decodePatchCoreV1NamespacedPodParams(args [2]string, argsEscaped bool, r *h
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -81721,6 +88805,8 @@ type PatchCoreV1NamespacedPodEphemeralcontainersParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackPatchCoreV1NamespacedPodEphemeralcontainersParams(packed middleware.Parameters) (params PatchCoreV1NamespacedPodEphemeralcontainersParams) {
@@ -81774,11 +88860,21 @@ func unpackPatchCoreV1NamespacedPodEphemeralcontainersParams(packed middleware.P
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodePatchCoreV1NamespacedPodEphemeralcontainersParams(args [2]string, argsEscaped bool, r *http.Request) (params PatchCoreV1NamespacedPodEphemeralcontainersParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: dryRun.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -82033,6 +89129,27 @@ func decodePatchCoreV1NamespacedPodEphemeralcontainersParams(args [2]string, arg
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -82057,6 +89174,8 @@ type PatchCoreV1NamespacedPodStatusParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackPatchCoreV1NamespacedPodStatusParams(packed middleware.Parameters) (params PatchCoreV1NamespacedPodStatusParams) {
@@ -82110,11 +89229,21 @@ func unpackPatchCoreV1NamespacedPodStatusParams(packed middleware.Parameters) (p
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodePatchCoreV1NamespacedPodStatusParams(args [2]string, argsEscaped bool, r *http.Request) (params PatchCoreV1NamespacedPodStatusParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: dryRun.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -82369,6 +89498,27 @@ func decodePatchCoreV1NamespacedPodStatusParams(args [2]string, argsEscaped bool
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -82393,6 +89543,8 @@ type PatchCoreV1NamespacedPodTemplateParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackPatchCoreV1NamespacedPodTemplateParams(packed middleware.Parameters) (params PatchCoreV1NamespacedPodTemplateParams) {
@@ -82446,11 +89598,21 @@ func unpackPatchCoreV1NamespacedPodTemplateParams(packed middleware.Parameters) 
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodePatchCoreV1NamespacedPodTemplateParams(args [2]string, argsEscaped bool, r *http.Request) (params PatchCoreV1NamespacedPodTemplateParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: dryRun.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -82705,6 +89867,27 @@ func decodePatchCoreV1NamespacedPodTemplateParams(args [2]string, argsEscaped bo
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -82729,6 +89912,8 @@ type PatchCoreV1NamespacedReplicationControllerParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackPatchCoreV1NamespacedReplicationControllerParams(packed middleware.Parameters) (params PatchCoreV1NamespacedReplicationControllerParams) {
@@ -82782,11 +89967,21 @@ func unpackPatchCoreV1NamespacedReplicationControllerParams(packed middleware.Pa
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodePatchCoreV1NamespacedReplicationControllerParams(args [2]string, argsEscaped bool, r *http.Request) (params PatchCoreV1NamespacedReplicationControllerParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: dryRun.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -83041,6 +90236,27 @@ func decodePatchCoreV1NamespacedReplicationControllerParams(args [2]string, args
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -83065,6 +90281,8 @@ type PatchCoreV1NamespacedReplicationControllerScaleParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackPatchCoreV1NamespacedReplicationControllerScaleParams(packed middleware.Parameters) (params PatchCoreV1NamespacedReplicationControllerScaleParams) {
@@ -83118,11 +90336,21 @@ func unpackPatchCoreV1NamespacedReplicationControllerScaleParams(packed middlewa
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodePatchCoreV1NamespacedReplicationControllerScaleParams(args [2]string, argsEscaped bool, r *http.Request) (params PatchCoreV1NamespacedReplicationControllerScaleParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: dryRun.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -83377,6 +90605,27 @@ func decodePatchCoreV1NamespacedReplicationControllerScaleParams(args [2]string,
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -83401,6 +90650,8 @@ type PatchCoreV1NamespacedReplicationControllerStatusParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackPatchCoreV1NamespacedReplicationControllerStatusParams(packed middleware.Parameters) (params PatchCoreV1NamespacedReplicationControllerStatusParams) {
@@ -83454,11 +90705,21 @@ func unpackPatchCoreV1NamespacedReplicationControllerStatusParams(packed middlew
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodePatchCoreV1NamespacedReplicationControllerStatusParams(args [2]string, argsEscaped bool, r *http.Request) (params PatchCoreV1NamespacedReplicationControllerStatusParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: dryRun.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -83713,6 +90974,27 @@ func decodePatchCoreV1NamespacedReplicationControllerStatusParams(args [2]string
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -83737,6 +91019,8 @@ type PatchCoreV1NamespacedResourceQuotaParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackPatchCoreV1NamespacedResourceQuotaParams(packed middleware.Parameters) (params PatchCoreV1NamespacedResourceQuotaParams) {
@@ -83790,11 +91074,21 @@ func unpackPatchCoreV1NamespacedResourceQuotaParams(packed middleware.Parameters
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodePatchCoreV1NamespacedResourceQuotaParams(args [2]string, argsEscaped bool, r *http.Request) (params PatchCoreV1NamespacedResourceQuotaParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: dryRun.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -84049,6 +91343,27 @@ func decodePatchCoreV1NamespacedResourceQuotaParams(args [2]string, argsEscaped 
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -84073,6 +91388,8 @@ type PatchCoreV1NamespacedResourceQuotaStatusParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackPatchCoreV1NamespacedResourceQuotaStatusParams(packed middleware.Parameters) (params PatchCoreV1NamespacedResourceQuotaStatusParams) {
@@ -84126,11 +91443,21 @@ func unpackPatchCoreV1NamespacedResourceQuotaStatusParams(packed middleware.Para
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodePatchCoreV1NamespacedResourceQuotaStatusParams(args [2]string, argsEscaped bool, r *http.Request) (params PatchCoreV1NamespacedResourceQuotaStatusParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: dryRun.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -84385,6 +91712,27 @@ func decodePatchCoreV1NamespacedResourceQuotaStatusParams(args [2]string, argsEs
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -84409,6 +91757,8 @@ type PatchCoreV1NamespacedSecretParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackPatchCoreV1NamespacedSecretParams(packed middleware.Parameters) (params PatchCoreV1NamespacedSecretParams) {
@@ -84462,11 +91812,21 @@ func unpackPatchCoreV1NamespacedSecretParams(packed middleware.Parameters) (para
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodePatchCoreV1NamespacedSecretParams(args [2]string, argsEscaped bool, r *http.Request) (params PatchCoreV1NamespacedSecretParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: dryRun.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -84721,6 +92081,27 @@ func decodePatchCoreV1NamespacedSecretParams(args [2]string, argsEscaped bool, r
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -84745,6 +92126,8 @@ type PatchCoreV1NamespacedServiceParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackPatchCoreV1NamespacedServiceParams(packed middleware.Parameters) (params PatchCoreV1NamespacedServiceParams) {
@@ -84798,11 +92181,21 @@ func unpackPatchCoreV1NamespacedServiceParams(packed middleware.Parameters) (par
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodePatchCoreV1NamespacedServiceParams(args [2]string, argsEscaped bool, r *http.Request) (params PatchCoreV1NamespacedServiceParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: dryRun.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -85057,6 +92450,27 @@ func decodePatchCoreV1NamespacedServiceParams(args [2]string, argsEscaped bool, 
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -85081,6 +92495,8 @@ type PatchCoreV1NamespacedServiceAccountParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackPatchCoreV1NamespacedServiceAccountParams(packed middleware.Parameters) (params PatchCoreV1NamespacedServiceAccountParams) {
@@ -85134,11 +92550,21 @@ func unpackPatchCoreV1NamespacedServiceAccountParams(packed middleware.Parameter
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodePatchCoreV1NamespacedServiceAccountParams(args [2]string, argsEscaped bool, r *http.Request) (params PatchCoreV1NamespacedServiceAccountParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: dryRun.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -85393,6 +92819,27 @@ func decodePatchCoreV1NamespacedServiceAccountParams(args [2]string, argsEscaped
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -85417,6 +92864,8 @@ type PatchCoreV1NamespacedServiceStatusParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackPatchCoreV1NamespacedServiceStatusParams(packed middleware.Parameters) (params PatchCoreV1NamespacedServiceStatusParams) {
@@ -85470,11 +92919,21 @@ func unpackPatchCoreV1NamespacedServiceStatusParams(packed middleware.Parameters
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodePatchCoreV1NamespacedServiceStatusParams(args [2]string, argsEscaped bool, r *http.Request) (params PatchCoreV1NamespacedServiceStatusParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: dryRun.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -85729,6 +93188,27 @@ func decodePatchCoreV1NamespacedServiceStatusParams(args [2]string, argsEscaped 
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -85751,6 +93231,8 @@ type PatchCoreV1NodeParams struct {
 	Name string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackPatchCoreV1NodeParams(packed middleware.Parameters) (params PatchCoreV1NodeParams) {
@@ -85797,11 +93279,21 @@ func unpackPatchCoreV1NodeParams(packed middleware.Parameters) (params PatchCore
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodePatchCoreV1NodeParams(args [1]string, argsEscaped bool, r *http.Request) (params PatchCoreV1NodeParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: dryRun.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -86011,6 +93503,27 @@ func decodePatchCoreV1NodeParams(args [1]string, argsEscaped bool, r *http.Reque
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -86033,6 +93546,8 @@ type PatchCoreV1NodeStatusParams struct {
 	Name string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackPatchCoreV1NodeStatusParams(packed middleware.Parameters) (params PatchCoreV1NodeStatusParams) {
@@ -86079,11 +93594,21 @@ func unpackPatchCoreV1NodeStatusParams(packed middleware.Parameters) (params Pat
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodePatchCoreV1NodeStatusParams(args [1]string, argsEscaped bool, r *http.Request) (params PatchCoreV1NodeStatusParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: dryRun.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -86293,6 +93818,27 @@ func decodePatchCoreV1NodeStatusParams(args [1]string, argsEscaped bool, r *http
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -86315,6 +93861,8 @@ type PatchCoreV1PersistentVolumeParams struct {
 	Name string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackPatchCoreV1PersistentVolumeParams(packed middleware.Parameters) (params PatchCoreV1PersistentVolumeParams) {
@@ -86361,11 +93909,21 @@ func unpackPatchCoreV1PersistentVolumeParams(packed middleware.Parameters) (para
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodePatchCoreV1PersistentVolumeParams(args [1]string, argsEscaped bool, r *http.Request) (params PatchCoreV1PersistentVolumeParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: dryRun.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -86575,6 +94133,27 @@ func decodePatchCoreV1PersistentVolumeParams(args [1]string, argsEscaped bool, r
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -86597,6 +94176,8 @@ type PatchCoreV1PersistentVolumeStatusParams struct {
 	Name string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackPatchCoreV1PersistentVolumeStatusParams(packed middleware.Parameters) (params PatchCoreV1PersistentVolumeStatusParams) {
@@ -86643,11 +94224,21 @@ func unpackPatchCoreV1PersistentVolumeStatusParams(packed middleware.Parameters)
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodePatchCoreV1PersistentVolumeStatusParams(args [1]string, argsEscaped bool, r *http.Request) (params PatchCoreV1PersistentVolumeStatusParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: dryRun.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -86857,6 +94448,27 @@ func decodePatchCoreV1PersistentVolumeStatusParams(args [1]string, argsEscaped b
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -86881,6 +94493,8 @@ type PatchDiscoveryV1NamespacedEndpointSliceParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackPatchDiscoveryV1NamespacedEndpointSliceParams(packed middleware.Parameters) (params PatchDiscoveryV1NamespacedEndpointSliceParams) {
@@ -86934,11 +94548,21 @@ func unpackPatchDiscoveryV1NamespacedEndpointSliceParams(packed middleware.Param
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodePatchDiscoveryV1NamespacedEndpointSliceParams(args [2]string, argsEscaped bool, r *http.Request) (params PatchDiscoveryV1NamespacedEndpointSliceParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: dryRun.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -87193,6 +94817,27 @@ func decodePatchDiscoveryV1NamespacedEndpointSliceParams(args [2]string, argsEsc
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -87217,6 +94862,8 @@ type PatchDiscoveryV1beta1NamespacedEndpointSliceParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackPatchDiscoveryV1beta1NamespacedEndpointSliceParams(packed middleware.Parameters) (params PatchDiscoveryV1beta1NamespacedEndpointSliceParams) {
@@ -87270,11 +94917,21 @@ func unpackPatchDiscoveryV1beta1NamespacedEndpointSliceParams(packed middleware.
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodePatchDiscoveryV1beta1NamespacedEndpointSliceParams(args [2]string, argsEscaped bool, r *http.Request) (params PatchDiscoveryV1beta1NamespacedEndpointSliceParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: dryRun.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -87529,6 +95186,27 @@ func decodePatchDiscoveryV1beta1NamespacedEndpointSliceParams(args [2]string, ar
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -87553,6 +95231,8 @@ type PatchEventsV1NamespacedEventParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackPatchEventsV1NamespacedEventParams(packed middleware.Parameters) (params PatchEventsV1NamespacedEventParams) {
@@ -87606,11 +95286,21 @@ func unpackPatchEventsV1NamespacedEventParams(packed middleware.Parameters) (par
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodePatchEventsV1NamespacedEventParams(args [2]string, argsEscaped bool, r *http.Request) (params PatchEventsV1NamespacedEventParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: dryRun.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -87865,6 +95555,27 @@ func decodePatchEventsV1NamespacedEventParams(args [2]string, argsEscaped bool, 
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -87889,6 +95600,8 @@ type PatchEventsV1beta1NamespacedEventParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackPatchEventsV1beta1NamespacedEventParams(packed middleware.Parameters) (params PatchEventsV1beta1NamespacedEventParams) {
@@ -87942,11 +95655,21 @@ func unpackPatchEventsV1beta1NamespacedEventParams(packed middleware.Parameters)
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodePatchEventsV1beta1NamespacedEventParams(args [2]string, argsEscaped bool, r *http.Request) (params PatchEventsV1beta1NamespacedEventParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: dryRun.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -88201,6 +95924,27 @@ func decodePatchEventsV1beta1NamespacedEventParams(args [2]string, argsEscaped b
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -88223,6 +95967,8 @@ type PatchFlowcontrolApiserverV1beta1FlowSchemaParams struct {
 	Name string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackPatchFlowcontrolApiserverV1beta1FlowSchemaParams(packed middleware.Parameters) (params PatchFlowcontrolApiserverV1beta1FlowSchemaParams) {
@@ -88269,11 +96015,21 @@ func unpackPatchFlowcontrolApiserverV1beta1FlowSchemaParams(packed middleware.Pa
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodePatchFlowcontrolApiserverV1beta1FlowSchemaParams(args [1]string, argsEscaped bool, r *http.Request) (params PatchFlowcontrolApiserverV1beta1FlowSchemaParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: dryRun.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -88483,6 +96239,27 @@ func decodePatchFlowcontrolApiserverV1beta1FlowSchemaParams(args [1]string, args
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -88505,6 +96282,8 @@ type PatchFlowcontrolApiserverV1beta1FlowSchemaStatusParams struct {
 	Name string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackPatchFlowcontrolApiserverV1beta1FlowSchemaStatusParams(packed middleware.Parameters) (params PatchFlowcontrolApiserverV1beta1FlowSchemaStatusParams) {
@@ -88551,11 +96330,21 @@ func unpackPatchFlowcontrolApiserverV1beta1FlowSchemaStatusParams(packed middlew
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodePatchFlowcontrolApiserverV1beta1FlowSchemaStatusParams(args [1]string, argsEscaped bool, r *http.Request) (params PatchFlowcontrolApiserverV1beta1FlowSchemaStatusParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: dryRun.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -88765,6 +96554,27 @@ func decodePatchFlowcontrolApiserverV1beta1FlowSchemaStatusParams(args [1]string
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -88787,6 +96597,8 @@ type PatchFlowcontrolApiserverV1beta1PriorityLevelConfigurationParams struct {
 	Name string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackPatchFlowcontrolApiserverV1beta1PriorityLevelConfigurationParams(packed middleware.Parameters) (params PatchFlowcontrolApiserverV1beta1PriorityLevelConfigurationParams) {
@@ -88833,11 +96645,21 @@ func unpackPatchFlowcontrolApiserverV1beta1PriorityLevelConfigurationParams(pack
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodePatchFlowcontrolApiserverV1beta1PriorityLevelConfigurationParams(args [1]string, argsEscaped bool, r *http.Request) (params PatchFlowcontrolApiserverV1beta1PriorityLevelConfigurationParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: dryRun.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -89047,6 +96869,27 @@ func decodePatchFlowcontrolApiserverV1beta1PriorityLevelConfigurationParams(args
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -89069,6 +96912,8 @@ type PatchFlowcontrolApiserverV1beta1PriorityLevelConfigurationStatusParams stru
 	Name string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackPatchFlowcontrolApiserverV1beta1PriorityLevelConfigurationStatusParams(packed middleware.Parameters) (params PatchFlowcontrolApiserverV1beta1PriorityLevelConfigurationStatusParams) {
@@ -89115,11 +96960,21 @@ func unpackPatchFlowcontrolApiserverV1beta1PriorityLevelConfigurationStatusParam
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodePatchFlowcontrolApiserverV1beta1PriorityLevelConfigurationStatusParams(args [1]string, argsEscaped bool, r *http.Request) (params PatchFlowcontrolApiserverV1beta1PriorityLevelConfigurationStatusParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: dryRun.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -89329,6 +97184,27 @@ func decodePatchFlowcontrolApiserverV1beta1PriorityLevelConfigurationStatusParam
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -89351,6 +97227,8 @@ type PatchFlowcontrolApiserverV1beta2FlowSchemaParams struct {
 	Name string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackPatchFlowcontrolApiserverV1beta2FlowSchemaParams(packed middleware.Parameters) (params PatchFlowcontrolApiserverV1beta2FlowSchemaParams) {
@@ -89397,11 +97275,21 @@ func unpackPatchFlowcontrolApiserverV1beta2FlowSchemaParams(packed middleware.Pa
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodePatchFlowcontrolApiserverV1beta2FlowSchemaParams(args [1]string, argsEscaped bool, r *http.Request) (params PatchFlowcontrolApiserverV1beta2FlowSchemaParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: dryRun.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -89611,6 +97499,27 @@ func decodePatchFlowcontrolApiserverV1beta2FlowSchemaParams(args [1]string, args
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -89633,6 +97542,8 @@ type PatchFlowcontrolApiserverV1beta2FlowSchemaStatusParams struct {
 	Name string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackPatchFlowcontrolApiserverV1beta2FlowSchemaStatusParams(packed middleware.Parameters) (params PatchFlowcontrolApiserverV1beta2FlowSchemaStatusParams) {
@@ -89679,11 +97590,21 @@ func unpackPatchFlowcontrolApiserverV1beta2FlowSchemaStatusParams(packed middlew
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodePatchFlowcontrolApiserverV1beta2FlowSchemaStatusParams(args [1]string, argsEscaped bool, r *http.Request) (params PatchFlowcontrolApiserverV1beta2FlowSchemaStatusParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: dryRun.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -89893,6 +97814,27 @@ func decodePatchFlowcontrolApiserverV1beta2FlowSchemaStatusParams(args [1]string
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -89915,6 +97857,8 @@ type PatchFlowcontrolApiserverV1beta2PriorityLevelConfigurationParams struct {
 	Name string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackPatchFlowcontrolApiserverV1beta2PriorityLevelConfigurationParams(packed middleware.Parameters) (params PatchFlowcontrolApiserverV1beta2PriorityLevelConfigurationParams) {
@@ -89961,11 +97905,21 @@ func unpackPatchFlowcontrolApiserverV1beta2PriorityLevelConfigurationParams(pack
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodePatchFlowcontrolApiserverV1beta2PriorityLevelConfigurationParams(args [1]string, argsEscaped bool, r *http.Request) (params PatchFlowcontrolApiserverV1beta2PriorityLevelConfigurationParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: dryRun.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -90175,6 +98129,27 @@ func decodePatchFlowcontrolApiserverV1beta2PriorityLevelConfigurationParams(args
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -90197,6 +98172,8 @@ type PatchFlowcontrolApiserverV1beta2PriorityLevelConfigurationStatusParams stru
 	Name string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackPatchFlowcontrolApiserverV1beta2PriorityLevelConfigurationStatusParams(packed middleware.Parameters) (params PatchFlowcontrolApiserverV1beta2PriorityLevelConfigurationStatusParams) {
@@ -90243,11 +98220,21 @@ func unpackPatchFlowcontrolApiserverV1beta2PriorityLevelConfigurationStatusParam
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodePatchFlowcontrolApiserverV1beta2PriorityLevelConfigurationStatusParams(args [1]string, argsEscaped bool, r *http.Request) (params PatchFlowcontrolApiserverV1beta2PriorityLevelConfigurationStatusParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: dryRun.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -90457,6 +98444,27 @@ func decodePatchFlowcontrolApiserverV1beta2PriorityLevelConfigurationStatusParam
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -90479,6 +98487,8 @@ type PatchInternalApiserverV1alpha1StorageVersionParams struct {
 	Name string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackPatchInternalApiserverV1alpha1StorageVersionParams(packed middleware.Parameters) (params PatchInternalApiserverV1alpha1StorageVersionParams) {
@@ -90525,11 +98535,21 @@ func unpackPatchInternalApiserverV1alpha1StorageVersionParams(packed middleware.
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodePatchInternalApiserverV1alpha1StorageVersionParams(args [1]string, argsEscaped bool, r *http.Request) (params PatchInternalApiserverV1alpha1StorageVersionParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: dryRun.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -90739,6 +98759,27 @@ func decodePatchInternalApiserverV1alpha1StorageVersionParams(args [1]string, ar
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -90761,6 +98802,8 @@ type PatchInternalApiserverV1alpha1StorageVersionStatusParams struct {
 	Name string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackPatchInternalApiserverV1alpha1StorageVersionStatusParams(packed middleware.Parameters) (params PatchInternalApiserverV1alpha1StorageVersionStatusParams) {
@@ -90807,11 +98850,21 @@ func unpackPatchInternalApiserverV1alpha1StorageVersionStatusParams(packed middl
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodePatchInternalApiserverV1alpha1StorageVersionStatusParams(args [1]string, argsEscaped bool, r *http.Request) (params PatchInternalApiserverV1alpha1StorageVersionStatusParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: dryRun.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -91021,6 +99074,27 @@ func decodePatchInternalApiserverV1alpha1StorageVersionStatusParams(args [1]stri
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -91043,6 +99117,8 @@ type PatchNetworkingV1IngressClassParams struct {
 	Name string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackPatchNetworkingV1IngressClassParams(packed middleware.Parameters) (params PatchNetworkingV1IngressClassParams) {
@@ -91089,11 +99165,21 @@ func unpackPatchNetworkingV1IngressClassParams(packed middleware.Parameters) (pa
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodePatchNetworkingV1IngressClassParams(args [1]string, argsEscaped bool, r *http.Request) (params PatchNetworkingV1IngressClassParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: dryRun.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -91303,6 +99389,27 @@ func decodePatchNetworkingV1IngressClassParams(args [1]string, argsEscaped bool,
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -91327,6 +99434,8 @@ type PatchNetworkingV1NamespacedIngressParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackPatchNetworkingV1NamespacedIngressParams(packed middleware.Parameters) (params PatchNetworkingV1NamespacedIngressParams) {
@@ -91380,11 +99489,21 @@ func unpackPatchNetworkingV1NamespacedIngressParams(packed middleware.Parameters
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodePatchNetworkingV1NamespacedIngressParams(args [2]string, argsEscaped bool, r *http.Request) (params PatchNetworkingV1NamespacedIngressParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: dryRun.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -91639,6 +99758,27 @@ func decodePatchNetworkingV1NamespacedIngressParams(args [2]string, argsEscaped 
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -91663,6 +99803,8 @@ type PatchNetworkingV1NamespacedIngressStatusParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackPatchNetworkingV1NamespacedIngressStatusParams(packed middleware.Parameters) (params PatchNetworkingV1NamespacedIngressStatusParams) {
@@ -91716,11 +99858,21 @@ func unpackPatchNetworkingV1NamespacedIngressStatusParams(packed middleware.Para
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodePatchNetworkingV1NamespacedIngressStatusParams(args [2]string, argsEscaped bool, r *http.Request) (params PatchNetworkingV1NamespacedIngressStatusParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: dryRun.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -91975,6 +100127,27 @@ func decodePatchNetworkingV1NamespacedIngressStatusParams(args [2]string, argsEs
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -91999,6 +100172,8 @@ type PatchNetworkingV1NamespacedNetworkPolicyParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackPatchNetworkingV1NamespacedNetworkPolicyParams(packed middleware.Parameters) (params PatchNetworkingV1NamespacedNetworkPolicyParams) {
@@ -92052,11 +100227,21 @@ func unpackPatchNetworkingV1NamespacedNetworkPolicyParams(packed middleware.Para
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodePatchNetworkingV1NamespacedNetworkPolicyParams(args [2]string, argsEscaped bool, r *http.Request) (params PatchNetworkingV1NamespacedNetworkPolicyParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: dryRun.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -92311,6 +100496,27 @@ func decodePatchNetworkingV1NamespacedNetworkPolicyParams(args [2]string, argsEs
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -92333,6 +100539,8 @@ type PatchNodeV1RuntimeClassParams struct {
 	Name string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackPatchNodeV1RuntimeClassParams(packed middleware.Parameters) (params PatchNodeV1RuntimeClassParams) {
@@ -92379,11 +100587,21 @@ func unpackPatchNodeV1RuntimeClassParams(packed middleware.Parameters) (params P
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodePatchNodeV1RuntimeClassParams(args [1]string, argsEscaped bool, r *http.Request) (params PatchNodeV1RuntimeClassParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: dryRun.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -92593,6 +100811,27 @@ func decodePatchNodeV1RuntimeClassParams(args [1]string, argsEscaped bool, r *ht
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -92615,6 +100854,8 @@ type PatchNodeV1alpha1RuntimeClassParams struct {
 	Name string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackPatchNodeV1alpha1RuntimeClassParams(packed middleware.Parameters) (params PatchNodeV1alpha1RuntimeClassParams) {
@@ -92661,11 +100902,21 @@ func unpackPatchNodeV1alpha1RuntimeClassParams(packed middleware.Parameters) (pa
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodePatchNodeV1alpha1RuntimeClassParams(args [1]string, argsEscaped bool, r *http.Request) (params PatchNodeV1alpha1RuntimeClassParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: dryRun.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -92875,6 +101126,27 @@ func decodePatchNodeV1alpha1RuntimeClassParams(args [1]string, argsEscaped bool,
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -92897,6 +101169,8 @@ type PatchNodeV1beta1RuntimeClassParams struct {
 	Name string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackPatchNodeV1beta1RuntimeClassParams(packed middleware.Parameters) (params PatchNodeV1beta1RuntimeClassParams) {
@@ -92943,11 +101217,21 @@ func unpackPatchNodeV1beta1RuntimeClassParams(packed middleware.Parameters) (par
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodePatchNodeV1beta1RuntimeClassParams(args [1]string, argsEscaped bool, r *http.Request) (params PatchNodeV1beta1RuntimeClassParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: dryRun.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -93157,6 +101441,27 @@ func decodePatchNodeV1beta1RuntimeClassParams(args [1]string, argsEscaped bool, 
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -93181,6 +101486,8 @@ type PatchPolicyV1NamespacedPodDisruptionBudgetParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackPatchPolicyV1NamespacedPodDisruptionBudgetParams(packed middleware.Parameters) (params PatchPolicyV1NamespacedPodDisruptionBudgetParams) {
@@ -93234,11 +101541,21 @@ func unpackPatchPolicyV1NamespacedPodDisruptionBudgetParams(packed middleware.Pa
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodePatchPolicyV1NamespacedPodDisruptionBudgetParams(args [2]string, argsEscaped bool, r *http.Request) (params PatchPolicyV1NamespacedPodDisruptionBudgetParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: dryRun.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -93493,6 +101810,27 @@ func decodePatchPolicyV1NamespacedPodDisruptionBudgetParams(args [2]string, args
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -93517,6 +101855,8 @@ type PatchPolicyV1NamespacedPodDisruptionBudgetStatusParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackPatchPolicyV1NamespacedPodDisruptionBudgetStatusParams(packed middleware.Parameters) (params PatchPolicyV1NamespacedPodDisruptionBudgetStatusParams) {
@@ -93570,11 +101910,21 @@ func unpackPatchPolicyV1NamespacedPodDisruptionBudgetStatusParams(packed middlew
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodePatchPolicyV1NamespacedPodDisruptionBudgetStatusParams(args [2]string, argsEscaped bool, r *http.Request) (params PatchPolicyV1NamespacedPodDisruptionBudgetStatusParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: dryRun.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -93829,6 +102179,27 @@ func decodePatchPolicyV1NamespacedPodDisruptionBudgetStatusParams(args [2]string
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -93853,6 +102224,8 @@ type PatchPolicyV1beta1NamespacedPodDisruptionBudgetParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackPatchPolicyV1beta1NamespacedPodDisruptionBudgetParams(packed middleware.Parameters) (params PatchPolicyV1beta1NamespacedPodDisruptionBudgetParams) {
@@ -93906,11 +102279,21 @@ func unpackPatchPolicyV1beta1NamespacedPodDisruptionBudgetParams(packed middlewa
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodePatchPolicyV1beta1NamespacedPodDisruptionBudgetParams(args [2]string, argsEscaped bool, r *http.Request) (params PatchPolicyV1beta1NamespacedPodDisruptionBudgetParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: dryRun.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -94165,6 +102548,27 @@ func decodePatchPolicyV1beta1NamespacedPodDisruptionBudgetParams(args [2]string,
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -94189,6 +102593,8 @@ type PatchPolicyV1beta1NamespacedPodDisruptionBudgetStatusParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackPatchPolicyV1beta1NamespacedPodDisruptionBudgetStatusParams(packed middleware.Parameters) (params PatchPolicyV1beta1NamespacedPodDisruptionBudgetStatusParams) {
@@ -94242,11 +102648,21 @@ func unpackPatchPolicyV1beta1NamespacedPodDisruptionBudgetStatusParams(packed mi
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodePatchPolicyV1beta1NamespacedPodDisruptionBudgetStatusParams(args [2]string, argsEscaped bool, r *http.Request) (params PatchPolicyV1beta1NamespacedPodDisruptionBudgetStatusParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: dryRun.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -94501,6 +102917,27 @@ func decodePatchPolicyV1beta1NamespacedPodDisruptionBudgetStatusParams(args [2]s
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -94523,6 +102960,8 @@ type PatchPolicyV1beta1PodSecurityPolicyParams struct {
 	Name string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackPatchPolicyV1beta1PodSecurityPolicyParams(packed middleware.Parameters) (params PatchPolicyV1beta1PodSecurityPolicyParams) {
@@ -94569,11 +103008,21 @@ func unpackPatchPolicyV1beta1PodSecurityPolicyParams(packed middleware.Parameter
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodePatchPolicyV1beta1PodSecurityPolicyParams(args [1]string, argsEscaped bool, r *http.Request) (params PatchPolicyV1beta1PodSecurityPolicyParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: dryRun.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -94783,6 +103232,27 @@ func decodePatchPolicyV1beta1PodSecurityPolicyParams(args [1]string, argsEscaped
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -94805,6 +103275,8 @@ type PatchRbacAuthorizationV1ClusterRoleParams struct {
 	Name string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackPatchRbacAuthorizationV1ClusterRoleParams(packed middleware.Parameters) (params PatchRbacAuthorizationV1ClusterRoleParams) {
@@ -94851,11 +103323,21 @@ func unpackPatchRbacAuthorizationV1ClusterRoleParams(packed middleware.Parameter
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodePatchRbacAuthorizationV1ClusterRoleParams(args [1]string, argsEscaped bool, r *http.Request) (params PatchRbacAuthorizationV1ClusterRoleParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: dryRun.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -95065,6 +103547,27 @@ func decodePatchRbacAuthorizationV1ClusterRoleParams(args [1]string, argsEscaped
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -95087,6 +103590,8 @@ type PatchRbacAuthorizationV1ClusterRoleBindingParams struct {
 	Name string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackPatchRbacAuthorizationV1ClusterRoleBindingParams(packed middleware.Parameters) (params PatchRbacAuthorizationV1ClusterRoleBindingParams) {
@@ -95133,11 +103638,21 @@ func unpackPatchRbacAuthorizationV1ClusterRoleBindingParams(packed middleware.Pa
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodePatchRbacAuthorizationV1ClusterRoleBindingParams(args [1]string, argsEscaped bool, r *http.Request) (params PatchRbacAuthorizationV1ClusterRoleBindingParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: dryRun.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -95347,6 +103862,27 @@ func decodePatchRbacAuthorizationV1ClusterRoleBindingParams(args [1]string, args
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -95371,6 +103907,8 @@ type PatchRbacAuthorizationV1NamespacedRoleParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackPatchRbacAuthorizationV1NamespacedRoleParams(packed middleware.Parameters) (params PatchRbacAuthorizationV1NamespacedRoleParams) {
@@ -95424,11 +103962,21 @@ func unpackPatchRbacAuthorizationV1NamespacedRoleParams(packed middleware.Parame
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodePatchRbacAuthorizationV1NamespacedRoleParams(args [2]string, argsEscaped bool, r *http.Request) (params PatchRbacAuthorizationV1NamespacedRoleParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: dryRun.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -95683,6 +104231,27 @@ func decodePatchRbacAuthorizationV1NamespacedRoleParams(args [2]string, argsEsca
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -95707,6 +104276,8 @@ type PatchRbacAuthorizationV1NamespacedRoleBindingParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackPatchRbacAuthorizationV1NamespacedRoleBindingParams(packed middleware.Parameters) (params PatchRbacAuthorizationV1NamespacedRoleBindingParams) {
@@ -95760,11 +104331,21 @@ func unpackPatchRbacAuthorizationV1NamespacedRoleBindingParams(packed middleware
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodePatchRbacAuthorizationV1NamespacedRoleBindingParams(args [2]string, argsEscaped bool, r *http.Request) (params PatchRbacAuthorizationV1NamespacedRoleBindingParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: dryRun.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -96019,6 +104600,27 @@ func decodePatchRbacAuthorizationV1NamespacedRoleBindingParams(args [2]string, a
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -96041,6 +104643,8 @@ type PatchSchedulingV1PriorityClassParams struct {
 	Name string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackPatchSchedulingV1PriorityClassParams(packed middleware.Parameters) (params PatchSchedulingV1PriorityClassParams) {
@@ -96087,11 +104691,21 @@ func unpackPatchSchedulingV1PriorityClassParams(packed middleware.Parameters) (p
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodePatchSchedulingV1PriorityClassParams(args [1]string, argsEscaped bool, r *http.Request) (params PatchSchedulingV1PriorityClassParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: dryRun.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -96301,6 +104915,27 @@ func decodePatchSchedulingV1PriorityClassParams(args [1]string, argsEscaped bool
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -96323,6 +104958,8 @@ type PatchStorageV1CSIDriverParams struct {
 	Name string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackPatchStorageV1CSIDriverParams(packed middleware.Parameters) (params PatchStorageV1CSIDriverParams) {
@@ -96369,11 +105006,21 @@ func unpackPatchStorageV1CSIDriverParams(packed middleware.Parameters) (params P
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodePatchStorageV1CSIDriverParams(args [1]string, argsEscaped bool, r *http.Request) (params PatchStorageV1CSIDriverParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: dryRun.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -96583,6 +105230,27 @@ func decodePatchStorageV1CSIDriverParams(args [1]string, argsEscaped bool, r *ht
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -96605,6 +105273,8 @@ type PatchStorageV1CSINodeParams struct {
 	Name string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackPatchStorageV1CSINodeParams(packed middleware.Parameters) (params PatchStorageV1CSINodeParams) {
@@ -96651,11 +105321,21 @@ func unpackPatchStorageV1CSINodeParams(packed middleware.Parameters) (params Pat
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodePatchStorageV1CSINodeParams(args [1]string, argsEscaped bool, r *http.Request) (params PatchStorageV1CSINodeParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: dryRun.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -96865,6 +105545,27 @@ func decodePatchStorageV1CSINodeParams(args [1]string, argsEscaped bool, r *http
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -96887,6 +105588,8 @@ type PatchStorageV1StorageClassParams struct {
 	Name string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackPatchStorageV1StorageClassParams(packed middleware.Parameters) (params PatchStorageV1StorageClassParams) {
@@ -96933,11 +105636,21 @@ func unpackPatchStorageV1StorageClassParams(packed middleware.Parameters) (param
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodePatchStorageV1StorageClassParams(args [1]string, argsEscaped bool, r *http.Request) (params PatchStorageV1StorageClassParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: dryRun.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -97147,6 +105860,27 @@ func decodePatchStorageV1StorageClassParams(args [1]string, argsEscaped bool, r 
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -97169,6 +105903,8 @@ type PatchStorageV1VolumeAttachmentParams struct {
 	Name string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackPatchStorageV1VolumeAttachmentParams(packed middleware.Parameters) (params PatchStorageV1VolumeAttachmentParams) {
@@ -97215,11 +105951,21 @@ func unpackPatchStorageV1VolumeAttachmentParams(packed middleware.Parameters) (p
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodePatchStorageV1VolumeAttachmentParams(args [1]string, argsEscaped bool, r *http.Request) (params PatchStorageV1VolumeAttachmentParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: dryRun.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -97429,6 +106175,27 @@ func decodePatchStorageV1VolumeAttachmentParams(args [1]string, argsEscaped bool
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -97451,6 +106218,8 @@ type PatchStorageV1VolumeAttachmentStatusParams struct {
 	Name string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackPatchStorageV1VolumeAttachmentStatusParams(packed middleware.Parameters) (params PatchStorageV1VolumeAttachmentStatusParams) {
@@ -97497,11 +106266,21 @@ func unpackPatchStorageV1VolumeAttachmentStatusParams(packed middleware.Paramete
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodePatchStorageV1VolumeAttachmentStatusParams(args [1]string, argsEscaped bool, r *http.Request) (params PatchStorageV1VolumeAttachmentStatusParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: dryRun.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -97711,6 +106490,27 @@ func decodePatchStorageV1VolumeAttachmentStatusParams(args [1]string, argsEscape
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -97735,6 +106535,8 @@ type PatchStorageV1alpha1NamespacedCSIStorageCapacityParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackPatchStorageV1alpha1NamespacedCSIStorageCapacityParams(packed middleware.Parameters) (params PatchStorageV1alpha1NamespacedCSIStorageCapacityParams) {
@@ -97788,11 +106590,21 @@ func unpackPatchStorageV1alpha1NamespacedCSIStorageCapacityParams(packed middlew
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodePatchStorageV1alpha1NamespacedCSIStorageCapacityParams(args [2]string, argsEscaped bool, r *http.Request) (params PatchStorageV1alpha1NamespacedCSIStorageCapacityParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: dryRun.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -98047,6 +106859,27 @@ func decodePatchStorageV1alpha1NamespacedCSIStorageCapacityParams(args [2]string
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -98071,6 +106904,8 @@ type PatchStorageV1beta1NamespacedCSIStorageCapacityParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackPatchStorageV1beta1NamespacedCSIStorageCapacityParams(packed middleware.Parameters) (params PatchStorageV1beta1NamespacedCSIStorageCapacityParams) {
@@ -98124,11 +106959,21 @@ func unpackPatchStorageV1beta1NamespacedCSIStorageCapacityParams(packed middlewa
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodePatchStorageV1beta1NamespacedCSIStorageCapacityParams(args [2]string, argsEscaped bool, r *http.Request) (params PatchStorageV1beta1NamespacedCSIStorageCapacityParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: dryRun.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -98383,6 +107228,27 @@ func decodePatchStorageV1beta1NamespacedCSIStorageCapacityParams(args [2]string,
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -98392,6 +107258,8 @@ type ReadAdmissionregistrationV1MutatingWebhookConfigurationParams struct {
 	Name string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackReadAdmissionregistrationV1MutatingWebhookConfigurationParams(packed middleware.Parameters) (params ReadAdmissionregistrationV1MutatingWebhookConfigurationParams) {
@@ -98411,11 +107279,21 @@ func unpackReadAdmissionregistrationV1MutatingWebhookConfigurationParams(packed 
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeReadAdmissionregistrationV1MutatingWebhookConfigurationParams(args [1]string, argsEscaped bool, r *http.Request) (params ReadAdmissionregistrationV1MutatingWebhookConfigurationParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: name.
 	if err := func() error {
 		param := args[0]
@@ -98502,6 +107380,27 @@ func decodeReadAdmissionregistrationV1MutatingWebhookConfigurationParams(args [1
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -98511,6 +107410,8 @@ type ReadAdmissionregistrationV1ValidatingWebhookConfigurationParams struct {
 	Name string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackReadAdmissionregistrationV1ValidatingWebhookConfigurationParams(packed middleware.Parameters) (params ReadAdmissionregistrationV1ValidatingWebhookConfigurationParams) {
@@ -98530,11 +107431,21 @@ func unpackReadAdmissionregistrationV1ValidatingWebhookConfigurationParams(packe
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeReadAdmissionregistrationV1ValidatingWebhookConfigurationParams(args [1]string, argsEscaped bool, r *http.Request) (params ReadAdmissionregistrationV1ValidatingWebhookConfigurationParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: name.
 	if err := func() error {
 		param := args[0]
@@ -98621,6 +107532,27 @@ func decodeReadAdmissionregistrationV1ValidatingWebhookConfigurationParams(args 
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -98630,6 +107562,8 @@ type ReadApiextensionsV1CustomResourceDefinitionParams struct {
 	Name string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackReadApiextensionsV1CustomResourceDefinitionParams(packed middleware.Parameters) (params ReadApiextensionsV1CustomResourceDefinitionParams) {
@@ -98649,11 +107583,21 @@ func unpackReadApiextensionsV1CustomResourceDefinitionParams(packed middleware.P
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeReadApiextensionsV1CustomResourceDefinitionParams(args [1]string, argsEscaped bool, r *http.Request) (params ReadApiextensionsV1CustomResourceDefinitionParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: name.
 	if err := func() error {
 		param := args[0]
@@ -98740,6 +107684,27 @@ func decodeReadApiextensionsV1CustomResourceDefinitionParams(args [1]string, arg
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -98749,6 +107714,8 @@ type ReadApiextensionsV1CustomResourceDefinitionStatusParams struct {
 	Name string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackReadApiextensionsV1CustomResourceDefinitionStatusParams(packed middleware.Parameters) (params ReadApiextensionsV1CustomResourceDefinitionStatusParams) {
@@ -98768,11 +107735,21 @@ func unpackReadApiextensionsV1CustomResourceDefinitionStatusParams(packed middle
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeReadApiextensionsV1CustomResourceDefinitionStatusParams(args [1]string, argsEscaped bool, r *http.Request) (params ReadApiextensionsV1CustomResourceDefinitionStatusParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: name.
 	if err := func() error {
 		param := args[0]
@@ -98859,6 +107836,27 @@ func decodeReadApiextensionsV1CustomResourceDefinitionStatusParams(args [1]strin
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -98868,6 +107866,8 @@ type ReadApiregistrationV1APIServiceParams struct {
 	Name string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackReadApiregistrationV1APIServiceParams(packed middleware.Parameters) (params ReadApiregistrationV1APIServiceParams) {
@@ -98887,11 +107887,21 @@ func unpackReadApiregistrationV1APIServiceParams(packed middleware.Parameters) (
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeReadApiregistrationV1APIServiceParams(args [1]string, argsEscaped bool, r *http.Request) (params ReadApiregistrationV1APIServiceParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: name.
 	if err := func() error {
 		param := args[0]
@@ -98978,6 +107988,27 @@ func decodeReadApiregistrationV1APIServiceParams(args [1]string, argsEscaped boo
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -98987,6 +108018,8 @@ type ReadApiregistrationV1APIServiceStatusParams struct {
 	Name string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackReadApiregistrationV1APIServiceStatusParams(packed middleware.Parameters) (params ReadApiregistrationV1APIServiceStatusParams) {
@@ -99006,11 +108039,21 @@ func unpackReadApiregistrationV1APIServiceStatusParams(packed middleware.Paramet
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeReadApiregistrationV1APIServiceStatusParams(args [1]string, argsEscaped bool, r *http.Request) (params ReadApiregistrationV1APIServiceStatusParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: name.
 	if err := func() error {
 		param := args[0]
@@ -99097,6 +108140,27 @@ func decodeReadApiregistrationV1APIServiceStatusParams(args [1]string, argsEscap
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -99108,6 +108172,8 @@ type ReadAppsV1NamespacedControllerRevisionParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackReadAppsV1NamespacedControllerRevisionParams(packed middleware.Parameters) (params ReadAppsV1NamespacedControllerRevisionParams) {
@@ -99134,11 +108200,21 @@ func unpackReadAppsV1NamespacedControllerRevisionParams(packed middleware.Parame
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeReadAppsV1NamespacedControllerRevisionParams(args [2]string, argsEscaped bool, r *http.Request) (params ReadAppsV1NamespacedControllerRevisionParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: name.
 	if err := func() error {
 		param := args[1]
@@ -99270,6 +108346,27 @@ func decodeReadAppsV1NamespacedControllerRevisionParams(args [2]string, argsEsca
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -99281,6 +108378,8 @@ type ReadAppsV1NamespacedDaemonSetParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackReadAppsV1NamespacedDaemonSetParams(packed middleware.Parameters) (params ReadAppsV1NamespacedDaemonSetParams) {
@@ -99307,11 +108406,21 @@ func unpackReadAppsV1NamespacedDaemonSetParams(packed middleware.Parameters) (pa
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeReadAppsV1NamespacedDaemonSetParams(args [2]string, argsEscaped bool, r *http.Request) (params ReadAppsV1NamespacedDaemonSetParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: name.
 	if err := func() error {
 		param := args[1]
@@ -99443,6 +108552,27 @@ func decodeReadAppsV1NamespacedDaemonSetParams(args [2]string, argsEscaped bool,
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -99454,6 +108584,8 @@ type ReadAppsV1NamespacedDaemonSetStatusParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackReadAppsV1NamespacedDaemonSetStatusParams(packed middleware.Parameters) (params ReadAppsV1NamespacedDaemonSetStatusParams) {
@@ -99480,11 +108612,21 @@ func unpackReadAppsV1NamespacedDaemonSetStatusParams(packed middleware.Parameter
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeReadAppsV1NamespacedDaemonSetStatusParams(args [2]string, argsEscaped bool, r *http.Request) (params ReadAppsV1NamespacedDaemonSetStatusParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: name.
 	if err := func() error {
 		param := args[1]
@@ -99616,6 +108758,27 @@ func decodeReadAppsV1NamespacedDaemonSetStatusParams(args [2]string, argsEscaped
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -99627,6 +108790,8 @@ type ReadAppsV1NamespacedDeploymentParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackReadAppsV1NamespacedDeploymentParams(packed middleware.Parameters) (params ReadAppsV1NamespacedDeploymentParams) {
@@ -99653,11 +108818,21 @@ func unpackReadAppsV1NamespacedDeploymentParams(packed middleware.Parameters) (p
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeReadAppsV1NamespacedDeploymentParams(args [2]string, argsEscaped bool, r *http.Request) (params ReadAppsV1NamespacedDeploymentParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: name.
 	if err := func() error {
 		param := args[1]
@@ -99789,6 +108964,27 @@ func decodeReadAppsV1NamespacedDeploymentParams(args [2]string, argsEscaped bool
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -99800,6 +108996,8 @@ type ReadAppsV1NamespacedDeploymentScaleParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackReadAppsV1NamespacedDeploymentScaleParams(packed middleware.Parameters) (params ReadAppsV1NamespacedDeploymentScaleParams) {
@@ -99826,11 +109024,21 @@ func unpackReadAppsV1NamespacedDeploymentScaleParams(packed middleware.Parameter
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeReadAppsV1NamespacedDeploymentScaleParams(args [2]string, argsEscaped bool, r *http.Request) (params ReadAppsV1NamespacedDeploymentScaleParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: name.
 	if err := func() error {
 		param := args[1]
@@ -99962,6 +109170,27 @@ func decodeReadAppsV1NamespacedDeploymentScaleParams(args [2]string, argsEscaped
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -99973,6 +109202,8 @@ type ReadAppsV1NamespacedDeploymentStatusParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackReadAppsV1NamespacedDeploymentStatusParams(packed middleware.Parameters) (params ReadAppsV1NamespacedDeploymentStatusParams) {
@@ -99999,11 +109230,21 @@ func unpackReadAppsV1NamespacedDeploymentStatusParams(packed middleware.Paramete
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeReadAppsV1NamespacedDeploymentStatusParams(args [2]string, argsEscaped bool, r *http.Request) (params ReadAppsV1NamespacedDeploymentStatusParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: name.
 	if err := func() error {
 		param := args[1]
@@ -100135,6 +109376,27 @@ func decodeReadAppsV1NamespacedDeploymentStatusParams(args [2]string, argsEscape
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -100146,6 +109408,8 @@ type ReadAppsV1NamespacedReplicaSetParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackReadAppsV1NamespacedReplicaSetParams(packed middleware.Parameters) (params ReadAppsV1NamespacedReplicaSetParams) {
@@ -100172,11 +109436,21 @@ func unpackReadAppsV1NamespacedReplicaSetParams(packed middleware.Parameters) (p
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeReadAppsV1NamespacedReplicaSetParams(args [2]string, argsEscaped bool, r *http.Request) (params ReadAppsV1NamespacedReplicaSetParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: name.
 	if err := func() error {
 		param := args[1]
@@ -100308,6 +109582,27 @@ func decodeReadAppsV1NamespacedReplicaSetParams(args [2]string, argsEscaped bool
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -100319,6 +109614,8 @@ type ReadAppsV1NamespacedReplicaSetScaleParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackReadAppsV1NamespacedReplicaSetScaleParams(packed middleware.Parameters) (params ReadAppsV1NamespacedReplicaSetScaleParams) {
@@ -100345,11 +109642,21 @@ func unpackReadAppsV1NamespacedReplicaSetScaleParams(packed middleware.Parameter
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeReadAppsV1NamespacedReplicaSetScaleParams(args [2]string, argsEscaped bool, r *http.Request) (params ReadAppsV1NamespacedReplicaSetScaleParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: name.
 	if err := func() error {
 		param := args[1]
@@ -100481,6 +109788,27 @@ func decodeReadAppsV1NamespacedReplicaSetScaleParams(args [2]string, argsEscaped
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -100492,6 +109820,8 @@ type ReadAppsV1NamespacedReplicaSetStatusParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackReadAppsV1NamespacedReplicaSetStatusParams(packed middleware.Parameters) (params ReadAppsV1NamespacedReplicaSetStatusParams) {
@@ -100518,11 +109848,21 @@ func unpackReadAppsV1NamespacedReplicaSetStatusParams(packed middleware.Paramete
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeReadAppsV1NamespacedReplicaSetStatusParams(args [2]string, argsEscaped bool, r *http.Request) (params ReadAppsV1NamespacedReplicaSetStatusParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: name.
 	if err := func() error {
 		param := args[1]
@@ -100654,6 +109994,27 @@ func decodeReadAppsV1NamespacedReplicaSetStatusParams(args [2]string, argsEscape
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -100665,6 +110026,8 @@ type ReadAppsV1NamespacedStatefulSetParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackReadAppsV1NamespacedStatefulSetParams(packed middleware.Parameters) (params ReadAppsV1NamespacedStatefulSetParams) {
@@ -100691,11 +110054,21 @@ func unpackReadAppsV1NamespacedStatefulSetParams(packed middleware.Parameters) (
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeReadAppsV1NamespacedStatefulSetParams(args [2]string, argsEscaped bool, r *http.Request) (params ReadAppsV1NamespacedStatefulSetParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: name.
 	if err := func() error {
 		param := args[1]
@@ -100827,6 +110200,27 @@ func decodeReadAppsV1NamespacedStatefulSetParams(args [2]string, argsEscaped boo
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -100838,6 +110232,8 @@ type ReadAppsV1NamespacedStatefulSetScaleParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackReadAppsV1NamespacedStatefulSetScaleParams(packed middleware.Parameters) (params ReadAppsV1NamespacedStatefulSetScaleParams) {
@@ -100864,11 +110260,21 @@ func unpackReadAppsV1NamespacedStatefulSetScaleParams(packed middleware.Paramete
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeReadAppsV1NamespacedStatefulSetScaleParams(args [2]string, argsEscaped bool, r *http.Request) (params ReadAppsV1NamespacedStatefulSetScaleParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: name.
 	if err := func() error {
 		param := args[1]
@@ -101000,6 +110406,27 @@ func decodeReadAppsV1NamespacedStatefulSetScaleParams(args [2]string, argsEscape
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -101011,6 +110438,8 @@ type ReadAppsV1NamespacedStatefulSetStatusParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackReadAppsV1NamespacedStatefulSetStatusParams(packed middleware.Parameters) (params ReadAppsV1NamespacedStatefulSetStatusParams) {
@@ -101037,11 +110466,21 @@ func unpackReadAppsV1NamespacedStatefulSetStatusParams(packed middleware.Paramet
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeReadAppsV1NamespacedStatefulSetStatusParams(args [2]string, argsEscaped bool, r *http.Request) (params ReadAppsV1NamespacedStatefulSetStatusParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: name.
 	if err := func() error {
 		param := args[1]
@@ -101173,6 +110612,27 @@ func decodeReadAppsV1NamespacedStatefulSetStatusParams(args [2]string, argsEscap
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -101184,6 +110644,8 @@ type ReadAutoscalingV1NamespacedHorizontalPodAutoscalerParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackReadAutoscalingV1NamespacedHorizontalPodAutoscalerParams(packed middleware.Parameters) (params ReadAutoscalingV1NamespacedHorizontalPodAutoscalerParams) {
@@ -101210,11 +110672,21 @@ func unpackReadAutoscalingV1NamespacedHorizontalPodAutoscalerParams(packed middl
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeReadAutoscalingV1NamespacedHorizontalPodAutoscalerParams(args [2]string, argsEscaped bool, r *http.Request) (params ReadAutoscalingV1NamespacedHorizontalPodAutoscalerParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: name.
 	if err := func() error {
 		param := args[1]
@@ -101346,6 +110818,27 @@ func decodeReadAutoscalingV1NamespacedHorizontalPodAutoscalerParams(args [2]stri
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -101357,6 +110850,8 @@ type ReadAutoscalingV1NamespacedHorizontalPodAutoscalerStatusParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackReadAutoscalingV1NamespacedHorizontalPodAutoscalerStatusParams(packed middleware.Parameters) (params ReadAutoscalingV1NamespacedHorizontalPodAutoscalerStatusParams) {
@@ -101383,11 +110878,21 @@ func unpackReadAutoscalingV1NamespacedHorizontalPodAutoscalerStatusParams(packed
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeReadAutoscalingV1NamespacedHorizontalPodAutoscalerStatusParams(args [2]string, argsEscaped bool, r *http.Request) (params ReadAutoscalingV1NamespacedHorizontalPodAutoscalerStatusParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: name.
 	if err := func() error {
 		param := args[1]
@@ -101519,6 +111024,27 @@ func decodeReadAutoscalingV1NamespacedHorizontalPodAutoscalerStatusParams(args [
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -101530,6 +111056,8 @@ type ReadAutoscalingV2beta1NamespacedHorizontalPodAutoscalerParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackReadAutoscalingV2beta1NamespacedHorizontalPodAutoscalerParams(packed middleware.Parameters) (params ReadAutoscalingV2beta1NamespacedHorizontalPodAutoscalerParams) {
@@ -101556,11 +111084,21 @@ func unpackReadAutoscalingV2beta1NamespacedHorizontalPodAutoscalerParams(packed 
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeReadAutoscalingV2beta1NamespacedHorizontalPodAutoscalerParams(args [2]string, argsEscaped bool, r *http.Request) (params ReadAutoscalingV2beta1NamespacedHorizontalPodAutoscalerParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: name.
 	if err := func() error {
 		param := args[1]
@@ -101692,6 +111230,27 @@ func decodeReadAutoscalingV2beta1NamespacedHorizontalPodAutoscalerParams(args [2
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -101703,6 +111262,8 @@ type ReadAutoscalingV2beta1NamespacedHorizontalPodAutoscalerStatusParams struct 
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackReadAutoscalingV2beta1NamespacedHorizontalPodAutoscalerStatusParams(packed middleware.Parameters) (params ReadAutoscalingV2beta1NamespacedHorizontalPodAutoscalerStatusParams) {
@@ -101729,11 +111290,21 @@ func unpackReadAutoscalingV2beta1NamespacedHorizontalPodAutoscalerStatusParams(p
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeReadAutoscalingV2beta1NamespacedHorizontalPodAutoscalerStatusParams(args [2]string, argsEscaped bool, r *http.Request) (params ReadAutoscalingV2beta1NamespacedHorizontalPodAutoscalerStatusParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: name.
 	if err := func() error {
 		param := args[1]
@@ -101865,6 +111436,27 @@ func decodeReadAutoscalingV2beta1NamespacedHorizontalPodAutoscalerStatusParams(a
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -101876,6 +111468,8 @@ type ReadAutoscalingV2beta2NamespacedHorizontalPodAutoscalerParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackReadAutoscalingV2beta2NamespacedHorizontalPodAutoscalerParams(packed middleware.Parameters) (params ReadAutoscalingV2beta2NamespacedHorizontalPodAutoscalerParams) {
@@ -101902,11 +111496,21 @@ func unpackReadAutoscalingV2beta2NamespacedHorizontalPodAutoscalerParams(packed 
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeReadAutoscalingV2beta2NamespacedHorizontalPodAutoscalerParams(args [2]string, argsEscaped bool, r *http.Request) (params ReadAutoscalingV2beta2NamespacedHorizontalPodAutoscalerParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: name.
 	if err := func() error {
 		param := args[1]
@@ -102038,6 +111642,27 @@ func decodeReadAutoscalingV2beta2NamespacedHorizontalPodAutoscalerParams(args [2
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -102049,6 +111674,8 @@ type ReadAutoscalingV2beta2NamespacedHorizontalPodAutoscalerStatusParams struct 
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackReadAutoscalingV2beta2NamespacedHorizontalPodAutoscalerStatusParams(packed middleware.Parameters) (params ReadAutoscalingV2beta2NamespacedHorizontalPodAutoscalerStatusParams) {
@@ -102075,11 +111702,21 @@ func unpackReadAutoscalingV2beta2NamespacedHorizontalPodAutoscalerStatusParams(p
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeReadAutoscalingV2beta2NamespacedHorizontalPodAutoscalerStatusParams(args [2]string, argsEscaped bool, r *http.Request) (params ReadAutoscalingV2beta2NamespacedHorizontalPodAutoscalerStatusParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: name.
 	if err := func() error {
 		param := args[1]
@@ -102211,6 +111848,27 @@ func decodeReadAutoscalingV2beta2NamespacedHorizontalPodAutoscalerStatusParams(a
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -102222,6 +111880,8 @@ type ReadBatchV1NamespacedCronJobParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackReadBatchV1NamespacedCronJobParams(packed middleware.Parameters) (params ReadBatchV1NamespacedCronJobParams) {
@@ -102248,11 +111908,21 @@ func unpackReadBatchV1NamespacedCronJobParams(packed middleware.Parameters) (par
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeReadBatchV1NamespacedCronJobParams(args [2]string, argsEscaped bool, r *http.Request) (params ReadBatchV1NamespacedCronJobParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: name.
 	if err := func() error {
 		param := args[1]
@@ -102384,6 +112054,27 @@ func decodeReadBatchV1NamespacedCronJobParams(args [2]string, argsEscaped bool, 
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -102395,6 +112086,8 @@ type ReadBatchV1NamespacedCronJobStatusParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackReadBatchV1NamespacedCronJobStatusParams(packed middleware.Parameters) (params ReadBatchV1NamespacedCronJobStatusParams) {
@@ -102421,11 +112114,21 @@ func unpackReadBatchV1NamespacedCronJobStatusParams(packed middleware.Parameters
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeReadBatchV1NamespacedCronJobStatusParams(args [2]string, argsEscaped bool, r *http.Request) (params ReadBatchV1NamespacedCronJobStatusParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: name.
 	if err := func() error {
 		param := args[1]
@@ -102557,6 +112260,27 @@ func decodeReadBatchV1NamespacedCronJobStatusParams(args [2]string, argsEscaped 
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -102568,6 +112292,8 @@ type ReadBatchV1NamespacedJobParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackReadBatchV1NamespacedJobParams(packed middleware.Parameters) (params ReadBatchV1NamespacedJobParams) {
@@ -102594,11 +112320,21 @@ func unpackReadBatchV1NamespacedJobParams(packed middleware.Parameters) (params 
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeReadBatchV1NamespacedJobParams(args [2]string, argsEscaped bool, r *http.Request) (params ReadBatchV1NamespacedJobParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: name.
 	if err := func() error {
 		param := args[1]
@@ -102730,6 +112466,27 @@ func decodeReadBatchV1NamespacedJobParams(args [2]string, argsEscaped bool, r *h
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -102741,6 +112498,8 @@ type ReadBatchV1NamespacedJobStatusParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackReadBatchV1NamespacedJobStatusParams(packed middleware.Parameters) (params ReadBatchV1NamespacedJobStatusParams) {
@@ -102767,11 +112526,21 @@ func unpackReadBatchV1NamespacedJobStatusParams(packed middleware.Parameters) (p
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeReadBatchV1NamespacedJobStatusParams(args [2]string, argsEscaped bool, r *http.Request) (params ReadBatchV1NamespacedJobStatusParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: name.
 	if err := func() error {
 		param := args[1]
@@ -102903,6 +112672,27 @@ func decodeReadBatchV1NamespacedJobStatusParams(args [2]string, argsEscaped bool
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -102914,6 +112704,8 @@ type ReadBatchV1beta1NamespacedCronJobParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackReadBatchV1beta1NamespacedCronJobParams(packed middleware.Parameters) (params ReadBatchV1beta1NamespacedCronJobParams) {
@@ -102940,11 +112732,21 @@ func unpackReadBatchV1beta1NamespacedCronJobParams(packed middleware.Parameters)
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeReadBatchV1beta1NamespacedCronJobParams(args [2]string, argsEscaped bool, r *http.Request) (params ReadBatchV1beta1NamespacedCronJobParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: name.
 	if err := func() error {
 		param := args[1]
@@ -103076,6 +112878,27 @@ func decodeReadBatchV1beta1NamespacedCronJobParams(args [2]string, argsEscaped b
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -103087,6 +112910,8 @@ type ReadBatchV1beta1NamespacedCronJobStatusParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackReadBatchV1beta1NamespacedCronJobStatusParams(packed middleware.Parameters) (params ReadBatchV1beta1NamespacedCronJobStatusParams) {
@@ -103113,11 +112938,21 @@ func unpackReadBatchV1beta1NamespacedCronJobStatusParams(packed middleware.Param
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeReadBatchV1beta1NamespacedCronJobStatusParams(args [2]string, argsEscaped bool, r *http.Request) (params ReadBatchV1beta1NamespacedCronJobStatusParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: name.
 	if err := func() error {
 		param := args[1]
@@ -103249,6 +113084,27 @@ func decodeReadBatchV1beta1NamespacedCronJobStatusParams(args [2]string, argsEsc
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -103258,6 +113114,8 @@ type ReadCertificatesV1CertificateSigningRequestParams struct {
 	Name string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackReadCertificatesV1CertificateSigningRequestParams(packed middleware.Parameters) (params ReadCertificatesV1CertificateSigningRequestParams) {
@@ -103277,11 +113135,21 @@ func unpackReadCertificatesV1CertificateSigningRequestParams(packed middleware.P
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeReadCertificatesV1CertificateSigningRequestParams(args [1]string, argsEscaped bool, r *http.Request) (params ReadCertificatesV1CertificateSigningRequestParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: name.
 	if err := func() error {
 		param := args[0]
@@ -103368,6 +113236,27 @@ func decodeReadCertificatesV1CertificateSigningRequestParams(args [1]string, arg
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -103377,6 +113266,8 @@ type ReadCertificatesV1CertificateSigningRequestApprovalParams struct {
 	Name string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackReadCertificatesV1CertificateSigningRequestApprovalParams(packed middleware.Parameters) (params ReadCertificatesV1CertificateSigningRequestApprovalParams) {
@@ -103396,11 +113287,21 @@ func unpackReadCertificatesV1CertificateSigningRequestApprovalParams(packed midd
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeReadCertificatesV1CertificateSigningRequestApprovalParams(args [1]string, argsEscaped bool, r *http.Request) (params ReadCertificatesV1CertificateSigningRequestApprovalParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: name.
 	if err := func() error {
 		param := args[0]
@@ -103487,6 +113388,27 @@ func decodeReadCertificatesV1CertificateSigningRequestApprovalParams(args [1]str
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -103496,6 +113418,8 @@ type ReadCertificatesV1CertificateSigningRequestStatusParams struct {
 	Name string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackReadCertificatesV1CertificateSigningRequestStatusParams(packed middleware.Parameters) (params ReadCertificatesV1CertificateSigningRequestStatusParams) {
@@ -103515,11 +113439,21 @@ func unpackReadCertificatesV1CertificateSigningRequestStatusParams(packed middle
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeReadCertificatesV1CertificateSigningRequestStatusParams(args [1]string, argsEscaped bool, r *http.Request) (params ReadCertificatesV1CertificateSigningRequestStatusParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: name.
 	if err := func() error {
 		param := args[0]
@@ -103606,6 +113540,27 @@ func decodeReadCertificatesV1CertificateSigningRequestStatusParams(args [1]strin
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -103617,6 +113572,8 @@ type ReadCoordinationV1NamespacedLeaseParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackReadCoordinationV1NamespacedLeaseParams(packed middleware.Parameters) (params ReadCoordinationV1NamespacedLeaseParams) {
@@ -103643,11 +113600,21 @@ func unpackReadCoordinationV1NamespacedLeaseParams(packed middleware.Parameters)
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeReadCoordinationV1NamespacedLeaseParams(args [2]string, argsEscaped bool, r *http.Request) (params ReadCoordinationV1NamespacedLeaseParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: name.
 	if err := func() error {
 		param := args[1]
@@ -103779,6 +113746,27 @@ func decodeReadCoordinationV1NamespacedLeaseParams(args [2]string, argsEscaped b
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -103788,6 +113776,8 @@ type ReadCoreV1ComponentStatusParams struct {
 	Name string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackReadCoreV1ComponentStatusParams(packed middleware.Parameters) (params ReadCoreV1ComponentStatusParams) {
@@ -103807,11 +113797,21 @@ func unpackReadCoreV1ComponentStatusParams(packed middleware.Parameters) (params
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeReadCoreV1ComponentStatusParams(args [1]string, argsEscaped bool, r *http.Request) (params ReadCoreV1ComponentStatusParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: name.
 	if err := func() error {
 		param := args[0]
@@ -103898,6 +113898,27 @@ func decodeReadCoreV1ComponentStatusParams(args [1]string, argsEscaped bool, r *
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -103907,6 +113928,8 @@ type ReadCoreV1NamespaceParams struct {
 	Name string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackReadCoreV1NamespaceParams(packed middleware.Parameters) (params ReadCoreV1NamespaceParams) {
@@ -103926,11 +113949,21 @@ func unpackReadCoreV1NamespaceParams(packed middleware.Parameters) (params ReadC
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeReadCoreV1NamespaceParams(args [1]string, argsEscaped bool, r *http.Request) (params ReadCoreV1NamespaceParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: name.
 	if err := func() error {
 		param := args[0]
@@ -104017,6 +114050,27 @@ func decodeReadCoreV1NamespaceParams(args [1]string, argsEscaped bool, r *http.R
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -104026,6 +114080,8 @@ type ReadCoreV1NamespaceStatusParams struct {
 	Name string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackReadCoreV1NamespaceStatusParams(packed middleware.Parameters) (params ReadCoreV1NamespaceStatusParams) {
@@ -104045,11 +114101,21 @@ func unpackReadCoreV1NamespaceStatusParams(packed middleware.Parameters) (params
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeReadCoreV1NamespaceStatusParams(args [1]string, argsEscaped bool, r *http.Request) (params ReadCoreV1NamespaceStatusParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: name.
 	if err := func() error {
 		param := args[0]
@@ -104136,6 +114202,27 @@ func decodeReadCoreV1NamespaceStatusParams(args [1]string, argsEscaped bool, r *
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -104147,6 +114234,8 @@ type ReadCoreV1NamespacedConfigMapParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackReadCoreV1NamespacedConfigMapParams(packed middleware.Parameters) (params ReadCoreV1NamespacedConfigMapParams) {
@@ -104173,11 +114262,21 @@ func unpackReadCoreV1NamespacedConfigMapParams(packed middleware.Parameters) (pa
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeReadCoreV1NamespacedConfigMapParams(args [2]string, argsEscaped bool, r *http.Request) (params ReadCoreV1NamespacedConfigMapParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: name.
 	if err := func() error {
 		param := args[1]
@@ -104309,6 +114408,27 @@ func decodeReadCoreV1NamespacedConfigMapParams(args [2]string, argsEscaped bool,
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -104320,6 +114440,8 @@ type ReadCoreV1NamespacedEndpointsParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackReadCoreV1NamespacedEndpointsParams(packed middleware.Parameters) (params ReadCoreV1NamespacedEndpointsParams) {
@@ -104346,11 +114468,21 @@ func unpackReadCoreV1NamespacedEndpointsParams(packed middleware.Parameters) (pa
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeReadCoreV1NamespacedEndpointsParams(args [2]string, argsEscaped bool, r *http.Request) (params ReadCoreV1NamespacedEndpointsParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: name.
 	if err := func() error {
 		param := args[1]
@@ -104482,6 +114614,27 @@ func decodeReadCoreV1NamespacedEndpointsParams(args [2]string, argsEscaped bool,
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -104493,6 +114646,8 @@ type ReadCoreV1NamespacedEventParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackReadCoreV1NamespacedEventParams(packed middleware.Parameters) (params ReadCoreV1NamespacedEventParams) {
@@ -104519,11 +114674,21 @@ func unpackReadCoreV1NamespacedEventParams(packed middleware.Parameters) (params
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeReadCoreV1NamespacedEventParams(args [2]string, argsEscaped bool, r *http.Request) (params ReadCoreV1NamespacedEventParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: name.
 	if err := func() error {
 		param := args[1]
@@ -104655,6 +114820,27 @@ func decodeReadCoreV1NamespacedEventParams(args [2]string, argsEscaped bool, r *
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -104666,6 +114852,8 @@ type ReadCoreV1NamespacedLimitRangeParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackReadCoreV1NamespacedLimitRangeParams(packed middleware.Parameters) (params ReadCoreV1NamespacedLimitRangeParams) {
@@ -104692,11 +114880,21 @@ func unpackReadCoreV1NamespacedLimitRangeParams(packed middleware.Parameters) (p
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeReadCoreV1NamespacedLimitRangeParams(args [2]string, argsEscaped bool, r *http.Request) (params ReadCoreV1NamespacedLimitRangeParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: name.
 	if err := func() error {
 		param := args[1]
@@ -104828,6 +115026,27 @@ func decodeReadCoreV1NamespacedLimitRangeParams(args [2]string, argsEscaped bool
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -104839,6 +115058,8 @@ type ReadCoreV1NamespacedPersistentVolumeClaimParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackReadCoreV1NamespacedPersistentVolumeClaimParams(packed middleware.Parameters) (params ReadCoreV1NamespacedPersistentVolumeClaimParams) {
@@ -104865,11 +115086,21 @@ func unpackReadCoreV1NamespacedPersistentVolumeClaimParams(packed middleware.Par
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeReadCoreV1NamespacedPersistentVolumeClaimParams(args [2]string, argsEscaped bool, r *http.Request) (params ReadCoreV1NamespacedPersistentVolumeClaimParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: name.
 	if err := func() error {
 		param := args[1]
@@ -105001,6 +115232,27 @@ func decodeReadCoreV1NamespacedPersistentVolumeClaimParams(args [2]string, argsE
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -105012,6 +115264,8 @@ type ReadCoreV1NamespacedPersistentVolumeClaimStatusParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackReadCoreV1NamespacedPersistentVolumeClaimStatusParams(packed middleware.Parameters) (params ReadCoreV1NamespacedPersistentVolumeClaimStatusParams) {
@@ -105038,11 +115292,21 @@ func unpackReadCoreV1NamespacedPersistentVolumeClaimStatusParams(packed middlewa
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeReadCoreV1NamespacedPersistentVolumeClaimStatusParams(args [2]string, argsEscaped bool, r *http.Request) (params ReadCoreV1NamespacedPersistentVolumeClaimStatusParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: name.
 	if err := func() error {
 		param := args[1]
@@ -105174,6 +115438,27 @@ func decodeReadCoreV1NamespacedPersistentVolumeClaimStatusParams(args [2]string,
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -105185,6 +115470,8 @@ type ReadCoreV1NamespacedPodParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackReadCoreV1NamespacedPodParams(packed middleware.Parameters) (params ReadCoreV1NamespacedPodParams) {
@@ -105211,11 +115498,21 @@ func unpackReadCoreV1NamespacedPodParams(packed middleware.Parameters) (params R
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeReadCoreV1NamespacedPodParams(args [2]string, argsEscaped bool, r *http.Request) (params ReadCoreV1NamespacedPodParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: name.
 	if err := func() error {
 		param := args[1]
@@ -105347,6 +115644,27 @@ func decodeReadCoreV1NamespacedPodParams(args [2]string, argsEscaped bool, r *ht
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -105358,6 +115676,8 @@ type ReadCoreV1NamespacedPodEphemeralcontainersParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackReadCoreV1NamespacedPodEphemeralcontainersParams(packed middleware.Parameters) (params ReadCoreV1NamespacedPodEphemeralcontainersParams) {
@@ -105384,11 +115704,21 @@ func unpackReadCoreV1NamespacedPodEphemeralcontainersParams(packed middleware.Pa
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeReadCoreV1NamespacedPodEphemeralcontainersParams(args [2]string, argsEscaped bool, r *http.Request) (params ReadCoreV1NamespacedPodEphemeralcontainersParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: name.
 	if err := func() error {
 		param := args[1]
@@ -105517,6 +115847,27 @@ func decodeReadCoreV1NamespacedPodEphemeralcontainersParams(args [2]string, args
 		return params, &ogenerrors.DecodeParamError{
 			Name: "pretty",
 			In:   "query",
+			Err:  err,
+		}
+	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
 			Err:  err,
 		}
 	}
@@ -105560,6 +115911,8 @@ type ReadCoreV1NamespacedPodLogParams struct {
 	// If true, add an RFC3339 or RFC3339Nano timestamp at the beginning of every line of log output.
 	// Defaults to false.
 	Timestamps OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackReadCoreV1NamespacedPodLogParams(packed middleware.Parameters) (params ReadCoreV1NamespacedPodLogParams) {
@@ -105658,11 +116011,21 @@ func unpackReadCoreV1NamespacedPodLogParams(packed middleware.Parameters) (param
 			params.Timestamps = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeReadCoreV1NamespacedPodLogParams(args [2]string, argsEscaped bool, r *http.Request) (params ReadCoreV1NamespacedPodLogParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: container.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -106122,6 +116485,27 @@ func decodeReadCoreV1NamespacedPodLogParams(args [2]string, argsEscaped bool, r 
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -106133,6 +116517,8 @@ type ReadCoreV1NamespacedPodStatusParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackReadCoreV1NamespacedPodStatusParams(packed middleware.Parameters) (params ReadCoreV1NamespacedPodStatusParams) {
@@ -106159,11 +116545,21 @@ func unpackReadCoreV1NamespacedPodStatusParams(packed middleware.Parameters) (pa
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeReadCoreV1NamespacedPodStatusParams(args [2]string, argsEscaped bool, r *http.Request) (params ReadCoreV1NamespacedPodStatusParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: name.
 	if err := func() error {
 		param := args[1]
@@ -106295,6 +116691,27 @@ func decodeReadCoreV1NamespacedPodStatusParams(args [2]string, argsEscaped bool,
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -106306,6 +116723,8 @@ type ReadCoreV1NamespacedPodTemplateParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackReadCoreV1NamespacedPodTemplateParams(packed middleware.Parameters) (params ReadCoreV1NamespacedPodTemplateParams) {
@@ -106332,11 +116751,21 @@ func unpackReadCoreV1NamespacedPodTemplateParams(packed middleware.Parameters) (
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeReadCoreV1NamespacedPodTemplateParams(args [2]string, argsEscaped bool, r *http.Request) (params ReadCoreV1NamespacedPodTemplateParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: name.
 	if err := func() error {
 		param := args[1]
@@ -106468,6 +116897,27 @@ func decodeReadCoreV1NamespacedPodTemplateParams(args [2]string, argsEscaped boo
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -106479,6 +116929,8 @@ type ReadCoreV1NamespacedReplicationControllerParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackReadCoreV1NamespacedReplicationControllerParams(packed middleware.Parameters) (params ReadCoreV1NamespacedReplicationControllerParams) {
@@ -106505,11 +116957,21 @@ func unpackReadCoreV1NamespacedReplicationControllerParams(packed middleware.Par
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeReadCoreV1NamespacedReplicationControllerParams(args [2]string, argsEscaped bool, r *http.Request) (params ReadCoreV1NamespacedReplicationControllerParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: name.
 	if err := func() error {
 		param := args[1]
@@ -106641,6 +117103,27 @@ func decodeReadCoreV1NamespacedReplicationControllerParams(args [2]string, argsE
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -106652,6 +117135,8 @@ type ReadCoreV1NamespacedReplicationControllerScaleParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackReadCoreV1NamespacedReplicationControllerScaleParams(packed middleware.Parameters) (params ReadCoreV1NamespacedReplicationControllerScaleParams) {
@@ -106678,11 +117163,21 @@ func unpackReadCoreV1NamespacedReplicationControllerScaleParams(packed middlewar
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeReadCoreV1NamespacedReplicationControllerScaleParams(args [2]string, argsEscaped bool, r *http.Request) (params ReadCoreV1NamespacedReplicationControllerScaleParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: name.
 	if err := func() error {
 		param := args[1]
@@ -106814,6 +117309,27 @@ func decodeReadCoreV1NamespacedReplicationControllerScaleParams(args [2]string, 
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -106825,6 +117341,8 @@ type ReadCoreV1NamespacedReplicationControllerStatusParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackReadCoreV1NamespacedReplicationControllerStatusParams(packed middleware.Parameters) (params ReadCoreV1NamespacedReplicationControllerStatusParams) {
@@ -106851,11 +117369,21 @@ func unpackReadCoreV1NamespacedReplicationControllerStatusParams(packed middlewa
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeReadCoreV1NamespacedReplicationControllerStatusParams(args [2]string, argsEscaped bool, r *http.Request) (params ReadCoreV1NamespacedReplicationControllerStatusParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: name.
 	if err := func() error {
 		param := args[1]
@@ -106987,6 +117515,27 @@ func decodeReadCoreV1NamespacedReplicationControllerStatusParams(args [2]string,
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -106998,6 +117547,8 @@ type ReadCoreV1NamespacedResourceQuotaParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackReadCoreV1NamespacedResourceQuotaParams(packed middleware.Parameters) (params ReadCoreV1NamespacedResourceQuotaParams) {
@@ -107024,11 +117575,21 @@ func unpackReadCoreV1NamespacedResourceQuotaParams(packed middleware.Parameters)
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeReadCoreV1NamespacedResourceQuotaParams(args [2]string, argsEscaped bool, r *http.Request) (params ReadCoreV1NamespacedResourceQuotaParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: name.
 	if err := func() error {
 		param := args[1]
@@ -107160,6 +117721,27 @@ func decodeReadCoreV1NamespacedResourceQuotaParams(args [2]string, argsEscaped b
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -107171,6 +117753,8 @@ type ReadCoreV1NamespacedResourceQuotaStatusParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackReadCoreV1NamespacedResourceQuotaStatusParams(packed middleware.Parameters) (params ReadCoreV1NamespacedResourceQuotaStatusParams) {
@@ -107197,11 +117781,21 @@ func unpackReadCoreV1NamespacedResourceQuotaStatusParams(packed middleware.Param
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeReadCoreV1NamespacedResourceQuotaStatusParams(args [2]string, argsEscaped bool, r *http.Request) (params ReadCoreV1NamespacedResourceQuotaStatusParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: name.
 	if err := func() error {
 		param := args[1]
@@ -107333,6 +117927,27 @@ func decodeReadCoreV1NamespacedResourceQuotaStatusParams(args [2]string, argsEsc
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -107344,6 +117959,8 @@ type ReadCoreV1NamespacedSecretParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackReadCoreV1NamespacedSecretParams(packed middleware.Parameters) (params ReadCoreV1NamespacedSecretParams) {
@@ -107370,11 +117987,21 @@ func unpackReadCoreV1NamespacedSecretParams(packed middleware.Parameters) (param
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeReadCoreV1NamespacedSecretParams(args [2]string, argsEscaped bool, r *http.Request) (params ReadCoreV1NamespacedSecretParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: name.
 	if err := func() error {
 		param := args[1]
@@ -107506,6 +118133,27 @@ func decodeReadCoreV1NamespacedSecretParams(args [2]string, argsEscaped bool, r 
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -107517,6 +118165,8 @@ type ReadCoreV1NamespacedServiceParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackReadCoreV1NamespacedServiceParams(packed middleware.Parameters) (params ReadCoreV1NamespacedServiceParams) {
@@ -107543,11 +118193,21 @@ func unpackReadCoreV1NamespacedServiceParams(packed middleware.Parameters) (para
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeReadCoreV1NamespacedServiceParams(args [2]string, argsEscaped bool, r *http.Request) (params ReadCoreV1NamespacedServiceParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: name.
 	if err := func() error {
 		param := args[1]
@@ -107679,6 +118339,27 @@ func decodeReadCoreV1NamespacedServiceParams(args [2]string, argsEscaped bool, r
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -107690,6 +118371,8 @@ type ReadCoreV1NamespacedServiceAccountParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackReadCoreV1NamespacedServiceAccountParams(packed middleware.Parameters) (params ReadCoreV1NamespacedServiceAccountParams) {
@@ -107716,11 +118399,21 @@ func unpackReadCoreV1NamespacedServiceAccountParams(packed middleware.Parameters
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeReadCoreV1NamespacedServiceAccountParams(args [2]string, argsEscaped bool, r *http.Request) (params ReadCoreV1NamespacedServiceAccountParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: name.
 	if err := func() error {
 		param := args[1]
@@ -107852,6 +118545,27 @@ func decodeReadCoreV1NamespacedServiceAccountParams(args [2]string, argsEscaped 
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -107863,6 +118577,8 @@ type ReadCoreV1NamespacedServiceStatusParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackReadCoreV1NamespacedServiceStatusParams(packed middleware.Parameters) (params ReadCoreV1NamespacedServiceStatusParams) {
@@ -107889,11 +118605,21 @@ func unpackReadCoreV1NamespacedServiceStatusParams(packed middleware.Parameters)
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeReadCoreV1NamespacedServiceStatusParams(args [2]string, argsEscaped bool, r *http.Request) (params ReadCoreV1NamespacedServiceStatusParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: name.
 	if err := func() error {
 		param := args[1]
@@ -108025,6 +118751,27 @@ func decodeReadCoreV1NamespacedServiceStatusParams(args [2]string, argsEscaped b
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -108034,6 +118781,8 @@ type ReadCoreV1NodeParams struct {
 	Name string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackReadCoreV1NodeParams(packed middleware.Parameters) (params ReadCoreV1NodeParams) {
@@ -108053,11 +118802,21 @@ func unpackReadCoreV1NodeParams(packed middleware.Parameters) (params ReadCoreV1
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeReadCoreV1NodeParams(args [1]string, argsEscaped bool, r *http.Request) (params ReadCoreV1NodeParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: name.
 	if err := func() error {
 		param := args[0]
@@ -108144,6 +118903,27 @@ func decodeReadCoreV1NodeParams(args [1]string, argsEscaped bool, r *http.Reques
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -108153,6 +118933,8 @@ type ReadCoreV1NodeStatusParams struct {
 	Name string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackReadCoreV1NodeStatusParams(packed middleware.Parameters) (params ReadCoreV1NodeStatusParams) {
@@ -108172,11 +118954,21 @@ func unpackReadCoreV1NodeStatusParams(packed middleware.Parameters) (params Read
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeReadCoreV1NodeStatusParams(args [1]string, argsEscaped bool, r *http.Request) (params ReadCoreV1NodeStatusParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: name.
 	if err := func() error {
 		param := args[0]
@@ -108263,6 +119055,27 @@ func decodeReadCoreV1NodeStatusParams(args [1]string, argsEscaped bool, r *http.
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -108272,6 +119085,8 @@ type ReadCoreV1PersistentVolumeParams struct {
 	Name string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackReadCoreV1PersistentVolumeParams(packed middleware.Parameters) (params ReadCoreV1PersistentVolumeParams) {
@@ -108291,11 +119106,21 @@ func unpackReadCoreV1PersistentVolumeParams(packed middleware.Parameters) (param
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeReadCoreV1PersistentVolumeParams(args [1]string, argsEscaped bool, r *http.Request) (params ReadCoreV1PersistentVolumeParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: name.
 	if err := func() error {
 		param := args[0]
@@ -108382,6 +119207,27 @@ func decodeReadCoreV1PersistentVolumeParams(args [1]string, argsEscaped bool, r 
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -108391,6 +119237,8 @@ type ReadCoreV1PersistentVolumeStatusParams struct {
 	Name string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackReadCoreV1PersistentVolumeStatusParams(packed middleware.Parameters) (params ReadCoreV1PersistentVolumeStatusParams) {
@@ -108410,11 +119258,21 @@ func unpackReadCoreV1PersistentVolumeStatusParams(packed middleware.Parameters) 
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeReadCoreV1PersistentVolumeStatusParams(args [1]string, argsEscaped bool, r *http.Request) (params ReadCoreV1PersistentVolumeStatusParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: name.
 	if err := func() error {
 		param := args[0]
@@ -108501,6 +119359,27 @@ func decodeReadCoreV1PersistentVolumeStatusParams(args [1]string, argsEscaped bo
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -108512,6 +119391,8 @@ type ReadDiscoveryV1NamespacedEndpointSliceParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackReadDiscoveryV1NamespacedEndpointSliceParams(packed middleware.Parameters) (params ReadDiscoveryV1NamespacedEndpointSliceParams) {
@@ -108538,11 +119419,21 @@ func unpackReadDiscoveryV1NamespacedEndpointSliceParams(packed middleware.Parame
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeReadDiscoveryV1NamespacedEndpointSliceParams(args [2]string, argsEscaped bool, r *http.Request) (params ReadDiscoveryV1NamespacedEndpointSliceParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: name.
 	if err := func() error {
 		param := args[1]
@@ -108674,6 +119565,27 @@ func decodeReadDiscoveryV1NamespacedEndpointSliceParams(args [2]string, argsEsca
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -108685,6 +119597,8 @@ type ReadDiscoveryV1beta1NamespacedEndpointSliceParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackReadDiscoveryV1beta1NamespacedEndpointSliceParams(packed middleware.Parameters) (params ReadDiscoveryV1beta1NamespacedEndpointSliceParams) {
@@ -108711,11 +119625,21 @@ func unpackReadDiscoveryV1beta1NamespacedEndpointSliceParams(packed middleware.P
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeReadDiscoveryV1beta1NamespacedEndpointSliceParams(args [2]string, argsEscaped bool, r *http.Request) (params ReadDiscoveryV1beta1NamespacedEndpointSliceParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: name.
 	if err := func() error {
 		param := args[1]
@@ -108847,6 +119771,27 @@ func decodeReadDiscoveryV1beta1NamespacedEndpointSliceParams(args [2]string, arg
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -108858,6 +119803,8 @@ type ReadEventsV1NamespacedEventParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackReadEventsV1NamespacedEventParams(packed middleware.Parameters) (params ReadEventsV1NamespacedEventParams) {
@@ -108884,11 +119831,21 @@ func unpackReadEventsV1NamespacedEventParams(packed middleware.Parameters) (para
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeReadEventsV1NamespacedEventParams(args [2]string, argsEscaped bool, r *http.Request) (params ReadEventsV1NamespacedEventParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: name.
 	if err := func() error {
 		param := args[1]
@@ -109020,6 +119977,27 @@ func decodeReadEventsV1NamespacedEventParams(args [2]string, argsEscaped bool, r
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -109031,6 +120009,8 @@ type ReadEventsV1beta1NamespacedEventParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackReadEventsV1beta1NamespacedEventParams(packed middleware.Parameters) (params ReadEventsV1beta1NamespacedEventParams) {
@@ -109057,11 +120037,21 @@ func unpackReadEventsV1beta1NamespacedEventParams(packed middleware.Parameters) 
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeReadEventsV1beta1NamespacedEventParams(args [2]string, argsEscaped bool, r *http.Request) (params ReadEventsV1beta1NamespacedEventParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: name.
 	if err := func() error {
 		param := args[1]
@@ -109193,6 +120183,27 @@ func decodeReadEventsV1beta1NamespacedEventParams(args [2]string, argsEscaped bo
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -109202,6 +120213,8 @@ type ReadFlowcontrolApiserverV1beta1FlowSchemaParams struct {
 	Name string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackReadFlowcontrolApiserverV1beta1FlowSchemaParams(packed middleware.Parameters) (params ReadFlowcontrolApiserverV1beta1FlowSchemaParams) {
@@ -109221,11 +120234,21 @@ func unpackReadFlowcontrolApiserverV1beta1FlowSchemaParams(packed middleware.Par
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeReadFlowcontrolApiserverV1beta1FlowSchemaParams(args [1]string, argsEscaped bool, r *http.Request) (params ReadFlowcontrolApiserverV1beta1FlowSchemaParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: name.
 	if err := func() error {
 		param := args[0]
@@ -109312,6 +120335,27 @@ func decodeReadFlowcontrolApiserverV1beta1FlowSchemaParams(args [1]string, argsE
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -109321,6 +120365,8 @@ type ReadFlowcontrolApiserverV1beta1FlowSchemaStatusParams struct {
 	Name string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackReadFlowcontrolApiserverV1beta1FlowSchemaStatusParams(packed middleware.Parameters) (params ReadFlowcontrolApiserverV1beta1FlowSchemaStatusParams) {
@@ -109340,11 +120386,21 @@ func unpackReadFlowcontrolApiserverV1beta1FlowSchemaStatusParams(packed middlewa
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeReadFlowcontrolApiserverV1beta1FlowSchemaStatusParams(args [1]string, argsEscaped bool, r *http.Request) (params ReadFlowcontrolApiserverV1beta1FlowSchemaStatusParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: name.
 	if err := func() error {
 		param := args[0]
@@ -109431,6 +120487,27 @@ func decodeReadFlowcontrolApiserverV1beta1FlowSchemaStatusParams(args [1]string,
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -109440,6 +120517,8 @@ type ReadFlowcontrolApiserverV1beta1PriorityLevelConfigurationParams struct {
 	Name string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackReadFlowcontrolApiserverV1beta1PriorityLevelConfigurationParams(packed middleware.Parameters) (params ReadFlowcontrolApiserverV1beta1PriorityLevelConfigurationParams) {
@@ -109459,11 +120538,21 @@ func unpackReadFlowcontrolApiserverV1beta1PriorityLevelConfigurationParams(packe
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeReadFlowcontrolApiserverV1beta1PriorityLevelConfigurationParams(args [1]string, argsEscaped bool, r *http.Request) (params ReadFlowcontrolApiserverV1beta1PriorityLevelConfigurationParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: name.
 	if err := func() error {
 		param := args[0]
@@ -109550,6 +120639,27 @@ func decodeReadFlowcontrolApiserverV1beta1PriorityLevelConfigurationParams(args 
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -109559,6 +120669,8 @@ type ReadFlowcontrolApiserverV1beta1PriorityLevelConfigurationStatusParams struc
 	Name string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackReadFlowcontrolApiserverV1beta1PriorityLevelConfigurationStatusParams(packed middleware.Parameters) (params ReadFlowcontrolApiserverV1beta1PriorityLevelConfigurationStatusParams) {
@@ -109578,11 +120690,21 @@ func unpackReadFlowcontrolApiserverV1beta1PriorityLevelConfigurationStatusParams
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeReadFlowcontrolApiserverV1beta1PriorityLevelConfigurationStatusParams(args [1]string, argsEscaped bool, r *http.Request) (params ReadFlowcontrolApiserverV1beta1PriorityLevelConfigurationStatusParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: name.
 	if err := func() error {
 		param := args[0]
@@ -109669,6 +120791,27 @@ func decodeReadFlowcontrolApiserverV1beta1PriorityLevelConfigurationStatusParams
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -109678,6 +120821,8 @@ type ReadFlowcontrolApiserverV1beta2FlowSchemaParams struct {
 	Name string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackReadFlowcontrolApiserverV1beta2FlowSchemaParams(packed middleware.Parameters) (params ReadFlowcontrolApiserverV1beta2FlowSchemaParams) {
@@ -109697,11 +120842,21 @@ func unpackReadFlowcontrolApiserverV1beta2FlowSchemaParams(packed middleware.Par
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeReadFlowcontrolApiserverV1beta2FlowSchemaParams(args [1]string, argsEscaped bool, r *http.Request) (params ReadFlowcontrolApiserverV1beta2FlowSchemaParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: name.
 	if err := func() error {
 		param := args[0]
@@ -109788,6 +120943,27 @@ func decodeReadFlowcontrolApiserverV1beta2FlowSchemaParams(args [1]string, argsE
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -109797,6 +120973,8 @@ type ReadFlowcontrolApiserverV1beta2FlowSchemaStatusParams struct {
 	Name string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackReadFlowcontrolApiserverV1beta2FlowSchemaStatusParams(packed middleware.Parameters) (params ReadFlowcontrolApiserverV1beta2FlowSchemaStatusParams) {
@@ -109816,11 +120994,21 @@ func unpackReadFlowcontrolApiserverV1beta2FlowSchemaStatusParams(packed middlewa
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeReadFlowcontrolApiserverV1beta2FlowSchemaStatusParams(args [1]string, argsEscaped bool, r *http.Request) (params ReadFlowcontrolApiserverV1beta2FlowSchemaStatusParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: name.
 	if err := func() error {
 		param := args[0]
@@ -109907,6 +121095,27 @@ func decodeReadFlowcontrolApiserverV1beta2FlowSchemaStatusParams(args [1]string,
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -109916,6 +121125,8 @@ type ReadFlowcontrolApiserverV1beta2PriorityLevelConfigurationParams struct {
 	Name string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackReadFlowcontrolApiserverV1beta2PriorityLevelConfigurationParams(packed middleware.Parameters) (params ReadFlowcontrolApiserverV1beta2PriorityLevelConfigurationParams) {
@@ -109935,11 +121146,21 @@ func unpackReadFlowcontrolApiserverV1beta2PriorityLevelConfigurationParams(packe
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeReadFlowcontrolApiserverV1beta2PriorityLevelConfigurationParams(args [1]string, argsEscaped bool, r *http.Request) (params ReadFlowcontrolApiserverV1beta2PriorityLevelConfigurationParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: name.
 	if err := func() error {
 		param := args[0]
@@ -110026,6 +121247,27 @@ func decodeReadFlowcontrolApiserverV1beta2PriorityLevelConfigurationParams(args 
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -110035,6 +121277,8 @@ type ReadFlowcontrolApiserverV1beta2PriorityLevelConfigurationStatusParams struc
 	Name string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackReadFlowcontrolApiserverV1beta2PriorityLevelConfigurationStatusParams(packed middleware.Parameters) (params ReadFlowcontrolApiserverV1beta2PriorityLevelConfigurationStatusParams) {
@@ -110054,11 +121298,21 @@ func unpackReadFlowcontrolApiserverV1beta2PriorityLevelConfigurationStatusParams
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeReadFlowcontrolApiserverV1beta2PriorityLevelConfigurationStatusParams(args [1]string, argsEscaped bool, r *http.Request) (params ReadFlowcontrolApiserverV1beta2PriorityLevelConfigurationStatusParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: name.
 	if err := func() error {
 		param := args[0]
@@ -110145,6 +121399,27 @@ func decodeReadFlowcontrolApiserverV1beta2PriorityLevelConfigurationStatusParams
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -110154,6 +121429,8 @@ type ReadInternalApiserverV1alpha1StorageVersionParams struct {
 	Name string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackReadInternalApiserverV1alpha1StorageVersionParams(packed middleware.Parameters) (params ReadInternalApiserverV1alpha1StorageVersionParams) {
@@ -110173,11 +121450,21 @@ func unpackReadInternalApiserverV1alpha1StorageVersionParams(packed middleware.P
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeReadInternalApiserverV1alpha1StorageVersionParams(args [1]string, argsEscaped bool, r *http.Request) (params ReadInternalApiserverV1alpha1StorageVersionParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: name.
 	if err := func() error {
 		param := args[0]
@@ -110264,6 +121551,27 @@ func decodeReadInternalApiserverV1alpha1StorageVersionParams(args [1]string, arg
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -110273,6 +121581,8 @@ type ReadInternalApiserverV1alpha1StorageVersionStatusParams struct {
 	Name string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackReadInternalApiserverV1alpha1StorageVersionStatusParams(packed middleware.Parameters) (params ReadInternalApiserverV1alpha1StorageVersionStatusParams) {
@@ -110292,11 +121602,21 @@ func unpackReadInternalApiserverV1alpha1StorageVersionStatusParams(packed middle
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeReadInternalApiserverV1alpha1StorageVersionStatusParams(args [1]string, argsEscaped bool, r *http.Request) (params ReadInternalApiserverV1alpha1StorageVersionStatusParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: name.
 	if err := func() error {
 		param := args[0]
@@ -110383,6 +121703,27 @@ func decodeReadInternalApiserverV1alpha1StorageVersionStatusParams(args [1]strin
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -110392,6 +121733,8 @@ type ReadNetworkingV1IngressClassParams struct {
 	Name string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackReadNetworkingV1IngressClassParams(packed middleware.Parameters) (params ReadNetworkingV1IngressClassParams) {
@@ -110411,11 +121754,21 @@ func unpackReadNetworkingV1IngressClassParams(packed middleware.Parameters) (par
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeReadNetworkingV1IngressClassParams(args [1]string, argsEscaped bool, r *http.Request) (params ReadNetworkingV1IngressClassParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: name.
 	if err := func() error {
 		param := args[0]
@@ -110502,6 +121855,27 @@ func decodeReadNetworkingV1IngressClassParams(args [1]string, argsEscaped bool, 
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -110513,6 +121887,8 @@ type ReadNetworkingV1NamespacedIngressParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackReadNetworkingV1NamespacedIngressParams(packed middleware.Parameters) (params ReadNetworkingV1NamespacedIngressParams) {
@@ -110539,11 +121915,21 @@ func unpackReadNetworkingV1NamespacedIngressParams(packed middleware.Parameters)
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeReadNetworkingV1NamespacedIngressParams(args [2]string, argsEscaped bool, r *http.Request) (params ReadNetworkingV1NamespacedIngressParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: name.
 	if err := func() error {
 		param := args[1]
@@ -110675,6 +122061,27 @@ func decodeReadNetworkingV1NamespacedIngressParams(args [2]string, argsEscaped b
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -110686,6 +122093,8 @@ type ReadNetworkingV1NamespacedIngressStatusParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackReadNetworkingV1NamespacedIngressStatusParams(packed middleware.Parameters) (params ReadNetworkingV1NamespacedIngressStatusParams) {
@@ -110712,11 +122121,21 @@ func unpackReadNetworkingV1NamespacedIngressStatusParams(packed middleware.Param
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeReadNetworkingV1NamespacedIngressStatusParams(args [2]string, argsEscaped bool, r *http.Request) (params ReadNetworkingV1NamespacedIngressStatusParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: name.
 	if err := func() error {
 		param := args[1]
@@ -110848,6 +122267,27 @@ func decodeReadNetworkingV1NamespacedIngressStatusParams(args [2]string, argsEsc
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -110859,6 +122299,8 @@ type ReadNetworkingV1NamespacedNetworkPolicyParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackReadNetworkingV1NamespacedNetworkPolicyParams(packed middleware.Parameters) (params ReadNetworkingV1NamespacedNetworkPolicyParams) {
@@ -110885,11 +122327,21 @@ func unpackReadNetworkingV1NamespacedNetworkPolicyParams(packed middleware.Param
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeReadNetworkingV1NamespacedNetworkPolicyParams(args [2]string, argsEscaped bool, r *http.Request) (params ReadNetworkingV1NamespacedNetworkPolicyParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: name.
 	if err := func() error {
 		param := args[1]
@@ -111021,6 +122473,27 @@ func decodeReadNetworkingV1NamespacedNetworkPolicyParams(args [2]string, argsEsc
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -111030,6 +122503,8 @@ type ReadNodeV1RuntimeClassParams struct {
 	Name string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackReadNodeV1RuntimeClassParams(packed middleware.Parameters) (params ReadNodeV1RuntimeClassParams) {
@@ -111049,11 +122524,21 @@ func unpackReadNodeV1RuntimeClassParams(packed middleware.Parameters) (params Re
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeReadNodeV1RuntimeClassParams(args [1]string, argsEscaped bool, r *http.Request) (params ReadNodeV1RuntimeClassParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: name.
 	if err := func() error {
 		param := args[0]
@@ -111140,6 +122625,27 @@ func decodeReadNodeV1RuntimeClassParams(args [1]string, argsEscaped bool, r *htt
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -111149,6 +122655,8 @@ type ReadNodeV1alpha1RuntimeClassParams struct {
 	Name string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackReadNodeV1alpha1RuntimeClassParams(packed middleware.Parameters) (params ReadNodeV1alpha1RuntimeClassParams) {
@@ -111168,11 +122676,21 @@ func unpackReadNodeV1alpha1RuntimeClassParams(packed middleware.Parameters) (par
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeReadNodeV1alpha1RuntimeClassParams(args [1]string, argsEscaped bool, r *http.Request) (params ReadNodeV1alpha1RuntimeClassParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: name.
 	if err := func() error {
 		param := args[0]
@@ -111259,6 +122777,27 @@ func decodeReadNodeV1alpha1RuntimeClassParams(args [1]string, argsEscaped bool, 
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -111268,6 +122807,8 @@ type ReadNodeV1beta1RuntimeClassParams struct {
 	Name string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackReadNodeV1beta1RuntimeClassParams(packed middleware.Parameters) (params ReadNodeV1beta1RuntimeClassParams) {
@@ -111287,11 +122828,21 @@ func unpackReadNodeV1beta1RuntimeClassParams(packed middleware.Parameters) (para
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeReadNodeV1beta1RuntimeClassParams(args [1]string, argsEscaped bool, r *http.Request) (params ReadNodeV1beta1RuntimeClassParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: name.
 	if err := func() error {
 		param := args[0]
@@ -111378,6 +122929,27 @@ func decodeReadNodeV1beta1RuntimeClassParams(args [1]string, argsEscaped bool, r
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -111389,6 +122961,8 @@ type ReadPolicyV1NamespacedPodDisruptionBudgetParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackReadPolicyV1NamespacedPodDisruptionBudgetParams(packed middleware.Parameters) (params ReadPolicyV1NamespacedPodDisruptionBudgetParams) {
@@ -111415,11 +122989,21 @@ func unpackReadPolicyV1NamespacedPodDisruptionBudgetParams(packed middleware.Par
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeReadPolicyV1NamespacedPodDisruptionBudgetParams(args [2]string, argsEscaped bool, r *http.Request) (params ReadPolicyV1NamespacedPodDisruptionBudgetParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: name.
 	if err := func() error {
 		param := args[1]
@@ -111551,6 +123135,27 @@ func decodeReadPolicyV1NamespacedPodDisruptionBudgetParams(args [2]string, argsE
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -111562,6 +123167,8 @@ type ReadPolicyV1NamespacedPodDisruptionBudgetStatusParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackReadPolicyV1NamespacedPodDisruptionBudgetStatusParams(packed middleware.Parameters) (params ReadPolicyV1NamespacedPodDisruptionBudgetStatusParams) {
@@ -111588,11 +123195,21 @@ func unpackReadPolicyV1NamespacedPodDisruptionBudgetStatusParams(packed middlewa
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeReadPolicyV1NamespacedPodDisruptionBudgetStatusParams(args [2]string, argsEscaped bool, r *http.Request) (params ReadPolicyV1NamespacedPodDisruptionBudgetStatusParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: name.
 	if err := func() error {
 		param := args[1]
@@ -111724,6 +123341,27 @@ func decodeReadPolicyV1NamespacedPodDisruptionBudgetStatusParams(args [2]string,
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -111735,6 +123373,8 @@ type ReadPolicyV1beta1NamespacedPodDisruptionBudgetParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackReadPolicyV1beta1NamespacedPodDisruptionBudgetParams(packed middleware.Parameters) (params ReadPolicyV1beta1NamespacedPodDisruptionBudgetParams) {
@@ -111761,11 +123401,21 @@ func unpackReadPolicyV1beta1NamespacedPodDisruptionBudgetParams(packed middlewar
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeReadPolicyV1beta1NamespacedPodDisruptionBudgetParams(args [2]string, argsEscaped bool, r *http.Request) (params ReadPolicyV1beta1NamespacedPodDisruptionBudgetParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: name.
 	if err := func() error {
 		param := args[1]
@@ -111897,6 +123547,27 @@ func decodeReadPolicyV1beta1NamespacedPodDisruptionBudgetParams(args [2]string, 
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -111908,6 +123579,8 @@ type ReadPolicyV1beta1NamespacedPodDisruptionBudgetStatusParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackReadPolicyV1beta1NamespacedPodDisruptionBudgetStatusParams(packed middleware.Parameters) (params ReadPolicyV1beta1NamespacedPodDisruptionBudgetStatusParams) {
@@ -111934,11 +123607,21 @@ func unpackReadPolicyV1beta1NamespacedPodDisruptionBudgetStatusParams(packed mid
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeReadPolicyV1beta1NamespacedPodDisruptionBudgetStatusParams(args [2]string, argsEscaped bool, r *http.Request) (params ReadPolicyV1beta1NamespacedPodDisruptionBudgetStatusParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: name.
 	if err := func() error {
 		param := args[1]
@@ -112070,6 +123753,27 @@ func decodeReadPolicyV1beta1NamespacedPodDisruptionBudgetStatusParams(args [2]st
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -112079,6 +123783,8 @@ type ReadPolicyV1beta1PodSecurityPolicyParams struct {
 	Name string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackReadPolicyV1beta1PodSecurityPolicyParams(packed middleware.Parameters) (params ReadPolicyV1beta1PodSecurityPolicyParams) {
@@ -112098,11 +123804,21 @@ func unpackReadPolicyV1beta1PodSecurityPolicyParams(packed middleware.Parameters
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeReadPolicyV1beta1PodSecurityPolicyParams(args [1]string, argsEscaped bool, r *http.Request) (params ReadPolicyV1beta1PodSecurityPolicyParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: name.
 	if err := func() error {
 		param := args[0]
@@ -112189,6 +123905,27 @@ func decodeReadPolicyV1beta1PodSecurityPolicyParams(args [1]string, argsEscaped 
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -112198,6 +123935,8 @@ type ReadRbacAuthorizationV1ClusterRoleParams struct {
 	Name string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackReadRbacAuthorizationV1ClusterRoleParams(packed middleware.Parameters) (params ReadRbacAuthorizationV1ClusterRoleParams) {
@@ -112217,11 +123956,21 @@ func unpackReadRbacAuthorizationV1ClusterRoleParams(packed middleware.Parameters
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeReadRbacAuthorizationV1ClusterRoleParams(args [1]string, argsEscaped bool, r *http.Request) (params ReadRbacAuthorizationV1ClusterRoleParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: name.
 	if err := func() error {
 		param := args[0]
@@ -112308,6 +124057,27 @@ func decodeReadRbacAuthorizationV1ClusterRoleParams(args [1]string, argsEscaped 
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -112317,6 +124087,8 @@ type ReadRbacAuthorizationV1ClusterRoleBindingParams struct {
 	Name string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackReadRbacAuthorizationV1ClusterRoleBindingParams(packed middleware.Parameters) (params ReadRbacAuthorizationV1ClusterRoleBindingParams) {
@@ -112336,11 +124108,21 @@ func unpackReadRbacAuthorizationV1ClusterRoleBindingParams(packed middleware.Par
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeReadRbacAuthorizationV1ClusterRoleBindingParams(args [1]string, argsEscaped bool, r *http.Request) (params ReadRbacAuthorizationV1ClusterRoleBindingParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: name.
 	if err := func() error {
 		param := args[0]
@@ -112427,6 +124209,27 @@ func decodeReadRbacAuthorizationV1ClusterRoleBindingParams(args [1]string, argsE
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -112438,6 +124241,8 @@ type ReadRbacAuthorizationV1NamespacedRoleParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackReadRbacAuthorizationV1NamespacedRoleParams(packed middleware.Parameters) (params ReadRbacAuthorizationV1NamespacedRoleParams) {
@@ -112464,11 +124269,21 @@ func unpackReadRbacAuthorizationV1NamespacedRoleParams(packed middleware.Paramet
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeReadRbacAuthorizationV1NamespacedRoleParams(args [2]string, argsEscaped bool, r *http.Request) (params ReadRbacAuthorizationV1NamespacedRoleParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: name.
 	if err := func() error {
 		param := args[1]
@@ -112600,6 +124415,27 @@ func decodeReadRbacAuthorizationV1NamespacedRoleParams(args [2]string, argsEscap
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -112611,6 +124447,8 @@ type ReadRbacAuthorizationV1NamespacedRoleBindingParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackReadRbacAuthorizationV1NamespacedRoleBindingParams(packed middleware.Parameters) (params ReadRbacAuthorizationV1NamespacedRoleBindingParams) {
@@ -112637,11 +124475,21 @@ func unpackReadRbacAuthorizationV1NamespacedRoleBindingParams(packed middleware.
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeReadRbacAuthorizationV1NamespacedRoleBindingParams(args [2]string, argsEscaped bool, r *http.Request) (params ReadRbacAuthorizationV1NamespacedRoleBindingParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: name.
 	if err := func() error {
 		param := args[1]
@@ -112773,6 +124621,27 @@ func decodeReadRbacAuthorizationV1NamespacedRoleBindingParams(args [2]string, ar
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -112782,6 +124651,8 @@ type ReadSchedulingV1PriorityClassParams struct {
 	Name string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackReadSchedulingV1PriorityClassParams(packed middleware.Parameters) (params ReadSchedulingV1PriorityClassParams) {
@@ -112801,11 +124672,21 @@ func unpackReadSchedulingV1PriorityClassParams(packed middleware.Parameters) (pa
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeReadSchedulingV1PriorityClassParams(args [1]string, argsEscaped bool, r *http.Request) (params ReadSchedulingV1PriorityClassParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: name.
 	if err := func() error {
 		param := args[0]
@@ -112892,6 +124773,27 @@ func decodeReadSchedulingV1PriorityClassParams(args [1]string, argsEscaped bool,
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -112901,6 +124803,8 @@ type ReadStorageV1CSIDriverParams struct {
 	Name string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackReadStorageV1CSIDriverParams(packed middleware.Parameters) (params ReadStorageV1CSIDriverParams) {
@@ -112920,11 +124824,21 @@ func unpackReadStorageV1CSIDriverParams(packed middleware.Parameters) (params Re
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeReadStorageV1CSIDriverParams(args [1]string, argsEscaped bool, r *http.Request) (params ReadStorageV1CSIDriverParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: name.
 	if err := func() error {
 		param := args[0]
@@ -113011,6 +124925,27 @@ func decodeReadStorageV1CSIDriverParams(args [1]string, argsEscaped bool, r *htt
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -113020,6 +124955,8 @@ type ReadStorageV1CSINodeParams struct {
 	Name string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackReadStorageV1CSINodeParams(packed middleware.Parameters) (params ReadStorageV1CSINodeParams) {
@@ -113039,11 +124976,21 @@ func unpackReadStorageV1CSINodeParams(packed middleware.Parameters) (params Read
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeReadStorageV1CSINodeParams(args [1]string, argsEscaped bool, r *http.Request) (params ReadStorageV1CSINodeParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: name.
 	if err := func() error {
 		param := args[0]
@@ -113130,6 +125077,27 @@ func decodeReadStorageV1CSINodeParams(args [1]string, argsEscaped bool, r *http.
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -113139,6 +125107,8 @@ type ReadStorageV1StorageClassParams struct {
 	Name string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackReadStorageV1StorageClassParams(packed middleware.Parameters) (params ReadStorageV1StorageClassParams) {
@@ -113158,11 +125128,21 @@ func unpackReadStorageV1StorageClassParams(packed middleware.Parameters) (params
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeReadStorageV1StorageClassParams(args [1]string, argsEscaped bool, r *http.Request) (params ReadStorageV1StorageClassParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: name.
 	if err := func() error {
 		param := args[0]
@@ -113249,6 +125229,27 @@ func decodeReadStorageV1StorageClassParams(args [1]string, argsEscaped bool, r *
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -113258,6 +125259,8 @@ type ReadStorageV1VolumeAttachmentParams struct {
 	Name string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackReadStorageV1VolumeAttachmentParams(packed middleware.Parameters) (params ReadStorageV1VolumeAttachmentParams) {
@@ -113277,11 +125280,21 @@ func unpackReadStorageV1VolumeAttachmentParams(packed middleware.Parameters) (pa
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeReadStorageV1VolumeAttachmentParams(args [1]string, argsEscaped bool, r *http.Request) (params ReadStorageV1VolumeAttachmentParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: name.
 	if err := func() error {
 		param := args[0]
@@ -113368,6 +125381,27 @@ func decodeReadStorageV1VolumeAttachmentParams(args [1]string, argsEscaped bool,
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -113377,6 +125411,8 @@ type ReadStorageV1VolumeAttachmentStatusParams struct {
 	Name string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackReadStorageV1VolumeAttachmentStatusParams(packed middleware.Parameters) (params ReadStorageV1VolumeAttachmentStatusParams) {
@@ -113396,11 +125432,21 @@ func unpackReadStorageV1VolumeAttachmentStatusParams(packed middleware.Parameter
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeReadStorageV1VolumeAttachmentStatusParams(args [1]string, argsEscaped bool, r *http.Request) (params ReadStorageV1VolumeAttachmentStatusParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: name.
 	if err := func() error {
 		param := args[0]
@@ -113487,6 +125533,27 @@ func decodeReadStorageV1VolumeAttachmentStatusParams(args [1]string, argsEscaped
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -113498,6 +125565,8 @@ type ReadStorageV1alpha1NamespacedCSIStorageCapacityParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackReadStorageV1alpha1NamespacedCSIStorageCapacityParams(packed middleware.Parameters) (params ReadStorageV1alpha1NamespacedCSIStorageCapacityParams) {
@@ -113524,11 +125593,21 @@ func unpackReadStorageV1alpha1NamespacedCSIStorageCapacityParams(packed middlewa
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeReadStorageV1alpha1NamespacedCSIStorageCapacityParams(args [2]string, argsEscaped bool, r *http.Request) (params ReadStorageV1alpha1NamespacedCSIStorageCapacityParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: name.
 	if err := func() error {
 		param := args[1]
@@ -113660,6 +125739,27 @@ func decodeReadStorageV1alpha1NamespacedCSIStorageCapacityParams(args [2]string,
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -113671,6 +125771,8 @@ type ReadStorageV1beta1NamespacedCSIStorageCapacityParams struct {
 	Namespace string
 	// If 'true', then the output is pretty printed.
 	Pretty OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackReadStorageV1beta1NamespacedCSIStorageCapacityParams(packed middleware.Parameters) (params ReadStorageV1beta1NamespacedCSIStorageCapacityParams) {
@@ -113697,11 +125799,21 @@ func unpackReadStorageV1beta1NamespacedCSIStorageCapacityParams(packed middlewar
 			params.Pretty = v.(OptString)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeReadStorageV1beta1NamespacedCSIStorageCapacityParams(args [2]string, argsEscaped bool, r *http.Request) (params ReadStorageV1beta1NamespacedCSIStorageCapacityParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode path: name.
 	if err := func() error {
 		param := args[1]
@@ -113830,6 +125942,27 @@ func decodeReadStorageV1beta1NamespacedCSIStorageCapacityParams(args [2]string, 
 		return params, &ogenerrors.DecodeParamError{
 			Name: "pretty",
 			In:   "query",
+			Err:  err,
+		}
+	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
 			Err:  err,
 		}
 	}
@@ -113900,6 +126033,8 @@ type WatchAdmissionregistrationV1MutatingWebhookConfigurationParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchAdmissionregistrationV1MutatingWebhookConfigurationParams(packed middleware.Parameters) (params WatchAdmissionregistrationV1MutatingWebhookConfigurationParams) {
@@ -114000,11 +126135,21 @@ func unpackWatchAdmissionregistrationV1MutatingWebhookConfigurationParams(packed
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchAdmissionregistrationV1MutatingWebhookConfigurationParams(args [1]string, argsEscaped bool, r *http.Request) (params WatchAdmissionregistrationV1MutatingWebhookConfigurationParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -114460,6 +126605,27 @@ func decodeWatchAdmissionregistrationV1MutatingWebhookConfigurationParams(args [
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -114525,6 +126691,8 @@ type WatchAdmissionregistrationV1MutatingWebhookConfigurationListParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchAdmissionregistrationV1MutatingWebhookConfigurationListParams(packed middleware.Parameters) (params WatchAdmissionregistrationV1MutatingWebhookConfigurationListParams) {
@@ -114618,11 +126786,21 @@ func unpackWatchAdmissionregistrationV1MutatingWebhookConfigurationListParams(pa
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchAdmissionregistrationV1MutatingWebhookConfigurationListParams(args [0]string, argsEscaped bool, r *http.Request) (params WatchAdmissionregistrationV1MutatingWebhookConfigurationListParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -115033,6 +127211,27 @@ func decodeWatchAdmissionregistrationV1MutatingWebhookConfigurationListParams(ar
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -115100,6 +127299,8 @@ type WatchAdmissionregistrationV1ValidatingWebhookConfigurationParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchAdmissionregistrationV1ValidatingWebhookConfigurationParams(packed middleware.Parameters) (params WatchAdmissionregistrationV1ValidatingWebhookConfigurationParams) {
@@ -115200,11 +127401,21 @@ func unpackWatchAdmissionregistrationV1ValidatingWebhookConfigurationParams(pack
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchAdmissionregistrationV1ValidatingWebhookConfigurationParams(args [1]string, argsEscaped bool, r *http.Request) (params WatchAdmissionregistrationV1ValidatingWebhookConfigurationParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -115660,6 +127871,27 @@ func decodeWatchAdmissionregistrationV1ValidatingWebhookConfigurationParams(args
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -115725,6 +127957,8 @@ type WatchAdmissionregistrationV1ValidatingWebhookConfigurationListParams struct
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchAdmissionregistrationV1ValidatingWebhookConfigurationListParams(packed middleware.Parameters) (params WatchAdmissionregistrationV1ValidatingWebhookConfigurationListParams) {
@@ -115818,11 +128052,21 @@ func unpackWatchAdmissionregistrationV1ValidatingWebhookConfigurationListParams(
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchAdmissionregistrationV1ValidatingWebhookConfigurationListParams(args [0]string, argsEscaped bool, r *http.Request) (params WatchAdmissionregistrationV1ValidatingWebhookConfigurationListParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -116233,6 +128477,27 @@ func decodeWatchAdmissionregistrationV1ValidatingWebhookConfigurationListParams(
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -116300,6 +128565,8 @@ type WatchApiextensionsV1CustomResourceDefinitionParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchApiextensionsV1CustomResourceDefinitionParams(packed middleware.Parameters) (params WatchApiextensionsV1CustomResourceDefinitionParams) {
@@ -116400,11 +128667,21 @@ func unpackWatchApiextensionsV1CustomResourceDefinitionParams(packed middleware.
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchApiextensionsV1CustomResourceDefinitionParams(args [1]string, argsEscaped bool, r *http.Request) (params WatchApiextensionsV1CustomResourceDefinitionParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -116860,6 +129137,27 @@ func decodeWatchApiextensionsV1CustomResourceDefinitionParams(args [1]string, ar
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -116925,6 +129223,8 @@ type WatchApiextensionsV1CustomResourceDefinitionListParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchApiextensionsV1CustomResourceDefinitionListParams(packed middleware.Parameters) (params WatchApiextensionsV1CustomResourceDefinitionListParams) {
@@ -117018,11 +129318,21 @@ func unpackWatchApiextensionsV1CustomResourceDefinitionListParams(packed middlew
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchApiextensionsV1CustomResourceDefinitionListParams(args [0]string, argsEscaped bool, r *http.Request) (params WatchApiextensionsV1CustomResourceDefinitionListParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -117433,6 +129743,27 @@ func decodeWatchApiextensionsV1CustomResourceDefinitionListParams(args [0]string
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -117500,6 +129831,8 @@ type WatchApiregistrationV1APIServiceParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchApiregistrationV1APIServiceParams(packed middleware.Parameters) (params WatchApiregistrationV1APIServiceParams) {
@@ -117600,11 +129933,21 @@ func unpackWatchApiregistrationV1APIServiceParams(packed middleware.Parameters) 
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchApiregistrationV1APIServiceParams(args [1]string, argsEscaped bool, r *http.Request) (params WatchApiregistrationV1APIServiceParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -118060,6 +130403,27 @@ func decodeWatchApiregistrationV1APIServiceParams(args [1]string, argsEscaped bo
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -118125,6 +130489,8 @@ type WatchApiregistrationV1APIServiceListParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchApiregistrationV1APIServiceListParams(packed middleware.Parameters) (params WatchApiregistrationV1APIServiceListParams) {
@@ -118218,11 +130584,21 @@ func unpackWatchApiregistrationV1APIServiceListParams(packed middleware.Paramete
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchApiregistrationV1APIServiceListParams(args [0]string, argsEscaped bool, r *http.Request) (params WatchApiregistrationV1APIServiceListParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -118633,6 +131009,27 @@ func decodeWatchApiregistrationV1APIServiceListParams(args [0]string, argsEscape
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -118698,6 +131095,8 @@ type WatchAppsV1ControllerRevisionListForAllNamespacesParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchAppsV1ControllerRevisionListForAllNamespacesParams(packed middleware.Parameters) (params WatchAppsV1ControllerRevisionListForAllNamespacesParams) {
@@ -118791,11 +131190,21 @@ func unpackWatchAppsV1ControllerRevisionListForAllNamespacesParams(packed middle
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchAppsV1ControllerRevisionListForAllNamespacesParams(args [0]string, argsEscaped bool, r *http.Request) (params WatchAppsV1ControllerRevisionListForAllNamespacesParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -119206,6 +131615,27 @@ func decodeWatchAppsV1ControllerRevisionListForAllNamespacesParams(args [0]strin
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -119271,6 +131701,8 @@ type WatchAppsV1DaemonSetListForAllNamespacesParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchAppsV1DaemonSetListForAllNamespacesParams(packed middleware.Parameters) (params WatchAppsV1DaemonSetListForAllNamespacesParams) {
@@ -119364,11 +131796,21 @@ func unpackWatchAppsV1DaemonSetListForAllNamespacesParams(packed middleware.Para
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchAppsV1DaemonSetListForAllNamespacesParams(args [0]string, argsEscaped bool, r *http.Request) (params WatchAppsV1DaemonSetListForAllNamespacesParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -119779,6 +132221,27 @@ func decodeWatchAppsV1DaemonSetListForAllNamespacesParams(args [0]string, argsEs
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -119844,6 +132307,8 @@ type WatchAppsV1DeploymentListForAllNamespacesParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchAppsV1DeploymentListForAllNamespacesParams(packed middleware.Parameters) (params WatchAppsV1DeploymentListForAllNamespacesParams) {
@@ -119937,11 +132402,21 @@ func unpackWatchAppsV1DeploymentListForAllNamespacesParams(packed middleware.Par
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchAppsV1DeploymentListForAllNamespacesParams(args [0]string, argsEscaped bool, r *http.Request) (params WatchAppsV1DeploymentListForAllNamespacesParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -120352,6 +132827,27 @@ func decodeWatchAppsV1DeploymentListForAllNamespacesParams(args [0]string, argsE
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -120421,6 +132917,8 @@ type WatchAppsV1NamespacedControllerRevisionParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchAppsV1NamespacedControllerRevisionParams(packed middleware.Parameters) (params WatchAppsV1NamespacedControllerRevisionParams) {
@@ -120528,11 +133026,21 @@ func unpackWatchAppsV1NamespacedControllerRevisionParams(packed middleware.Param
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchAppsV1NamespacedControllerRevisionParams(args [2]string, argsEscaped bool, r *http.Request) (params WatchAppsV1NamespacedControllerRevisionParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -121033,6 +133541,27 @@ func decodeWatchAppsV1NamespacedControllerRevisionParams(args [2]string, argsEsc
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -121100,6 +133629,8 @@ type WatchAppsV1NamespacedControllerRevisionListParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchAppsV1NamespacedControllerRevisionListParams(packed middleware.Parameters) (params WatchAppsV1NamespacedControllerRevisionListParams) {
@@ -121200,11 +133731,21 @@ func unpackWatchAppsV1NamespacedControllerRevisionListParams(packed middleware.P
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchAppsV1NamespacedControllerRevisionListParams(args [1]string, argsEscaped bool, r *http.Request) (params WatchAppsV1NamespacedControllerRevisionListParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -121660,6 +134201,27 @@ func decodeWatchAppsV1NamespacedControllerRevisionListParams(args [1]string, arg
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -121729,6 +134291,8 @@ type WatchAppsV1NamespacedDaemonSetParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchAppsV1NamespacedDaemonSetParams(packed middleware.Parameters) (params WatchAppsV1NamespacedDaemonSetParams) {
@@ -121836,11 +134400,21 @@ func unpackWatchAppsV1NamespacedDaemonSetParams(packed middleware.Parameters) (p
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchAppsV1NamespacedDaemonSetParams(args [2]string, argsEscaped bool, r *http.Request) (params WatchAppsV1NamespacedDaemonSetParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -122341,6 +134915,27 @@ func decodeWatchAppsV1NamespacedDaemonSetParams(args [2]string, argsEscaped bool
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -122408,6 +135003,8 @@ type WatchAppsV1NamespacedDaemonSetListParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchAppsV1NamespacedDaemonSetListParams(packed middleware.Parameters) (params WatchAppsV1NamespacedDaemonSetListParams) {
@@ -122508,11 +135105,21 @@ func unpackWatchAppsV1NamespacedDaemonSetListParams(packed middleware.Parameters
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchAppsV1NamespacedDaemonSetListParams(args [1]string, argsEscaped bool, r *http.Request) (params WatchAppsV1NamespacedDaemonSetListParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -122968,6 +135575,27 @@ func decodeWatchAppsV1NamespacedDaemonSetListParams(args [1]string, argsEscaped 
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -123037,6 +135665,8 @@ type WatchAppsV1NamespacedDeploymentParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchAppsV1NamespacedDeploymentParams(packed middleware.Parameters) (params WatchAppsV1NamespacedDeploymentParams) {
@@ -123144,11 +135774,21 @@ func unpackWatchAppsV1NamespacedDeploymentParams(packed middleware.Parameters) (
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchAppsV1NamespacedDeploymentParams(args [2]string, argsEscaped bool, r *http.Request) (params WatchAppsV1NamespacedDeploymentParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -123649,6 +136289,27 @@ func decodeWatchAppsV1NamespacedDeploymentParams(args [2]string, argsEscaped boo
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -123716,6 +136377,8 @@ type WatchAppsV1NamespacedDeploymentListParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchAppsV1NamespacedDeploymentListParams(packed middleware.Parameters) (params WatchAppsV1NamespacedDeploymentListParams) {
@@ -123816,11 +136479,21 @@ func unpackWatchAppsV1NamespacedDeploymentListParams(packed middleware.Parameter
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchAppsV1NamespacedDeploymentListParams(args [1]string, argsEscaped bool, r *http.Request) (params WatchAppsV1NamespacedDeploymentListParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -124276,6 +136949,27 @@ func decodeWatchAppsV1NamespacedDeploymentListParams(args [1]string, argsEscaped
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -124345,6 +137039,8 @@ type WatchAppsV1NamespacedReplicaSetParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchAppsV1NamespacedReplicaSetParams(packed middleware.Parameters) (params WatchAppsV1NamespacedReplicaSetParams) {
@@ -124452,11 +137148,21 @@ func unpackWatchAppsV1NamespacedReplicaSetParams(packed middleware.Parameters) (
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchAppsV1NamespacedReplicaSetParams(args [2]string, argsEscaped bool, r *http.Request) (params WatchAppsV1NamespacedReplicaSetParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -124957,6 +137663,27 @@ func decodeWatchAppsV1NamespacedReplicaSetParams(args [2]string, argsEscaped boo
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -125024,6 +137751,8 @@ type WatchAppsV1NamespacedReplicaSetListParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchAppsV1NamespacedReplicaSetListParams(packed middleware.Parameters) (params WatchAppsV1NamespacedReplicaSetListParams) {
@@ -125124,11 +137853,21 @@ func unpackWatchAppsV1NamespacedReplicaSetListParams(packed middleware.Parameter
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchAppsV1NamespacedReplicaSetListParams(args [1]string, argsEscaped bool, r *http.Request) (params WatchAppsV1NamespacedReplicaSetListParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -125584,6 +138323,27 @@ func decodeWatchAppsV1NamespacedReplicaSetListParams(args [1]string, argsEscaped
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -125653,6 +138413,8 @@ type WatchAppsV1NamespacedStatefulSetParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchAppsV1NamespacedStatefulSetParams(packed middleware.Parameters) (params WatchAppsV1NamespacedStatefulSetParams) {
@@ -125760,11 +138522,21 @@ func unpackWatchAppsV1NamespacedStatefulSetParams(packed middleware.Parameters) 
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchAppsV1NamespacedStatefulSetParams(args [2]string, argsEscaped bool, r *http.Request) (params WatchAppsV1NamespacedStatefulSetParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -126265,6 +139037,27 @@ func decodeWatchAppsV1NamespacedStatefulSetParams(args [2]string, argsEscaped bo
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -126332,6 +139125,8 @@ type WatchAppsV1NamespacedStatefulSetListParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchAppsV1NamespacedStatefulSetListParams(packed middleware.Parameters) (params WatchAppsV1NamespacedStatefulSetListParams) {
@@ -126432,11 +139227,21 @@ func unpackWatchAppsV1NamespacedStatefulSetListParams(packed middleware.Paramete
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchAppsV1NamespacedStatefulSetListParams(args [1]string, argsEscaped bool, r *http.Request) (params WatchAppsV1NamespacedStatefulSetListParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -126892,6 +139697,27 @@ func decodeWatchAppsV1NamespacedStatefulSetListParams(args [1]string, argsEscape
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -126957,6 +139783,8 @@ type WatchAppsV1ReplicaSetListForAllNamespacesParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchAppsV1ReplicaSetListForAllNamespacesParams(packed middleware.Parameters) (params WatchAppsV1ReplicaSetListForAllNamespacesParams) {
@@ -127050,11 +139878,21 @@ func unpackWatchAppsV1ReplicaSetListForAllNamespacesParams(packed middleware.Par
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchAppsV1ReplicaSetListForAllNamespacesParams(args [0]string, argsEscaped bool, r *http.Request) (params WatchAppsV1ReplicaSetListForAllNamespacesParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -127465,6 +140303,27 @@ func decodeWatchAppsV1ReplicaSetListForAllNamespacesParams(args [0]string, argsE
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -127530,6 +140389,8 @@ type WatchAppsV1StatefulSetListForAllNamespacesParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchAppsV1StatefulSetListForAllNamespacesParams(packed middleware.Parameters) (params WatchAppsV1StatefulSetListForAllNamespacesParams) {
@@ -127623,11 +140484,21 @@ func unpackWatchAppsV1StatefulSetListForAllNamespacesParams(packed middleware.Pa
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchAppsV1StatefulSetListForAllNamespacesParams(args [0]string, argsEscaped bool, r *http.Request) (params WatchAppsV1StatefulSetListForAllNamespacesParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -128038,6 +140909,27 @@ func decodeWatchAppsV1StatefulSetListForAllNamespacesParams(args [0]string, args
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -128103,6 +140995,8 @@ type WatchAutoscalingV1HorizontalPodAutoscalerListForAllNamespacesParams struct 
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchAutoscalingV1HorizontalPodAutoscalerListForAllNamespacesParams(packed middleware.Parameters) (params WatchAutoscalingV1HorizontalPodAutoscalerListForAllNamespacesParams) {
@@ -128196,11 +141090,21 @@ func unpackWatchAutoscalingV1HorizontalPodAutoscalerListForAllNamespacesParams(p
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchAutoscalingV1HorizontalPodAutoscalerListForAllNamespacesParams(args [0]string, argsEscaped bool, r *http.Request) (params WatchAutoscalingV1HorizontalPodAutoscalerListForAllNamespacesParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -128611,6 +141515,27 @@ func decodeWatchAutoscalingV1HorizontalPodAutoscalerListForAllNamespacesParams(a
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -128680,6 +141605,8 @@ type WatchAutoscalingV1NamespacedHorizontalPodAutoscalerParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchAutoscalingV1NamespacedHorizontalPodAutoscalerParams(packed middleware.Parameters) (params WatchAutoscalingV1NamespacedHorizontalPodAutoscalerParams) {
@@ -128787,11 +141714,21 @@ func unpackWatchAutoscalingV1NamespacedHorizontalPodAutoscalerParams(packed midd
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchAutoscalingV1NamespacedHorizontalPodAutoscalerParams(args [2]string, argsEscaped bool, r *http.Request) (params WatchAutoscalingV1NamespacedHorizontalPodAutoscalerParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -129292,6 +142229,27 @@ func decodeWatchAutoscalingV1NamespacedHorizontalPodAutoscalerParams(args [2]str
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -129359,6 +142317,8 @@ type WatchAutoscalingV1NamespacedHorizontalPodAutoscalerListParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchAutoscalingV1NamespacedHorizontalPodAutoscalerListParams(packed middleware.Parameters) (params WatchAutoscalingV1NamespacedHorizontalPodAutoscalerListParams) {
@@ -129459,11 +142419,21 @@ func unpackWatchAutoscalingV1NamespacedHorizontalPodAutoscalerListParams(packed 
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchAutoscalingV1NamespacedHorizontalPodAutoscalerListParams(args [1]string, argsEscaped bool, r *http.Request) (params WatchAutoscalingV1NamespacedHorizontalPodAutoscalerListParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -129919,6 +142889,27 @@ func decodeWatchAutoscalingV1NamespacedHorizontalPodAutoscalerListParams(args [1
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -129984,6 +142975,8 @@ type WatchAutoscalingV2beta1HorizontalPodAutoscalerListForAllNamespacesParams st
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchAutoscalingV2beta1HorizontalPodAutoscalerListForAllNamespacesParams(packed middleware.Parameters) (params WatchAutoscalingV2beta1HorizontalPodAutoscalerListForAllNamespacesParams) {
@@ -130077,11 +143070,21 @@ func unpackWatchAutoscalingV2beta1HorizontalPodAutoscalerListForAllNamespacesPar
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchAutoscalingV2beta1HorizontalPodAutoscalerListForAllNamespacesParams(args [0]string, argsEscaped bool, r *http.Request) (params WatchAutoscalingV2beta1HorizontalPodAutoscalerListForAllNamespacesParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -130492,6 +143495,27 @@ func decodeWatchAutoscalingV2beta1HorizontalPodAutoscalerListForAllNamespacesPar
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -130561,6 +143585,8 @@ type WatchAutoscalingV2beta1NamespacedHorizontalPodAutoscalerParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchAutoscalingV2beta1NamespacedHorizontalPodAutoscalerParams(packed middleware.Parameters) (params WatchAutoscalingV2beta1NamespacedHorizontalPodAutoscalerParams) {
@@ -130668,11 +143694,21 @@ func unpackWatchAutoscalingV2beta1NamespacedHorizontalPodAutoscalerParams(packed
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchAutoscalingV2beta1NamespacedHorizontalPodAutoscalerParams(args [2]string, argsEscaped bool, r *http.Request) (params WatchAutoscalingV2beta1NamespacedHorizontalPodAutoscalerParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -131173,6 +144209,27 @@ func decodeWatchAutoscalingV2beta1NamespacedHorizontalPodAutoscalerParams(args [
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -131240,6 +144297,8 @@ type WatchAutoscalingV2beta1NamespacedHorizontalPodAutoscalerListParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchAutoscalingV2beta1NamespacedHorizontalPodAutoscalerListParams(packed middleware.Parameters) (params WatchAutoscalingV2beta1NamespacedHorizontalPodAutoscalerListParams) {
@@ -131340,11 +144399,21 @@ func unpackWatchAutoscalingV2beta1NamespacedHorizontalPodAutoscalerListParams(pa
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchAutoscalingV2beta1NamespacedHorizontalPodAutoscalerListParams(args [1]string, argsEscaped bool, r *http.Request) (params WatchAutoscalingV2beta1NamespacedHorizontalPodAutoscalerListParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -131800,6 +144869,27 @@ func decodeWatchAutoscalingV2beta1NamespacedHorizontalPodAutoscalerListParams(ar
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -131865,6 +144955,8 @@ type WatchAutoscalingV2beta2HorizontalPodAutoscalerListForAllNamespacesParams st
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchAutoscalingV2beta2HorizontalPodAutoscalerListForAllNamespacesParams(packed middleware.Parameters) (params WatchAutoscalingV2beta2HorizontalPodAutoscalerListForAllNamespacesParams) {
@@ -131958,11 +145050,21 @@ func unpackWatchAutoscalingV2beta2HorizontalPodAutoscalerListForAllNamespacesPar
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchAutoscalingV2beta2HorizontalPodAutoscalerListForAllNamespacesParams(args [0]string, argsEscaped bool, r *http.Request) (params WatchAutoscalingV2beta2HorizontalPodAutoscalerListForAllNamespacesParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -132373,6 +145475,27 @@ func decodeWatchAutoscalingV2beta2HorizontalPodAutoscalerListForAllNamespacesPar
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -132442,6 +145565,8 @@ type WatchAutoscalingV2beta2NamespacedHorizontalPodAutoscalerParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchAutoscalingV2beta2NamespacedHorizontalPodAutoscalerParams(packed middleware.Parameters) (params WatchAutoscalingV2beta2NamespacedHorizontalPodAutoscalerParams) {
@@ -132549,11 +145674,21 @@ func unpackWatchAutoscalingV2beta2NamespacedHorizontalPodAutoscalerParams(packed
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchAutoscalingV2beta2NamespacedHorizontalPodAutoscalerParams(args [2]string, argsEscaped bool, r *http.Request) (params WatchAutoscalingV2beta2NamespacedHorizontalPodAutoscalerParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -133054,6 +146189,27 @@ func decodeWatchAutoscalingV2beta2NamespacedHorizontalPodAutoscalerParams(args [
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -133121,6 +146277,8 @@ type WatchAutoscalingV2beta2NamespacedHorizontalPodAutoscalerListParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchAutoscalingV2beta2NamespacedHorizontalPodAutoscalerListParams(packed middleware.Parameters) (params WatchAutoscalingV2beta2NamespacedHorizontalPodAutoscalerListParams) {
@@ -133221,11 +146379,21 @@ func unpackWatchAutoscalingV2beta2NamespacedHorizontalPodAutoscalerListParams(pa
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchAutoscalingV2beta2NamespacedHorizontalPodAutoscalerListParams(args [1]string, argsEscaped bool, r *http.Request) (params WatchAutoscalingV2beta2NamespacedHorizontalPodAutoscalerListParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -133681,6 +146849,27 @@ func decodeWatchAutoscalingV2beta2NamespacedHorizontalPodAutoscalerListParams(ar
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -133746,6 +146935,8 @@ type WatchBatchV1CronJobListForAllNamespacesParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchBatchV1CronJobListForAllNamespacesParams(packed middleware.Parameters) (params WatchBatchV1CronJobListForAllNamespacesParams) {
@@ -133839,11 +147030,21 @@ func unpackWatchBatchV1CronJobListForAllNamespacesParams(packed middleware.Param
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchBatchV1CronJobListForAllNamespacesParams(args [0]string, argsEscaped bool, r *http.Request) (params WatchBatchV1CronJobListForAllNamespacesParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -134254,6 +147455,27 @@ func decodeWatchBatchV1CronJobListForAllNamespacesParams(args [0]string, argsEsc
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -134319,6 +147541,8 @@ type WatchBatchV1JobListForAllNamespacesParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchBatchV1JobListForAllNamespacesParams(packed middleware.Parameters) (params WatchBatchV1JobListForAllNamespacesParams) {
@@ -134412,11 +147636,21 @@ func unpackWatchBatchV1JobListForAllNamespacesParams(packed middleware.Parameter
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchBatchV1JobListForAllNamespacesParams(args [0]string, argsEscaped bool, r *http.Request) (params WatchBatchV1JobListForAllNamespacesParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -134827,6 +148061,27 @@ func decodeWatchBatchV1JobListForAllNamespacesParams(args [0]string, argsEscaped
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -134896,6 +148151,8 @@ type WatchBatchV1NamespacedCronJobParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchBatchV1NamespacedCronJobParams(packed middleware.Parameters) (params WatchBatchV1NamespacedCronJobParams) {
@@ -135003,11 +148260,21 @@ func unpackWatchBatchV1NamespacedCronJobParams(packed middleware.Parameters) (pa
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchBatchV1NamespacedCronJobParams(args [2]string, argsEscaped bool, r *http.Request) (params WatchBatchV1NamespacedCronJobParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -135508,6 +148775,27 @@ func decodeWatchBatchV1NamespacedCronJobParams(args [2]string, argsEscaped bool,
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -135575,6 +148863,8 @@ type WatchBatchV1NamespacedCronJobListParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchBatchV1NamespacedCronJobListParams(packed middleware.Parameters) (params WatchBatchV1NamespacedCronJobListParams) {
@@ -135675,11 +148965,21 @@ func unpackWatchBatchV1NamespacedCronJobListParams(packed middleware.Parameters)
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchBatchV1NamespacedCronJobListParams(args [1]string, argsEscaped bool, r *http.Request) (params WatchBatchV1NamespacedCronJobListParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -136135,6 +149435,27 @@ func decodeWatchBatchV1NamespacedCronJobListParams(args [1]string, argsEscaped b
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -136204,6 +149525,8 @@ type WatchBatchV1NamespacedJobParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchBatchV1NamespacedJobParams(packed middleware.Parameters) (params WatchBatchV1NamespacedJobParams) {
@@ -136311,11 +149634,21 @@ func unpackWatchBatchV1NamespacedJobParams(packed middleware.Parameters) (params
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchBatchV1NamespacedJobParams(args [2]string, argsEscaped bool, r *http.Request) (params WatchBatchV1NamespacedJobParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -136816,6 +150149,27 @@ func decodeWatchBatchV1NamespacedJobParams(args [2]string, argsEscaped bool, r *
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -136883,6 +150237,8 @@ type WatchBatchV1NamespacedJobListParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchBatchV1NamespacedJobListParams(packed middleware.Parameters) (params WatchBatchV1NamespacedJobListParams) {
@@ -136983,11 +150339,21 @@ func unpackWatchBatchV1NamespacedJobListParams(packed middleware.Parameters) (pa
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchBatchV1NamespacedJobListParams(args [1]string, argsEscaped bool, r *http.Request) (params WatchBatchV1NamespacedJobListParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -137443,6 +150809,27 @@ func decodeWatchBatchV1NamespacedJobListParams(args [1]string, argsEscaped bool,
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -137508,6 +150895,8 @@ type WatchBatchV1beta1CronJobListForAllNamespacesParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchBatchV1beta1CronJobListForAllNamespacesParams(packed middleware.Parameters) (params WatchBatchV1beta1CronJobListForAllNamespacesParams) {
@@ -137601,11 +150990,21 @@ func unpackWatchBatchV1beta1CronJobListForAllNamespacesParams(packed middleware.
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchBatchV1beta1CronJobListForAllNamespacesParams(args [0]string, argsEscaped bool, r *http.Request) (params WatchBatchV1beta1CronJobListForAllNamespacesParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -138016,6 +151415,27 @@ func decodeWatchBatchV1beta1CronJobListForAllNamespacesParams(args [0]string, ar
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -138085,6 +151505,8 @@ type WatchBatchV1beta1NamespacedCronJobParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchBatchV1beta1NamespacedCronJobParams(packed middleware.Parameters) (params WatchBatchV1beta1NamespacedCronJobParams) {
@@ -138192,11 +151614,21 @@ func unpackWatchBatchV1beta1NamespacedCronJobParams(packed middleware.Parameters
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchBatchV1beta1NamespacedCronJobParams(args [2]string, argsEscaped bool, r *http.Request) (params WatchBatchV1beta1NamespacedCronJobParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -138697,6 +152129,27 @@ func decodeWatchBatchV1beta1NamespacedCronJobParams(args [2]string, argsEscaped 
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -138764,6 +152217,8 @@ type WatchBatchV1beta1NamespacedCronJobListParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchBatchV1beta1NamespacedCronJobListParams(packed middleware.Parameters) (params WatchBatchV1beta1NamespacedCronJobListParams) {
@@ -138864,11 +152319,21 @@ func unpackWatchBatchV1beta1NamespacedCronJobListParams(packed middleware.Parame
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchBatchV1beta1NamespacedCronJobListParams(args [1]string, argsEscaped bool, r *http.Request) (params WatchBatchV1beta1NamespacedCronJobListParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -139324,6 +152789,27 @@ func decodeWatchBatchV1beta1NamespacedCronJobListParams(args [1]string, argsEsca
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -139391,6 +152877,8 @@ type WatchCertificatesV1CertificateSigningRequestParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchCertificatesV1CertificateSigningRequestParams(packed middleware.Parameters) (params WatchCertificatesV1CertificateSigningRequestParams) {
@@ -139491,11 +152979,21 @@ func unpackWatchCertificatesV1CertificateSigningRequestParams(packed middleware.
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchCertificatesV1CertificateSigningRequestParams(args [1]string, argsEscaped bool, r *http.Request) (params WatchCertificatesV1CertificateSigningRequestParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -139951,6 +153449,27 @@ func decodeWatchCertificatesV1CertificateSigningRequestParams(args [1]string, ar
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -140016,6 +153535,8 @@ type WatchCertificatesV1CertificateSigningRequestListParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchCertificatesV1CertificateSigningRequestListParams(packed middleware.Parameters) (params WatchCertificatesV1CertificateSigningRequestListParams) {
@@ -140109,11 +153630,21 @@ func unpackWatchCertificatesV1CertificateSigningRequestListParams(packed middlew
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchCertificatesV1CertificateSigningRequestListParams(args [0]string, argsEscaped bool, r *http.Request) (params WatchCertificatesV1CertificateSigningRequestListParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -140524,6 +154055,27 @@ func decodeWatchCertificatesV1CertificateSigningRequestListParams(args [0]string
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -140589,6 +154141,8 @@ type WatchCoordinationV1LeaseListForAllNamespacesParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchCoordinationV1LeaseListForAllNamespacesParams(packed middleware.Parameters) (params WatchCoordinationV1LeaseListForAllNamespacesParams) {
@@ -140682,11 +154236,21 @@ func unpackWatchCoordinationV1LeaseListForAllNamespacesParams(packed middleware.
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchCoordinationV1LeaseListForAllNamespacesParams(args [0]string, argsEscaped bool, r *http.Request) (params WatchCoordinationV1LeaseListForAllNamespacesParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -141097,6 +154661,27 @@ func decodeWatchCoordinationV1LeaseListForAllNamespacesParams(args [0]string, ar
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -141166,6 +154751,8 @@ type WatchCoordinationV1NamespacedLeaseParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchCoordinationV1NamespacedLeaseParams(packed middleware.Parameters) (params WatchCoordinationV1NamespacedLeaseParams) {
@@ -141273,11 +154860,21 @@ func unpackWatchCoordinationV1NamespacedLeaseParams(packed middleware.Parameters
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchCoordinationV1NamespacedLeaseParams(args [2]string, argsEscaped bool, r *http.Request) (params WatchCoordinationV1NamespacedLeaseParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -141778,6 +155375,27 @@ func decodeWatchCoordinationV1NamespacedLeaseParams(args [2]string, argsEscaped 
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -141845,6 +155463,8 @@ type WatchCoordinationV1NamespacedLeaseListParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchCoordinationV1NamespacedLeaseListParams(packed middleware.Parameters) (params WatchCoordinationV1NamespacedLeaseListParams) {
@@ -141945,11 +155565,21 @@ func unpackWatchCoordinationV1NamespacedLeaseListParams(packed middleware.Parame
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchCoordinationV1NamespacedLeaseListParams(args [1]string, argsEscaped bool, r *http.Request) (params WatchCoordinationV1NamespacedLeaseListParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -142405,6 +156035,27 @@ func decodeWatchCoordinationV1NamespacedLeaseListParams(args [1]string, argsEsca
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -142470,6 +156121,8 @@ type WatchCoreV1ConfigMapListForAllNamespacesParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchCoreV1ConfigMapListForAllNamespacesParams(packed middleware.Parameters) (params WatchCoreV1ConfigMapListForAllNamespacesParams) {
@@ -142563,11 +156216,21 @@ func unpackWatchCoreV1ConfigMapListForAllNamespacesParams(packed middleware.Para
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchCoreV1ConfigMapListForAllNamespacesParams(args [0]string, argsEscaped bool, r *http.Request) (params WatchCoreV1ConfigMapListForAllNamespacesParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -142978,6 +156641,27 @@ func decodeWatchCoreV1ConfigMapListForAllNamespacesParams(args [0]string, argsEs
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -143043,6 +156727,8 @@ type WatchCoreV1EndpointsListForAllNamespacesParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchCoreV1EndpointsListForAllNamespacesParams(packed middleware.Parameters) (params WatchCoreV1EndpointsListForAllNamespacesParams) {
@@ -143136,11 +156822,21 @@ func unpackWatchCoreV1EndpointsListForAllNamespacesParams(packed middleware.Para
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchCoreV1EndpointsListForAllNamespacesParams(args [0]string, argsEscaped bool, r *http.Request) (params WatchCoreV1EndpointsListForAllNamespacesParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -143551,6 +157247,27 @@ func decodeWatchCoreV1EndpointsListForAllNamespacesParams(args [0]string, argsEs
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -143616,6 +157333,8 @@ type WatchCoreV1EventListForAllNamespacesParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchCoreV1EventListForAllNamespacesParams(packed middleware.Parameters) (params WatchCoreV1EventListForAllNamespacesParams) {
@@ -143709,11 +157428,21 @@ func unpackWatchCoreV1EventListForAllNamespacesParams(packed middleware.Paramete
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchCoreV1EventListForAllNamespacesParams(args [0]string, argsEscaped bool, r *http.Request) (params WatchCoreV1EventListForAllNamespacesParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -144124,6 +157853,27 @@ func decodeWatchCoreV1EventListForAllNamespacesParams(args [0]string, argsEscape
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -144189,6 +157939,8 @@ type WatchCoreV1LimitRangeListForAllNamespacesParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchCoreV1LimitRangeListForAllNamespacesParams(packed middleware.Parameters) (params WatchCoreV1LimitRangeListForAllNamespacesParams) {
@@ -144282,11 +158034,21 @@ func unpackWatchCoreV1LimitRangeListForAllNamespacesParams(packed middleware.Par
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchCoreV1LimitRangeListForAllNamespacesParams(args [0]string, argsEscaped bool, r *http.Request) (params WatchCoreV1LimitRangeListForAllNamespacesParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -144697,6 +158459,27 @@ func decodeWatchCoreV1LimitRangeListForAllNamespacesParams(args [0]string, argsE
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -144764,6 +158547,8 @@ type WatchCoreV1NamespaceParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchCoreV1NamespaceParams(packed middleware.Parameters) (params WatchCoreV1NamespaceParams) {
@@ -144864,11 +158649,21 @@ func unpackWatchCoreV1NamespaceParams(packed middleware.Parameters) (params Watc
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchCoreV1NamespaceParams(args [1]string, argsEscaped bool, r *http.Request) (params WatchCoreV1NamespaceParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -145324,6 +159119,27 @@ func decodeWatchCoreV1NamespaceParams(args [1]string, argsEscaped bool, r *http.
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -145389,6 +159205,8 @@ type WatchCoreV1NamespaceListParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchCoreV1NamespaceListParams(packed middleware.Parameters) (params WatchCoreV1NamespaceListParams) {
@@ -145482,11 +159300,21 @@ func unpackWatchCoreV1NamespaceListParams(packed middleware.Parameters) (params 
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchCoreV1NamespaceListParams(args [0]string, argsEscaped bool, r *http.Request) (params WatchCoreV1NamespaceListParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -145897,6 +159725,27 @@ func decodeWatchCoreV1NamespaceListParams(args [0]string, argsEscaped bool, r *h
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -145966,6 +159815,8 @@ type WatchCoreV1NamespacedConfigMapParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchCoreV1NamespacedConfigMapParams(packed middleware.Parameters) (params WatchCoreV1NamespacedConfigMapParams) {
@@ -146073,11 +159924,21 @@ func unpackWatchCoreV1NamespacedConfigMapParams(packed middleware.Parameters) (p
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchCoreV1NamespacedConfigMapParams(args [2]string, argsEscaped bool, r *http.Request) (params WatchCoreV1NamespacedConfigMapParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -146578,6 +160439,27 @@ func decodeWatchCoreV1NamespacedConfigMapParams(args [2]string, argsEscaped bool
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -146645,6 +160527,8 @@ type WatchCoreV1NamespacedConfigMapListParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchCoreV1NamespacedConfigMapListParams(packed middleware.Parameters) (params WatchCoreV1NamespacedConfigMapListParams) {
@@ -146745,11 +160629,21 @@ func unpackWatchCoreV1NamespacedConfigMapListParams(packed middleware.Parameters
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchCoreV1NamespacedConfigMapListParams(args [1]string, argsEscaped bool, r *http.Request) (params WatchCoreV1NamespacedConfigMapListParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -147205,6 +161099,27 @@ func decodeWatchCoreV1NamespacedConfigMapListParams(args [1]string, argsEscaped 
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -147274,6 +161189,8 @@ type WatchCoreV1NamespacedEndpointsParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchCoreV1NamespacedEndpointsParams(packed middleware.Parameters) (params WatchCoreV1NamespacedEndpointsParams) {
@@ -147381,11 +161298,21 @@ func unpackWatchCoreV1NamespacedEndpointsParams(packed middleware.Parameters) (p
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchCoreV1NamespacedEndpointsParams(args [2]string, argsEscaped bool, r *http.Request) (params WatchCoreV1NamespacedEndpointsParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -147886,6 +161813,27 @@ func decodeWatchCoreV1NamespacedEndpointsParams(args [2]string, argsEscaped bool
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -147953,6 +161901,8 @@ type WatchCoreV1NamespacedEndpointsListParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchCoreV1NamespacedEndpointsListParams(packed middleware.Parameters) (params WatchCoreV1NamespacedEndpointsListParams) {
@@ -148053,11 +162003,21 @@ func unpackWatchCoreV1NamespacedEndpointsListParams(packed middleware.Parameters
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchCoreV1NamespacedEndpointsListParams(args [1]string, argsEscaped bool, r *http.Request) (params WatchCoreV1NamespacedEndpointsListParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -148513,6 +162473,27 @@ func decodeWatchCoreV1NamespacedEndpointsListParams(args [1]string, argsEscaped 
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -148582,6 +162563,8 @@ type WatchCoreV1NamespacedEventParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchCoreV1NamespacedEventParams(packed middleware.Parameters) (params WatchCoreV1NamespacedEventParams) {
@@ -148689,11 +162672,21 @@ func unpackWatchCoreV1NamespacedEventParams(packed middleware.Parameters) (param
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchCoreV1NamespacedEventParams(args [2]string, argsEscaped bool, r *http.Request) (params WatchCoreV1NamespacedEventParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -149194,6 +163187,27 @@ func decodeWatchCoreV1NamespacedEventParams(args [2]string, argsEscaped bool, r 
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -149261,6 +163275,8 @@ type WatchCoreV1NamespacedEventListParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchCoreV1NamespacedEventListParams(packed middleware.Parameters) (params WatchCoreV1NamespacedEventListParams) {
@@ -149361,11 +163377,21 @@ func unpackWatchCoreV1NamespacedEventListParams(packed middleware.Parameters) (p
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchCoreV1NamespacedEventListParams(args [1]string, argsEscaped bool, r *http.Request) (params WatchCoreV1NamespacedEventListParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -149821,6 +163847,27 @@ func decodeWatchCoreV1NamespacedEventListParams(args [1]string, argsEscaped bool
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -149890,6 +163937,8 @@ type WatchCoreV1NamespacedLimitRangeParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchCoreV1NamespacedLimitRangeParams(packed middleware.Parameters) (params WatchCoreV1NamespacedLimitRangeParams) {
@@ -149997,11 +164046,21 @@ func unpackWatchCoreV1NamespacedLimitRangeParams(packed middleware.Parameters) (
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchCoreV1NamespacedLimitRangeParams(args [2]string, argsEscaped bool, r *http.Request) (params WatchCoreV1NamespacedLimitRangeParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -150502,6 +164561,27 @@ func decodeWatchCoreV1NamespacedLimitRangeParams(args [2]string, argsEscaped boo
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -150569,6 +164649,8 @@ type WatchCoreV1NamespacedLimitRangeListParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchCoreV1NamespacedLimitRangeListParams(packed middleware.Parameters) (params WatchCoreV1NamespacedLimitRangeListParams) {
@@ -150669,11 +164751,21 @@ func unpackWatchCoreV1NamespacedLimitRangeListParams(packed middleware.Parameter
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchCoreV1NamespacedLimitRangeListParams(args [1]string, argsEscaped bool, r *http.Request) (params WatchCoreV1NamespacedLimitRangeListParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -151129,6 +165221,27 @@ func decodeWatchCoreV1NamespacedLimitRangeListParams(args [1]string, argsEscaped
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -151198,6 +165311,8 @@ type WatchCoreV1NamespacedPersistentVolumeClaimParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchCoreV1NamespacedPersistentVolumeClaimParams(packed middleware.Parameters) (params WatchCoreV1NamespacedPersistentVolumeClaimParams) {
@@ -151305,11 +165420,21 @@ func unpackWatchCoreV1NamespacedPersistentVolumeClaimParams(packed middleware.Pa
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchCoreV1NamespacedPersistentVolumeClaimParams(args [2]string, argsEscaped bool, r *http.Request) (params WatchCoreV1NamespacedPersistentVolumeClaimParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -151810,6 +165935,27 @@ func decodeWatchCoreV1NamespacedPersistentVolumeClaimParams(args [2]string, args
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -151877,6 +166023,8 @@ type WatchCoreV1NamespacedPersistentVolumeClaimListParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchCoreV1NamespacedPersistentVolumeClaimListParams(packed middleware.Parameters) (params WatchCoreV1NamespacedPersistentVolumeClaimListParams) {
@@ -151977,11 +166125,21 @@ func unpackWatchCoreV1NamespacedPersistentVolumeClaimListParams(packed middlewar
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchCoreV1NamespacedPersistentVolumeClaimListParams(args [1]string, argsEscaped bool, r *http.Request) (params WatchCoreV1NamespacedPersistentVolumeClaimListParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -152437,6 +166595,27 @@ func decodeWatchCoreV1NamespacedPersistentVolumeClaimListParams(args [1]string, 
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -152506,6 +166685,8 @@ type WatchCoreV1NamespacedPodParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchCoreV1NamespacedPodParams(packed middleware.Parameters) (params WatchCoreV1NamespacedPodParams) {
@@ -152613,11 +166794,21 @@ func unpackWatchCoreV1NamespacedPodParams(packed middleware.Parameters) (params 
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchCoreV1NamespacedPodParams(args [2]string, argsEscaped bool, r *http.Request) (params WatchCoreV1NamespacedPodParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -153118,6 +167309,27 @@ func decodeWatchCoreV1NamespacedPodParams(args [2]string, argsEscaped bool, r *h
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -153185,6 +167397,8 @@ type WatchCoreV1NamespacedPodListParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchCoreV1NamespacedPodListParams(packed middleware.Parameters) (params WatchCoreV1NamespacedPodListParams) {
@@ -153285,11 +167499,21 @@ func unpackWatchCoreV1NamespacedPodListParams(packed middleware.Parameters) (par
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchCoreV1NamespacedPodListParams(args [1]string, argsEscaped bool, r *http.Request) (params WatchCoreV1NamespacedPodListParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -153745,6 +167969,27 @@ func decodeWatchCoreV1NamespacedPodListParams(args [1]string, argsEscaped bool, 
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -153814,6 +168059,8 @@ type WatchCoreV1NamespacedPodTemplateParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchCoreV1NamespacedPodTemplateParams(packed middleware.Parameters) (params WatchCoreV1NamespacedPodTemplateParams) {
@@ -153921,11 +168168,21 @@ func unpackWatchCoreV1NamespacedPodTemplateParams(packed middleware.Parameters) 
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchCoreV1NamespacedPodTemplateParams(args [2]string, argsEscaped bool, r *http.Request) (params WatchCoreV1NamespacedPodTemplateParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -154426,6 +168683,27 @@ func decodeWatchCoreV1NamespacedPodTemplateParams(args [2]string, argsEscaped bo
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -154493,6 +168771,8 @@ type WatchCoreV1NamespacedPodTemplateListParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchCoreV1NamespacedPodTemplateListParams(packed middleware.Parameters) (params WatchCoreV1NamespacedPodTemplateListParams) {
@@ -154593,11 +168873,21 @@ func unpackWatchCoreV1NamespacedPodTemplateListParams(packed middleware.Paramete
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchCoreV1NamespacedPodTemplateListParams(args [1]string, argsEscaped bool, r *http.Request) (params WatchCoreV1NamespacedPodTemplateListParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -155053,6 +169343,27 @@ func decodeWatchCoreV1NamespacedPodTemplateListParams(args [1]string, argsEscape
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -155122,6 +169433,8 @@ type WatchCoreV1NamespacedReplicationControllerParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchCoreV1NamespacedReplicationControllerParams(packed middleware.Parameters) (params WatchCoreV1NamespacedReplicationControllerParams) {
@@ -155229,11 +169542,21 @@ func unpackWatchCoreV1NamespacedReplicationControllerParams(packed middleware.Pa
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchCoreV1NamespacedReplicationControllerParams(args [2]string, argsEscaped bool, r *http.Request) (params WatchCoreV1NamespacedReplicationControllerParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -155734,6 +170057,27 @@ func decodeWatchCoreV1NamespacedReplicationControllerParams(args [2]string, args
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -155801,6 +170145,8 @@ type WatchCoreV1NamespacedReplicationControllerListParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchCoreV1NamespacedReplicationControllerListParams(packed middleware.Parameters) (params WatchCoreV1NamespacedReplicationControllerListParams) {
@@ -155901,11 +170247,21 @@ func unpackWatchCoreV1NamespacedReplicationControllerListParams(packed middlewar
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchCoreV1NamespacedReplicationControllerListParams(args [1]string, argsEscaped bool, r *http.Request) (params WatchCoreV1NamespacedReplicationControllerListParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -156361,6 +170717,27 @@ func decodeWatchCoreV1NamespacedReplicationControllerListParams(args [1]string, 
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -156430,6 +170807,8 @@ type WatchCoreV1NamespacedResourceQuotaParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchCoreV1NamespacedResourceQuotaParams(packed middleware.Parameters) (params WatchCoreV1NamespacedResourceQuotaParams) {
@@ -156537,11 +170916,21 @@ func unpackWatchCoreV1NamespacedResourceQuotaParams(packed middleware.Parameters
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchCoreV1NamespacedResourceQuotaParams(args [2]string, argsEscaped bool, r *http.Request) (params WatchCoreV1NamespacedResourceQuotaParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -157042,6 +171431,27 @@ func decodeWatchCoreV1NamespacedResourceQuotaParams(args [2]string, argsEscaped 
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -157109,6 +171519,8 @@ type WatchCoreV1NamespacedResourceQuotaListParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchCoreV1NamespacedResourceQuotaListParams(packed middleware.Parameters) (params WatchCoreV1NamespacedResourceQuotaListParams) {
@@ -157209,11 +171621,21 @@ func unpackWatchCoreV1NamespacedResourceQuotaListParams(packed middleware.Parame
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchCoreV1NamespacedResourceQuotaListParams(args [1]string, argsEscaped bool, r *http.Request) (params WatchCoreV1NamespacedResourceQuotaListParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -157669,6 +172091,27 @@ func decodeWatchCoreV1NamespacedResourceQuotaListParams(args [1]string, argsEsca
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -157738,6 +172181,8 @@ type WatchCoreV1NamespacedSecretParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchCoreV1NamespacedSecretParams(packed middleware.Parameters) (params WatchCoreV1NamespacedSecretParams) {
@@ -157845,11 +172290,21 @@ func unpackWatchCoreV1NamespacedSecretParams(packed middleware.Parameters) (para
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchCoreV1NamespacedSecretParams(args [2]string, argsEscaped bool, r *http.Request) (params WatchCoreV1NamespacedSecretParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -158350,6 +172805,27 @@ func decodeWatchCoreV1NamespacedSecretParams(args [2]string, argsEscaped bool, r
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -158417,6 +172893,8 @@ type WatchCoreV1NamespacedSecretListParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchCoreV1NamespacedSecretListParams(packed middleware.Parameters) (params WatchCoreV1NamespacedSecretListParams) {
@@ -158517,11 +172995,21 @@ func unpackWatchCoreV1NamespacedSecretListParams(packed middleware.Parameters) (
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchCoreV1NamespacedSecretListParams(args [1]string, argsEscaped bool, r *http.Request) (params WatchCoreV1NamespacedSecretListParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -158977,6 +173465,27 @@ func decodeWatchCoreV1NamespacedSecretListParams(args [1]string, argsEscaped boo
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -159046,6 +173555,8 @@ type WatchCoreV1NamespacedServiceParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchCoreV1NamespacedServiceParams(packed middleware.Parameters) (params WatchCoreV1NamespacedServiceParams) {
@@ -159153,11 +173664,21 @@ func unpackWatchCoreV1NamespacedServiceParams(packed middleware.Parameters) (par
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchCoreV1NamespacedServiceParams(args [2]string, argsEscaped bool, r *http.Request) (params WatchCoreV1NamespacedServiceParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -159658,6 +174179,27 @@ func decodeWatchCoreV1NamespacedServiceParams(args [2]string, argsEscaped bool, 
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -159727,6 +174269,8 @@ type WatchCoreV1NamespacedServiceAccountParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchCoreV1NamespacedServiceAccountParams(packed middleware.Parameters) (params WatchCoreV1NamespacedServiceAccountParams) {
@@ -159834,11 +174378,21 @@ func unpackWatchCoreV1NamespacedServiceAccountParams(packed middleware.Parameter
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchCoreV1NamespacedServiceAccountParams(args [2]string, argsEscaped bool, r *http.Request) (params WatchCoreV1NamespacedServiceAccountParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -160339,6 +174893,27 @@ func decodeWatchCoreV1NamespacedServiceAccountParams(args [2]string, argsEscaped
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -160406,6 +174981,8 @@ type WatchCoreV1NamespacedServiceAccountListParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchCoreV1NamespacedServiceAccountListParams(packed middleware.Parameters) (params WatchCoreV1NamespacedServiceAccountListParams) {
@@ -160506,11 +175083,21 @@ func unpackWatchCoreV1NamespacedServiceAccountListParams(packed middleware.Param
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchCoreV1NamespacedServiceAccountListParams(args [1]string, argsEscaped bool, r *http.Request) (params WatchCoreV1NamespacedServiceAccountListParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -160966,6 +175553,27 @@ func decodeWatchCoreV1NamespacedServiceAccountListParams(args [1]string, argsEsc
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -161033,6 +175641,8 @@ type WatchCoreV1NamespacedServiceListParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchCoreV1NamespacedServiceListParams(packed middleware.Parameters) (params WatchCoreV1NamespacedServiceListParams) {
@@ -161133,11 +175743,21 @@ func unpackWatchCoreV1NamespacedServiceListParams(packed middleware.Parameters) 
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchCoreV1NamespacedServiceListParams(args [1]string, argsEscaped bool, r *http.Request) (params WatchCoreV1NamespacedServiceListParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -161593,6 +176213,27 @@ func decodeWatchCoreV1NamespacedServiceListParams(args [1]string, argsEscaped bo
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -161660,6 +176301,8 @@ type WatchCoreV1NodeParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchCoreV1NodeParams(packed middleware.Parameters) (params WatchCoreV1NodeParams) {
@@ -161760,11 +176403,21 @@ func unpackWatchCoreV1NodeParams(packed middleware.Parameters) (params WatchCore
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchCoreV1NodeParams(args [1]string, argsEscaped bool, r *http.Request) (params WatchCoreV1NodeParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -162220,6 +176873,27 @@ func decodeWatchCoreV1NodeParams(args [1]string, argsEscaped bool, r *http.Reque
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -162285,6 +176959,8 @@ type WatchCoreV1NodeListParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchCoreV1NodeListParams(packed middleware.Parameters) (params WatchCoreV1NodeListParams) {
@@ -162378,11 +177054,21 @@ func unpackWatchCoreV1NodeListParams(packed middleware.Parameters) (params Watch
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchCoreV1NodeListParams(args [0]string, argsEscaped bool, r *http.Request) (params WatchCoreV1NodeListParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -162793,6 +177479,27 @@ func decodeWatchCoreV1NodeListParams(args [0]string, argsEscaped bool, r *http.R
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -162860,6 +177567,8 @@ type WatchCoreV1PersistentVolumeParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchCoreV1PersistentVolumeParams(packed middleware.Parameters) (params WatchCoreV1PersistentVolumeParams) {
@@ -162960,11 +177669,21 @@ func unpackWatchCoreV1PersistentVolumeParams(packed middleware.Parameters) (para
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchCoreV1PersistentVolumeParams(args [1]string, argsEscaped bool, r *http.Request) (params WatchCoreV1PersistentVolumeParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -163420,6 +178139,27 @@ func decodeWatchCoreV1PersistentVolumeParams(args [1]string, argsEscaped bool, r
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -163485,6 +178225,8 @@ type WatchCoreV1PersistentVolumeClaimListForAllNamespacesParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchCoreV1PersistentVolumeClaimListForAllNamespacesParams(packed middleware.Parameters) (params WatchCoreV1PersistentVolumeClaimListForAllNamespacesParams) {
@@ -163578,11 +178320,21 @@ func unpackWatchCoreV1PersistentVolumeClaimListForAllNamespacesParams(packed mid
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchCoreV1PersistentVolumeClaimListForAllNamespacesParams(args [0]string, argsEscaped bool, r *http.Request) (params WatchCoreV1PersistentVolumeClaimListForAllNamespacesParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -163993,6 +178745,27 @@ func decodeWatchCoreV1PersistentVolumeClaimListForAllNamespacesParams(args [0]st
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -164058,6 +178831,8 @@ type WatchCoreV1PersistentVolumeListParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchCoreV1PersistentVolumeListParams(packed middleware.Parameters) (params WatchCoreV1PersistentVolumeListParams) {
@@ -164151,11 +178926,21 @@ func unpackWatchCoreV1PersistentVolumeListParams(packed middleware.Parameters) (
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchCoreV1PersistentVolumeListParams(args [0]string, argsEscaped bool, r *http.Request) (params WatchCoreV1PersistentVolumeListParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -164566,6 +179351,27 @@ func decodeWatchCoreV1PersistentVolumeListParams(args [0]string, argsEscaped boo
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -164631,6 +179437,8 @@ type WatchCoreV1PodListForAllNamespacesParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchCoreV1PodListForAllNamespacesParams(packed middleware.Parameters) (params WatchCoreV1PodListForAllNamespacesParams) {
@@ -164724,11 +179532,21 @@ func unpackWatchCoreV1PodListForAllNamespacesParams(packed middleware.Parameters
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchCoreV1PodListForAllNamespacesParams(args [0]string, argsEscaped bool, r *http.Request) (params WatchCoreV1PodListForAllNamespacesParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -165139,6 +179957,27 @@ func decodeWatchCoreV1PodListForAllNamespacesParams(args [0]string, argsEscaped 
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -165204,6 +180043,8 @@ type WatchCoreV1PodTemplateListForAllNamespacesParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchCoreV1PodTemplateListForAllNamespacesParams(packed middleware.Parameters) (params WatchCoreV1PodTemplateListForAllNamespacesParams) {
@@ -165297,11 +180138,21 @@ func unpackWatchCoreV1PodTemplateListForAllNamespacesParams(packed middleware.Pa
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchCoreV1PodTemplateListForAllNamespacesParams(args [0]string, argsEscaped bool, r *http.Request) (params WatchCoreV1PodTemplateListForAllNamespacesParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -165712,6 +180563,27 @@ func decodeWatchCoreV1PodTemplateListForAllNamespacesParams(args [0]string, args
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -165777,6 +180649,8 @@ type WatchCoreV1ReplicationControllerListForAllNamespacesParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchCoreV1ReplicationControllerListForAllNamespacesParams(packed middleware.Parameters) (params WatchCoreV1ReplicationControllerListForAllNamespacesParams) {
@@ -165870,11 +180744,21 @@ func unpackWatchCoreV1ReplicationControllerListForAllNamespacesParams(packed mid
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchCoreV1ReplicationControllerListForAllNamespacesParams(args [0]string, argsEscaped bool, r *http.Request) (params WatchCoreV1ReplicationControllerListForAllNamespacesParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -166285,6 +181169,27 @@ func decodeWatchCoreV1ReplicationControllerListForAllNamespacesParams(args [0]st
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -166350,6 +181255,8 @@ type WatchCoreV1ResourceQuotaListForAllNamespacesParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchCoreV1ResourceQuotaListForAllNamespacesParams(packed middleware.Parameters) (params WatchCoreV1ResourceQuotaListForAllNamespacesParams) {
@@ -166443,11 +181350,21 @@ func unpackWatchCoreV1ResourceQuotaListForAllNamespacesParams(packed middleware.
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchCoreV1ResourceQuotaListForAllNamespacesParams(args [0]string, argsEscaped bool, r *http.Request) (params WatchCoreV1ResourceQuotaListForAllNamespacesParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -166858,6 +181775,27 @@ func decodeWatchCoreV1ResourceQuotaListForAllNamespacesParams(args [0]string, ar
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -166923,6 +181861,8 @@ type WatchCoreV1SecretListForAllNamespacesParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchCoreV1SecretListForAllNamespacesParams(packed middleware.Parameters) (params WatchCoreV1SecretListForAllNamespacesParams) {
@@ -167016,11 +181956,21 @@ func unpackWatchCoreV1SecretListForAllNamespacesParams(packed middleware.Paramet
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchCoreV1SecretListForAllNamespacesParams(args [0]string, argsEscaped bool, r *http.Request) (params WatchCoreV1SecretListForAllNamespacesParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -167431,6 +182381,27 @@ func decodeWatchCoreV1SecretListForAllNamespacesParams(args [0]string, argsEscap
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -167496,6 +182467,8 @@ type WatchCoreV1ServiceAccountListForAllNamespacesParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchCoreV1ServiceAccountListForAllNamespacesParams(packed middleware.Parameters) (params WatchCoreV1ServiceAccountListForAllNamespacesParams) {
@@ -167589,11 +182562,21 @@ func unpackWatchCoreV1ServiceAccountListForAllNamespacesParams(packed middleware
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchCoreV1ServiceAccountListForAllNamespacesParams(args [0]string, argsEscaped bool, r *http.Request) (params WatchCoreV1ServiceAccountListForAllNamespacesParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -168004,6 +182987,27 @@ func decodeWatchCoreV1ServiceAccountListForAllNamespacesParams(args [0]string, a
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -168069,6 +183073,8 @@ type WatchCoreV1ServiceListForAllNamespacesParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchCoreV1ServiceListForAllNamespacesParams(packed middleware.Parameters) (params WatchCoreV1ServiceListForAllNamespacesParams) {
@@ -168162,11 +183168,21 @@ func unpackWatchCoreV1ServiceListForAllNamespacesParams(packed middleware.Parame
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchCoreV1ServiceListForAllNamespacesParams(args [0]string, argsEscaped bool, r *http.Request) (params WatchCoreV1ServiceListForAllNamespacesParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -168577,6 +183593,27 @@ func decodeWatchCoreV1ServiceListForAllNamespacesParams(args [0]string, argsEsca
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -168642,6 +183679,8 @@ type WatchDiscoveryV1EndpointSliceListForAllNamespacesParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchDiscoveryV1EndpointSliceListForAllNamespacesParams(packed middleware.Parameters) (params WatchDiscoveryV1EndpointSliceListForAllNamespacesParams) {
@@ -168735,11 +183774,21 @@ func unpackWatchDiscoveryV1EndpointSliceListForAllNamespacesParams(packed middle
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchDiscoveryV1EndpointSliceListForAllNamespacesParams(args [0]string, argsEscaped bool, r *http.Request) (params WatchDiscoveryV1EndpointSliceListForAllNamespacesParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -169150,6 +184199,27 @@ func decodeWatchDiscoveryV1EndpointSliceListForAllNamespacesParams(args [0]strin
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -169219,6 +184289,8 @@ type WatchDiscoveryV1NamespacedEndpointSliceParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchDiscoveryV1NamespacedEndpointSliceParams(packed middleware.Parameters) (params WatchDiscoveryV1NamespacedEndpointSliceParams) {
@@ -169326,11 +184398,21 @@ func unpackWatchDiscoveryV1NamespacedEndpointSliceParams(packed middleware.Param
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchDiscoveryV1NamespacedEndpointSliceParams(args [2]string, argsEscaped bool, r *http.Request) (params WatchDiscoveryV1NamespacedEndpointSliceParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -169831,6 +184913,27 @@ func decodeWatchDiscoveryV1NamespacedEndpointSliceParams(args [2]string, argsEsc
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -169898,6 +185001,8 @@ type WatchDiscoveryV1NamespacedEndpointSliceListParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchDiscoveryV1NamespacedEndpointSliceListParams(packed middleware.Parameters) (params WatchDiscoveryV1NamespacedEndpointSliceListParams) {
@@ -169998,11 +185103,21 @@ func unpackWatchDiscoveryV1NamespacedEndpointSliceListParams(packed middleware.P
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchDiscoveryV1NamespacedEndpointSliceListParams(args [1]string, argsEscaped bool, r *http.Request) (params WatchDiscoveryV1NamespacedEndpointSliceListParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -170458,6 +185573,27 @@ func decodeWatchDiscoveryV1NamespacedEndpointSliceListParams(args [1]string, arg
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -170523,6 +185659,8 @@ type WatchDiscoveryV1beta1EndpointSliceListForAllNamespacesParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchDiscoveryV1beta1EndpointSliceListForAllNamespacesParams(packed middleware.Parameters) (params WatchDiscoveryV1beta1EndpointSliceListForAllNamespacesParams) {
@@ -170616,11 +185754,21 @@ func unpackWatchDiscoveryV1beta1EndpointSliceListForAllNamespacesParams(packed m
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchDiscoveryV1beta1EndpointSliceListForAllNamespacesParams(args [0]string, argsEscaped bool, r *http.Request) (params WatchDiscoveryV1beta1EndpointSliceListForAllNamespacesParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -171031,6 +186179,27 @@ func decodeWatchDiscoveryV1beta1EndpointSliceListForAllNamespacesParams(args [0]
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -171100,6 +186269,8 @@ type WatchDiscoveryV1beta1NamespacedEndpointSliceParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchDiscoveryV1beta1NamespacedEndpointSliceParams(packed middleware.Parameters) (params WatchDiscoveryV1beta1NamespacedEndpointSliceParams) {
@@ -171207,11 +186378,21 @@ func unpackWatchDiscoveryV1beta1NamespacedEndpointSliceParams(packed middleware.
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchDiscoveryV1beta1NamespacedEndpointSliceParams(args [2]string, argsEscaped bool, r *http.Request) (params WatchDiscoveryV1beta1NamespacedEndpointSliceParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -171712,6 +186893,27 @@ func decodeWatchDiscoveryV1beta1NamespacedEndpointSliceParams(args [2]string, ar
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -171779,6 +186981,8 @@ type WatchDiscoveryV1beta1NamespacedEndpointSliceListParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchDiscoveryV1beta1NamespacedEndpointSliceListParams(packed middleware.Parameters) (params WatchDiscoveryV1beta1NamespacedEndpointSliceListParams) {
@@ -171879,11 +187083,21 @@ func unpackWatchDiscoveryV1beta1NamespacedEndpointSliceListParams(packed middlew
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchDiscoveryV1beta1NamespacedEndpointSliceListParams(args [1]string, argsEscaped bool, r *http.Request) (params WatchDiscoveryV1beta1NamespacedEndpointSliceListParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -172339,6 +187553,27 @@ func decodeWatchDiscoveryV1beta1NamespacedEndpointSliceListParams(args [1]string
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -172404,6 +187639,8 @@ type WatchEventsV1EventListForAllNamespacesParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchEventsV1EventListForAllNamespacesParams(packed middleware.Parameters) (params WatchEventsV1EventListForAllNamespacesParams) {
@@ -172497,11 +187734,21 @@ func unpackWatchEventsV1EventListForAllNamespacesParams(packed middleware.Parame
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchEventsV1EventListForAllNamespacesParams(args [0]string, argsEscaped bool, r *http.Request) (params WatchEventsV1EventListForAllNamespacesParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -172912,6 +188159,27 @@ func decodeWatchEventsV1EventListForAllNamespacesParams(args [0]string, argsEsca
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -172981,6 +188249,8 @@ type WatchEventsV1NamespacedEventParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchEventsV1NamespacedEventParams(packed middleware.Parameters) (params WatchEventsV1NamespacedEventParams) {
@@ -173088,11 +188358,21 @@ func unpackWatchEventsV1NamespacedEventParams(packed middleware.Parameters) (par
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchEventsV1NamespacedEventParams(args [2]string, argsEscaped bool, r *http.Request) (params WatchEventsV1NamespacedEventParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -173593,6 +188873,27 @@ func decodeWatchEventsV1NamespacedEventParams(args [2]string, argsEscaped bool, 
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -173660,6 +188961,8 @@ type WatchEventsV1NamespacedEventListParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchEventsV1NamespacedEventListParams(packed middleware.Parameters) (params WatchEventsV1NamespacedEventListParams) {
@@ -173760,11 +189063,21 @@ func unpackWatchEventsV1NamespacedEventListParams(packed middleware.Parameters) 
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchEventsV1NamespacedEventListParams(args [1]string, argsEscaped bool, r *http.Request) (params WatchEventsV1NamespacedEventListParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -174220,6 +189533,27 @@ func decodeWatchEventsV1NamespacedEventListParams(args [1]string, argsEscaped bo
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -174285,6 +189619,8 @@ type WatchEventsV1beta1EventListForAllNamespacesParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchEventsV1beta1EventListForAllNamespacesParams(packed middleware.Parameters) (params WatchEventsV1beta1EventListForAllNamespacesParams) {
@@ -174378,11 +189714,21 @@ func unpackWatchEventsV1beta1EventListForAllNamespacesParams(packed middleware.P
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchEventsV1beta1EventListForAllNamespacesParams(args [0]string, argsEscaped bool, r *http.Request) (params WatchEventsV1beta1EventListForAllNamespacesParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -174793,6 +190139,27 @@ func decodeWatchEventsV1beta1EventListForAllNamespacesParams(args [0]string, arg
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -174862,6 +190229,8 @@ type WatchEventsV1beta1NamespacedEventParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchEventsV1beta1NamespacedEventParams(packed middleware.Parameters) (params WatchEventsV1beta1NamespacedEventParams) {
@@ -174969,11 +190338,21 @@ func unpackWatchEventsV1beta1NamespacedEventParams(packed middleware.Parameters)
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchEventsV1beta1NamespacedEventParams(args [2]string, argsEscaped bool, r *http.Request) (params WatchEventsV1beta1NamespacedEventParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -175474,6 +190853,27 @@ func decodeWatchEventsV1beta1NamespacedEventParams(args [2]string, argsEscaped b
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -175541,6 +190941,8 @@ type WatchEventsV1beta1NamespacedEventListParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchEventsV1beta1NamespacedEventListParams(packed middleware.Parameters) (params WatchEventsV1beta1NamespacedEventListParams) {
@@ -175641,11 +191043,21 @@ func unpackWatchEventsV1beta1NamespacedEventListParams(packed middleware.Paramet
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchEventsV1beta1NamespacedEventListParams(args [1]string, argsEscaped bool, r *http.Request) (params WatchEventsV1beta1NamespacedEventListParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -176101,6 +191513,27 @@ func decodeWatchEventsV1beta1NamespacedEventListParams(args [1]string, argsEscap
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -176168,6 +191601,8 @@ type WatchFlowcontrolApiserverV1beta1FlowSchemaParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchFlowcontrolApiserverV1beta1FlowSchemaParams(packed middleware.Parameters) (params WatchFlowcontrolApiserverV1beta1FlowSchemaParams) {
@@ -176268,11 +191703,21 @@ func unpackWatchFlowcontrolApiserverV1beta1FlowSchemaParams(packed middleware.Pa
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchFlowcontrolApiserverV1beta1FlowSchemaParams(args [1]string, argsEscaped bool, r *http.Request) (params WatchFlowcontrolApiserverV1beta1FlowSchemaParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -176728,6 +192173,27 @@ func decodeWatchFlowcontrolApiserverV1beta1FlowSchemaParams(args [1]string, args
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -176793,6 +192259,8 @@ type WatchFlowcontrolApiserverV1beta1FlowSchemaListParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchFlowcontrolApiserverV1beta1FlowSchemaListParams(packed middleware.Parameters) (params WatchFlowcontrolApiserverV1beta1FlowSchemaListParams) {
@@ -176886,11 +192354,21 @@ func unpackWatchFlowcontrolApiserverV1beta1FlowSchemaListParams(packed middlewar
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchFlowcontrolApiserverV1beta1FlowSchemaListParams(args [0]string, argsEscaped bool, r *http.Request) (params WatchFlowcontrolApiserverV1beta1FlowSchemaListParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -177301,6 +192779,27 @@ func decodeWatchFlowcontrolApiserverV1beta1FlowSchemaListParams(args [0]string, 
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -177368,6 +192867,8 @@ type WatchFlowcontrolApiserverV1beta1PriorityLevelConfigurationParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchFlowcontrolApiserverV1beta1PriorityLevelConfigurationParams(packed middleware.Parameters) (params WatchFlowcontrolApiserverV1beta1PriorityLevelConfigurationParams) {
@@ -177468,11 +192969,21 @@ func unpackWatchFlowcontrolApiserverV1beta1PriorityLevelConfigurationParams(pack
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchFlowcontrolApiserverV1beta1PriorityLevelConfigurationParams(args [1]string, argsEscaped bool, r *http.Request) (params WatchFlowcontrolApiserverV1beta1PriorityLevelConfigurationParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -177928,6 +193439,27 @@ func decodeWatchFlowcontrolApiserverV1beta1PriorityLevelConfigurationParams(args
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -177993,6 +193525,8 @@ type WatchFlowcontrolApiserverV1beta1PriorityLevelConfigurationListParams struct
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchFlowcontrolApiserverV1beta1PriorityLevelConfigurationListParams(packed middleware.Parameters) (params WatchFlowcontrolApiserverV1beta1PriorityLevelConfigurationListParams) {
@@ -178086,11 +193620,21 @@ func unpackWatchFlowcontrolApiserverV1beta1PriorityLevelConfigurationListParams(
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchFlowcontrolApiserverV1beta1PriorityLevelConfigurationListParams(args [0]string, argsEscaped bool, r *http.Request) (params WatchFlowcontrolApiserverV1beta1PriorityLevelConfigurationListParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -178501,6 +194045,27 @@ func decodeWatchFlowcontrolApiserverV1beta1PriorityLevelConfigurationListParams(
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -178568,6 +194133,8 @@ type WatchFlowcontrolApiserverV1beta2FlowSchemaParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchFlowcontrolApiserverV1beta2FlowSchemaParams(packed middleware.Parameters) (params WatchFlowcontrolApiserverV1beta2FlowSchemaParams) {
@@ -178668,11 +194235,21 @@ func unpackWatchFlowcontrolApiserverV1beta2FlowSchemaParams(packed middleware.Pa
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchFlowcontrolApiserverV1beta2FlowSchemaParams(args [1]string, argsEscaped bool, r *http.Request) (params WatchFlowcontrolApiserverV1beta2FlowSchemaParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -179128,6 +194705,27 @@ func decodeWatchFlowcontrolApiserverV1beta2FlowSchemaParams(args [1]string, args
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -179193,6 +194791,8 @@ type WatchFlowcontrolApiserverV1beta2FlowSchemaListParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchFlowcontrolApiserverV1beta2FlowSchemaListParams(packed middleware.Parameters) (params WatchFlowcontrolApiserverV1beta2FlowSchemaListParams) {
@@ -179286,11 +194886,21 @@ func unpackWatchFlowcontrolApiserverV1beta2FlowSchemaListParams(packed middlewar
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchFlowcontrolApiserverV1beta2FlowSchemaListParams(args [0]string, argsEscaped bool, r *http.Request) (params WatchFlowcontrolApiserverV1beta2FlowSchemaListParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -179701,6 +195311,27 @@ func decodeWatchFlowcontrolApiserverV1beta2FlowSchemaListParams(args [0]string, 
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -179768,6 +195399,8 @@ type WatchFlowcontrolApiserverV1beta2PriorityLevelConfigurationParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchFlowcontrolApiserverV1beta2PriorityLevelConfigurationParams(packed middleware.Parameters) (params WatchFlowcontrolApiserverV1beta2PriorityLevelConfigurationParams) {
@@ -179868,11 +195501,21 @@ func unpackWatchFlowcontrolApiserverV1beta2PriorityLevelConfigurationParams(pack
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchFlowcontrolApiserverV1beta2PriorityLevelConfigurationParams(args [1]string, argsEscaped bool, r *http.Request) (params WatchFlowcontrolApiserverV1beta2PriorityLevelConfigurationParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -180328,6 +195971,27 @@ func decodeWatchFlowcontrolApiserverV1beta2PriorityLevelConfigurationParams(args
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -180393,6 +196057,8 @@ type WatchFlowcontrolApiserverV1beta2PriorityLevelConfigurationListParams struct
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchFlowcontrolApiserverV1beta2PriorityLevelConfigurationListParams(packed middleware.Parameters) (params WatchFlowcontrolApiserverV1beta2PriorityLevelConfigurationListParams) {
@@ -180486,11 +196152,21 @@ func unpackWatchFlowcontrolApiserverV1beta2PriorityLevelConfigurationListParams(
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchFlowcontrolApiserverV1beta2PriorityLevelConfigurationListParams(args [0]string, argsEscaped bool, r *http.Request) (params WatchFlowcontrolApiserverV1beta2PriorityLevelConfigurationListParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -180901,6 +196577,27 @@ func decodeWatchFlowcontrolApiserverV1beta2PriorityLevelConfigurationListParams(
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -180968,6 +196665,8 @@ type WatchInternalApiserverV1alpha1StorageVersionParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchInternalApiserverV1alpha1StorageVersionParams(packed middleware.Parameters) (params WatchInternalApiserverV1alpha1StorageVersionParams) {
@@ -181068,11 +196767,21 @@ func unpackWatchInternalApiserverV1alpha1StorageVersionParams(packed middleware.
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchInternalApiserverV1alpha1StorageVersionParams(args [1]string, argsEscaped bool, r *http.Request) (params WatchInternalApiserverV1alpha1StorageVersionParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -181528,6 +197237,27 @@ func decodeWatchInternalApiserverV1alpha1StorageVersionParams(args [1]string, ar
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -181593,6 +197323,8 @@ type WatchInternalApiserverV1alpha1StorageVersionListParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchInternalApiserverV1alpha1StorageVersionListParams(packed middleware.Parameters) (params WatchInternalApiserverV1alpha1StorageVersionListParams) {
@@ -181686,11 +197418,21 @@ func unpackWatchInternalApiserverV1alpha1StorageVersionListParams(packed middlew
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchInternalApiserverV1alpha1StorageVersionListParams(args [0]string, argsEscaped bool, r *http.Request) (params WatchInternalApiserverV1alpha1StorageVersionListParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -182101,6 +197843,27 @@ func decodeWatchInternalApiserverV1alpha1StorageVersionListParams(args [0]string
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -182168,6 +197931,8 @@ type WatchNetworkingV1IngressClassParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchNetworkingV1IngressClassParams(packed middleware.Parameters) (params WatchNetworkingV1IngressClassParams) {
@@ -182268,11 +198033,21 @@ func unpackWatchNetworkingV1IngressClassParams(packed middleware.Parameters) (pa
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchNetworkingV1IngressClassParams(args [1]string, argsEscaped bool, r *http.Request) (params WatchNetworkingV1IngressClassParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -182728,6 +198503,27 @@ func decodeWatchNetworkingV1IngressClassParams(args [1]string, argsEscaped bool,
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -182793,6 +198589,8 @@ type WatchNetworkingV1IngressClassListParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchNetworkingV1IngressClassListParams(packed middleware.Parameters) (params WatchNetworkingV1IngressClassListParams) {
@@ -182886,11 +198684,21 @@ func unpackWatchNetworkingV1IngressClassListParams(packed middleware.Parameters)
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchNetworkingV1IngressClassListParams(args [0]string, argsEscaped bool, r *http.Request) (params WatchNetworkingV1IngressClassListParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -183301,6 +199109,27 @@ func decodeWatchNetworkingV1IngressClassListParams(args [0]string, argsEscaped b
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -183366,6 +199195,8 @@ type WatchNetworkingV1IngressListForAllNamespacesParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchNetworkingV1IngressListForAllNamespacesParams(packed middleware.Parameters) (params WatchNetworkingV1IngressListForAllNamespacesParams) {
@@ -183459,11 +199290,21 @@ func unpackWatchNetworkingV1IngressListForAllNamespacesParams(packed middleware.
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchNetworkingV1IngressListForAllNamespacesParams(args [0]string, argsEscaped bool, r *http.Request) (params WatchNetworkingV1IngressListForAllNamespacesParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -183874,6 +199715,27 @@ func decodeWatchNetworkingV1IngressListForAllNamespacesParams(args [0]string, ar
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -183943,6 +199805,8 @@ type WatchNetworkingV1NamespacedIngressParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchNetworkingV1NamespacedIngressParams(packed middleware.Parameters) (params WatchNetworkingV1NamespacedIngressParams) {
@@ -184050,11 +199914,21 @@ func unpackWatchNetworkingV1NamespacedIngressParams(packed middleware.Parameters
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchNetworkingV1NamespacedIngressParams(args [2]string, argsEscaped bool, r *http.Request) (params WatchNetworkingV1NamespacedIngressParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -184555,6 +200429,27 @@ func decodeWatchNetworkingV1NamespacedIngressParams(args [2]string, argsEscaped 
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -184622,6 +200517,8 @@ type WatchNetworkingV1NamespacedIngressListParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchNetworkingV1NamespacedIngressListParams(packed middleware.Parameters) (params WatchNetworkingV1NamespacedIngressListParams) {
@@ -184722,11 +200619,21 @@ func unpackWatchNetworkingV1NamespacedIngressListParams(packed middleware.Parame
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchNetworkingV1NamespacedIngressListParams(args [1]string, argsEscaped bool, r *http.Request) (params WatchNetworkingV1NamespacedIngressListParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -185182,6 +201089,27 @@ func decodeWatchNetworkingV1NamespacedIngressListParams(args [1]string, argsEsca
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -185251,6 +201179,8 @@ type WatchNetworkingV1NamespacedNetworkPolicyParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchNetworkingV1NamespacedNetworkPolicyParams(packed middleware.Parameters) (params WatchNetworkingV1NamespacedNetworkPolicyParams) {
@@ -185358,11 +201288,21 @@ func unpackWatchNetworkingV1NamespacedNetworkPolicyParams(packed middleware.Para
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchNetworkingV1NamespacedNetworkPolicyParams(args [2]string, argsEscaped bool, r *http.Request) (params WatchNetworkingV1NamespacedNetworkPolicyParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -185863,6 +201803,27 @@ func decodeWatchNetworkingV1NamespacedNetworkPolicyParams(args [2]string, argsEs
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -185930,6 +201891,8 @@ type WatchNetworkingV1NamespacedNetworkPolicyListParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchNetworkingV1NamespacedNetworkPolicyListParams(packed middleware.Parameters) (params WatchNetworkingV1NamespacedNetworkPolicyListParams) {
@@ -186030,11 +201993,21 @@ func unpackWatchNetworkingV1NamespacedNetworkPolicyListParams(packed middleware.
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchNetworkingV1NamespacedNetworkPolicyListParams(args [1]string, argsEscaped bool, r *http.Request) (params WatchNetworkingV1NamespacedNetworkPolicyListParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -186490,6 +202463,27 @@ func decodeWatchNetworkingV1NamespacedNetworkPolicyListParams(args [1]string, ar
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -186555,6 +202549,8 @@ type WatchNetworkingV1NetworkPolicyListForAllNamespacesParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchNetworkingV1NetworkPolicyListForAllNamespacesParams(packed middleware.Parameters) (params WatchNetworkingV1NetworkPolicyListForAllNamespacesParams) {
@@ -186648,11 +202644,21 @@ func unpackWatchNetworkingV1NetworkPolicyListForAllNamespacesParams(packed middl
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchNetworkingV1NetworkPolicyListForAllNamespacesParams(args [0]string, argsEscaped bool, r *http.Request) (params WatchNetworkingV1NetworkPolicyListForAllNamespacesParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -187063,6 +203069,27 @@ func decodeWatchNetworkingV1NetworkPolicyListForAllNamespacesParams(args [0]stri
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -187130,6 +203157,8 @@ type WatchNodeV1RuntimeClassParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchNodeV1RuntimeClassParams(packed middleware.Parameters) (params WatchNodeV1RuntimeClassParams) {
@@ -187230,11 +203259,21 @@ func unpackWatchNodeV1RuntimeClassParams(packed middleware.Parameters) (params W
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchNodeV1RuntimeClassParams(args [1]string, argsEscaped bool, r *http.Request) (params WatchNodeV1RuntimeClassParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -187690,6 +203729,27 @@ func decodeWatchNodeV1RuntimeClassParams(args [1]string, argsEscaped bool, r *ht
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -187755,6 +203815,8 @@ type WatchNodeV1RuntimeClassListParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchNodeV1RuntimeClassListParams(packed middleware.Parameters) (params WatchNodeV1RuntimeClassListParams) {
@@ -187848,11 +203910,21 @@ func unpackWatchNodeV1RuntimeClassListParams(packed middleware.Parameters) (para
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchNodeV1RuntimeClassListParams(args [0]string, argsEscaped bool, r *http.Request) (params WatchNodeV1RuntimeClassListParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -188263,6 +204335,27 @@ func decodeWatchNodeV1RuntimeClassListParams(args [0]string, argsEscaped bool, r
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -188330,6 +204423,8 @@ type WatchNodeV1alpha1RuntimeClassParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchNodeV1alpha1RuntimeClassParams(packed middleware.Parameters) (params WatchNodeV1alpha1RuntimeClassParams) {
@@ -188430,11 +204525,21 @@ func unpackWatchNodeV1alpha1RuntimeClassParams(packed middleware.Parameters) (pa
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchNodeV1alpha1RuntimeClassParams(args [1]string, argsEscaped bool, r *http.Request) (params WatchNodeV1alpha1RuntimeClassParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -188890,6 +204995,27 @@ func decodeWatchNodeV1alpha1RuntimeClassParams(args [1]string, argsEscaped bool,
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -188955,6 +205081,8 @@ type WatchNodeV1alpha1RuntimeClassListParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchNodeV1alpha1RuntimeClassListParams(packed middleware.Parameters) (params WatchNodeV1alpha1RuntimeClassListParams) {
@@ -189048,11 +205176,21 @@ func unpackWatchNodeV1alpha1RuntimeClassListParams(packed middleware.Parameters)
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchNodeV1alpha1RuntimeClassListParams(args [0]string, argsEscaped bool, r *http.Request) (params WatchNodeV1alpha1RuntimeClassListParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -189463,6 +205601,27 @@ func decodeWatchNodeV1alpha1RuntimeClassListParams(args [0]string, argsEscaped b
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -189530,6 +205689,8 @@ type WatchNodeV1beta1RuntimeClassParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchNodeV1beta1RuntimeClassParams(packed middleware.Parameters) (params WatchNodeV1beta1RuntimeClassParams) {
@@ -189630,11 +205791,21 @@ func unpackWatchNodeV1beta1RuntimeClassParams(packed middleware.Parameters) (par
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchNodeV1beta1RuntimeClassParams(args [1]string, argsEscaped bool, r *http.Request) (params WatchNodeV1beta1RuntimeClassParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -190090,6 +206261,27 @@ func decodeWatchNodeV1beta1RuntimeClassParams(args [1]string, argsEscaped bool, 
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -190155,6 +206347,8 @@ type WatchNodeV1beta1RuntimeClassListParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchNodeV1beta1RuntimeClassListParams(packed middleware.Parameters) (params WatchNodeV1beta1RuntimeClassListParams) {
@@ -190248,11 +206442,21 @@ func unpackWatchNodeV1beta1RuntimeClassListParams(packed middleware.Parameters) 
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchNodeV1beta1RuntimeClassListParams(args [0]string, argsEscaped bool, r *http.Request) (params WatchNodeV1beta1RuntimeClassListParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -190663,6 +206867,27 @@ func decodeWatchNodeV1beta1RuntimeClassListParams(args [0]string, argsEscaped bo
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -190732,6 +206957,8 @@ type WatchPolicyV1NamespacedPodDisruptionBudgetParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchPolicyV1NamespacedPodDisruptionBudgetParams(packed middleware.Parameters) (params WatchPolicyV1NamespacedPodDisruptionBudgetParams) {
@@ -190839,11 +207066,21 @@ func unpackWatchPolicyV1NamespacedPodDisruptionBudgetParams(packed middleware.Pa
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchPolicyV1NamespacedPodDisruptionBudgetParams(args [2]string, argsEscaped bool, r *http.Request) (params WatchPolicyV1NamespacedPodDisruptionBudgetParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -191344,6 +207581,27 @@ func decodeWatchPolicyV1NamespacedPodDisruptionBudgetParams(args [2]string, args
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -191411,6 +207669,8 @@ type WatchPolicyV1NamespacedPodDisruptionBudgetListParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchPolicyV1NamespacedPodDisruptionBudgetListParams(packed middleware.Parameters) (params WatchPolicyV1NamespacedPodDisruptionBudgetListParams) {
@@ -191511,11 +207771,21 @@ func unpackWatchPolicyV1NamespacedPodDisruptionBudgetListParams(packed middlewar
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchPolicyV1NamespacedPodDisruptionBudgetListParams(args [1]string, argsEscaped bool, r *http.Request) (params WatchPolicyV1NamespacedPodDisruptionBudgetListParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -191971,6 +208241,27 @@ func decodeWatchPolicyV1NamespacedPodDisruptionBudgetListParams(args [1]string, 
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -192036,6 +208327,8 @@ type WatchPolicyV1PodDisruptionBudgetListForAllNamespacesParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchPolicyV1PodDisruptionBudgetListForAllNamespacesParams(packed middleware.Parameters) (params WatchPolicyV1PodDisruptionBudgetListForAllNamespacesParams) {
@@ -192129,11 +208422,21 @@ func unpackWatchPolicyV1PodDisruptionBudgetListForAllNamespacesParams(packed mid
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchPolicyV1PodDisruptionBudgetListForAllNamespacesParams(args [0]string, argsEscaped bool, r *http.Request) (params WatchPolicyV1PodDisruptionBudgetListForAllNamespacesParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -192544,6 +208847,27 @@ func decodeWatchPolicyV1PodDisruptionBudgetListForAllNamespacesParams(args [0]st
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -192613,6 +208937,8 @@ type WatchPolicyV1beta1NamespacedPodDisruptionBudgetParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchPolicyV1beta1NamespacedPodDisruptionBudgetParams(packed middleware.Parameters) (params WatchPolicyV1beta1NamespacedPodDisruptionBudgetParams) {
@@ -192720,11 +209046,21 @@ func unpackWatchPolicyV1beta1NamespacedPodDisruptionBudgetParams(packed middlewa
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchPolicyV1beta1NamespacedPodDisruptionBudgetParams(args [2]string, argsEscaped bool, r *http.Request) (params WatchPolicyV1beta1NamespacedPodDisruptionBudgetParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -193225,6 +209561,27 @@ func decodeWatchPolicyV1beta1NamespacedPodDisruptionBudgetParams(args [2]string,
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -193292,6 +209649,8 @@ type WatchPolicyV1beta1NamespacedPodDisruptionBudgetListParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchPolicyV1beta1NamespacedPodDisruptionBudgetListParams(packed middleware.Parameters) (params WatchPolicyV1beta1NamespacedPodDisruptionBudgetListParams) {
@@ -193392,11 +209751,21 @@ func unpackWatchPolicyV1beta1NamespacedPodDisruptionBudgetListParams(packed midd
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchPolicyV1beta1NamespacedPodDisruptionBudgetListParams(args [1]string, argsEscaped bool, r *http.Request) (params WatchPolicyV1beta1NamespacedPodDisruptionBudgetListParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -193852,6 +210221,27 @@ func decodeWatchPolicyV1beta1NamespacedPodDisruptionBudgetListParams(args [1]str
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -193917,6 +210307,8 @@ type WatchPolicyV1beta1PodDisruptionBudgetListForAllNamespacesParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchPolicyV1beta1PodDisruptionBudgetListForAllNamespacesParams(packed middleware.Parameters) (params WatchPolicyV1beta1PodDisruptionBudgetListForAllNamespacesParams) {
@@ -194010,11 +210402,21 @@ func unpackWatchPolicyV1beta1PodDisruptionBudgetListForAllNamespacesParams(packe
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchPolicyV1beta1PodDisruptionBudgetListForAllNamespacesParams(args [0]string, argsEscaped bool, r *http.Request) (params WatchPolicyV1beta1PodDisruptionBudgetListForAllNamespacesParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -194425,6 +210827,27 @@ func decodeWatchPolicyV1beta1PodDisruptionBudgetListForAllNamespacesParams(args 
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -194492,6 +210915,8 @@ type WatchPolicyV1beta1PodSecurityPolicyParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchPolicyV1beta1PodSecurityPolicyParams(packed middleware.Parameters) (params WatchPolicyV1beta1PodSecurityPolicyParams) {
@@ -194592,11 +211017,21 @@ func unpackWatchPolicyV1beta1PodSecurityPolicyParams(packed middleware.Parameter
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchPolicyV1beta1PodSecurityPolicyParams(args [1]string, argsEscaped bool, r *http.Request) (params WatchPolicyV1beta1PodSecurityPolicyParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -195052,6 +211487,27 @@ func decodeWatchPolicyV1beta1PodSecurityPolicyParams(args [1]string, argsEscaped
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -195117,6 +211573,8 @@ type WatchPolicyV1beta1PodSecurityPolicyListParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchPolicyV1beta1PodSecurityPolicyListParams(packed middleware.Parameters) (params WatchPolicyV1beta1PodSecurityPolicyListParams) {
@@ -195210,11 +211668,21 @@ func unpackWatchPolicyV1beta1PodSecurityPolicyListParams(packed middleware.Param
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchPolicyV1beta1PodSecurityPolicyListParams(args [0]string, argsEscaped bool, r *http.Request) (params WatchPolicyV1beta1PodSecurityPolicyListParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -195625,6 +212093,27 @@ func decodeWatchPolicyV1beta1PodSecurityPolicyListParams(args [0]string, argsEsc
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -195692,6 +212181,8 @@ type WatchRbacAuthorizationV1ClusterRoleParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchRbacAuthorizationV1ClusterRoleParams(packed middleware.Parameters) (params WatchRbacAuthorizationV1ClusterRoleParams) {
@@ -195792,11 +212283,21 @@ func unpackWatchRbacAuthorizationV1ClusterRoleParams(packed middleware.Parameter
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchRbacAuthorizationV1ClusterRoleParams(args [1]string, argsEscaped bool, r *http.Request) (params WatchRbacAuthorizationV1ClusterRoleParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -196252,6 +212753,27 @@ func decodeWatchRbacAuthorizationV1ClusterRoleParams(args [1]string, argsEscaped
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -196319,6 +212841,8 @@ type WatchRbacAuthorizationV1ClusterRoleBindingParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchRbacAuthorizationV1ClusterRoleBindingParams(packed middleware.Parameters) (params WatchRbacAuthorizationV1ClusterRoleBindingParams) {
@@ -196419,11 +212943,21 @@ func unpackWatchRbacAuthorizationV1ClusterRoleBindingParams(packed middleware.Pa
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchRbacAuthorizationV1ClusterRoleBindingParams(args [1]string, argsEscaped bool, r *http.Request) (params WatchRbacAuthorizationV1ClusterRoleBindingParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -196879,6 +213413,27 @@ func decodeWatchRbacAuthorizationV1ClusterRoleBindingParams(args [1]string, args
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -196944,6 +213499,8 @@ type WatchRbacAuthorizationV1ClusterRoleBindingListParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchRbacAuthorizationV1ClusterRoleBindingListParams(packed middleware.Parameters) (params WatchRbacAuthorizationV1ClusterRoleBindingListParams) {
@@ -197037,11 +213594,21 @@ func unpackWatchRbacAuthorizationV1ClusterRoleBindingListParams(packed middlewar
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchRbacAuthorizationV1ClusterRoleBindingListParams(args [0]string, argsEscaped bool, r *http.Request) (params WatchRbacAuthorizationV1ClusterRoleBindingListParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -197452,6 +214019,27 @@ func decodeWatchRbacAuthorizationV1ClusterRoleBindingListParams(args [0]string, 
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -197517,6 +214105,8 @@ type WatchRbacAuthorizationV1ClusterRoleListParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchRbacAuthorizationV1ClusterRoleListParams(packed middleware.Parameters) (params WatchRbacAuthorizationV1ClusterRoleListParams) {
@@ -197610,11 +214200,21 @@ func unpackWatchRbacAuthorizationV1ClusterRoleListParams(packed middleware.Param
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchRbacAuthorizationV1ClusterRoleListParams(args [0]string, argsEscaped bool, r *http.Request) (params WatchRbacAuthorizationV1ClusterRoleListParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -198025,6 +214625,27 @@ func decodeWatchRbacAuthorizationV1ClusterRoleListParams(args [0]string, argsEsc
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -198094,6 +214715,8 @@ type WatchRbacAuthorizationV1NamespacedRoleParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchRbacAuthorizationV1NamespacedRoleParams(packed middleware.Parameters) (params WatchRbacAuthorizationV1NamespacedRoleParams) {
@@ -198201,11 +214824,21 @@ func unpackWatchRbacAuthorizationV1NamespacedRoleParams(packed middleware.Parame
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchRbacAuthorizationV1NamespacedRoleParams(args [2]string, argsEscaped bool, r *http.Request) (params WatchRbacAuthorizationV1NamespacedRoleParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -198706,6 +215339,27 @@ func decodeWatchRbacAuthorizationV1NamespacedRoleParams(args [2]string, argsEsca
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -198775,6 +215429,8 @@ type WatchRbacAuthorizationV1NamespacedRoleBindingParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchRbacAuthorizationV1NamespacedRoleBindingParams(packed middleware.Parameters) (params WatchRbacAuthorizationV1NamespacedRoleBindingParams) {
@@ -198882,11 +215538,21 @@ func unpackWatchRbacAuthorizationV1NamespacedRoleBindingParams(packed middleware
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchRbacAuthorizationV1NamespacedRoleBindingParams(args [2]string, argsEscaped bool, r *http.Request) (params WatchRbacAuthorizationV1NamespacedRoleBindingParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -199387,6 +216053,27 @@ func decodeWatchRbacAuthorizationV1NamespacedRoleBindingParams(args [2]string, a
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -199454,6 +216141,8 @@ type WatchRbacAuthorizationV1NamespacedRoleBindingListParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchRbacAuthorizationV1NamespacedRoleBindingListParams(packed middleware.Parameters) (params WatchRbacAuthorizationV1NamespacedRoleBindingListParams) {
@@ -199554,11 +216243,21 @@ func unpackWatchRbacAuthorizationV1NamespacedRoleBindingListParams(packed middle
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchRbacAuthorizationV1NamespacedRoleBindingListParams(args [1]string, argsEscaped bool, r *http.Request) (params WatchRbacAuthorizationV1NamespacedRoleBindingListParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -200014,6 +216713,27 @@ func decodeWatchRbacAuthorizationV1NamespacedRoleBindingListParams(args [1]strin
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -200081,6 +216801,8 @@ type WatchRbacAuthorizationV1NamespacedRoleListParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchRbacAuthorizationV1NamespacedRoleListParams(packed middleware.Parameters) (params WatchRbacAuthorizationV1NamespacedRoleListParams) {
@@ -200181,11 +216903,21 @@ func unpackWatchRbacAuthorizationV1NamespacedRoleListParams(packed middleware.Pa
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchRbacAuthorizationV1NamespacedRoleListParams(args [1]string, argsEscaped bool, r *http.Request) (params WatchRbacAuthorizationV1NamespacedRoleListParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -200641,6 +217373,27 @@ func decodeWatchRbacAuthorizationV1NamespacedRoleListParams(args [1]string, args
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -200706,6 +217459,8 @@ type WatchRbacAuthorizationV1RoleBindingListForAllNamespacesParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchRbacAuthorizationV1RoleBindingListForAllNamespacesParams(packed middleware.Parameters) (params WatchRbacAuthorizationV1RoleBindingListForAllNamespacesParams) {
@@ -200799,11 +217554,21 @@ func unpackWatchRbacAuthorizationV1RoleBindingListForAllNamespacesParams(packed 
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchRbacAuthorizationV1RoleBindingListForAllNamespacesParams(args [0]string, argsEscaped bool, r *http.Request) (params WatchRbacAuthorizationV1RoleBindingListForAllNamespacesParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -201214,6 +217979,27 @@ func decodeWatchRbacAuthorizationV1RoleBindingListForAllNamespacesParams(args [0
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -201279,6 +218065,8 @@ type WatchRbacAuthorizationV1RoleListForAllNamespacesParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchRbacAuthorizationV1RoleListForAllNamespacesParams(packed middleware.Parameters) (params WatchRbacAuthorizationV1RoleListForAllNamespacesParams) {
@@ -201372,11 +218160,21 @@ func unpackWatchRbacAuthorizationV1RoleListForAllNamespacesParams(packed middlew
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchRbacAuthorizationV1RoleListForAllNamespacesParams(args [0]string, argsEscaped bool, r *http.Request) (params WatchRbacAuthorizationV1RoleListForAllNamespacesParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -201787,6 +218585,27 @@ func decodeWatchRbacAuthorizationV1RoleListForAllNamespacesParams(args [0]string
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -201854,6 +218673,8 @@ type WatchSchedulingV1PriorityClassParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchSchedulingV1PriorityClassParams(packed middleware.Parameters) (params WatchSchedulingV1PriorityClassParams) {
@@ -201954,11 +218775,21 @@ func unpackWatchSchedulingV1PriorityClassParams(packed middleware.Parameters) (p
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchSchedulingV1PriorityClassParams(args [1]string, argsEscaped bool, r *http.Request) (params WatchSchedulingV1PriorityClassParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -202414,6 +219245,27 @@ func decodeWatchSchedulingV1PriorityClassParams(args [1]string, argsEscaped bool
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -202479,6 +219331,8 @@ type WatchSchedulingV1PriorityClassListParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchSchedulingV1PriorityClassListParams(packed middleware.Parameters) (params WatchSchedulingV1PriorityClassListParams) {
@@ -202572,11 +219426,21 @@ func unpackWatchSchedulingV1PriorityClassListParams(packed middleware.Parameters
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchSchedulingV1PriorityClassListParams(args [0]string, argsEscaped bool, r *http.Request) (params WatchSchedulingV1PriorityClassListParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -202987,6 +219851,27 @@ func decodeWatchSchedulingV1PriorityClassListParams(args [0]string, argsEscaped 
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -203054,6 +219939,8 @@ type WatchStorageV1CSIDriverParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchStorageV1CSIDriverParams(packed middleware.Parameters) (params WatchStorageV1CSIDriverParams) {
@@ -203154,11 +220041,21 @@ func unpackWatchStorageV1CSIDriverParams(packed middleware.Parameters) (params W
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchStorageV1CSIDriverParams(args [1]string, argsEscaped bool, r *http.Request) (params WatchStorageV1CSIDriverParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -203614,6 +220511,27 @@ func decodeWatchStorageV1CSIDriverParams(args [1]string, argsEscaped bool, r *ht
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -203679,6 +220597,8 @@ type WatchStorageV1CSIDriverListParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchStorageV1CSIDriverListParams(packed middleware.Parameters) (params WatchStorageV1CSIDriverListParams) {
@@ -203772,11 +220692,21 @@ func unpackWatchStorageV1CSIDriverListParams(packed middleware.Parameters) (para
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchStorageV1CSIDriverListParams(args [0]string, argsEscaped bool, r *http.Request) (params WatchStorageV1CSIDriverListParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -204187,6 +221117,27 @@ func decodeWatchStorageV1CSIDriverListParams(args [0]string, argsEscaped bool, r
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -204254,6 +221205,8 @@ type WatchStorageV1CSINodeParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchStorageV1CSINodeParams(packed middleware.Parameters) (params WatchStorageV1CSINodeParams) {
@@ -204354,11 +221307,21 @@ func unpackWatchStorageV1CSINodeParams(packed middleware.Parameters) (params Wat
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchStorageV1CSINodeParams(args [1]string, argsEscaped bool, r *http.Request) (params WatchStorageV1CSINodeParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -204814,6 +221777,27 @@ func decodeWatchStorageV1CSINodeParams(args [1]string, argsEscaped bool, r *http
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -204879,6 +221863,8 @@ type WatchStorageV1CSINodeListParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchStorageV1CSINodeListParams(packed middleware.Parameters) (params WatchStorageV1CSINodeListParams) {
@@ -204972,11 +221958,21 @@ func unpackWatchStorageV1CSINodeListParams(packed middleware.Parameters) (params
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchStorageV1CSINodeListParams(args [0]string, argsEscaped bool, r *http.Request) (params WatchStorageV1CSINodeListParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -205387,6 +222383,27 @@ func decodeWatchStorageV1CSINodeListParams(args [0]string, argsEscaped bool, r *
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -205454,6 +222471,8 @@ type WatchStorageV1StorageClassParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchStorageV1StorageClassParams(packed middleware.Parameters) (params WatchStorageV1StorageClassParams) {
@@ -205554,11 +222573,21 @@ func unpackWatchStorageV1StorageClassParams(packed middleware.Parameters) (param
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchStorageV1StorageClassParams(args [1]string, argsEscaped bool, r *http.Request) (params WatchStorageV1StorageClassParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -206014,6 +223043,27 @@ func decodeWatchStorageV1StorageClassParams(args [1]string, argsEscaped bool, r 
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -206079,6 +223129,8 @@ type WatchStorageV1StorageClassListParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchStorageV1StorageClassListParams(packed middleware.Parameters) (params WatchStorageV1StorageClassListParams) {
@@ -206172,11 +223224,21 @@ func unpackWatchStorageV1StorageClassListParams(packed middleware.Parameters) (p
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchStorageV1StorageClassListParams(args [0]string, argsEscaped bool, r *http.Request) (params WatchStorageV1StorageClassListParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -206587,6 +223649,27 @@ func decodeWatchStorageV1StorageClassListParams(args [0]string, argsEscaped bool
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -206654,6 +223737,8 @@ type WatchStorageV1VolumeAttachmentParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchStorageV1VolumeAttachmentParams(packed middleware.Parameters) (params WatchStorageV1VolumeAttachmentParams) {
@@ -206754,11 +223839,21 @@ func unpackWatchStorageV1VolumeAttachmentParams(packed middleware.Parameters) (p
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchStorageV1VolumeAttachmentParams(args [1]string, argsEscaped bool, r *http.Request) (params WatchStorageV1VolumeAttachmentParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -207214,6 +224309,27 @@ func decodeWatchStorageV1VolumeAttachmentParams(args [1]string, argsEscaped bool
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -207279,6 +224395,8 @@ type WatchStorageV1VolumeAttachmentListParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchStorageV1VolumeAttachmentListParams(packed middleware.Parameters) (params WatchStorageV1VolumeAttachmentListParams) {
@@ -207372,11 +224490,21 @@ func unpackWatchStorageV1VolumeAttachmentListParams(packed middleware.Parameters
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchStorageV1VolumeAttachmentListParams(args [0]string, argsEscaped bool, r *http.Request) (params WatchStorageV1VolumeAttachmentListParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -207787,6 +224915,27 @@ func decodeWatchStorageV1VolumeAttachmentListParams(args [0]string, argsEscaped 
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -207852,6 +225001,8 @@ type WatchStorageV1alpha1CSIStorageCapacityListForAllNamespacesParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchStorageV1alpha1CSIStorageCapacityListForAllNamespacesParams(packed middleware.Parameters) (params WatchStorageV1alpha1CSIStorageCapacityListForAllNamespacesParams) {
@@ -207945,11 +225096,21 @@ func unpackWatchStorageV1alpha1CSIStorageCapacityListForAllNamespacesParams(pack
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchStorageV1alpha1CSIStorageCapacityListForAllNamespacesParams(args [0]string, argsEscaped bool, r *http.Request) (params WatchStorageV1alpha1CSIStorageCapacityListForAllNamespacesParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -208360,6 +225521,27 @@ func decodeWatchStorageV1alpha1CSIStorageCapacityListForAllNamespacesParams(args
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -208429,6 +225611,8 @@ type WatchStorageV1alpha1NamespacedCSIStorageCapacityParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchStorageV1alpha1NamespacedCSIStorageCapacityParams(packed middleware.Parameters) (params WatchStorageV1alpha1NamespacedCSIStorageCapacityParams) {
@@ -208536,11 +225720,21 @@ func unpackWatchStorageV1alpha1NamespacedCSIStorageCapacityParams(packed middlew
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchStorageV1alpha1NamespacedCSIStorageCapacityParams(args [2]string, argsEscaped bool, r *http.Request) (params WatchStorageV1alpha1NamespacedCSIStorageCapacityParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -209041,6 +226235,27 @@ func decodeWatchStorageV1alpha1NamespacedCSIStorageCapacityParams(args [2]string
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -209108,6 +226323,8 @@ type WatchStorageV1alpha1NamespacedCSIStorageCapacityListParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchStorageV1alpha1NamespacedCSIStorageCapacityListParams(packed middleware.Parameters) (params WatchStorageV1alpha1NamespacedCSIStorageCapacityListParams) {
@@ -209208,11 +226425,21 @@ func unpackWatchStorageV1alpha1NamespacedCSIStorageCapacityListParams(packed mid
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchStorageV1alpha1NamespacedCSIStorageCapacityListParams(args [1]string, argsEscaped bool, r *http.Request) (params WatchStorageV1alpha1NamespacedCSIStorageCapacityListParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -209668,6 +226895,27 @@ func decodeWatchStorageV1alpha1NamespacedCSIStorageCapacityListParams(args [1]st
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -209733,6 +226981,8 @@ type WatchStorageV1beta1CSIStorageCapacityListForAllNamespacesParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchStorageV1beta1CSIStorageCapacityListForAllNamespacesParams(packed middleware.Parameters) (params WatchStorageV1beta1CSIStorageCapacityListForAllNamespacesParams) {
@@ -209826,11 +227076,21 @@ func unpackWatchStorageV1beta1CSIStorageCapacityListForAllNamespacesParams(packe
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchStorageV1beta1CSIStorageCapacityListForAllNamespacesParams(args [0]string, argsEscaped bool, r *http.Request) (params WatchStorageV1beta1CSIStorageCapacityListForAllNamespacesParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -210241,6 +227501,27 @@ func decodeWatchStorageV1beta1CSIStorageCapacityListForAllNamespacesParams(args 
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -210310,6 +227591,8 @@ type WatchStorageV1beta1NamespacedCSIStorageCapacityParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchStorageV1beta1NamespacedCSIStorageCapacityParams(packed middleware.Parameters) (params WatchStorageV1beta1NamespacedCSIStorageCapacityParams) {
@@ -210417,11 +227700,21 @@ func unpackWatchStorageV1beta1NamespacedCSIStorageCapacityParams(packed middlewa
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchStorageV1beta1NamespacedCSIStorageCapacityParams(args [2]string, argsEscaped bool, r *http.Request) (params WatchStorageV1beta1NamespacedCSIStorageCapacityParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -210922,6 +228215,27 @@ func decodeWatchStorageV1beta1NamespacedCSIStorageCapacityParams(args [2]string,
 			Err:  err,
 		}
 	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
+			Err:  err,
+		}
+	}
 	return params, nil
 }
 
@@ -210989,6 +228303,8 @@ type WatchStorageV1beta1NamespacedCSIStorageCapacityListParams struct {
 	// Watch for changes to the described resources and return them as a stream of add, update, and remove
 	// notifications. Specify resourceVersion.
 	Watch OptBool `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 func unpackWatchStorageV1beta1NamespacedCSIStorageCapacityListParams(packed middleware.Parameters) (params WatchStorageV1beta1NamespacedCSIStorageCapacityListParams) {
@@ -211089,11 +228405,21 @@ func unpackWatchStorageV1beta1NamespacedCSIStorageCapacityListParams(packed midd
 			params.Watch = v.(OptBool)
 		}
 	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Accept",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.Accept = v.(ht.AcceptHeader)
+		}
+	}
 	return params
 }
 
 func decodeWatchStorageV1beta1NamespacedCSIStorageCapacityListParams(args [1]string, argsEscaped bool, r *http.Request) (params WatchStorageV1beta1NamespacedCSIStorageCapacityListParams, _ error) {
 	q := uri.NewQueryDecoder(r.URL.Query())
+	h := uri.NewHeaderDecoder(r.Header)
 	// Decode query: allowWatchBookmarks.
 	if err := func() error {
 		cfg := uri.QueryParameterDecodingConfig{
@@ -211546,6 +228872,27 @@ func decodeWatchStorageV1beta1NamespacedCSIStorageCapacityListParams(args [1]str
 		return params, &ogenerrors.DecodeParamError{
 			Name: "watch",
 			In:   "query",
+			Err:  err,
+		}
+	}
+	// Decode header: Accept.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				return params.Accept.DecodeURI(d)
+			}); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Accept",
+			In:   "header",
 			Err:  err,
 		}
 	}

@@ -12,19 +12,19 @@ import (
 
 var (
 	rn1AllowedHeaders = map[string]string{
-		"POST": "Authorization,Content-Type",
-		"PUT":  "Authorization,Content-Type",
+		"POST": "Accept,Authorization,Content-Type",
+		"PUT":  "Accept,Authorization,Content-Type",
 	}
 	rn11AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn13AllowedHeaders = map[string]string{
-		"GET": "Authorization",
+		"GET": "Accept,Authorization",
 	}
 	rn8AllowedHeaders = map[string]string{
 		"DELETE": "Api_key,Authorization",
-		"GET":    "Api_key,Authorization",
-		"POST":   "Authorization",
+		"GET":    "Accept,Api_key,Authorization",
+		"POST":   "Accept,Authorization",
 	}
 	rn20AllowedHeaders = map[string]string{
 		"POST": "Authorization,Content-Type",
@@ -35,13 +35,20 @@ var (
 	rn19AllowedHeaders = map[string]string{
 		"POST": "Content-Type",
 	}
+	rn6AllowedHeaders = map[string]string{
+		"GET": "Accept",
+	}
 	rn3AllowedHeaders = map[string]string{
-		"POST": "Content-Type",
+		"POST": "Accept,Content-Type",
 	}
 	rn4AllowedHeaders = map[string]string{
-		"POST": "Content-Type",
+		"POST": "Accept,Content-Type",
+	}
+	rn16AllowedHeaders = map[string]string{
+		"GET": "Accept",
 	}
 	rn10AllowedHeaders = map[string]string{
+		"GET": "Accept",
 		"PUT": "Content-Type",
 	}
 )
@@ -359,7 +366,7 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 							default:
 								s.notAllowed(w, r, notAllowedParams{
 									allowedMethods: "DELETE,GET",
-									allowedHeaders: nil,
+									allowedHeaders: rn6AllowedHeaders,
 									acceptPost:     "",
 									acceptPatch:    "",
 								})
@@ -462,7 +469,7 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 								default:
 									s.notAllowed(w, r, notAllowedParams{
 										allowedMethods: "GET",
-										allowedHeaders: nil,
+										allowedHeaders: rn16AllowedHeaders,
 										acceptPost:     "",
 										acceptPatch:    "",
 									})

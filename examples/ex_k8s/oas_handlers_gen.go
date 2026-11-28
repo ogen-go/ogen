@@ -9808,6 +9808,16 @@ func (s *Server) handleGetAPIVersionsRequest(args [0]string, argsEscaped bool, w
 			return
 		}
 	}
+	params, err := decodeGetAPIVersionsParams(args, argsEscaped, r)
+	if err != nil {
+		err = &ogenerrors.DecodeParamsError{
+			OperationContext: opErrContext,
+			Err:              err,
+		}
+		defer recordError("DecodeParams", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
 
 	var rawBody []byte
 
@@ -9820,14 +9830,19 @@ func (s *Server) handleGetAPIVersionsRequest(args [0]string, argsEscaped bool, w
 			OperationID:      "getAPIVersions",
 			Body:             nil,
 			RawBody:          rawBody,
-			Params:           middleware.Parameters{},
-			ParamsStruct:     nil,
-			Raw:              r,
+			Params: middleware.Parameters{
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
+			},
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
 			Request  = struct{}
-			Params   = struct{}
+			Params   = GetAPIVersionsParams
 			Response = GetAPIVersionsRes
 		)
 		response, err = middleware.HookMiddleware[
@@ -9837,14 +9852,14 @@ func (s *Server) handleGetAPIVersionsRequest(args [0]string, argsEscaped bool, w
 		](
 			m,
 			mreq,
-			nil,
+			unpackGetAPIVersionsParams,
 			func(ctx context.Context, request Request, params Params) (response Response, err error) {
-				response, err = s.h.GetAPIVersions(ctx)
+				response, err = s.h.GetAPIVersions(ctx, params)
 				return response, err
 			},
 		)
 	} else {
-		response, err = s.h.GetAPIVersions(ctx)
+		response, err = s.h.GetAPIVersions(ctx, params)
 	}
 	if err != nil {
 		defer recordError("Internal", err)
@@ -9984,6 +9999,16 @@ func (s *Server) handleGetAdmissionregistrationAPIGroupRequest(args [0]string, a
 			return
 		}
 	}
+	params, err := decodeGetAdmissionregistrationAPIGroupParams(args, argsEscaped, r)
+	if err != nil {
+		err = &ogenerrors.DecodeParamsError{
+			OperationContext: opErrContext,
+			Err:              err,
+		}
+		defer recordError("DecodeParams", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
 
 	var rawBody []byte
 
@@ -9996,14 +10021,19 @@ func (s *Server) handleGetAdmissionregistrationAPIGroupRequest(args [0]string, a
 			OperationID:      "getAdmissionregistrationAPIGroup",
 			Body:             nil,
 			RawBody:          rawBody,
-			Params:           middleware.Parameters{},
-			ParamsStruct:     nil,
-			Raw:              r,
+			Params: middleware.Parameters{
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
+			},
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
 			Request  = struct{}
-			Params   = struct{}
+			Params   = GetAdmissionregistrationAPIGroupParams
 			Response = GetAdmissionregistrationAPIGroupRes
 		)
 		response, err = middleware.HookMiddleware[
@@ -10013,14 +10043,14 @@ func (s *Server) handleGetAdmissionregistrationAPIGroupRequest(args [0]string, a
 		](
 			m,
 			mreq,
-			nil,
+			unpackGetAdmissionregistrationAPIGroupParams,
 			func(ctx context.Context, request Request, params Params) (response Response, err error) {
-				response, err = s.h.GetAdmissionregistrationAPIGroup(ctx)
+				response, err = s.h.GetAdmissionregistrationAPIGroup(ctx, params)
 				return response, err
 			},
 		)
 	} else {
-		response, err = s.h.GetAdmissionregistrationAPIGroup(ctx)
+		response, err = s.h.GetAdmissionregistrationAPIGroup(ctx, params)
 	}
 	if err != nil {
 		defer recordError("Internal", err)
@@ -10160,6 +10190,16 @@ func (s *Server) handleGetAdmissionregistrationV1APIResourcesRequest(args [0]str
 			return
 		}
 	}
+	params, err := decodeGetAdmissionregistrationV1APIResourcesParams(args, argsEscaped, r)
+	if err != nil {
+		err = &ogenerrors.DecodeParamsError{
+			OperationContext: opErrContext,
+			Err:              err,
+		}
+		defer recordError("DecodeParams", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
 
 	var rawBody []byte
 
@@ -10172,14 +10212,19 @@ func (s *Server) handleGetAdmissionregistrationV1APIResourcesRequest(args [0]str
 			OperationID:      "getAdmissionregistrationV1APIResources",
 			Body:             nil,
 			RawBody:          rawBody,
-			Params:           middleware.Parameters{},
-			ParamsStruct:     nil,
-			Raw:              r,
+			Params: middleware.Parameters{
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
+			},
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
 			Request  = struct{}
-			Params   = struct{}
+			Params   = GetAdmissionregistrationV1APIResourcesParams
 			Response = GetAdmissionregistrationV1APIResourcesRes
 		)
 		response, err = middleware.HookMiddleware[
@@ -10189,14 +10234,14 @@ func (s *Server) handleGetAdmissionregistrationV1APIResourcesRequest(args [0]str
 		](
 			m,
 			mreq,
-			nil,
+			unpackGetAdmissionregistrationV1APIResourcesParams,
 			func(ctx context.Context, request Request, params Params) (response Response, err error) {
-				response, err = s.h.GetAdmissionregistrationV1APIResources(ctx)
+				response, err = s.h.GetAdmissionregistrationV1APIResources(ctx, params)
 				return response, err
 			},
 		)
 	} else {
-		response, err = s.h.GetAdmissionregistrationV1APIResources(ctx)
+		response, err = s.h.GetAdmissionregistrationV1APIResources(ctx, params)
 	}
 	if err != nil {
 		defer recordError("Internal", err)
@@ -10336,6 +10381,16 @@ func (s *Server) handleGetApiextensionsAPIGroupRequest(args [0]string, argsEscap
 			return
 		}
 	}
+	params, err := decodeGetApiextensionsAPIGroupParams(args, argsEscaped, r)
+	if err != nil {
+		err = &ogenerrors.DecodeParamsError{
+			OperationContext: opErrContext,
+			Err:              err,
+		}
+		defer recordError("DecodeParams", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
 
 	var rawBody []byte
 
@@ -10348,14 +10403,19 @@ func (s *Server) handleGetApiextensionsAPIGroupRequest(args [0]string, argsEscap
 			OperationID:      "getApiextensionsAPIGroup",
 			Body:             nil,
 			RawBody:          rawBody,
-			Params:           middleware.Parameters{},
-			ParamsStruct:     nil,
-			Raw:              r,
+			Params: middleware.Parameters{
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
+			},
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
 			Request  = struct{}
-			Params   = struct{}
+			Params   = GetApiextensionsAPIGroupParams
 			Response = GetApiextensionsAPIGroupRes
 		)
 		response, err = middleware.HookMiddleware[
@@ -10365,14 +10425,14 @@ func (s *Server) handleGetApiextensionsAPIGroupRequest(args [0]string, argsEscap
 		](
 			m,
 			mreq,
-			nil,
+			unpackGetApiextensionsAPIGroupParams,
 			func(ctx context.Context, request Request, params Params) (response Response, err error) {
-				response, err = s.h.GetApiextensionsAPIGroup(ctx)
+				response, err = s.h.GetApiextensionsAPIGroup(ctx, params)
 				return response, err
 			},
 		)
 	} else {
-		response, err = s.h.GetApiextensionsAPIGroup(ctx)
+		response, err = s.h.GetApiextensionsAPIGroup(ctx, params)
 	}
 	if err != nil {
 		defer recordError("Internal", err)
@@ -10512,6 +10572,16 @@ func (s *Server) handleGetApiextensionsV1APIResourcesRequest(args [0]string, arg
 			return
 		}
 	}
+	params, err := decodeGetApiextensionsV1APIResourcesParams(args, argsEscaped, r)
+	if err != nil {
+		err = &ogenerrors.DecodeParamsError{
+			OperationContext: opErrContext,
+			Err:              err,
+		}
+		defer recordError("DecodeParams", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
 
 	var rawBody []byte
 
@@ -10524,14 +10594,19 @@ func (s *Server) handleGetApiextensionsV1APIResourcesRequest(args [0]string, arg
 			OperationID:      "getApiextensionsV1APIResources",
 			Body:             nil,
 			RawBody:          rawBody,
-			Params:           middleware.Parameters{},
-			ParamsStruct:     nil,
-			Raw:              r,
+			Params: middleware.Parameters{
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
+			},
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
 			Request  = struct{}
-			Params   = struct{}
+			Params   = GetApiextensionsV1APIResourcesParams
 			Response = GetApiextensionsV1APIResourcesRes
 		)
 		response, err = middleware.HookMiddleware[
@@ -10541,14 +10616,14 @@ func (s *Server) handleGetApiextensionsV1APIResourcesRequest(args [0]string, arg
 		](
 			m,
 			mreq,
-			nil,
+			unpackGetApiextensionsV1APIResourcesParams,
 			func(ctx context.Context, request Request, params Params) (response Response, err error) {
-				response, err = s.h.GetApiextensionsV1APIResources(ctx)
+				response, err = s.h.GetApiextensionsV1APIResources(ctx, params)
 				return response, err
 			},
 		)
 	} else {
-		response, err = s.h.GetApiextensionsV1APIResources(ctx)
+		response, err = s.h.GetApiextensionsV1APIResources(ctx, params)
 	}
 	if err != nil {
 		defer recordError("Internal", err)
@@ -10688,6 +10763,16 @@ func (s *Server) handleGetApiregistrationAPIGroupRequest(args [0]string, argsEsc
 			return
 		}
 	}
+	params, err := decodeGetApiregistrationAPIGroupParams(args, argsEscaped, r)
+	if err != nil {
+		err = &ogenerrors.DecodeParamsError{
+			OperationContext: opErrContext,
+			Err:              err,
+		}
+		defer recordError("DecodeParams", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
 
 	var rawBody []byte
 
@@ -10700,14 +10785,19 @@ func (s *Server) handleGetApiregistrationAPIGroupRequest(args [0]string, argsEsc
 			OperationID:      "getApiregistrationAPIGroup",
 			Body:             nil,
 			RawBody:          rawBody,
-			Params:           middleware.Parameters{},
-			ParamsStruct:     nil,
-			Raw:              r,
+			Params: middleware.Parameters{
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
+			},
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
 			Request  = struct{}
-			Params   = struct{}
+			Params   = GetApiregistrationAPIGroupParams
 			Response = GetApiregistrationAPIGroupRes
 		)
 		response, err = middleware.HookMiddleware[
@@ -10717,14 +10807,14 @@ func (s *Server) handleGetApiregistrationAPIGroupRequest(args [0]string, argsEsc
 		](
 			m,
 			mreq,
-			nil,
+			unpackGetApiregistrationAPIGroupParams,
 			func(ctx context.Context, request Request, params Params) (response Response, err error) {
-				response, err = s.h.GetApiregistrationAPIGroup(ctx)
+				response, err = s.h.GetApiregistrationAPIGroup(ctx, params)
 				return response, err
 			},
 		)
 	} else {
-		response, err = s.h.GetApiregistrationAPIGroup(ctx)
+		response, err = s.h.GetApiregistrationAPIGroup(ctx, params)
 	}
 	if err != nil {
 		defer recordError("Internal", err)
@@ -10864,6 +10954,16 @@ func (s *Server) handleGetApiregistrationV1APIResourcesRequest(args [0]string, a
 			return
 		}
 	}
+	params, err := decodeGetApiregistrationV1APIResourcesParams(args, argsEscaped, r)
+	if err != nil {
+		err = &ogenerrors.DecodeParamsError{
+			OperationContext: opErrContext,
+			Err:              err,
+		}
+		defer recordError("DecodeParams", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
 
 	var rawBody []byte
 
@@ -10876,14 +10976,19 @@ func (s *Server) handleGetApiregistrationV1APIResourcesRequest(args [0]string, a
 			OperationID:      "getApiregistrationV1APIResources",
 			Body:             nil,
 			RawBody:          rawBody,
-			Params:           middleware.Parameters{},
-			ParamsStruct:     nil,
-			Raw:              r,
+			Params: middleware.Parameters{
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
+			},
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
 			Request  = struct{}
-			Params   = struct{}
+			Params   = GetApiregistrationV1APIResourcesParams
 			Response = GetApiregistrationV1APIResourcesRes
 		)
 		response, err = middleware.HookMiddleware[
@@ -10893,14 +10998,14 @@ func (s *Server) handleGetApiregistrationV1APIResourcesRequest(args [0]string, a
 		](
 			m,
 			mreq,
-			nil,
+			unpackGetApiregistrationV1APIResourcesParams,
 			func(ctx context.Context, request Request, params Params) (response Response, err error) {
-				response, err = s.h.GetApiregistrationV1APIResources(ctx)
+				response, err = s.h.GetApiregistrationV1APIResources(ctx, params)
 				return response, err
 			},
 		)
 	} else {
-		response, err = s.h.GetApiregistrationV1APIResources(ctx)
+		response, err = s.h.GetApiregistrationV1APIResources(ctx, params)
 	}
 	if err != nil {
 		defer recordError("Internal", err)
@@ -11040,6 +11145,16 @@ func (s *Server) handleGetAppsAPIGroupRequest(args [0]string, argsEscaped bool, 
 			return
 		}
 	}
+	params, err := decodeGetAppsAPIGroupParams(args, argsEscaped, r)
+	if err != nil {
+		err = &ogenerrors.DecodeParamsError{
+			OperationContext: opErrContext,
+			Err:              err,
+		}
+		defer recordError("DecodeParams", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
 
 	var rawBody []byte
 
@@ -11052,14 +11167,19 @@ func (s *Server) handleGetAppsAPIGroupRequest(args [0]string, argsEscaped bool, 
 			OperationID:      "getAppsAPIGroup",
 			Body:             nil,
 			RawBody:          rawBody,
-			Params:           middleware.Parameters{},
-			ParamsStruct:     nil,
-			Raw:              r,
+			Params: middleware.Parameters{
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
+			},
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
 			Request  = struct{}
-			Params   = struct{}
+			Params   = GetAppsAPIGroupParams
 			Response = GetAppsAPIGroupRes
 		)
 		response, err = middleware.HookMiddleware[
@@ -11069,14 +11189,14 @@ func (s *Server) handleGetAppsAPIGroupRequest(args [0]string, argsEscaped bool, 
 		](
 			m,
 			mreq,
-			nil,
+			unpackGetAppsAPIGroupParams,
 			func(ctx context.Context, request Request, params Params) (response Response, err error) {
-				response, err = s.h.GetAppsAPIGroup(ctx)
+				response, err = s.h.GetAppsAPIGroup(ctx, params)
 				return response, err
 			},
 		)
 	} else {
-		response, err = s.h.GetAppsAPIGroup(ctx)
+		response, err = s.h.GetAppsAPIGroup(ctx, params)
 	}
 	if err != nil {
 		defer recordError("Internal", err)
@@ -11216,6 +11336,16 @@ func (s *Server) handleGetAppsV1APIResourcesRequest(args [0]string, argsEscaped 
 			return
 		}
 	}
+	params, err := decodeGetAppsV1APIResourcesParams(args, argsEscaped, r)
+	if err != nil {
+		err = &ogenerrors.DecodeParamsError{
+			OperationContext: opErrContext,
+			Err:              err,
+		}
+		defer recordError("DecodeParams", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
 
 	var rawBody []byte
 
@@ -11228,14 +11358,19 @@ func (s *Server) handleGetAppsV1APIResourcesRequest(args [0]string, argsEscaped 
 			OperationID:      "getAppsV1APIResources",
 			Body:             nil,
 			RawBody:          rawBody,
-			Params:           middleware.Parameters{},
-			ParamsStruct:     nil,
-			Raw:              r,
+			Params: middleware.Parameters{
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
+			},
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
 			Request  = struct{}
-			Params   = struct{}
+			Params   = GetAppsV1APIResourcesParams
 			Response = GetAppsV1APIResourcesRes
 		)
 		response, err = middleware.HookMiddleware[
@@ -11245,14 +11380,14 @@ func (s *Server) handleGetAppsV1APIResourcesRequest(args [0]string, argsEscaped 
 		](
 			m,
 			mreq,
-			nil,
+			unpackGetAppsV1APIResourcesParams,
 			func(ctx context.Context, request Request, params Params) (response Response, err error) {
-				response, err = s.h.GetAppsV1APIResources(ctx)
+				response, err = s.h.GetAppsV1APIResources(ctx, params)
 				return response, err
 			},
 		)
 	} else {
-		response, err = s.h.GetAppsV1APIResources(ctx)
+		response, err = s.h.GetAppsV1APIResources(ctx, params)
 	}
 	if err != nil {
 		defer recordError("Internal", err)
@@ -11392,6 +11527,16 @@ func (s *Server) handleGetAuthenticationAPIGroupRequest(args [0]string, argsEsca
 			return
 		}
 	}
+	params, err := decodeGetAuthenticationAPIGroupParams(args, argsEscaped, r)
+	if err != nil {
+		err = &ogenerrors.DecodeParamsError{
+			OperationContext: opErrContext,
+			Err:              err,
+		}
+		defer recordError("DecodeParams", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
 
 	var rawBody []byte
 
@@ -11404,14 +11549,19 @@ func (s *Server) handleGetAuthenticationAPIGroupRequest(args [0]string, argsEsca
 			OperationID:      "getAuthenticationAPIGroup",
 			Body:             nil,
 			RawBody:          rawBody,
-			Params:           middleware.Parameters{},
-			ParamsStruct:     nil,
-			Raw:              r,
+			Params: middleware.Parameters{
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
+			},
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
 			Request  = struct{}
-			Params   = struct{}
+			Params   = GetAuthenticationAPIGroupParams
 			Response = GetAuthenticationAPIGroupRes
 		)
 		response, err = middleware.HookMiddleware[
@@ -11421,14 +11571,14 @@ func (s *Server) handleGetAuthenticationAPIGroupRequest(args [0]string, argsEsca
 		](
 			m,
 			mreq,
-			nil,
+			unpackGetAuthenticationAPIGroupParams,
 			func(ctx context.Context, request Request, params Params) (response Response, err error) {
-				response, err = s.h.GetAuthenticationAPIGroup(ctx)
+				response, err = s.h.GetAuthenticationAPIGroup(ctx, params)
 				return response, err
 			},
 		)
 	} else {
-		response, err = s.h.GetAuthenticationAPIGroup(ctx)
+		response, err = s.h.GetAuthenticationAPIGroup(ctx, params)
 	}
 	if err != nil {
 		defer recordError("Internal", err)
@@ -11568,6 +11718,16 @@ func (s *Server) handleGetAuthenticationV1APIResourcesRequest(args [0]string, ar
 			return
 		}
 	}
+	params, err := decodeGetAuthenticationV1APIResourcesParams(args, argsEscaped, r)
+	if err != nil {
+		err = &ogenerrors.DecodeParamsError{
+			OperationContext: opErrContext,
+			Err:              err,
+		}
+		defer recordError("DecodeParams", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
 
 	var rawBody []byte
 
@@ -11580,14 +11740,19 @@ func (s *Server) handleGetAuthenticationV1APIResourcesRequest(args [0]string, ar
 			OperationID:      "getAuthenticationV1APIResources",
 			Body:             nil,
 			RawBody:          rawBody,
-			Params:           middleware.Parameters{},
-			ParamsStruct:     nil,
-			Raw:              r,
+			Params: middleware.Parameters{
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
+			},
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
 			Request  = struct{}
-			Params   = struct{}
+			Params   = GetAuthenticationV1APIResourcesParams
 			Response = GetAuthenticationV1APIResourcesRes
 		)
 		response, err = middleware.HookMiddleware[
@@ -11597,14 +11762,14 @@ func (s *Server) handleGetAuthenticationV1APIResourcesRequest(args [0]string, ar
 		](
 			m,
 			mreq,
-			nil,
+			unpackGetAuthenticationV1APIResourcesParams,
 			func(ctx context.Context, request Request, params Params) (response Response, err error) {
-				response, err = s.h.GetAuthenticationV1APIResources(ctx)
+				response, err = s.h.GetAuthenticationV1APIResources(ctx, params)
 				return response, err
 			},
 		)
 	} else {
-		response, err = s.h.GetAuthenticationV1APIResources(ctx)
+		response, err = s.h.GetAuthenticationV1APIResources(ctx, params)
 	}
 	if err != nil {
 		defer recordError("Internal", err)
@@ -11744,6 +11909,16 @@ func (s *Server) handleGetAuthorizationAPIGroupRequest(args [0]string, argsEscap
 			return
 		}
 	}
+	params, err := decodeGetAuthorizationAPIGroupParams(args, argsEscaped, r)
+	if err != nil {
+		err = &ogenerrors.DecodeParamsError{
+			OperationContext: opErrContext,
+			Err:              err,
+		}
+		defer recordError("DecodeParams", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
 
 	var rawBody []byte
 
@@ -11756,14 +11931,19 @@ func (s *Server) handleGetAuthorizationAPIGroupRequest(args [0]string, argsEscap
 			OperationID:      "getAuthorizationAPIGroup",
 			Body:             nil,
 			RawBody:          rawBody,
-			Params:           middleware.Parameters{},
-			ParamsStruct:     nil,
-			Raw:              r,
+			Params: middleware.Parameters{
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
+			},
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
 			Request  = struct{}
-			Params   = struct{}
+			Params   = GetAuthorizationAPIGroupParams
 			Response = GetAuthorizationAPIGroupRes
 		)
 		response, err = middleware.HookMiddleware[
@@ -11773,14 +11953,14 @@ func (s *Server) handleGetAuthorizationAPIGroupRequest(args [0]string, argsEscap
 		](
 			m,
 			mreq,
-			nil,
+			unpackGetAuthorizationAPIGroupParams,
 			func(ctx context.Context, request Request, params Params) (response Response, err error) {
-				response, err = s.h.GetAuthorizationAPIGroup(ctx)
+				response, err = s.h.GetAuthorizationAPIGroup(ctx, params)
 				return response, err
 			},
 		)
 	} else {
-		response, err = s.h.GetAuthorizationAPIGroup(ctx)
+		response, err = s.h.GetAuthorizationAPIGroup(ctx, params)
 	}
 	if err != nil {
 		defer recordError("Internal", err)
@@ -11920,6 +12100,16 @@ func (s *Server) handleGetAuthorizationV1APIResourcesRequest(args [0]string, arg
 			return
 		}
 	}
+	params, err := decodeGetAuthorizationV1APIResourcesParams(args, argsEscaped, r)
+	if err != nil {
+		err = &ogenerrors.DecodeParamsError{
+			OperationContext: opErrContext,
+			Err:              err,
+		}
+		defer recordError("DecodeParams", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
 
 	var rawBody []byte
 
@@ -11932,14 +12122,19 @@ func (s *Server) handleGetAuthorizationV1APIResourcesRequest(args [0]string, arg
 			OperationID:      "getAuthorizationV1APIResources",
 			Body:             nil,
 			RawBody:          rawBody,
-			Params:           middleware.Parameters{},
-			ParamsStruct:     nil,
-			Raw:              r,
+			Params: middleware.Parameters{
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
+			},
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
 			Request  = struct{}
-			Params   = struct{}
+			Params   = GetAuthorizationV1APIResourcesParams
 			Response = GetAuthorizationV1APIResourcesRes
 		)
 		response, err = middleware.HookMiddleware[
@@ -11949,14 +12144,14 @@ func (s *Server) handleGetAuthorizationV1APIResourcesRequest(args [0]string, arg
 		](
 			m,
 			mreq,
-			nil,
+			unpackGetAuthorizationV1APIResourcesParams,
 			func(ctx context.Context, request Request, params Params) (response Response, err error) {
-				response, err = s.h.GetAuthorizationV1APIResources(ctx)
+				response, err = s.h.GetAuthorizationV1APIResources(ctx, params)
 				return response, err
 			},
 		)
 	} else {
-		response, err = s.h.GetAuthorizationV1APIResources(ctx)
+		response, err = s.h.GetAuthorizationV1APIResources(ctx, params)
 	}
 	if err != nil {
 		defer recordError("Internal", err)
@@ -12096,6 +12291,16 @@ func (s *Server) handleGetAutoscalingAPIGroupRequest(args [0]string, argsEscaped
 			return
 		}
 	}
+	params, err := decodeGetAutoscalingAPIGroupParams(args, argsEscaped, r)
+	if err != nil {
+		err = &ogenerrors.DecodeParamsError{
+			OperationContext: opErrContext,
+			Err:              err,
+		}
+		defer recordError("DecodeParams", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
 
 	var rawBody []byte
 
@@ -12108,14 +12313,19 @@ func (s *Server) handleGetAutoscalingAPIGroupRequest(args [0]string, argsEscaped
 			OperationID:      "getAutoscalingAPIGroup",
 			Body:             nil,
 			RawBody:          rawBody,
-			Params:           middleware.Parameters{},
-			ParamsStruct:     nil,
-			Raw:              r,
+			Params: middleware.Parameters{
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
+			},
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
 			Request  = struct{}
-			Params   = struct{}
+			Params   = GetAutoscalingAPIGroupParams
 			Response = GetAutoscalingAPIGroupRes
 		)
 		response, err = middleware.HookMiddleware[
@@ -12125,14 +12335,14 @@ func (s *Server) handleGetAutoscalingAPIGroupRequest(args [0]string, argsEscaped
 		](
 			m,
 			mreq,
-			nil,
+			unpackGetAutoscalingAPIGroupParams,
 			func(ctx context.Context, request Request, params Params) (response Response, err error) {
-				response, err = s.h.GetAutoscalingAPIGroup(ctx)
+				response, err = s.h.GetAutoscalingAPIGroup(ctx, params)
 				return response, err
 			},
 		)
 	} else {
-		response, err = s.h.GetAutoscalingAPIGroup(ctx)
+		response, err = s.h.GetAutoscalingAPIGroup(ctx, params)
 	}
 	if err != nil {
 		defer recordError("Internal", err)
@@ -12272,6 +12482,16 @@ func (s *Server) handleGetAutoscalingV1APIResourcesRequest(args [0]string, argsE
 			return
 		}
 	}
+	params, err := decodeGetAutoscalingV1APIResourcesParams(args, argsEscaped, r)
+	if err != nil {
+		err = &ogenerrors.DecodeParamsError{
+			OperationContext: opErrContext,
+			Err:              err,
+		}
+		defer recordError("DecodeParams", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
 
 	var rawBody []byte
 
@@ -12284,14 +12504,19 @@ func (s *Server) handleGetAutoscalingV1APIResourcesRequest(args [0]string, argsE
 			OperationID:      "getAutoscalingV1APIResources",
 			Body:             nil,
 			RawBody:          rawBody,
-			Params:           middleware.Parameters{},
-			ParamsStruct:     nil,
-			Raw:              r,
+			Params: middleware.Parameters{
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
+			},
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
 			Request  = struct{}
-			Params   = struct{}
+			Params   = GetAutoscalingV1APIResourcesParams
 			Response = GetAutoscalingV1APIResourcesRes
 		)
 		response, err = middleware.HookMiddleware[
@@ -12301,14 +12526,14 @@ func (s *Server) handleGetAutoscalingV1APIResourcesRequest(args [0]string, argsE
 		](
 			m,
 			mreq,
-			nil,
+			unpackGetAutoscalingV1APIResourcesParams,
 			func(ctx context.Context, request Request, params Params) (response Response, err error) {
-				response, err = s.h.GetAutoscalingV1APIResources(ctx)
+				response, err = s.h.GetAutoscalingV1APIResources(ctx, params)
 				return response, err
 			},
 		)
 	} else {
-		response, err = s.h.GetAutoscalingV1APIResources(ctx)
+		response, err = s.h.GetAutoscalingV1APIResources(ctx, params)
 	}
 	if err != nil {
 		defer recordError("Internal", err)
@@ -12448,6 +12673,16 @@ func (s *Server) handleGetAutoscalingV2beta1APIResourcesRequest(args [0]string, 
 			return
 		}
 	}
+	params, err := decodeGetAutoscalingV2beta1APIResourcesParams(args, argsEscaped, r)
+	if err != nil {
+		err = &ogenerrors.DecodeParamsError{
+			OperationContext: opErrContext,
+			Err:              err,
+		}
+		defer recordError("DecodeParams", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
 
 	var rawBody []byte
 
@@ -12460,14 +12695,19 @@ func (s *Server) handleGetAutoscalingV2beta1APIResourcesRequest(args [0]string, 
 			OperationID:      "getAutoscalingV2beta1APIResources",
 			Body:             nil,
 			RawBody:          rawBody,
-			Params:           middleware.Parameters{},
-			ParamsStruct:     nil,
-			Raw:              r,
+			Params: middleware.Parameters{
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
+			},
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
 			Request  = struct{}
-			Params   = struct{}
+			Params   = GetAutoscalingV2beta1APIResourcesParams
 			Response = GetAutoscalingV2beta1APIResourcesRes
 		)
 		response, err = middleware.HookMiddleware[
@@ -12477,14 +12717,14 @@ func (s *Server) handleGetAutoscalingV2beta1APIResourcesRequest(args [0]string, 
 		](
 			m,
 			mreq,
-			nil,
+			unpackGetAutoscalingV2beta1APIResourcesParams,
 			func(ctx context.Context, request Request, params Params) (response Response, err error) {
-				response, err = s.h.GetAutoscalingV2beta1APIResources(ctx)
+				response, err = s.h.GetAutoscalingV2beta1APIResources(ctx, params)
 				return response, err
 			},
 		)
 	} else {
-		response, err = s.h.GetAutoscalingV2beta1APIResources(ctx)
+		response, err = s.h.GetAutoscalingV2beta1APIResources(ctx, params)
 	}
 	if err != nil {
 		defer recordError("Internal", err)
@@ -12624,6 +12864,16 @@ func (s *Server) handleGetAutoscalingV2beta2APIResourcesRequest(args [0]string, 
 			return
 		}
 	}
+	params, err := decodeGetAutoscalingV2beta2APIResourcesParams(args, argsEscaped, r)
+	if err != nil {
+		err = &ogenerrors.DecodeParamsError{
+			OperationContext: opErrContext,
+			Err:              err,
+		}
+		defer recordError("DecodeParams", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
 
 	var rawBody []byte
 
@@ -12636,14 +12886,19 @@ func (s *Server) handleGetAutoscalingV2beta2APIResourcesRequest(args [0]string, 
 			OperationID:      "getAutoscalingV2beta2APIResources",
 			Body:             nil,
 			RawBody:          rawBody,
-			Params:           middleware.Parameters{},
-			ParamsStruct:     nil,
-			Raw:              r,
+			Params: middleware.Parameters{
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
+			},
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
 			Request  = struct{}
-			Params   = struct{}
+			Params   = GetAutoscalingV2beta2APIResourcesParams
 			Response = GetAutoscalingV2beta2APIResourcesRes
 		)
 		response, err = middleware.HookMiddleware[
@@ -12653,14 +12908,14 @@ func (s *Server) handleGetAutoscalingV2beta2APIResourcesRequest(args [0]string, 
 		](
 			m,
 			mreq,
-			nil,
+			unpackGetAutoscalingV2beta2APIResourcesParams,
 			func(ctx context.Context, request Request, params Params) (response Response, err error) {
-				response, err = s.h.GetAutoscalingV2beta2APIResources(ctx)
+				response, err = s.h.GetAutoscalingV2beta2APIResources(ctx, params)
 				return response, err
 			},
 		)
 	} else {
-		response, err = s.h.GetAutoscalingV2beta2APIResources(ctx)
+		response, err = s.h.GetAutoscalingV2beta2APIResources(ctx, params)
 	}
 	if err != nil {
 		defer recordError("Internal", err)
@@ -12800,6 +13055,16 @@ func (s *Server) handleGetBatchAPIGroupRequest(args [0]string, argsEscaped bool,
 			return
 		}
 	}
+	params, err := decodeGetBatchAPIGroupParams(args, argsEscaped, r)
+	if err != nil {
+		err = &ogenerrors.DecodeParamsError{
+			OperationContext: opErrContext,
+			Err:              err,
+		}
+		defer recordError("DecodeParams", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
 
 	var rawBody []byte
 
@@ -12812,14 +13077,19 @@ func (s *Server) handleGetBatchAPIGroupRequest(args [0]string, argsEscaped bool,
 			OperationID:      "getBatchAPIGroup",
 			Body:             nil,
 			RawBody:          rawBody,
-			Params:           middleware.Parameters{},
-			ParamsStruct:     nil,
-			Raw:              r,
+			Params: middleware.Parameters{
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
+			},
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
 			Request  = struct{}
-			Params   = struct{}
+			Params   = GetBatchAPIGroupParams
 			Response = GetBatchAPIGroupRes
 		)
 		response, err = middleware.HookMiddleware[
@@ -12829,14 +13099,14 @@ func (s *Server) handleGetBatchAPIGroupRequest(args [0]string, argsEscaped bool,
 		](
 			m,
 			mreq,
-			nil,
+			unpackGetBatchAPIGroupParams,
 			func(ctx context.Context, request Request, params Params) (response Response, err error) {
-				response, err = s.h.GetBatchAPIGroup(ctx)
+				response, err = s.h.GetBatchAPIGroup(ctx, params)
 				return response, err
 			},
 		)
 	} else {
-		response, err = s.h.GetBatchAPIGroup(ctx)
+		response, err = s.h.GetBatchAPIGroup(ctx, params)
 	}
 	if err != nil {
 		defer recordError("Internal", err)
@@ -12976,6 +13246,16 @@ func (s *Server) handleGetBatchV1APIResourcesRequest(args [0]string, argsEscaped
 			return
 		}
 	}
+	params, err := decodeGetBatchV1APIResourcesParams(args, argsEscaped, r)
+	if err != nil {
+		err = &ogenerrors.DecodeParamsError{
+			OperationContext: opErrContext,
+			Err:              err,
+		}
+		defer recordError("DecodeParams", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
 
 	var rawBody []byte
 
@@ -12988,14 +13268,19 @@ func (s *Server) handleGetBatchV1APIResourcesRequest(args [0]string, argsEscaped
 			OperationID:      "getBatchV1APIResources",
 			Body:             nil,
 			RawBody:          rawBody,
-			Params:           middleware.Parameters{},
-			ParamsStruct:     nil,
-			Raw:              r,
+			Params: middleware.Parameters{
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
+			},
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
 			Request  = struct{}
-			Params   = struct{}
+			Params   = GetBatchV1APIResourcesParams
 			Response = GetBatchV1APIResourcesRes
 		)
 		response, err = middleware.HookMiddleware[
@@ -13005,14 +13290,14 @@ func (s *Server) handleGetBatchV1APIResourcesRequest(args [0]string, argsEscaped
 		](
 			m,
 			mreq,
-			nil,
+			unpackGetBatchV1APIResourcesParams,
 			func(ctx context.Context, request Request, params Params) (response Response, err error) {
-				response, err = s.h.GetBatchV1APIResources(ctx)
+				response, err = s.h.GetBatchV1APIResources(ctx, params)
 				return response, err
 			},
 		)
 	} else {
-		response, err = s.h.GetBatchV1APIResources(ctx)
+		response, err = s.h.GetBatchV1APIResources(ctx, params)
 	}
 	if err != nil {
 		defer recordError("Internal", err)
@@ -13152,6 +13437,16 @@ func (s *Server) handleGetBatchV1beta1APIResourcesRequest(args [0]string, argsEs
 			return
 		}
 	}
+	params, err := decodeGetBatchV1beta1APIResourcesParams(args, argsEscaped, r)
+	if err != nil {
+		err = &ogenerrors.DecodeParamsError{
+			OperationContext: opErrContext,
+			Err:              err,
+		}
+		defer recordError("DecodeParams", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
 
 	var rawBody []byte
 
@@ -13164,14 +13459,19 @@ func (s *Server) handleGetBatchV1beta1APIResourcesRequest(args [0]string, argsEs
 			OperationID:      "getBatchV1beta1APIResources",
 			Body:             nil,
 			RawBody:          rawBody,
-			Params:           middleware.Parameters{},
-			ParamsStruct:     nil,
-			Raw:              r,
+			Params: middleware.Parameters{
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
+			},
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
 			Request  = struct{}
-			Params   = struct{}
+			Params   = GetBatchV1beta1APIResourcesParams
 			Response = GetBatchV1beta1APIResourcesRes
 		)
 		response, err = middleware.HookMiddleware[
@@ -13181,14 +13481,14 @@ func (s *Server) handleGetBatchV1beta1APIResourcesRequest(args [0]string, argsEs
 		](
 			m,
 			mreq,
-			nil,
+			unpackGetBatchV1beta1APIResourcesParams,
 			func(ctx context.Context, request Request, params Params) (response Response, err error) {
-				response, err = s.h.GetBatchV1beta1APIResources(ctx)
+				response, err = s.h.GetBatchV1beta1APIResources(ctx, params)
 				return response, err
 			},
 		)
 	} else {
-		response, err = s.h.GetBatchV1beta1APIResources(ctx)
+		response, err = s.h.GetBatchV1beta1APIResources(ctx, params)
 	}
 	if err != nil {
 		defer recordError("Internal", err)
@@ -13328,6 +13628,16 @@ func (s *Server) handleGetCertificatesAPIGroupRequest(args [0]string, argsEscape
 			return
 		}
 	}
+	params, err := decodeGetCertificatesAPIGroupParams(args, argsEscaped, r)
+	if err != nil {
+		err = &ogenerrors.DecodeParamsError{
+			OperationContext: opErrContext,
+			Err:              err,
+		}
+		defer recordError("DecodeParams", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
 
 	var rawBody []byte
 
@@ -13340,14 +13650,19 @@ func (s *Server) handleGetCertificatesAPIGroupRequest(args [0]string, argsEscape
 			OperationID:      "getCertificatesAPIGroup",
 			Body:             nil,
 			RawBody:          rawBody,
-			Params:           middleware.Parameters{},
-			ParamsStruct:     nil,
-			Raw:              r,
+			Params: middleware.Parameters{
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
+			},
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
 			Request  = struct{}
-			Params   = struct{}
+			Params   = GetCertificatesAPIGroupParams
 			Response = GetCertificatesAPIGroupRes
 		)
 		response, err = middleware.HookMiddleware[
@@ -13357,14 +13672,14 @@ func (s *Server) handleGetCertificatesAPIGroupRequest(args [0]string, argsEscape
 		](
 			m,
 			mreq,
-			nil,
+			unpackGetCertificatesAPIGroupParams,
 			func(ctx context.Context, request Request, params Params) (response Response, err error) {
-				response, err = s.h.GetCertificatesAPIGroup(ctx)
+				response, err = s.h.GetCertificatesAPIGroup(ctx, params)
 				return response, err
 			},
 		)
 	} else {
-		response, err = s.h.GetCertificatesAPIGroup(ctx)
+		response, err = s.h.GetCertificatesAPIGroup(ctx, params)
 	}
 	if err != nil {
 		defer recordError("Internal", err)
@@ -13504,6 +13819,16 @@ func (s *Server) handleGetCertificatesV1APIResourcesRequest(args [0]string, args
 			return
 		}
 	}
+	params, err := decodeGetCertificatesV1APIResourcesParams(args, argsEscaped, r)
+	if err != nil {
+		err = &ogenerrors.DecodeParamsError{
+			OperationContext: opErrContext,
+			Err:              err,
+		}
+		defer recordError("DecodeParams", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
 
 	var rawBody []byte
 
@@ -13516,14 +13841,19 @@ func (s *Server) handleGetCertificatesV1APIResourcesRequest(args [0]string, args
 			OperationID:      "getCertificatesV1APIResources",
 			Body:             nil,
 			RawBody:          rawBody,
-			Params:           middleware.Parameters{},
-			ParamsStruct:     nil,
-			Raw:              r,
+			Params: middleware.Parameters{
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
+			},
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
 			Request  = struct{}
-			Params   = struct{}
+			Params   = GetCertificatesV1APIResourcesParams
 			Response = GetCertificatesV1APIResourcesRes
 		)
 		response, err = middleware.HookMiddleware[
@@ -13533,14 +13863,14 @@ func (s *Server) handleGetCertificatesV1APIResourcesRequest(args [0]string, args
 		](
 			m,
 			mreq,
-			nil,
+			unpackGetCertificatesV1APIResourcesParams,
 			func(ctx context.Context, request Request, params Params) (response Response, err error) {
-				response, err = s.h.GetCertificatesV1APIResources(ctx)
+				response, err = s.h.GetCertificatesV1APIResources(ctx, params)
 				return response, err
 			},
 		)
 	} else {
-		response, err = s.h.GetCertificatesV1APIResources(ctx)
+		response, err = s.h.GetCertificatesV1APIResources(ctx, params)
 	}
 	if err != nil {
 		defer recordError("Internal", err)
@@ -13856,6 +14186,16 @@ func (s *Server) handleGetCoordinationAPIGroupRequest(args [0]string, argsEscape
 			return
 		}
 	}
+	params, err := decodeGetCoordinationAPIGroupParams(args, argsEscaped, r)
+	if err != nil {
+		err = &ogenerrors.DecodeParamsError{
+			OperationContext: opErrContext,
+			Err:              err,
+		}
+		defer recordError("DecodeParams", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
 
 	var rawBody []byte
 
@@ -13868,14 +14208,19 @@ func (s *Server) handleGetCoordinationAPIGroupRequest(args [0]string, argsEscape
 			OperationID:      "getCoordinationAPIGroup",
 			Body:             nil,
 			RawBody:          rawBody,
-			Params:           middleware.Parameters{},
-			ParamsStruct:     nil,
-			Raw:              r,
+			Params: middleware.Parameters{
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
+			},
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
 			Request  = struct{}
-			Params   = struct{}
+			Params   = GetCoordinationAPIGroupParams
 			Response = GetCoordinationAPIGroupRes
 		)
 		response, err = middleware.HookMiddleware[
@@ -13885,14 +14230,14 @@ func (s *Server) handleGetCoordinationAPIGroupRequest(args [0]string, argsEscape
 		](
 			m,
 			mreq,
-			nil,
+			unpackGetCoordinationAPIGroupParams,
 			func(ctx context.Context, request Request, params Params) (response Response, err error) {
-				response, err = s.h.GetCoordinationAPIGroup(ctx)
+				response, err = s.h.GetCoordinationAPIGroup(ctx, params)
 				return response, err
 			},
 		)
 	} else {
-		response, err = s.h.GetCoordinationAPIGroup(ctx)
+		response, err = s.h.GetCoordinationAPIGroup(ctx, params)
 	}
 	if err != nil {
 		defer recordError("Internal", err)
@@ -14032,6 +14377,16 @@ func (s *Server) handleGetCoordinationV1APIResourcesRequest(args [0]string, args
 			return
 		}
 	}
+	params, err := decodeGetCoordinationV1APIResourcesParams(args, argsEscaped, r)
+	if err != nil {
+		err = &ogenerrors.DecodeParamsError{
+			OperationContext: opErrContext,
+			Err:              err,
+		}
+		defer recordError("DecodeParams", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
 
 	var rawBody []byte
 
@@ -14044,14 +14399,19 @@ func (s *Server) handleGetCoordinationV1APIResourcesRequest(args [0]string, args
 			OperationID:      "getCoordinationV1APIResources",
 			Body:             nil,
 			RawBody:          rawBody,
-			Params:           middleware.Parameters{},
-			ParamsStruct:     nil,
-			Raw:              r,
+			Params: middleware.Parameters{
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
+			},
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
 			Request  = struct{}
-			Params   = struct{}
+			Params   = GetCoordinationV1APIResourcesParams
 			Response = GetCoordinationV1APIResourcesRes
 		)
 		response, err = middleware.HookMiddleware[
@@ -14061,14 +14421,14 @@ func (s *Server) handleGetCoordinationV1APIResourcesRequest(args [0]string, args
 		](
 			m,
 			mreq,
-			nil,
+			unpackGetCoordinationV1APIResourcesParams,
 			func(ctx context.Context, request Request, params Params) (response Response, err error) {
-				response, err = s.h.GetCoordinationV1APIResources(ctx)
+				response, err = s.h.GetCoordinationV1APIResources(ctx, params)
 				return response, err
 			},
 		)
 	} else {
-		response, err = s.h.GetCoordinationV1APIResources(ctx)
+		response, err = s.h.GetCoordinationV1APIResources(ctx, params)
 	}
 	if err != nil {
 		defer recordError("Internal", err)
@@ -14208,6 +14568,16 @@ func (s *Server) handleGetCoreAPIVersionsRequest(args [0]string, argsEscaped boo
 			return
 		}
 	}
+	params, err := decodeGetCoreAPIVersionsParams(args, argsEscaped, r)
+	if err != nil {
+		err = &ogenerrors.DecodeParamsError{
+			OperationContext: opErrContext,
+			Err:              err,
+		}
+		defer recordError("DecodeParams", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
 
 	var rawBody []byte
 
@@ -14220,14 +14590,19 @@ func (s *Server) handleGetCoreAPIVersionsRequest(args [0]string, argsEscaped boo
 			OperationID:      "getCoreAPIVersions",
 			Body:             nil,
 			RawBody:          rawBody,
-			Params:           middleware.Parameters{},
-			ParamsStruct:     nil,
-			Raw:              r,
+			Params: middleware.Parameters{
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
+			},
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
 			Request  = struct{}
-			Params   = struct{}
+			Params   = GetCoreAPIVersionsParams
 			Response = GetCoreAPIVersionsRes
 		)
 		response, err = middleware.HookMiddleware[
@@ -14237,14 +14612,14 @@ func (s *Server) handleGetCoreAPIVersionsRequest(args [0]string, argsEscaped boo
 		](
 			m,
 			mreq,
-			nil,
+			unpackGetCoreAPIVersionsParams,
 			func(ctx context.Context, request Request, params Params) (response Response, err error) {
-				response, err = s.h.GetCoreAPIVersions(ctx)
+				response, err = s.h.GetCoreAPIVersions(ctx, params)
 				return response, err
 			},
 		)
 	} else {
-		response, err = s.h.GetCoreAPIVersions(ctx)
+		response, err = s.h.GetCoreAPIVersions(ctx, params)
 	}
 	if err != nil {
 		defer recordError("Internal", err)
@@ -14384,6 +14759,16 @@ func (s *Server) handleGetCoreV1APIResourcesRequest(args [0]string, argsEscaped 
 			return
 		}
 	}
+	params, err := decodeGetCoreV1APIResourcesParams(args, argsEscaped, r)
+	if err != nil {
+		err = &ogenerrors.DecodeParamsError{
+			OperationContext: opErrContext,
+			Err:              err,
+		}
+		defer recordError("DecodeParams", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
 
 	var rawBody []byte
 
@@ -14396,14 +14781,19 @@ func (s *Server) handleGetCoreV1APIResourcesRequest(args [0]string, argsEscaped 
 			OperationID:      "getCoreV1APIResources",
 			Body:             nil,
 			RawBody:          rawBody,
-			Params:           middleware.Parameters{},
-			ParamsStruct:     nil,
-			Raw:              r,
+			Params: middleware.Parameters{
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
+			},
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
 			Request  = struct{}
-			Params   = struct{}
+			Params   = GetCoreV1APIResourcesParams
 			Response = GetCoreV1APIResourcesRes
 		)
 		response, err = middleware.HookMiddleware[
@@ -14413,14 +14803,14 @@ func (s *Server) handleGetCoreV1APIResourcesRequest(args [0]string, argsEscaped 
 		](
 			m,
 			mreq,
-			nil,
+			unpackGetCoreV1APIResourcesParams,
 			func(ctx context.Context, request Request, params Params) (response Response, err error) {
-				response, err = s.h.GetCoreV1APIResources(ctx)
+				response, err = s.h.GetCoreV1APIResources(ctx, params)
 				return response, err
 			},
 		)
 	} else {
-		response, err = s.h.GetCoreV1APIResources(ctx)
+		response, err = s.h.GetCoreV1APIResources(ctx, params)
 	}
 	if err != nil {
 		defer recordError("Internal", err)
@@ -14560,6 +14950,16 @@ func (s *Server) handleGetDiscoveryAPIGroupRequest(args [0]string, argsEscaped b
 			return
 		}
 	}
+	params, err := decodeGetDiscoveryAPIGroupParams(args, argsEscaped, r)
+	if err != nil {
+		err = &ogenerrors.DecodeParamsError{
+			OperationContext: opErrContext,
+			Err:              err,
+		}
+		defer recordError("DecodeParams", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
 
 	var rawBody []byte
 
@@ -14572,14 +14972,19 @@ func (s *Server) handleGetDiscoveryAPIGroupRequest(args [0]string, argsEscaped b
 			OperationID:      "getDiscoveryAPIGroup",
 			Body:             nil,
 			RawBody:          rawBody,
-			Params:           middleware.Parameters{},
-			ParamsStruct:     nil,
-			Raw:              r,
+			Params: middleware.Parameters{
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
+			},
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
 			Request  = struct{}
-			Params   = struct{}
+			Params   = GetDiscoveryAPIGroupParams
 			Response = GetDiscoveryAPIGroupRes
 		)
 		response, err = middleware.HookMiddleware[
@@ -14589,14 +14994,14 @@ func (s *Server) handleGetDiscoveryAPIGroupRequest(args [0]string, argsEscaped b
 		](
 			m,
 			mreq,
-			nil,
+			unpackGetDiscoveryAPIGroupParams,
 			func(ctx context.Context, request Request, params Params) (response Response, err error) {
-				response, err = s.h.GetDiscoveryAPIGroup(ctx)
+				response, err = s.h.GetDiscoveryAPIGroup(ctx, params)
 				return response, err
 			},
 		)
 	} else {
-		response, err = s.h.GetDiscoveryAPIGroup(ctx)
+		response, err = s.h.GetDiscoveryAPIGroup(ctx, params)
 	}
 	if err != nil {
 		defer recordError("Internal", err)
@@ -14736,6 +15141,16 @@ func (s *Server) handleGetDiscoveryV1APIResourcesRequest(args [0]string, argsEsc
 			return
 		}
 	}
+	params, err := decodeGetDiscoveryV1APIResourcesParams(args, argsEscaped, r)
+	if err != nil {
+		err = &ogenerrors.DecodeParamsError{
+			OperationContext: opErrContext,
+			Err:              err,
+		}
+		defer recordError("DecodeParams", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
 
 	var rawBody []byte
 
@@ -14748,14 +15163,19 @@ func (s *Server) handleGetDiscoveryV1APIResourcesRequest(args [0]string, argsEsc
 			OperationID:      "getDiscoveryV1APIResources",
 			Body:             nil,
 			RawBody:          rawBody,
-			Params:           middleware.Parameters{},
-			ParamsStruct:     nil,
-			Raw:              r,
+			Params: middleware.Parameters{
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
+			},
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
 			Request  = struct{}
-			Params   = struct{}
+			Params   = GetDiscoveryV1APIResourcesParams
 			Response = GetDiscoveryV1APIResourcesRes
 		)
 		response, err = middleware.HookMiddleware[
@@ -14765,14 +15185,14 @@ func (s *Server) handleGetDiscoveryV1APIResourcesRequest(args [0]string, argsEsc
 		](
 			m,
 			mreq,
-			nil,
+			unpackGetDiscoveryV1APIResourcesParams,
 			func(ctx context.Context, request Request, params Params) (response Response, err error) {
-				response, err = s.h.GetDiscoveryV1APIResources(ctx)
+				response, err = s.h.GetDiscoveryV1APIResources(ctx, params)
 				return response, err
 			},
 		)
 	} else {
-		response, err = s.h.GetDiscoveryV1APIResources(ctx)
+		response, err = s.h.GetDiscoveryV1APIResources(ctx, params)
 	}
 	if err != nil {
 		defer recordError("Internal", err)
@@ -14912,6 +15332,16 @@ func (s *Server) handleGetDiscoveryV1beta1APIResourcesRequest(args [0]string, ar
 			return
 		}
 	}
+	params, err := decodeGetDiscoveryV1beta1APIResourcesParams(args, argsEscaped, r)
+	if err != nil {
+		err = &ogenerrors.DecodeParamsError{
+			OperationContext: opErrContext,
+			Err:              err,
+		}
+		defer recordError("DecodeParams", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
 
 	var rawBody []byte
 
@@ -14924,14 +15354,19 @@ func (s *Server) handleGetDiscoveryV1beta1APIResourcesRequest(args [0]string, ar
 			OperationID:      "getDiscoveryV1beta1APIResources",
 			Body:             nil,
 			RawBody:          rawBody,
-			Params:           middleware.Parameters{},
-			ParamsStruct:     nil,
-			Raw:              r,
+			Params: middleware.Parameters{
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
+			},
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
 			Request  = struct{}
-			Params   = struct{}
+			Params   = GetDiscoveryV1beta1APIResourcesParams
 			Response = GetDiscoveryV1beta1APIResourcesRes
 		)
 		response, err = middleware.HookMiddleware[
@@ -14941,14 +15376,14 @@ func (s *Server) handleGetDiscoveryV1beta1APIResourcesRequest(args [0]string, ar
 		](
 			m,
 			mreq,
-			nil,
+			unpackGetDiscoveryV1beta1APIResourcesParams,
 			func(ctx context.Context, request Request, params Params) (response Response, err error) {
-				response, err = s.h.GetDiscoveryV1beta1APIResources(ctx)
+				response, err = s.h.GetDiscoveryV1beta1APIResources(ctx, params)
 				return response, err
 			},
 		)
 	} else {
-		response, err = s.h.GetDiscoveryV1beta1APIResources(ctx)
+		response, err = s.h.GetDiscoveryV1beta1APIResources(ctx, params)
 	}
 	if err != nil {
 		defer recordError("Internal", err)
@@ -15088,6 +15523,16 @@ func (s *Server) handleGetEventsAPIGroupRequest(args [0]string, argsEscaped bool
 			return
 		}
 	}
+	params, err := decodeGetEventsAPIGroupParams(args, argsEscaped, r)
+	if err != nil {
+		err = &ogenerrors.DecodeParamsError{
+			OperationContext: opErrContext,
+			Err:              err,
+		}
+		defer recordError("DecodeParams", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
 
 	var rawBody []byte
 
@@ -15100,14 +15545,19 @@ func (s *Server) handleGetEventsAPIGroupRequest(args [0]string, argsEscaped bool
 			OperationID:      "getEventsAPIGroup",
 			Body:             nil,
 			RawBody:          rawBody,
-			Params:           middleware.Parameters{},
-			ParamsStruct:     nil,
-			Raw:              r,
+			Params: middleware.Parameters{
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
+			},
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
 			Request  = struct{}
-			Params   = struct{}
+			Params   = GetEventsAPIGroupParams
 			Response = GetEventsAPIGroupRes
 		)
 		response, err = middleware.HookMiddleware[
@@ -15117,14 +15567,14 @@ func (s *Server) handleGetEventsAPIGroupRequest(args [0]string, argsEscaped bool
 		](
 			m,
 			mreq,
-			nil,
+			unpackGetEventsAPIGroupParams,
 			func(ctx context.Context, request Request, params Params) (response Response, err error) {
-				response, err = s.h.GetEventsAPIGroup(ctx)
+				response, err = s.h.GetEventsAPIGroup(ctx, params)
 				return response, err
 			},
 		)
 	} else {
-		response, err = s.h.GetEventsAPIGroup(ctx)
+		response, err = s.h.GetEventsAPIGroup(ctx, params)
 	}
 	if err != nil {
 		defer recordError("Internal", err)
@@ -15264,6 +15714,16 @@ func (s *Server) handleGetEventsV1APIResourcesRequest(args [0]string, argsEscape
 			return
 		}
 	}
+	params, err := decodeGetEventsV1APIResourcesParams(args, argsEscaped, r)
+	if err != nil {
+		err = &ogenerrors.DecodeParamsError{
+			OperationContext: opErrContext,
+			Err:              err,
+		}
+		defer recordError("DecodeParams", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
 
 	var rawBody []byte
 
@@ -15276,14 +15736,19 @@ func (s *Server) handleGetEventsV1APIResourcesRequest(args [0]string, argsEscape
 			OperationID:      "getEventsV1APIResources",
 			Body:             nil,
 			RawBody:          rawBody,
-			Params:           middleware.Parameters{},
-			ParamsStruct:     nil,
-			Raw:              r,
+			Params: middleware.Parameters{
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
+			},
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
 			Request  = struct{}
-			Params   = struct{}
+			Params   = GetEventsV1APIResourcesParams
 			Response = GetEventsV1APIResourcesRes
 		)
 		response, err = middleware.HookMiddleware[
@@ -15293,14 +15758,14 @@ func (s *Server) handleGetEventsV1APIResourcesRequest(args [0]string, argsEscape
 		](
 			m,
 			mreq,
-			nil,
+			unpackGetEventsV1APIResourcesParams,
 			func(ctx context.Context, request Request, params Params) (response Response, err error) {
-				response, err = s.h.GetEventsV1APIResources(ctx)
+				response, err = s.h.GetEventsV1APIResources(ctx, params)
 				return response, err
 			},
 		)
 	} else {
-		response, err = s.h.GetEventsV1APIResources(ctx)
+		response, err = s.h.GetEventsV1APIResources(ctx, params)
 	}
 	if err != nil {
 		defer recordError("Internal", err)
@@ -15440,6 +15905,16 @@ func (s *Server) handleGetEventsV1beta1APIResourcesRequest(args [0]string, argsE
 			return
 		}
 	}
+	params, err := decodeGetEventsV1beta1APIResourcesParams(args, argsEscaped, r)
+	if err != nil {
+		err = &ogenerrors.DecodeParamsError{
+			OperationContext: opErrContext,
+			Err:              err,
+		}
+		defer recordError("DecodeParams", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
 
 	var rawBody []byte
 
@@ -15452,14 +15927,19 @@ func (s *Server) handleGetEventsV1beta1APIResourcesRequest(args [0]string, argsE
 			OperationID:      "getEventsV1beta1APIResources",
 			Body:             nil,
 			RawBody:          rawBody,
-			Params:           middleware.Parameters{},
-			ParamsStruct:     nil,
-			Raw:              r,
+			Params: middleware.Parameters{
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
+			},
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
 			Request  = struct{}
-			Params   = struct{}
+			Params   = GetEventsV1beta1APIResourcesParams
 			Response = GetEventsV1beta1APIResourcesRes
 		)
 		response, err = middleware.HookMiddleware[
@@ -15469,14 +15949,14 @@ func (s *Server) handleGetEventsV1beta1APIResourcesRequest(args [0]string, argsE
 		](
 			m,
 			mreq,
-			nil,
+			unpackGetEventsV1beta1APIResourcesParams,
 			func(ctx context.Context, request Request, params Params) (response Response, err error) {
-				response, err = s.h.GetEventsV1beta1APIResources(ctx)
+				response, err = s.h.GetEventsV1beta1APIResources(ctx, params)
 				return response, err
 			},
 		)
 	} else {
-		response, err = s.h.GetEventsV1beta1APIResources(ctx)
+		response, err = s.h.GetEventsV1beta1APIResources(ctx, params)
 	}
 	if err != nil {
 		defer recordError("Internal", err)
@@ -15616,6 +16096,16 @@ func (s *Server) handleGetFlowcontrolApiserverAPIGroupRequest(args [0]string, ar
 			return
 		}
 	}
+	params, err := decodeGetFlowcontrolApiserverAPIGroupParams(args, argsEscaped, r)
+	if err != nil {
+		err = &ogenerrors.DecodeParamsError{
+			OperationContext: opErrContext,
+			Err:              err,
+		}
+		defer recordError("DecodeParams", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
 
 	var rawBody []byte
 
@@ -15628,14 +16118,19 @@ func (s *Server) handleGetFlowcontrolApiserverAPIGroupRequest(args [0]string, ar
 			OperationID:      "getFlowcontrolApiserverAPIGroup",
 			Body:             nil,
 			RawBody:          rawBody,
-			Params:           middleware.Parameters{},
-			ParamsStruct:     nil,
-			Raw:              r,
+			Params: middleware.Parameters{
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
+			},
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
 			Request  = struct{}
-			Params   = struct{}
+			Params   = GetFlowcontrolApiserverAPIGroupParams
 			Response = GetFlowcontrolApiserverAPIGroupRes
 		)
 		response, err = middleware.HookMiddleware[
@@ -15645,14 +16140,14 @@ func (s *Server) handleGetFlowcontrolApiserverAPIGroupRequest(args [0]string, ar
 		](
 			m,
 			mreq,
-			nil,
+			unpackGetFlowcontrolApiserverAPIGroupParams,
 			func(ctx context.Context, request Request, params Params) (response Response, err error) {
-				response, err = s.h.GetFlowcontrolApiserverAPIGroup(ctx)
+				response, err = s.h.GetFlowcontrolApiserverAPIGroup(ctx, params)
 				return response, err
 			},
 		)
 	} else {
-		response, err = s.h.GetFlowcontrolApiserverAPIGroup(ctx)
+		response, err = s.h.GetFlowcontrolApiserverAPIGroup(ctx, params)
 	}
 	if err != nil {
 		defer recordError("Internal", err)
@@ -15792,6 +16287,16 @@ func (s *Server) handleGetFlowcontrolApiserverV1beta1APIResourcesRequest(args [0
 			return
 		}
 	}
+	params, err := decodeGetFlowcontrolApiserverV1beta1APIResourcesParams(args, argsEscaped, r)
+	if err != nil {
+		err = &ogenerrors.DecodeParamsError{
+			OperationContext: opErrContext,
+			Err:              err,
+		}
+		defer recordError("DecodeParams", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
 
 	var rawBody []byte
 
@@ -15804,14 +16309,19 @@ func (s *Server) handleGetFlowcontrolApiserverV1beta1APIResourcesRequest(args [0
 			OperationID:      "getFlowcontrolApiserverV1beta1APIResources",
 			Body:             nil,
 			RawBody:          rawBody,
-			Params:           middleware.Parameters{},
-			ParamsStruct:     nil,
-			Raw:              r,
+			Params: middleware.Parameters{
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
+			},
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
 			Request  = struct{}
-			Params   = struct{}
+			Params   = GetFlowcontrolApiserverV1beta1APIResourcesParams
 			Response = GetFlowcontrolApiserverV1beta1APIResourcesRes
 		)
 		response, err = middleware.HookMiddleware[
@@ -15821,14 +16331,14 @@ func (s *Server) handleGetFlowcontrolApiserverV1beta1APIResourcesRequest(args [0
 		](
 			m,
 			mreq,
-			nil,
+			unpackGetFlowcontrolApiserverV1beta1APIResourcesParams,
 			func(ctx context.Context, request Request, params Params) (response Response, err error) {
-				response, err = s.h.GetFlowcontrolApiserverV1beta1APIResources(ctx)
+				response, err = s.h.GetFlowcontrolApiserverV1beta1APIResources(ctx, params)
 				return response, err
 			},
 		)
 	} else {
-		response, err = s.h.GetFlowcontrolApiserverV1beta1APIResources(ctx)
+		response, err = s.h.GetFlowcontrolApiserverV1beta1APIResources(ctx, params)
 	}
 	if err != nil {
 		defer recordError("Internal", err)
@@ -15968,6 +16478,16 @@ func (s *Server) handleGetFlowcontrolApiserverV1beta2APIResourcesRequest(args [0
 			return
 		}
 	}
+	params, err := decodeGetFlowcontrolApiserverV1beta2APIResourcesParams(args, argsEscaped, r)
+	if err != nil {
+		err = &ogenerrors.DecodeParamsError{
+			OperationContext: opErrContext,
+			Err:              err,
+		}
+		defer recordError("DecodeParams", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
 
 	var rawBody []byte
 
@@ -15980,14 +16500,19 @@ func (s *Server) handleGetFlowcontrolApiserverV1beta2APIResourcesRequest(args [0
 			OperationID:      "getFlowcontrolApiserverV1beta2APIResources",
 			Body:             nil,
 			RawBody:          rawBody,
-			Params:           middleware.Parameters{},
-			ParamsStruct:     nil,
-			Raw:              r,
+			Params: middleware.Parameters{
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
+			},
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
 			Request  = struct{}
-			Params   = struct{}
+			Params   = GetFlowcontrolApiserverV1beta2APIResourcesParams
 			Response = GetFlowcontrolApiserverV1beta2APIResourcesRes
 		)
 		response, err = middleware.HookMiddleware[
@@ -15997,14 +16522,14 @@ func (s *Server) handleGetFlowcontrolApiserverV1beta2APIResourcesRequest(args [0
 		](
 			m,
 			mreq,
-			nil,
+			unpackGetFlowcontrolApiserverV1beta2APIResourcesParams,
 			func(ctx context.Context, request Request, params Params) (response Response, err error) {
-				response, err = s.h.GetFlowcontrolApiserverV1beta2APIResources(ctx)
+				response, err = s.h.GetFlowcontrolApiserverV1beta2APIResources(ctx, params)
 				return response, err
 			},
 		)
 	} else {
-		response, err = s.h.GetFlowcontrolApiserverV1beta2APIResources(ctx)
+		response, err = s.h.GetFlowcontrolApiserverV1beta2APIResources(ctx, params)
 	}
 	if err != nil {
 		defer recordError("Internal", err)
@@ -16144,6 +16669,16 @@ func (s *Server) handleGetInternalApiserverAPIGroupRequest(args [0]string, argsE
 			return
 		}
 	}
+	params, err := decodeGetInternalApiserverAPIGroupParams(args, argsEscaped, r)
+	if err != nil {
+		err = &ogenerrors.DecodeParamsError{
+			OperationContext: opErrContext,
+			Err:              err,
+		}
+		defer recordError("DecodeParams", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
 
 	var rawBody []byte
 
@@ -16156,14 +16691,19 @@ func (s *Server) handleGetInternalApiserverAPIGroupRequest(args [0]string, argsE
 			OperationID:      "getInternalApiserverAPIGroup",
 			Body:             nil,
 			RawBody:          rawBody,
-			Params:           middleware.Parameters{},
-			ParamsStruct:     nil,
-			Raw:              r,
+			Params: middleware.Parameters{
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
+			},
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
 			Request  = struct{}
-			Params   = struct{}
+			Params   = GetInternalApiserverAPIGroupParams
 			Response = GetInternalApiserverAPIGroupRes
 		)
 		response, err = middleware.HookMiddleware[
@@ -16173,14 +16713,14 @@ func (s *Server) handleGetInternalApiserverAPIGroupRequest(args [0]string, argsE
 		](
 			m,
 			mreq,
-			nil,
+			unpackGetInternalApiserverAPIGroupParams,
 			func(ctx context.Context, request Request, params Params) (response Response, err error) {
-				response, err = s.h.GetInternalApiserverAPIGroup(ctx)
+				response, err = s.h.GetInternalApiserverAPIGroup(ctx, params)
 				return response, err
 			},
 		)
 	} else {
-		response, err = s.h.GetInternalApiserverAPIGroup(ctx)
+		response, err = s.h.GetInternalApiserverAPIGroup(ctx, params)
 	}
 	if err != nil {
 		defer recordError("Internal", err)
@@ -16320,6 +16860,16 @@ func (s *Server) handleGetInternalApiserverV1alpha1APIResourcesRequest(args [0]s
 			return
 		}
 	}
+	params, err := decodeGetInternalApiserverV1alpha1APIResourcesParams(args, argsEscaped, r)
+	if err != nil {
+		err = &ogenerrors.DecodeParamsError{
+			OperationContext: opErrContext,
+			Err:              err,
+		}
+		defer recordError("DecodeParams", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
 
 	var rawBody []byte
 
@@ -16332,14 +16882,19 @@ func (s *Server) handleGetInternalApiserverV1alpha1APIResourcesRequest(args [0]s
 			OperationID:      "getInternalApiserverV1alpha1APIResources",
 			Body:             nil,
 			RawBody:          rawBody,
-			Params:           middleware.Parameters{},
-			ParamsStruct:     nil,
-			Raw:              r,
+			Params: middleware.Parameters{
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
+			},
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
 			Request  = struct{}
-			Params   = struct{}
+			Params   = GetInternalApiserverV1alpha1APIResourcesParams
 			Response = GetInternalApiserverV1alpha1APIResourcesRes
 		)
 		response, err = middleware.HookMiddleware[
@@ -16349,14 +16904,14 @@ func (s *Server) handleGetInternalApiserverV1alpha1APIResourcesRequest(args [0]s
 		](
 			m,
 			mreq,
-			nil,
+			unpackGetInternalApiserverV1alpha1APIResourcesParams,
 			func(ctx context.Context, request Request, params Params) (response Response, err error) {
-				response, err = s.h.GetInternalApiserverV1alpha1APIResources(ctx)
+				response, err = s.h.GetInternalApiserverV1alpha1APIResources(ctx, params)
 				return response, err
 			},
 		)
 	} else {
-		response, err = s.h.GetInternalApiserverV1alpha1APIResources(ctx)
+		response, err = s.h.GetInternalApiserverV1alpha1APIResources(ctx, params)
 	}
 	if err != nil {
 		defer recordError("Internal", err)
@@ -16496,6 +17051,16 @@ func (s *Server) handleGetNetworkingAPIGroupRequest(args [0]string, argsEscaped 
 			return
 		}
 	}
+	params, err := decodeGetNetworkingAPIGroupParams(args, argsEscaped, r)
+	if err != nil {
+		err = &ogenerrors.DecodeParamsError{
+			OperationContext: opErrContext,
+			Err:              err,
+		}
+		defer recordError("DecodeParams", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
 
 	var rawBody []byte
 
@@ -16508,14 +17073,19 @@ func (s *Server) handleGetNetworkingAPIGroupRequest(args [0]string, argsEscaped 
 			OperationID:      "getNetworkingAPIGroup",
 			Body:             nil,
 			RawBody:          rawBody,
-			Params:           middleware.Parameters{},
-			ParamsStruct:     nil,
-			Raw:              r,
+			Params: middleware.Parameters{
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
+			},
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
 			Request  = struct{}
-			Params   = struct{}
+			Params   = GetNetworkingAPIGroupParams
 			Response = GetNetworkingAPIGroupRes
 		)
 		response, err = middleware.HookMiddleware[
@@ -16525,14 +17095,14 @@ func (s *Server) handleGetNetworkingAPIGroupRequest(args [0]string, argsEscaped 
 		](
 			m,
 			mreq,
-			nil,
+			unpackGetNetworkingAPIGroupParams,
 			func(ctx context.Context, request Request, params Params) (response Response, err error) {
-				response, err = s.h.GetNetworkingAPIGroup(ctx)
+				response, err = s.h.GetNetworkingAPIGroup(ctx, params)
 				return response, err
 			},
 		)
 	} else {
-		response, err = s.h.GetNetworkingAPIGroup(ctx)
+		response, err = s.h.GetNetworkingAPIGroup(ctx, params)
 	}
 	if err != nil {
 		defer recordError("Internal", err)
@@ -16672,6 +17242,16 @@ func (s *Server) handleGetNetworkingV1APIResourcesRequest(args [0]string, argsEs
 			return
 		}
 	}
+	params, err := decodeGetNetworkingV1APIResourcesParams(args, argsEscaped, r)
+	if err != nil {
+		err = &ogenerrors.DecodeParamsError{
+			OperationContext: opErrContext,
+			Err:              err,
+		}
+		defer recordError("DecodeParams", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
 
 	var rawBody []byte
 
@@ -16684,14 +17264,19 @@ func (s *Server) handleGetNetworkingV1APIResourcesRequest(args [0]string, argsEs
 			OperationID:      "getNetworkingV1APIResources",
 			Body:             nil,
 			RawBody:          rawBody,
-			Params:           middleware.Parameters{},
-			ParamsStruct:     nil,
-			Raw:              r,
+			Params: middleware.Parameters{
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
+			},
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
 			Request  = struct{}
-			Params   = struct{}
+			Params   = GetNetworkingV1APIResourcesParams
 			Response = GetNetworkingV1APIResourcesRes
 		)
 		response, err = middleware.HookMiddleware[
@@ -16701,14 +17286,14 @@ func (s *Server) handleGetNetworkingV1APIResourcesRequest(args [0]string, argsEs
 		](
 			m,
 			mreq,
-			nil,
+			unpackGetNetworkingV1APIResourcesParams,
 			func(ctx context.Context, request Request, params Params) (response Response, err error) {
-				response, err = s.h.GetNetworkingV1APIResources(ctx)
+				response, err = s.h.GetNetworkingV1APIResources(ctx, params)
 				return response, err
 			},
 		)
 	} else {
-		response, err = s.h.GetNetworkingV1APIResources(ctx)
+		response, err = s.h.GetNetworkingV1APIResources(ctx, params)
 	}
 	if err != nil {
 		defer recordError("Internal", err)
@@ -16848,6 +17433,16 @@ func (s *Server) handleGetNodeAPIGroupRequest(args [0]string, argsEscaped bool, 
 			return
 		}
 	}
+	params, err := decodeGetNodeAPIGroupParams(args, argsEscaped, r)
+	if err != nil {
+		err = &ogenerrors.DecodeParamsError{
+			OperationContext: opErrContext,
+			Err:              err,
+		}
+		defer recordError("DecodeParams", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
 
 	var rawBody []byte
 
@@ -16860,14 +17455,19 @@ func (s *Server) handleGetNodeAPIGroupRequest(args [0]string, argsEscaped bool, 
 			OperationID:      "getNodeAPIGroup",
 			Body:             nil,
 			RawBody:          rawBody,
-			Params:           middleware.Parameters{},
-			ParamsStruct:     nil,
-			Raw:              r,
+			Params: middleware.Parameters{
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
+			},
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
 			Request  = struct{}
-			Params   = struct{}
+			Params   = GetNodeAPIGroupParams
 			Response = GetNodeAPIGroupRes
 		)
 		response, err = middleware.HookMiddleware[
@@ -16877,14 +17477,14 @@ func (s *Server) handleGetNodeAPIGroupRequest(args [0]string, argsEscaped bool, 
 		](
 			m,
 			mreq,
-			nil,
+			unpackGetNodeAPIGroupParams,
 			func(ctx context.Context, request Request, params Params) (response Response, err error) {
-				response, err = s.h.GetNodeAPIGroup(ctx)
+				response, err = s.h.GetNodeAPIGroup(ctx, params)
 				return response, err
 			},
 		)
 	} else {
-		response, err = s.h.GetNodeAPIGroup(ctx)
+		response, err = s.h.GetNodeAPIGroup(ctx, params)
 	}
 	if err != nil {
 		defer recordError("Internal", err)
@@ -17024,6 +17624,16 @@ func (s *Server) handleGetNodeV1APIResourcesRequest(args [0]string, argsEscaped 
 			return
 		}
 	}
+	params, err := decodeGetNodeV1APIResourcesParams(args, argsEscaped, r)
+	if err != nil {
+		err = &ogenerrors.DecodeParamsError{
+			OperationContext: opErrContext,
+			Err:              err,
+		}
+		defer recordError("DecodeParams", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
 
 	var rawBody []byte
 
@@ -17036,14 +17646,19 @@ func (s *Server) handleGetNodeV1APIResourcesRequest(args [0]string, argsEscaped 
 			OperationID:      "getNodeV1APIResources",
 			Body:             nil,
 			RawBody:          rawBody,
-			Params:           middleware.Parameters{},
-			ParamsStruct:     nil,
-			Raw:              r,
+			Params: middleware.Parameters{
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
+			},
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
 			Request  = struct{}
-			Params   = struct{}
+			Params   = GetNodeV1APIResourcesParams
 			Response = GetNodeV1APIResourcesRes
 		)
 		response, err = middleware.HookMiddleware[
@@ -17053,14 +17668,14 @@ func (s *Server) handleGetNodeV1APIResourcesRequest(args [0]string, argsEscaped 
 		](
 			m,
 			mreq,
-			nil,
+			unpackGetNodeV1APIResourcesParams,
 			func(ctx context.Context, request Request, params Params) (response Response, err error) {
-				response, err = s.h.GetNodeV1APIResources(ctx)
+				response, err = s.h.GetNodeV1APIResources(ctx, params)
 				return response, err
 			},
 		)
 	} else {
-		response, err = s.h.GetNodeV1APIResources(ctx)
+		response, err = s.h.GetNodeV1APIResources(ctx, params)
 	}
 	if err != nil {
 		defer recordError("Internal", err)
@@ -17200,6 +17815,16 @@ func (s *Server) handleGetNodeV1alpha1APIResourcesRequest(args [0]string, argsEs
 			return
 		}
 	}
+	params, err := decodeGetNodeV1alpha1APIResourcesParams(args, argsEscaped, r)
+	if err != nil {
+		err = &ogenerrors.DecodeParamsError{
+			OperationContext: opErrContext,
+			Err:              err,
+		}
+		defer recordError("DecodeParams", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
 
 	var rawBody []byte
 
@@ -17212,14 +17837,19 @@ func (s *Server) handleGetNodeV1alpha1APIResourcesRequest(args [0]string, argsEs
 			OperationID:      "getNodeV1alpha1APIResources",
 			Body:             nil,
 			RawBody:          rawBody,
-			Params:           middleware.Parameters{},
-			ParamsStruct:     nil,
-			Raw:              r,
+			Params: middleware.Parameters{
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
+			},
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
 			Request  = struct{}
-			Params   = struct{}
+			Params   = GetNodeV1alpha1APIResourcesParams
 			Response = GetNodeV1alpha1APIResourcesRes
 		)
 		response, err = middleware.HookMiddleware[
@@ -17229,14 +17859,14 @@ func (s *Server) handleGetNodeV1alpha1APIResourcesRequest(args [0]string, argsEs
 		](
 			m,
 			mreq,
-			nil,
+			unpackGetNodeV1alpha1APIResourcesParams,
 			func(ctx context.Context, request Request, params Params) (response Response, err error) {
-				response, err = s.h.GetNodeV1alpha1APIResources(ctx)
+				response, err = s.h.GetNodeV1alpha1APIResources(ctx, params)
 				return response, err
 			},
 		)
 	} else {
-		response, err = s.h.GetNodeV1alpha1APIResources(ctx)
+		response, err = s.h.GetNodeV1alpha1APIResources(ctx, params)
 	}
 	if err != nil {
 		defer recordError("Internal", err)
@@ -17376,6 +18006,16 @@ func (s *Server) handleGetNodeV1beta1APIResourcesRequest(args [0]string, argsEsc
 			return
 		}
 	}
+	params, err := decodeGetNodeV1beta1APIResourcesParams(args, argsEscaped, r)
+	if err != nil {
+		err = &ogenerrors.DecodeParamsError{
+			OperationContext: opErrContext,
+			Err:              err,
+		}
+		defer recordError("DecodeParams", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
 
 	var rawBody []byte
 
@@ -17388,14 +18028,19 @@ func (s *Server) handleGetNodeV1beta1APIResourcesRequest(args [0]string, argsEsc
 			OperationID:      "getNodeV1beta1APIResources",
 			Body:             nil,
 			RawBody:          rawBody,
-			Params:           middleware.Parameters{},
-			ParamsStruct:     nil,
-			Raw:              r,
+			Params: middleware.Parameters{
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
+			},
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
 			Request  = struct{}
-			Params   = struct{}
+			Params   = GetNodeV1beta1APIResourcesParams
 			Response = GetNodeV1beta1APIResourcesRes
 		)
 		response, err = middleware.HookMiddleware[
@@ -17405,14 +18050,14 @@ func (s *Server) handleGetNodeV1beta1APIResourcesRequest(args [0]string, argsEsc
 		](
 			m,
 			mreq,
-			nil,
+			unpackGetNodeV1beta1APIResourcesParams,
 			func(ctx context.Context, request Request, params Params) (response Response, err error) {
-				response, err = s.h.GetNodeV1beta1APIResources(ctx)
+				response, err = s.h.GetNodeV1beta1APIResources(ctx, params)
 				return response, err
 			},
 		)
 	} else {
-		response, err = s.h.GetNodeV1beta1APIResources(ctx)
+		response, err = s.h.GetNodeV1beta1APIResources(ctx, params)
 	}
 	if err != nil {
 		defer recordError("Internal", err)
@@ -17552,6 +18197,16 @@ func (s *Server) handleGetPolicyAPIGroupRequest(args [0]string, argsEscaped bool
 			return
 		}
 	}
+	params, err := decodeGetPolicyAPIGroupParams(args, argsEscaped, r)
+	if err != nil {
+		err = &ogenerrors.DecodeParamsError{
+			OperationContext: opErrContext,
+			Err:              err,
+		}
+		defer recordError("DecodeParams", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
 
 	var rawBody []byte
 
@@ -17564,14 +18219,19 @@ func (s *Server) handleGetPolicyAPIGroupRequest(args [0]string, argsEscaped bool
 			OperationID:      "getPolicyAPIGroup",
 			Body:             nil,
 			RawBody:          rawBody,
-			Params:           middleware.Parameters{},
-			ParamsStruct:     nil,
-			Raw:              r,
+			Params: middleware.Parameters{
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
+			},
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
 			Request  = struct{}
-			Params   = struct{}
+			Params   = GetPolicyAPIGroupParams
 			Response = GetPolicyAPIGroupRes
 		)
 		response, err = middleware.HookMiddleware[
@@ -17581,14 +18241,14 @@ func (s *Server) handleGetPolicyAPIGroupRequest(args [0]string, argsEscaped bool
 		](
 			m,
 			mreq,
-			nil,
+			unpackGetPolicyAPIGroupParams,
 			func(ctx context.Context, request Request, params Params) (response Response, err error) {
-				response, err = s.h.GetPolicyAPIGroup(ctx)
+				response, err = s.h.GetPolicyAPIGroup(ctx, params)
 				return response, err
 			},
 		)
 	} else {
-		response, err = s.h.GetPolicyAPIGroup(ctx)
+		response, err = s.h.GetPolicyAPIGroup(ctx, params)
 	}
 	if err != nil {
 		defer recordError("Internal", err)
@@ -17728,6 +18388,16 @@ func (s *Server) handleGetPolicyV1APIResourcesRequest(args [0]string, argsEscape
 			return
 		}
 	}
+	params, err := decodeGetPolicyV1APIResourcesParams(args, argsEscaped, r)
+	if err != nil {
+		err = &ogenerrors.DecodeParamsError{
+			OperationContext: opErrContext,
+			Err:              err,
+		}
+		defer recordError("DecodeParams", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
 
 	var rawBody []byte
 
@@ -17740,14 +18410,19 @@ func (s *Server) handleGetPolicyV1APIResourcesRequest(args [0]string, argsEscape
 			OperationID:      "getPolicyV1APIResources",
 			Body:             nil,
 			RawBody:          rawBody,
-			Params:           middleware.Parameters{},
-			ParamsStruct:     nil,
-			Raw:              r,
+			Params: middleware.Parameters{
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
+			},
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
 			Request  = struct{}
-			Params   = struct{}
+			Params   = GetPolicyV1APIResourcesParams
 			Response = GetPolicyV1APIResourcesRes
 		)
 		response, err = middleware.HookMiddleware[
@@ -17757,14 +18432,14 @@ func (s *Server) handleGetPolicyV1APIResourcesRequest(args [0]string, argsEscape
 		](
 			m,
 			mreq,
-			nil,
+			unpackGetPolicyV1APIResourcesParams,
 			func(ctx context.Context, request Request, params Params) (response Response, err error) {
-				response, err = s.h.GetPolicyV1APIResources(ctx)
+				response, err = s.h.GetPolicyV1APIResources(ctx, params)
 				return response, err
 			},
 		)
 	} else {
-		response, err = s.h.GetPolicyV1APIResources(ctx)
+		response, err = s.h.GetPolicyV1APIResources(ctx, params)
 	}
 	if err != nil {
 		defer recordError("Internal", err)
@@ -17904,6 +18579,16 @@ func (s *Server) handleGetPolicyV1beta1APIResourcesRequest(args [0]string, argsE
 			return
 		}
 	}
+	params, err := decodeGetPolicyV1beta1APIResourcesParams(args, argsEscaped, r)
+	if err != nil {
+		err = &ogenerrors.DecodeParamsError{
+			OperationContext: opErrContext,
+			Err:              err,
+		}
+		defer recordError("DecodeParams", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
 
 	var rawBody []byte
 
@@ -17916,14 +18601,19 @@ func (s *Server) handleGetPolicyV1beta1APIResourcesRequest(args [0]string, argsE
 			OperationID:      "getPolicyV1beta1APIResources",
 			Body:             nil,
 			RawBody:          rawBody,
-			Params:           middleware.Parameters{},
-			ParamsStruct:     nil,
-			Raw:              r,
+			Params: middleware.Parameters{
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
+			},
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
 			Request  = struct{}
-			Params   = struct{}
+			Params   = GetPolicyV1beta1APIResourcesParams
 			Response = GetPolicyV1beta1APIResourcesRes
 		)
 		response, err = middleware.HookMiddleware[
@@ -17933,14 +18623,14 @@ func (s *Server) handleGetPolicyV1beta1APIResourcesRequest(args [0]string, argsE
 		](
 			m,
 			mreq,
-			nil,
+			unpackGetPolicyV1beta1APIResourcesParams,
 			func(ctx context.Context, request Request, params Params) (response Response, err error) {
-				response, err = s.h.GetPolicyV1beta1APIResources(ctx)
+				response, err = s.h.GetPolicyV1beta1APIResources(ctx, params)
 				return response, err
 			},
 		)
 	} else {
-		response, err = s.h.GetPolicyV1beta1APIResources(ctx)
+		response, err = s.h.GetPolicyV1beta1APIResources(ctx, params)
 	}
 	if err != nil {
 		defer recordError("Internal", err)
@@ -18080,6 +18770,16 @@ func (s *Server) handleGetRbacAuthorizationAPIGroupRequest(args [0]string, argsE
 			return
 		}
 	}
+	params, err := decodeGetRbacAuthorizationAPIGroupParams(args, argsEscaped, r)
+	if err != nil {
+		err = &ogenerrors.DecodeParamsError{
+			OperationContext: opErrContext,
+			Err:              err,
+		}
+		defer recordError("DecodeParams", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
 
 	var rawBody []byte
 
@@ -18092,14 +18792,19 @@ func (s *Server) handleGetRbacAuthorizationAPIGroupRequest(args [0]string, argsE
 			OperationID:      "getRbacAuthorizationAPIGroup",
 			Body:             nil,
 			RawBody:          rawBody,
-			Params:           middleware.Parameters{},
-			ParamsStruct:     nil,
-			Raw:              r,
+			Params: middleware.Parameters{
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
+			},
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
 			Request  = struct{}
-			Params   = struct{}
+			Params   = GetRbacAuthorizationAPIGroupParams
 			Response = GetRbacAuthorizationAPIGroupRes
 		)
 		response, err = middleware.HookMiddleware[
@@ -18109,14 +18814,14 @@ func (s *Server) handleGetRbacAuthorizationAPIGroupRequest(args [0]string, argsE
 		](
 			m,
 			mreq,
-			nil,
+			unpackGetRbacAuthorizationAPIGroupParams,
 			func(ctx context.Context, request Request, params Params) (response Response, err error) {
-				response, err = s.h.GetRbacAuthorizationAPIGroup(ctx)
+				response, err = s.h.GetRbacAuthorizationAPIGroup(ctx, params)
 				return response, err
 			},
 		)
 	} else {
-		response, err = s.h.GetRbacAuthorizationAPIGroup(ctx)
+		response, err = s.h.GetRbacAuthorizationAPIGroup(ctx, params)
 	}
 	if err != nil {
 		defer recordError("Internal", err)
@@ -18256,6 +18961,16 @@ func (s *Server) handleGetRbacAuthorizationV1APIResourcesRequest(args [0]string,
 			return
 		}
 	}
+	params, err := decodeGetRbacAuthorizationV1APIResourcesParams(args, argsEscaped, r)
+	if err != nil {
+		err = &ogenerrors.DecodeParamsError{
+			OperationContext: opErrContext,
+			Err:              err,
+		}
+		defer recordError("DecodeParams", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
 
 	var rawBody []byte
 
@@ -18268,14 +18983,19 @@ func (s *Server) handleGetRbacAuthorizationV1APIResourcesRequest(args [0]string,
 			OperationID:      "getRbacAuthorizationV1APIResources",
 			Body:             nil,
 			RawBody:          rawBody,
-			Params:           middleware.Parameters{},
-			ParamsStruct:     nil,
-			Raw:              r,
+			Params: middleware.Parameters{
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
+			},
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
 			Request  = struct{}
-			Params   = struct{}
+			Params   = GetRbacAuthorizationV1APIResourcesParams
 			Response = GetRbacAuthorizationV1APIResourcesRes
 		)
 		response, err = middleware.HookMiddleware[
@@ -18285,14 +19005,14 @@ func (s *Server) handleGetRbacAuthorizationV1APIResourcesRequest(args [0]string,
 		](
 			m,
 			mreq,
-			nil,
+			unpackGetRbacAuthorizationV1APIResourcesParams,
 			func(ctx context.Context, request Request, params Params) (response Response, err error) {
-				response, err = s.h.GetRbacAuthorizationV1APIResources(ctx)
+				response, err = s.h.GetRbacAuthorizationV1APIResources(ctx, params)
 				return response, err
 			},
 		)
 	} else {
-		response, err = s.h.GetRbacAuthorizationV1APIResources(ctx)
+		response, err = s.h.GetRbacAuthorizationV1APIResources(ctx, params)
 	}
 	if err != nil {
 		defer recordError("Internal", err)
@@ -18432,6 +19152,16 @@ func (s *Server) handleGetSchedulingAPIGroupRequest(args [0]string, argsEscaped 
 			return
 		}
 	}
+	params, err := decodeGetSchedulingAPIGroupParams(args, argsEscaped, r)
+	if err != nil {
+		err = &ogenerrors.DecodeParamsError{
+			OperationContext: opErrContext,
+			Err:              err,
+		}
+		defer recordError("DecodeParams", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
 
 	var rawBody []byte
 
@@ -18444,14 +19174,19 @@ func (s *Server) handleGetSchedulingAPIGroupRequest(args [0]string, argsEscaped 
 			OperationID:      "getSchedulingAPIGroup",
 			Body:             nil,
 			RawBody:          rawBody,
-			Params:           middleware.Parameters{},
-			ParamsStruct:     nil,
-			Raw:              r,
+			Params: middleware.Parameters{
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
+			},
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
 			Request  = struct{}
-			Params   = struct{}
+			Params   = GetSchedulingAPIGroupParams
 			Response = GetSchedulingAPIGroupRes
 		)
 		response, err = middleware.HookMiddleware[
@@ -18461,14 +19196,14 @@ func (s *Server) handleGetSchedulingAPIGroupRequest(args [0]string, argsEscaped 
 		](
 			m,
 			mreq,
-			nil,
+			unpackGetSchedulingAPIGroupParams,
 			func(ctx context.Context, request Request, params Params) (response Response, err error) {
-				response, err = s.h.GetSchedulingAPIGroup(ctx)
+				response, err = s.h.GetSchedulingAPIGroup(ctx, params)
 				return response, err
 			},
 		)
 	} else {
-		response, err = s.h.GetSchedulingAPIGroup(ctx)
+		response, err = s.h.GetSchedulingAPIGroup(ctx, params)
 	}
 	if err != nil {
 		defer recordError("Internal", err)
@@ -18608,6 +19343,16 @@ func (s *Server) handleGetSchedulingV1APIResourcesRequest(args [0]string, argsEs
 			return
 		}
 	}
+	params, err := decodeGetSchedulingV1APIResourcesParams(args, argsEscaped, r)
+	if err != nil {
+		err = &ogenerrors.DecodeParamsError{
+			OperationContext: opErrContext,
+			Err:              err,
+		}
+		defer recordError("DecodeParams", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
 
 	var rawBody []byte
 
@@ -18620,14 +19365,19 @@ func (s *Server) handleGetSchedulingV1APIResourcesRequest(args [0]string, argsEs
 			OperationID:      "getSchedulingV1APIResources",
 			Body:             nil,
 			RawBody:          rawBody,
-			Params:           middleware.Parameters{},
-			ParamsStruct:     nil,
-			Raw:              r,
+			Params: middleware.Parameters{
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
+			},
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
 			Request  = struct{}
-			Params   = struct{}
+			Params   = GetSchedulingV1APIResourcesParams
 			Response = GetSchedulingV1APIResourcesRes
 		)
 		response, err = middleware.HookMiddleware[
@@ -18637,14 +19387,14 @@ func (s *Server) handleGetSchedulingV1APIResourcesRequest(args [0]string, argsEs
 		](
 			m,
 			mreq,
-			nil,
+			unpackGetSchedulingV1APIResourcesParams,
 			func(ctx context.Context, request Request, params Params) (response Response, err error) {
-				response, err = s.h.GetSchedulingV1APIResources(ctx)
+				response, err = s.h.GetSchedulingV1APIResources(ctx, params)
 				return response, err
 			},
 		)
 	} else {
-		response, err = s.h.GetSchedulingV1APIResources(ctx)
+		response, err = s.h.GetSchedulingV1APIResources(ctx, params)
 	}
 	if err != nil {
 		defer recordError("Internal", err)
@@ -19136,6 +19886,16 @@ func (s *Server) handleGetStorageAPIGroupRequest(args [0]string, argsEscaped boo
 			return
 		}
 	}
+	params, err := decodeGetStorageAPIGroupParams(args, argsEscaped, r)
+	if err != nil {
+		err = &ogenerrors.DecodeParamsError{
+			OperationContext: opErrContext,
+			Err:              err,
+		}
+		defer recordError("DecodeParams", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
 
 	var rawBody []byte
 
@@ -19148,14 +19908,19 @@ func (s *Server) handleGetStorageAPIGroupRequest(args [0]string, argsEscaped boo
 			OperationID:      "getStorageAPIGroup",
 			Body:             nil,
 			RawBody:          rawBody,
-			Params:           middleware.Parameters{},
-			ParamsStruct:     nil,
-			Raw:              r,
+			Params: middleware.Parameters{
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
+			},
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
 			Request  = struct{}
-			Params   = struct{}
+			Params   = GetStorageAPIGroupParams
 			Response = GetStorageAPIGroupRes
 		)
 		response, err = middleware.HookMiddleware[
@@ -19165,14 +19930,14 @@ func (s *Server) handleGetStorageAPIGroupRequest(args [0]string, argsEscaped boo
 		](
 			m,
 			mreq,
-			nil,
+			unpackGetStorageAPIGroupParams,
 			func(ctx context.Context, request Request, params Params) (response Response, err error) {
-				response, err = s.h.GetStorageAPIGroup(ctx)
+				response, err = s.h.GetStorageAPIGroup(ctx, params)
 				return response, err
 			},
 		)
 	} else {
-		response, err = s.h.GetStorageAPIGroup(ctx)
+		response, err = s.h.GetStorageAPIGroup(ctx, params)
 	}
 	if err != nil {
 		defer recordError("Internal", err)
@@ -19312,6 +20077,16 @@ func (s *Server) handleGetStorageV1APIResourcesRequest(args [0]string, argsEscap
 			return
 		}
 	}
+	params, err := decodeGetStorageV1APIResourcesParams(args, argsEscaped, r)
+	if err != nil {
+		err = &ogenerrors.DecodeParamsError{
+			OperationContext: opErrContext,
+			Err:              err,
+		}
+		defer recordError("DecodeParams", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
 
 	var rawBody []byte
 
@@ -19324,14 +20099,19 @@ func (s *Server) handleGetStorageV1APIResourcesRequest(args [0]string, argsEscap
 			OperationID:      "getStorageV1APIResources",
 			Body:             nil,
 			RawBody:          rawBody,
-			Params:           middleware.Parameters{},
-			ParamsStruct:     nil,
-			Raw:              r,
+			Params: middleware.Parameters{
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
+			},
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
 			Request  = struct{}
-			Params   = struct{}
+			Params   = GetStorageV1APIResourcesParams
 			Response = GetStorageV1APIResourcesRes
 		)
 		response, err = middleware.HookMiddleware[
@@ -19341,14 +20121,14 @@ func (s *Server) handleGetStorageV1APIResourcesRequest(args [0]string, argsEscap
 		](
 			m,
 			mreq,
-			nil,
+			unpackGetStorageV1APIResourcesParams,
 			func(ctx context.Context, request Request, params Params) (response Response, err error) {
-				response, err = s.h.GetStorageV1APIResources(ctx)
+				response, err = s.h.GetStorageV1APIResources(ctx, params)
 				return response, err
 			},
 		)
 	} else {
-		response, err = s.h.GetStorageV1APIResources(ctx)
+		response, err = s.h.GetStorageV1APIResources(ctx, params)
 	}
 	if err != nil {
 		defer recordError("Internal", err)
@@ -19488,6 +20268,16 @@ func (s *Server) handleGetStorageV1alpha1APIResourcesRequest(args [0]string, arg
 			return
 		}
 	}
+	params, err := decodeGetStorageV1alpha1APIResourcesParams(args, argsEscaped, r)
+	if err != nil {
+		err = &ogenerrors.DecodeParamsError{
+			OperationContext: opErrContext,
+			Err:              err,
+		}
+		defer recordError("DecodeParams", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
 
 	var rawBody []byte
 
@@ -19500,14 +20290,19 @@ func (s *Server) handleGetStorageV1alpha1APIResourcesRequest(args [0]string, arg
 			OperationID:      "getStorageV1alpha1APIResources",
 			Body:             nil,
 			RawBody:          rawBody,
-			Params:           middleware.Parameters{},
-			ParamsStruct:     nil,
-			Raw:              r,
+			Params: middleware.Parameters{
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
+			},
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
 			Request  = struct{}
-			Params   = struct{}
+			Params   = GetStorageV1alpha1APIResourcesParams
 			Response = GetStorageV1alpha1APIResourcesRes
 		)
 		response, err = middleware.HookMiddleware[
@@ -19517,14 +20312,14 @@ func (s *Server) handleGetStorageV1alpha1APIResourcesRequest(args [0]string, arg
 		](
 			m,
 			mreq,
-			nil,
+			unpackGetStorageV1alpha1APIResourcesParams,
 			func(ctx context.Context, request Request, params Params) (response Response, err error) {
-				response, err = s.h.GetStorageV1alpha1APIResources(ctx)
+				response, err = s.h.GetStorageV1alpha1APIResources(ctx, params)
 				return response, err
 			},
 		)
 	} else {
-		response, err = s.h.GetStorageV1alpha1APIResources(ctx)
+		response, err = s.h.GetStorageV1alpha1APIResources(ctx, params)
 	}
 	if err != nil {
 		defer recordError("Internal", err)
@@ -19664,6 +20459,16 @@ func (s *Server) handleGetStorageV1beta1APIResourcesRequest(args [0]string, args
 			return
 		}
 	}
+	params, err := decodeGetStorageV1beta1APIResourcesParams(args, argsEscaped, r)
+	if err != nil {
+		err = &ogenerrors.DecodeParamsError{
+			OperationContext: opErrContext,
+			Err:              err,
+		}
+		defer recordError("DecodeParams", err)
+		s.cfg.ErrorHandler(ctx, w, r, err)
+		return
+	}
 
 	var rawBody []byte
 
@@ -19676,14 +20481,19 @@ func (s *Server) handleGetStorageV1beta1APIResourcesRequest(args [0]string, args
 			OperationID:      "getStorageV1beta1APIResources",
 			Body:             nil,
 			RawBody:          rawBody,
-			Params:           middleware.Parameters{},
-			ParamsStruct:     nil,
-			Raw:              r,
+			Params: middleware.Parameters{
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
+			},
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
 			Request  = struct{}
-			Params   = struct{}
+			Params   = GetStorageV1beta1APIResourcesParams
 			Response = GetStorageV1beta1APIResourcesRes
 		)
 		response, err = middleware.HookMiddleware[
@@ -19693,14 +20503,14 @@ func (s *Server) handleGetStorageV1beta1APIResourcesRequest(args [0]string, args
 		](
 			m,
 			mreq,
-			nil,
+			unpackGetStorageV1beta1APIResourcesParams,
 			func(ctx context.Context, request Request, params Params) (response Response, err error) {
-				response, err = s.h.GetStorageV1beta1APIResources(ctx)
+				response, err = s.h.GetStorageV1beta1APIResources(ctx, params)
 				return response, err
 			},
 		)
 	} else {
-		response, err = s.h.GetStorageV1beta1APIResources(ctx)
+		response, err = s.h.GetStorageV1beta1APIResources(ctx, params)
 	}
 	if err != nil {
 		defer recordError("Internal", err)
@@ -19903,6 +20713,10 @@ func (s *Server) handleListAdmissionregistrationV1MutatingWebhookConfigurationRe
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -20130,6 +20944,10 @@ func (s *Server) handleListAdmissionregistrationV1ValidatingWebhookConfiguration
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -20357,6 +21175,10 @@ func (s *Server) handleListApiextensionsV1CustomResourceDefinitionRequest(args [
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -20584,6 +21406,10 @@ func (s *Server) handleListApiregistrationV1APIServiceRequest(args [0]string, ar
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -20811,6 +21637,10 @@ func (s *Server) handleListAppsV1ControllerRevisionForAllNamespacesRequest(args 
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -21038,6 +21868,10 @@ func (s *Server) handleListAppsV1DaemonSetForAllNamespacesRequest(args [0]string
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -21265,6 +22099,10 @@ func (s *Server) handleListAppsV1DeploymentForAllNamespacesRequest(args [0]strin
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -21496,6 +22334,10 @@ func (s *Server) handleListAppsV1NamespacedControllerRevisionRequest(args [1]str
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -21727,6 +22569,10 @@ func (s *Server) handleListAppsV1NamespacedDaemonSetRequest(args [1]string, args
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -21958,6 +22804,10 @@ func (s *Server) handleListAppsV1NamespacedDeploymentRequest(args [1]string, arg
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -22189,6 +23039,10 @@ func (s *Server) handleListAppsV1NamespacedReplicaSetRequest(args [1]string, arg
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -22420,6 +23274,10 @@ func (s *Server) handleListAppsV1NamespacedStatefulSetRequest(args [1]string, ar
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -22647,6 +23505,10 @@ func (s *Server) handleListAppsV1ReplicaSetForAllNamespacesRequest(args [0]strin
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -22874,6 +23736,10 @@ func (s *Server) handleListAppsV1StatefulSetForAllNamespacesRequest(args [0]stri
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -23101,6 +23967,10 @@ func (s *Server) handleListAutoscalingV1HorizontalPodAutoscalerForAllNamespacesR
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -23332,6 +24202,10 @@ func (s *Server) handleListAutoscalingV1NamespacedHorizontalPodAutoscalerRequest
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -23559,6 +24433,10 @@ func (s *Server) handleListAutoscalingV2beta1HorizontalPodAutoscalerForAllNamesp
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -23790,6 +24668,10 @@ func (s *Server) handleListAutoscalingV2beta1NamespacedHorizontalPodAutoscalerRe
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -24017,6 +24899,10 @@ func (s *Server) handleListAutoscalingV2beta2HorizontalPodAutoscalerForAllNamesp
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -24248,6 +25134,10 @@ func (s *Server) handleListAutoscalingV2beta2NamespacedHorizontalPodAutoscalerRe
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -24475,6 +25365,10 @@ func (s *Server) handleListBatchV1CronJobForAllNamespacesRequest(args [0]string,
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -24702,6 +25596,10 @@ func (s *Server) handleListBatchV1JobForAllNamespacesRequest(args [0]string, arg
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -24933,6 +25831,10 @@ func (s *Server) handleListBatchV1NamespacedCronJobRequest(args [1]string, argsE
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -25164,6 +26066,10 @@ func (s *Server) handleListBatchV1NamespacedJobRequest(args [1]string, argsEscap
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -25391,6 +26297,10 @@ func (s *Server) handleListBatchV1beta1CronJobForAllNamespacesRequest(args [0]st
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -25622,6 +26532,10 @@ func (s *Server) handleListBatchV1beta1NamespacedCronJobRequest(args [1]string, 
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -25849,6 +26763,10 @@ func (s *Server) handleListCertificatesV1CertificateSigningRequestRequest(args [
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -26076,6 +26994,10 @@ func (s *Server) handleListCoordinationV1LeaseForAllNamespacesRequest(args [0]st
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -26307,6 +27229,10 @@ func (s *Server) handleListCoordinationV1NamespacedLeaseRequest(args [1]string, 
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -26534,6 +27460,10 @@ func (s *Server) handleListCoreV1ComponentStatusRequest(args [0]string, argsEsca
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -26761,6 +27691,10 @@ func (s *Server) handleListCoreV1ConfigMapForAllNamespacesRequest(args [0]string
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -26988,6 +27922,10 @@ func (s *Server) handleListCoreV1EndpointsForAllNamespacesRequest(args [0]string
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -27215,6 +28153,10 @@ func (s *Server) handleListCoreV1EventForAllNamespacesRequest(args [0]string, ar
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -27442,6 +28384,10 @@ func (s *Server) handleListCoreV1LimitRangeForAllNamespacesRequest(args [0]strin
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -27669,6 +28615,10 @@ func (s *Server) handleListCoreV1NamespaceRequest(args [0]string, argsEscaped bo
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -27900,6 +28850,10 @@ func (s *Server) handleListCoreV1NamespacedConfigMapRequest(args [1]string, args
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -28131,6 +29085,10 @@ func (s *Server) handleListCoreV1NamespacedEndpointsRequest(args [1]string, args
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -28362,6 +29320,10 @@ func (s *Server) handleListCoreV1NamespacedEventRequest(args [1]string, argsEsca
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -28593,6 +29555,10 @@ func (s *Server) handleListCoreV1NamespacedLimitRangeRequest(args [1]string, arg
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -28824,6 +29790,10 @@ func (s *Server) handleListCoreV1NamespacedPersistentVolumeClaimRequest(args [1]
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -29055,6 +30025,10 @@ func (s *Server) handleListCoreV1NamespacedPodRequest(args [1]string, argsEscape
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -29286,6 +30260,10 @@ func (s *Server) handleListCoreV1NamespacedPodTemplateRequest(args [1]string, ar
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -29517,6 +30495,10 @@ func (s *Server) handleListCoreV1NamespacedReplicationControllerRequest(args [1]
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -29748,6 +30730,10 @@ func (s *Server) handleListCoreV1NamespacedResourceQuotaRequest(args [1]string, 
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -29979,6 +30965,10 @@ func (s *Server) handleListCoreV1NamespacedSecretRequest(args [1]string, argsEsc
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -30210,6 +31200,10 @@ func (s *Server) handleListCoreV1NamespacedServiceRequest(args [1]string, argsEs
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -30441,6 +31435,10 @@ func (s *Server) handleListCoreV1NamespacedServiceAccountRequest(args [1]string,
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -30668,6 +31666,10 @@ func (s *Server) handleListCoreV1NodeRequest(args [0]string, argsEscaped bool, w
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -30895,6 +31897,10 @@ func (s *Server) handleListCoreV1PersistentVolumeRequest(args [0]string, argsEsc
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -31122,6 +32128,10 @@ func (s *Server) handleListCoreV1PersistentVolumeClaimForAllNamespacesRequest(ar
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -31349,6 +32359,10 @@ func (s *Server) handleListCoreV1PodForAllNamespacesRequest(args [0]string, args
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -31576,6 +32590,10 @@ func (s *Server) handleListCoreV1PodTemplateForAllNamespacesRequest(args [0]stri
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -31803,6 +32821,10 @@ func (s *Server) handleListCoreV1ReplicationControllerForAllNamespacesRequest(ar
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -32030,6 +33052,10 @@ func (s *Server) handleListCoreV1ResourceQuotaForAllNamespacesRequest(args [0]st
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -32257,6 +33283,10 @@ func (s *Server) handleListCoreV1SecretForAllNamespacesRequest(args [0]string, a
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -32484,6 +33514,10 @@ func (s *Server) handleListCoreV1ServiceAccountForAllNamespacesRequest(args [0]s
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -32711,6 +33745,10 @@ func (s *Server) handleListCoreV1ServiceForAllNamespacesRequest(args [0]string, 
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -32938,6 +33976,10 @@ func (s *Server) handleListDiscoveryV1EndpointSliceForAllNamespacesRequest(args 
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -33169,6 +34211,10 @@ func (s *Server) handleListDiscoveryV1NamespacedEndpointSliceRequest(args [1]str
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -33396,6 +34442,10 @@ func (s *Server) handleListDiscoveryV1beta1EndpointSliceForAllNamespacesRequest(
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -33627,6 +34677,10 @@ func (s *Server) handleListDiscoveryV1beta1NamespacedEndpointSliceRequest(args [
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -33854,6 +34908,10 @@ func (s *Server) handleListEventsV1EventForAllNamespacesRequest(args [0]string, 
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -34085,6 +35143,10 @@ func (s *Server) handleListEventsV1NamespacedEventRequest(args [1]string, argsEs
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -34312,6 +35374,10 @@ func (s *Server) handleListEventsV1beta1EventForAllNamespacesRequest(args [0]str
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -34543,6 +35609,10 @@ func (s *Server) handleListEventsV1beta1NamespacedEventRequest(args [1]string, a
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -34770,6 +35840,10 @@ func (s *Server) handleListFlowcontrolApiserverV1beta1FlowSchemaRequest(args [0]
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -34997,6 +36071,10 @@ func (s *Server) handleListFlowcontrolApiserverV1beta1PriorityLevelConfiguration
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -35224,6 +36302,10 @@ func (s *Server) handleListFlowcontrolApiserverV1beta2FlowSchemaRequest(args [0]
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -35451,6 +36533,10 @@ func (s *Server) handleListFlowcontrolApiserverV1beta2PriorityLevelConfiguration
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -35678,6 +36764,10 @@ func (s *Server) handleListInternalApiserverV1alpha1StorageVersionRequest(args [
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -35905,6 +36995,10 @@ func (s *Server) handleListNetworkingV1IngressClassRequest(args [0]string, argsE
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -36132,6 +37226,10 @@ func (s *Server) handleListNetworkingV1IngressForAllNamespacesRequest(args [0]st
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -36363,6 +37461,10 @@ func (s *Server) handleListNetworkingV1NamespacedIngressRequest(args [1]string, 
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -36594,6 +37696,10 @@ func (s *Server) handleListNetworkingV1NamespacedNetworkPolicyRequest(args [1]st
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -36821,6 +37927,10 @@ func (s *Server) handleListNetworkingV1NetworkPolicyForAllNamespacesRequest(args
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -37048,6 +38158,10 @@ func (s *Server) handleListNodeV1RuntimeClassRequest(args [0]string, argsEscaped
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -37275,6 +38389,10 @@ func (s *Server) handleListNodeV1alpha1RuntimeClassRequest(args [0]string, argsE
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -37502,6 +38620,10 @@ func (s *Server) handleListNodeV1beta1RuntimeClassRequest(args [0]string, argsEs
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -37733,6 +38855,10 @@ func (s *Server) handleListPolicyV1NamespacedPodDisruptionBudgetRequest(args [1]
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -37960,6 +39086,10 @@ func (s *Server) handleListPolicyV1PodDisruptionBudgetForAllNamespacesRequest(ar
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -38191,6 +39321,10 @@ func (s *Server) handleListPolicyV1beta1NamespacedPodDisruptionBudgetRequest(arg
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -38418,6 +39552,10 @@ func (s *Server) handleListPolicyV1beta1PodDisruptionBudgetForAllNamespacesReque
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -38645,6 +39783,10 @@ func (s *Server) handleListPolicyV1beta1PodSecurityPolicyRequest(args [0]string,
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -38872,6 +40014,10 @@ func (s *Server) handleListRbacAuthorizationV1ClusterRoleRequest(args [0]string,
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -39099,6 +40245,10 @@ func (s *Server) handleListRbacAuthorizationV1ClusterRoleBindingRequest(args [0]
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -39330,6 +40480,10 @@ func (s *Server) handleListRbacAuthorizationV1NamespacedRoleRequest(args [1]stri
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -39561,6 +40715,10 @@ func (s *Server) handleListRbacAuthorizationV1NamespacedRoleBindingRequest(args 
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -39788,6 +40946,10 @@ func (s *Server) handleListRbacAuthorizationV1RoleBindingForAllNamespacesRequest
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -40015,6 +41177,10 @@ func (s *Server) handleListRbacAuthorizationV1RoleForAllNamespacesRequest(args [
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -40242,6 +41408,10 @@ func (s *Server) handleListSchedulingV1PriorityClassRequest(args [0]string, args
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -40469,6 +41639,10 @@ func (s *Server) handleListStorageV1CSIDriverRequest(args [0]string, argsEscaped
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -40696,6 +41870,10 @@ func (s *Server) handleListStorageV1CSINodeRequest(args [0]string, argsEscaped b
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -40923,6 +42101,10 @@ func (s *Server) handleListStorageV1StorageClassRequest(args [0]string, argsEsca
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -41150,6 +42332,10 @@ func (s *Server) handleListStorageV1VolumeAttachmentRequest(args [0]string, args
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -41377,6 +42563,10 @@ func (s *Server) handleListStorageV1alpha1CSIStorageCapacityForAllNamespacesRequ
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -41608,6 +42798,10 @@ func (s *Server) handleListStorageV1alpha1NamespacedCSIStorageCapacityRequest(ar
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -41835,6 +43029,10 @@ func (s *Server) handleListStorageV1beta1CSIStorageCapacityForAllNamespacesReque
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -42066,6 +43264,10 @@ func (s *Server) handleListStorageV1beta1NamespacedCSIStorageCapacityRequest(arg
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -42651,6 +43853,10 @@ func (s *Server) handlePatchAdmissionregistrationV1MutatingWebhookConfigurationR
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -42873,6 +44079,10 @@ func (s *Server) handlePatchAdmissionregistrationV1ValidatingWebhookConfiguratio
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -43095,6 +44305,10 @@ func (s *Server) handlePatchApiextensionsV1CustomResourceDefinitionRequest(args 
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -43317,6 +44531,10 @@ func (s *Server) handlePatchApiextensionsV1CustomResourceDefinitionStatusRequest
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -43539,6 +44757,10 @@ func (s *Server) handlePatchApiregistrationV1APIServiceRequest(args [1]string, a
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -43761,6 +44983,10 @@ func (s *Server) handlePatchApiregistrationV1APIServiceStatusRequest(args [1]str
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -43987,6 +45213,10 @@ func (s *Server) handlePatchAppsV1NamespacedControllerRevisionRequest(args [2]st
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -44213,6 +45443,10 @@ func (s *Server) handlePatchAppsV1NamespacedDaemonSetRequest(args [2]string, arg
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -44439,6 +45673,10 @@ func (s *Server) handlePatchAppsV1NamespacedDaemonSetStatusRequest(args [2]strin
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -44665,6 +45903,10 @@ func (s *Server) handlePatchAppsV1NamespacedDeploymentRequest(args [2]string, ar
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -44891,6 +46133,10 @@ func (s *Server) handlePatchAppsV1NamespacedDeploymentScaleRequest(args [2]strin
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -45117,6 +46363,10 @@ func (s *Server) handlePatchAppsV1NamespacedDeploymentStatusRequest(args [2]stri
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -45343,6 +46593,10 @@ func (s *Server) handlePatchAppsV1NamespacedReplicaSetRequest(args [2]string, ar
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -45569,6 +46823,10 @@ func (s *Server) handlePatchAppsV1NamespacedReplicaSetScaleRequest(args [2]strin
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -45795,6 +47053,10 @@ func (s *Server) handlePatchAppsV1NamespacedReplicaSetStatusRequest(args [2]stri
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -46021,6 +47283,10 @@ func (s *Server) handlePatchAppsV1NamespacedStatefulSetRequest(args [2]string, a
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -46247,6 +47513,10 @@ func (s *Server) handlePatchAppsV1NamespacedStatefulSetScaleRequest(args [2]stri
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -46473,6 +47743,10 @@ func (s *Server) handlePatchAppsV1NamespacedStatefulSetStatusRequest(args [2]str
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -46699,6 +47973,10 @@ func (s *Server) handlePatchAutoscalingV1NamespacedHorizontalPodAutoscalerReques
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -46925,6 +48203,10 @@ func (s *Server) handlePatchAutoscalingV1NamespacedHorizontalPodAutoscalerStatus
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -47151,6 +48433,10 @@ func (s *Server) handlePatchAutoscalingV2beta1NamespacedHorizontalPodAutoscalerR
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -47377,6 +48663,10 @@ func (s *Server) handlePatchAutoscalingV2beta1NamespacedHorizontalPodAutoscalerS
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -47603,6 +48893,10 @@ func (s *Server) handlePatchAutoscalingV2beta2NamespacedHorizontalPodAutoscalerR
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -47829,6 +49123,10 @@ func (s *Server) handlePatchAutoscalingV2beta2NamespacedHorizontalPodAutoscalerS
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -48055,6 +49353,10 @@ func (s *Server) handlePatchBatchV1NamespacedCronJobRequest(args [2]string, args
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -48281,6 +49583,10 @@ func (s *Server) handlePatchBatchV1NamespacedCronJobStatusRequest(args [2]string
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -48507,6 +49813,10 @@ func (s *Server) handlePatchBatchV1NamespacedJobRequest(args [2]string, argsEsca
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -48733,6 +50043,10 @@ func (s *Server) handlePatchBatchV1NamespacedJobStatusRequest(args [2]string, ar
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -48959,6 +50273,10 @@ func (s *Server) handlePatchBatchV1beta1NamespacedCronJobRequest(args [2]string,
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -49185,6 +50503,10 @@ func (s *Server) handlePatchBatchV1beta1NamespacedCronJobStatusRequest(args [2]s
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -49407,6 +50729,10 @@ func (s *Server) handlePatchCertificatesV1CertificateSigningRequestRequest(args 
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -49629,6 +50955,10 @@ func (s *Server) handlePatchCertificatesV1CertificateSigningRequestApprovalReque
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -49851,6 +51181,10 @@ func (s *Server) handlePatchCertificatesV1CertificateSigningRequestStatusRequest
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -50077,6 +51411,10 @@ func (s *Server) handlePatchCoordinationV1NamespacedLeaseRequest(args [2]string,
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -50299,6 +51637,10 @@ func (s *Server) handlePatchCoreV1NamespaceRequest(args [1]string, argsEscaped b
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -50521,6 +51863,10 @@ func (s *Server) handlePatchCoreV1NamespaceStatusRequest(args [1]string, argsEsc
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -50747,6 +52093,10 @@ func (s *Server) handlePatchCoreV1NamespacedConfigMapRequest(args [2]string, arg
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -50973,6 +52323,10 @@ func (s *Server) handlePatchCoreV1NamespacedEndpointsRequest(args [2]string, arg
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -51199,6 +52553,10 @@ func (s *Server) handlePatchCoreV1NamespacedEventRequest(args [2]string, argsEsc
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -51425,6 +52783,10 @@ func (s *Server) handlePatchCoreV1NamespacedLimitRangeRequest(args [2]string, ar
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -51651,6 +53013,10 @@ func (s *Server) handlePatchCoreV1NamespacedPersistentVolumeClaimRequest(args [2
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -51877,6 +53243,10 @@ func (s *Server) handlePatchCoreV1NamespacedPersistentVolumeClaimStatusRequest(a
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -52103,6 +53473,10 @@ func (s *Server) handlePatchCoreV1NamespacedPodRequest(args [2]string, argsEscap
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -52329,6 +53703,10 @@ func (s *Server) handlePatchCoreV1NamespacedPodEphemeralcontainersRequest(args [
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -52555,6 +53933,10 @@ func (s *Server) handlePatchCoreV1NamespacedPodStatusRequest(args [2]string, arg
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -52781,6 +54163,10 @@ func (s *Server) handlePatchCoreV1NamespacedPodTemplateRequest(args [2]string, a
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -53007,6 +54393,10 @@ func (s *Server) handlePatchCoreV1NamespacedReplicationControllerRequest(args [2
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -53233,6 +54623,10 @@ func (s *Server) handlePatchCoreV1NamespacedReplicationControllerScaleRequest(ar
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -53459,6 +54853,10 @@ func (s *Server) handlePatchCoreV1NamespacedReplicationControllerStatusRequest(a
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -53685,6 +55083,10 @@ func (s *Server) handlePatchCoreV1NamespacedResourceQuotaRequest(args [2]string,
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -53911,6 +55313,10 @@ func (s *Server) handlePatchCoreV1NamespacedResourceQuotaStatusRequest(args [2]s
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -54137,6 +55543,10 @@ func (s *Server) handlePatchCoreV1NamespacedSecretRequest(args [2]string, argsEs
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -54363,6 +55773,10 @@ func (s *Server) handlePatchCoreV1NamespacedServiceRequest(args [2]string, argsE
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -54589,6 +56003,10 @@ func (s *Server) handlePatchCoreV1NamespacedServiceAccountRequest(args [2]string
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -54815,6 +56233,10 @@ func (s *Server) handlePatchCoreV1NamespacedServiceStatusRequest(args [2]string,
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -55037,6 +56459,10 @@ func (s *Server) handlePatchCoreV1NodeRequest(args [1]string, argsEscaped bool, 
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -55259,6 +56685,10 @@ func (s *Server) handlePatchCoreV1NodeStatusRequest(args [1]string, argsEscaped 
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -55481,6 +56911,10 @@ func (s *Server) handlePatchCoreV1PersistentVolumeRequest(args [1]string, argsEs
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -55703,6 +57137,10 @@ func (s *Server) handlePatchCoreV1PersistentVolumeStatusRequest(args [1]string, 
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -55929,6 +57367,10 @@ func (s *Server) handlePatchDiscoveryV1NamespacedEndpointSliceRequest(args [2]st
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -56155,6 +57597,10 @@ func (s *Server) handlePatchDiscoveryV1beta1NamespacedEndpointSliceRequest(args 
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -56381,6 +57827,10 @@ func (s *Server) handlePatchEventsV1NamespacedEventRequest(args [2]string, argsE
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -56607,6 +58057,10 @@ func (s *Server) handlePatchEventsV1beta1NamespacedEventRequest(args [2]string, 
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -56829,6 +58283,10 @@ func (s *Server) handlePatchFlowcontrolApiserverV1beta1FlowSchemaRequest(args [1
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -57051,6 +58509,10 @@ func (s *Server) handlePatchFlowcontrolApiserverV1beta1FlowSchemaStatusRequest(a
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -57273,6 +58735,10 @@ func (s *Server) handlePatchFlowcontrolApiserverV1beta1PriorityLevelConfiguratio
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -57495,6 +58961,10 @@ func (s *Server) handlePatchFlowcontrolApiserverV1beta1PriorityLevelConfiguratio
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -57717,6 +59187,10 @@ func (s *Server) handlePatchFlowcontrolApiserverV1beta2FlowSchemaRequest(args [1
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -57939,6 +59413,10 @@ func (s *Server) handlePatchFlowcontrolApiserverV1beta2FlowSchemaStatusRequest(a
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -58161,6 +59639,10 @@ func (s *Server) handlePatchFlowcontrolApiserverV1beta2PriorityLevelConfiguratio
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -58383,6 +59865,10 @@ func (s *Server) handlePatchFlowcontrolApiserverV1beta2PriorityLevelConfiguratio
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -58605,6 +60091,10 @@ func (s *Server) handlePatchInternalApiserverV1alpha1StorageVersionRequest(args 
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -58827,6 +60317,10 @@ func (s *Server) handlePatchInternalApiserverV1alpha1StorageVersionStatusRequest
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -59049,6 +60543,10 @@ func (s *Server) handlePatchNetworkingV1IngressClassRequest(args [1]string, args
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -59275,6 +60773,10 @@ func (s *Server) handlePatchNetworkingV1NamespacedIngressRequest(args [2]string,
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -59501,6 +61003,10 @@ func (s *Server) handlePatchNetworkingV1NamespacedIngressStatusRequest(args [2]s
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -59727,6 +61233,10 @@ func (s *Server) handlePatchNetworkingV1NamespacedNetworkPolicyRequest(args [2]s
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -59949,6 +61459,10 @@ func (s *Server) handlePatchNodeV1RuntimeClassRequest(args [1]string, argsEscape
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -60171,6 +61685,10 @@ func (s *Server) handlePatchNodeV1alpha1RuntimeClassRequest(args [1]string, args
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -60393,6 +61911,10 @@ func (s *Server) handlePatchNodeV1beta1RuntimeClassRequest(args [1]string, argsE
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -60619,6 +62141,10 @@ func (s *Server) handlePatchPolicyV1NamespacedPodDisruptionBudgetRequest(args [2
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -60845,6 +62371,10 @@ func (s *Server) handlePatchPolicyV1NamespacedPodDisruptionBudgetStatusRequest(a
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -61071,6 +62601,10 @@ func (s *Server) handlePatchPolicyV1beta1NamespacedPodDisruptionBudgetRequest(ar
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -61297,6 +62831,10 @@ func (s *Server) handlePatchPolicyV1beta1NamespacedPodDisruptionBudgetStatusRequ
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -61519,6 +63057,10 @@ func (s *Server) handlePatchPolicyV1beta1PodSecurityPolicyRequest(args [1]string
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -61741,6 +63283,10 @@ func (s *Server) handlePatchRbacAuthorizationV1ClusterRoleRequest(args [1]string
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -61963,6 +63509,10 @@ func (s *Server) handlePatchRbacAuthorizationV1ClusterRoleBindingRequest(args [1
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -62189,6 +63739,10 @@ func (s *Server) handlePatchRbacAuthorizationV1NamespacedRoleRequest(args [2]str
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -62415,6 +63969,10 @@ func (s *Server) handlePatchRbacAuthorizationV1NamespacedRoleBindingRequest(args
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -62637,6 +64195,10 @@ func (s *Server) handlePatchSchedulingV1PriorityClassRequest(args [1]string, arg
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -62859,6 +64421,10 @@ func (s *Server) handlePatchStorageV1CSIDriverRequest(args [1]string, argsEscape
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -63081,6 +64647,10 @@ func (s *Server) handlePatchStorageV1CSINodeRequest(args [1]string, argsEscaped 
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -63303,6 +64873,10 @@ func (s *Server) handlePatchStorageV1StorageClassRequest(args [1]string, argsEsc
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -63525,6 +65099,10 @@ func (s *Server) handlePatchStorageV1VolumeAttachmentRequest(args [1]string, arg
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -63747,6 +65325,10 @@ func (s *Server) handlePatchStorageV1VolumeAttachmentStatusRequest(args [1]strin
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -63973,6 +65555,10 @@ func (s *Server) handlePatchStorageV1alpha1NamespacedCSIStorageCapacityRequest(a
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -64199,6 +65785,10 @@ func (s *Server) handlePatchStorageV1beta1NamespacedCSIStorageCapacityRequest(ar
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -64394,6 +65984,10 @@ func (s *Server) handleReadAdmissionregistrationV1MutatingWebhookConfigurationRe
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -64589,6 +66183,10 @@ func (s *Server) handleReadAdmissionregistrationV1ValidatingWebhookConfiguration
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -64784,6 +66382,10 @@ func (s *Server) handleReadApiextensionsV1CustomResourceDefinitionRequest(args [
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -64979,6 +66581,10 @@ func (s *Server) handleReadApiextensionsV1CustomResourceDefinitionStatusRequest(
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -65174,6 +66780,10 @@ func (s *Server) handleReadApiregistrationV1APIServiceRequest(args [1]string, ar
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -65369,6 +66979,10 @@ func (s *Server) handleReadApiregistrationV1APIServiceStatusRequest(args [1]stri
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -65568,6 +67182,10 @@ func (s *Server) handleReadAppsV1NamespacedControllerRevisionRequest(args [2]str
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -65767,6 +67385,10 @@ func (s *Server) handleReadAppsV1NamespacedDaemonSetRequest(args [2]string, args
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -65966,6 +67588,10 @@ func (s *Server) handleReadAppsV1NamespacedDaemonSetStatusRequest(args [2]string
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -66165,6 +67791,10 @@ func (s *Server) handleReadAppsV1NamespacedDeploymentRequest(args [2]string, arg
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -66364,6 +67994,10 @@ func (s *Server) handleReadAppsV1NamespacedDeploymentScaleRequest(args [2]string
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -66563,6 +68197,10 @@ func (s *Server) handleReadAppsV1NamespacedDeploymentStatusRequest(args [2]strin
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -66762,6 +68400,10 @@ func (s *Server) handleReadAppsV1NamespacedReplicaSetRequest(args [2]string, arg
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -66961,6 +68603,10 @@ func (s *Server) handleReadAppsV1NamespacedReplicaSetScaleRequest(args [2]string
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -67160,6 +68806,10 @@ func (s *Server) handleReadAppsV1NamespacedReplicaSetStatusRequest(args [2]strin
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -67359,6 +69009,10 @@ func (s *Server) handleReadAppsV1NamespacedStatefulSetRequest(args [2]string, ar
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -67558,6 +69212,10 @@ func (s *Server) handleReadAppsV1NamespacedStatefulSetScaleRequest(args [2]strin
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -67757,6 +69415,10 @@ func (s *Server) handleReadAppsV1NamespacedStatefulSetStatusRequest(args [2]stri
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -67956,6 +69618,10 @@ func (s *Server) handleReadAutoscalingV1NamespacedHorizontalPodAutoscalerRequest
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -68155,6 +69821,10 @@ func (s *Server) handleReadAutoscalingV1NamespacedHorizontalPodAutoscalerStatusR
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -68354,6 +70024,10 @@ func (s *Server) handleReadAutoscalingV2beta1NamespacedHorizontalPodAutoscalerRe
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -68553,6 +70227,10 @@ func (s *Server) handleReadAutoscalingV2beta1NamespacedHorizontalPodAutoscalerSt
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -68752,6 +70430,10 @@ func (s *Server) handleReadAutoscalingV2beta2NamespacedHorizontalPodAutoscalerRe
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -68951,6 +70633,10 @@ func (s *Server) handleReadAutoscalingV2beta2NamespacedHorizontalPodAutoscalerSt
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -69150,6 +70836,10 @@ func (s *Server) handleReadBatchV1NamespacedCronJobRequest(args [2]string, argsE
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -69349,6 +71039,10 @@ func (s *Server) handleReadBatchV1NamespacedCronJobStatusRequest(args [2]string,
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -69548,6 +71242,10 @@ func (s *Server) handleReadBatchV1NamespacedJobRequest(args [2]string, argsEscap
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -69747,6 +71445,10 @@ func (s *Server) handleReadBatchV1NamespacedJobStatusRequest(args [2]string, arg
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -69946,6 +71648,10 @@ func (s *Server) handleReadBatchV1beta1NamespacedCronJobRequest(args [2]string, 
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -70145,6 +71851,10 @@ func (s *Server) handleReadBatchV1beta1NamespacedCronJobStatusRequest(args [2]st
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -70340,6 +72050,10 @@ func (s *Server) handleReadCertificatesV1CertificateSigningRequestRequest(args [
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -70535,6 +72249,10 @@ func (s *Server) handleReadCertificatesV1CertificateSigningRequestApprovalReques
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -70730,6 +72448,10 @@ func (s *Server) handleReadCertificatesV1CertificateSigningRequestStatusRequest(
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -70929,6 +72651,10 @@ func (s *Server) handleReadCoordinationV1NamespacedLeaseRequest(args [2]string, 
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -71124,6 +72850,10 @@ func (s *Server) handleReadCoreV1ComponentStatusRequest(args [1]string, argsEsca
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -71319,6 +73049,10 @@ func (s *Server) handleReadCoreV1NamespaceRequest(args [1]string, argsEscaped bo
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -71514,6 +73248,10 @@ func (s *Server) handleReadCoreV1NamespaceStatusRequest(args [1]string, argsEsca
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -71713,6 +73451,10 @@ func (s *Server) handleReadCoreV1NamespacedConfigMapRequest(args [2]string, args
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -71912,6 +73654,10 @@ func (s *Server) handleReadCoreV1NamespacedEndpointsRequest(args [2]string, args
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -72111,6 +73857,10 @@ func (s *Server) handleReadCoreV1NamespacedEventRequest(args [2]string, argsEsca
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -72310,6 +74060,10 @@ func (s *Server) handleReadCoreV1NamespacedLimitRangeRequest(args [2]string, arg
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -72509,6 +74263,10 @@ func (s *Server) handleReadCoreV1NamespacedPersistentVolumeClaimRequest(args [2]
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -72708,6 +74466,10 @@ func (s *Server) handleReadCoreV1NamespacedPersistentVolumeClaimStatusRequest(ar
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -72907,6 +74669,10 @@ func (s *Server) handleReadCoreV1NamespacedPodRequest(args [2]string, argsEscape
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -73106,6 +74872,10 @@ func (s *Server) handleReadCoreV1NamespacedPodEphemeralcontainersRequest(args [2
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -73337,6 +75107,10 @@ func (s *Server) handleReadCoreV1NamespacedPodLogRequest(args [2]string, argsEsc
 					Name: "timestamps",
 					In:   "query",
 				}: params.Timestamps,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -73536,6 +75310,10 @@ func (s *Server) handleReadCoreV1NamespacedPodStatusRequest(args [2]string, args
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -73735,6 +75513,10 @@ func (s *Server) handleReadCoreV1NamespacedPodTemplateRequest(args [2]string, ar
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -73934,6 +75716,10 @@ func (s *Server) handleReadCoreV1NamespacedReplicationControllerRequest(args [2]
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -74133,6 +75919,10 @@ func (s *Server) handleReadCoreV1NamespacedReplicationControllerScaleRequest(arg
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -74332,6 +76122,10 @@ func (s *Server) handleReadCoreV1NamespacedReplicationControllerStatusRequest(ar
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -74531,6 +76325,10 @@ func (s *Server) handleReadCoreV1NamespacedResourceQuotaRequest(args [2]string, 
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -74730,6 +76528,10 @@ func (s *Server) handleReadCoreV1NamespacedResourceQuotaStatusRequest(args [2]st
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -74929,6 +76731,10 @@ func (s *Server) handleReadCoreV1NamespacedSecretRequest(args [2]string, argsEsc
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -75128,6 +76934,10 @@ func (s *Server) handleReadCoreV1NamespacedServiceRequest(args [2]string, argsEs
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -75327,6 +77137,10 @@ func (s *Server) handleReadCoreV1NamespacedServiceAccountRequest(args [2]string,
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -75526,6 +77340,10 @@ func (s *Server) handleReadCoreV1NamespacedServiceStatusRequest(args [2]string, 
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -75721,6 +77539,10 @@ func (s *Server) handleReadCoreV1NodeRequest(args [1]string, argsEscaped bool, w
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -75916,6 +77738,10 @@ func (s *Server) handleReadCoreV1NodeStatusRequest(args [1]string, argsEscaped b
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -76111,6 +77937,10 @@ func (s *Server) handleReadCoreV1PersistentVolumeRequest(args [1]string, argsEsc
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -76306,6 +78136,10 @@ func (s *Server) handleReadCoreV1PersistentVolumeStatusRequest(args [1]string, a
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -76505,6 +78339,10 @@ func (s *Server) handleReadDiscoveryV1NamespacedEndpointSliceRequest(args [2]str
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -76704,6 +78542,10 @@ func (s *Server) handleReadDiscoveryV1beta1NamespacedEndpointSliceRequest(args [
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -76903,6 +78745,10 @@ func (s *Server) handleReadEventsV1NamespacedEventRequest(args [2]string, argsEs
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -77102,6 +78948,10 @@ func (s *Server) handleReadEventsV1beta1NamespacedEventRequest(args [2]string, a
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -77297,6 +79147,10 @@ func (s *Server) handleReadFlowcontrolApiserverV1beta1FlowSchemaRequest(args [1]
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -77492,6 +79346,10 @@ func (s *Server) handleReadFlowcontrolApiserverV1beta1FlowSchemaStatusRequest(ar
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -77687,6 +79545,10 @@ func (s *Server) handleReadFlowcontrolApiserverV1beta1PriorityLevelConfiguration
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -77882,6 +79744,10 @@ func (s *Server) handleReadFlowcontrolApiserverV1beta1PriorityLevelConfiguration
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -78077,6 +79943,10 @@ func (s *Server) handleReadFlowcontrolApiserverV1beta2FlowSchemaRequest(args [1]
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -78272,6 +80142,10 @@ func (s *Server) handleReadFlowcontrolApiserverV1beta2FlowSchemaStatusRequest(ar
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -78467,6 +80341,10 @@ func (s *Server) handleReadFlowcontrolApiserverV1beta2PriorityLevelConfiguration
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -78662,6 +80540,10 @@ func (s *Server) handleReadFlowcontrolApiserverV1beta2PriorityLevelConfiguration
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -78857,6 +80739,10 @@ func (s *Server) handleReadInternalApiserverV1alpha1StorageVersionRequest(args [
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -79052,6 +80938,10 @@ func (s *Server) handleReadInternalApiserverV1alpha1StorageVersionStatusRequest(
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -79247,6 +81137,10 @@ func (s *Server) handleReadNetworkingV1IngressClassRequest(args [1]string, argsE
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -79446,6 +81340,10 @@ func (s *Server) handleReadNetworkingV1NamespacedIngressRequest(args [2]string, 
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -79645,6 +81543,10 @@ func (s *Server) handleReadNetworkingV1NamespacedIngressStatusRequest(args [2]st
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -79844,6 +81746,10 @@ func (s *Server) handleReadNetworkingV1NamespacedNetworkPolicyRequest(args [2]st
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -80039,6 +81945,10 @@ func (s *Server) handleReadNodeV1RuntimeClassRequest(args [1]string, argsEscaped
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -80234,6 +82144,10 @@ func (s *Server) handleReadNodeV1alpha1RuntimeClassRequest(args [1]string, argsE
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -80429,6 +82343,10 @@ func (s *Server) handleReadNodeV1beta1RuntimeClassRequest(args [1]string, argsEs
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -80628,6 +82546,10 @@ func (s *Server) handleReadPolicyV1NamespacedPodDisruptionBudgetRequest(args [2]
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -80827,6 +82749,10 @@ func (s *Server) handleReadPolicyV1NamespacedPodDisruptionBudgetStatusRequest(ar
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -81026,6 +82952,10 @@ func (s *Server) handleReadPolicyV1beta1NamespacedPodDisruptionBudgetRequest(arg
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -81225,6 +83155,10 @@ func (s *Server) handleReadPolicyV1beta1NamespacedPodDisruptionBudgetStatusReque
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -81420,6 +83354,10 @@ func (s *Server) handleReadPolicyV1beta1PodSecurityPolicyRequest(args [1]string,
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -81615,6 +83553,10 @@ func (s *Server) handleReadRbacAuthorizationV1ClusterRoleRequest(args [1]string,
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -81810,6 +83752,10 @@ func (s *Server) handleReadRbacAuthorizationV1ClusterRoleBindingRequest(args [1]
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -82009,6 +83955,10 @@ func (s *Server) handleReadRbacAuthorizationV1NamespacedRoleRequest(args [2]stri
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -82208,6 +84158,10 @@ func (s *Server) handleReadRbacAuthorizationV1NamespacedRoleBindingRequest(args 
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -82403,6 +84357,10 @@ func (s *Server) handleReadSchedulingV1PriorityClassRequest(args [1]string, args
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -82598,6 +84556,10 @@ func (s *Server) handleReadStorageV1CSIDriverRequest(args [1]string, argsEscaped
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -82793,6 +84755,10 @@ func (s *Server) handleReadStorageV1CSINodeRequest(args [1]string, argsEscaped b
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -82988,6 +84954,10 @@ func (s *Server) handleReadStorageV1StorageClassRequest(args [1]string, argsEsca
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -83183,6 +85153,10 @@ func (s *Server) handleReadStorageV1VolumeAttachmentRequest(args [1]string, args
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -83378,6 +85352,10 @@ func (s *Server) handleReadStorageV1VolumeAttachmentStatusRequest(args [1]string
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -83577,6 +85555,10 @@ func (s *Server) handleReadStorageV1alpha1NamespacedCSIStorageCapacityRequest(ar
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -83776,6 +85758,10 @@ func (s *Server) handleReadStorageV1beta1NamespacedCSIStorageCapacityRequest(arg
 					Name: "pretty",
 					In:   "query",
 				}: params.Pretty,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -84009,6 +85995,10 @@ func (s *Server) handleWatchAdmissionregistrationV1MutatingWebhookConfigurationR
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -84237,6 +86227,10 @@ func (s *Server) handleWatchAdmissionregistrationV1MutatingWebhookConfigurationL
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -84470,6 +86464,10 @@ func (s *Server) handleWatchAdmissionregistrationV1ValidatingWebhookConfiguratio
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -84698,6 +86696,10 @@ func (s *Server) handleWatchAdmissionregistrationV1ValidatingWebhookConfiguratio
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -84930,6 +86932,10 @@ func (s *Server) handleWatchApiextensionsV1CustomResourceDefinitionRequest(args 
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -85158,6 +87164,10 @@ func (s *Server) handleWatchApiextensionsV1CustomResourceDefinitionListRequest(a
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -85390,6 +87400,10 @@ func (s *Server) handleWatchApiregistrationV1APIServiceRequest(args [1]string, a
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -85618,6 +87632,10 @@ func (s *Server) handleWatchApiregistrationV1APIServiceListRequest(args [0]strin
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -85846,6 +87864,10 @@ func (s *Server) handleWatchAppsV1ControllerRevisionListForAllNamespacesRequest(
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -86074,6 +88096,10 @@ func (s *Server) handleWatchAppsV1DaemonSetListForAllNamespacesRequest(args [0]s
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -86302,6 +88328,10 @@ func (s *Server) handleWatchAppsV1DeploymentListForAllNamespacesRequest(args [0]
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -86538,6 +88568,10 @@ func (s *Server) handleWatchAppsV1NamespacedControllerRevisionRequest(args [2]st
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -86770,6 +88804,10 @@ func (s *Server) handleWatchAppsV1NamespacedControllerRevisionListRequest(args [
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -87006,6 +89044,10 @@ func (s *Server) handleWatchAppsV1NamespacedDaemonSetRequest(args [2]string, arg
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -87238,6 +89280,10 @@ func (s *Server) handleWatchAppsV1NamespacedDaemonSetListRequest(args [1]string,
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -87474,6 +89520,10 @@ func (s *Server) handleWatchAppsV1NamespacedDeploymentRequest(args [2]string, ar
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -87706,6 +89756,10 @@ func (s *Server) handleWatchAppsV1NamespacedDeploymentListRequest(args [1]string
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -87942,6 +89996,10 @@ func (s *Server) handleWatchAppsV1NamespacedReplicaSetRequest(args [2]string, ar
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -88174,6 +90232,10 @@ func (s *Server) handleWatchAppsV1NamespacedReplicaSetListRequest(args [1]string
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -88410,6 +90472,10 @@ func (s *Server) handleWatchAppsV1NamespacedStatefulSetRequest(args [2]string, a
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -88642,6 +90708,10 @@ func (s *Server) handleWatchAppsV1NamespacedStatefulSetListRequest(args [1]strin
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -88870,6 +90940,10 @@ func (s *Server) handleWatchAppsV1ReplicaSetListForAllNamespacesRequest(args [0]
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -89098,6 +91172,10 @@ func (s *Server) handleWatchAppsV1StatefulSetListForAllNamespacesRequest(args [0
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -89326,6 +91404,10 @@ func (s *Server) handleWatchAutoscalingV1HorizontalPodAutoscalerListForAllNamesp
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -89562,6 +91644,10 @@ func (s *Server) handleWatchAutoscalingV1NamespacedHorizontalPodAutoscalerReques
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -89794,6 +91880,10 @@ func (s *Server) handleWatchAutoscalingV1NamespacedHorizontalPodAutoscalerListRe
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -90022,6 +92112,10 @@ func (s *Server) handleWatchAutoscalingV2beta1HorizontalPodAutoscalerListForAllN
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -90258,6 +92352,10 @@ func (s *Server) handleWatchAutoscalingV2beta1NamespacedHorizontalPodAutoscalerR
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -90490,6 +92588,10 @@ func (s *Server) handleWatchAutoscalingV2beta1NamespacedHorizontalPodAutoscalerL
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -90718,6 +92820,10 @@ func (s *Server) handleWatchAutoscalingV2beta2HorizontalPodAutoscalerListForAllN
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -90954,6 +93060,10 @@ func (s *Server) handleWatchAutoscalingV2beta2NamespacedHorizontalPodAutoscalerR
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -91186,6 +93296,10 @@ func (s *Server) handleWatchAutoscalingV2beta2NamespacedHorizontalPodAutoscalerL
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -91414,6 +93528,10 @@ func (s *Server) handleWatchBatchV1CronJobListForAllNamespacesRequest(args [0]st
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -91642,6 +93760,10 @@ func (s *Server) handleWatchBatchV1JobListForAllNamespacesRequest(args [0]string
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -91878,6 +94000,10 @@ func (s *Server) handleWatchBatchV1NamespacedCronJobRequest(args [2]string, args
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -92110,6 +94236,10 @@ func (s *Server) handleWatchBatchV1NamespacedCronJobListRequest(args [1]string, 
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -92346,6 +94476,10 @@ func (s *Server) handleWatchBatchV1NamespacedJobRequest(args [2]string, argsEsca
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -92578,6 +94712,10 @@ func (s *Server) handleWatchBatchV1NamespacedJobListRequest(args [1]string, args
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -92806,6 +94944,10 @@ func (s *Server) handleWatchBatchV1beta1CronJobListForAllNamespacesRequest(args 
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -93042,6 +95184,10 @@ func (s *Server) handleWatchBatchV1beta1NamespacedCronJobRequest(args [2]string,
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -93274,6 +95420,10 @@ func (s *Server) handleWatchBatchV1beta1NamespacedCronJobListRequest(args [1]str
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -93506,6 +95656,10 @@ func (s *Server) handleWatchCertificatesV1CertificateSigningRequestRequest(args 
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -93734,6 +95888,10 @@ func (s *Server) handleWatchCertificatesV1CertificateSigningRequestListRequest(a
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -93962,6 +96120,10 @@ func (s *Server) handleWatchCoordinationV1LeaseListForAllNamespacesRequest(args 
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -94198,6 +96360,10 @@ func (s *Server) handleWatchCoordinationV1NamespacedLeaseRequest(args [2]string,
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -94430,6 +96596,10 @@ func (s *Server) handleWatchCoordinationV1NamespacedLeaseListRequest(args [1]str
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -94658,6 +96828,10 @@ func (s *Server) handleWatchCoreV1ConfigMapListForAllNamespacesRequest(args [0]s
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -94886,6 +97060,10 @@ func (s *Server) handleWatchCoreV1EndpointsListForAllNamespacesRequest(args [0]s
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -95114,6 +97292,10 @@ func (s *Server) handleWatchCoreV1EventListForAllNamespacesRequest(args [0]strin
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -95342,6 +97524,10 @@ func (s *Server) handleWatchCoreV1LimitRangeListForAllNamespacesRequest(args [0]
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -95574,6 +97760,10 @@ func (s *Server) handleWatchCoreV1NamespaceRequest(args [1]string, argsEscaped b
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -95802,6 +97992,10 @@ func (s *Server) handleWatchCoreV1NamespaceListRequest(args [0]string, argsEscap
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -96038,6 +98232,10 @@ func (s *Server) handleWatchCoreV1NamespacedConfigMapRequest(args [2]string, arg
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -96270,6 +98468,10 @@ func (s *Server) handleWatchCoreV1NamespacedConfigMapListRequest(args [1]string,
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -96506,6 +98708,10 @@ func (s *Server) handleWatchCoreV1NamespacedEndpointsRequest(args [2]string, arg
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -96738,6 +98944,10 @@ func (s *Server) handleWatchCoreV1NamespacedEndpointsListRequest(args [1]string,
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -96974,6 +99184,10 @@ func (s *Server) handleWatchCoreV1NamespacedEventRequest(args [2]string, argsEsc
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -97206,6 +99420,10 @@ func (s *Server) handleWatchCoreV1NamespacedEventListRequest(args [1]string, arg
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -97442,6 +99660,10 @@ func (s *Server) handleWatchCoreV1NamespacedLimitRangeRequest(args [2]string, ar
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -97674,6 +99896,10 @@ func (s *Server) handleWatchCoreV1NamespacedLimitRangeListRequest(args [1]string
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -97910,6 +100136,10 @@ func (s *Server) handleWatchCoreV1NamespacedPersistentVolumeClaimRequest(args [2
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -98142,6 +100372,10 @@ func (s *Server) handleWatchCoreV1NamespacedPersistentVolumeClaimListRequest(arg
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -98378,6 +100612,10 @@ func (s *Server) handleWatchCoreV1NamespacedPodRequest(args [2]string, argsEscap
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -98610,6 +100848,10 @@ func (s *Server) handleWatchCoreV1NamespacedPodListRequest(args [1]string, argsE
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -98846,6 +101088,10 @@ func (s *Server) handleWatchCoreV1NamespacedPodTemplateRequest(args [2]string, a
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -99078,6 +101324,10 @@ func (s *Server) handleWatchCoreV1NamespacedPodTemplateListRequest(args [1]strin
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -99314,6 +101564,10 @@ func (s *Server) handleWatchCoreV1NamespacedReplicationControllerRequest(args [2
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -99546,6 +101800,10 @@ func (s *Server) handleWatchCoreV1NamespacedReplicationControllerListRequest(arg
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -99782,6 +102040,10 @@ func (s *Server) handleWatchCoreV1NamespacedResourceQuotaRequest(args [2]string,
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -100014,6 +102276,10 @@ func (s *Server) handleWatchCoreV1NamespacedResourceQuotaListRequest(args [1]str
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -100250,6 +102516,10 @@ func (s *Server) handleWatchCoreV1NamespacedSecretRequest(args [2]string, argsEs
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -100482,6 +102752,10 @@ func (s *Server) handleWatchCoreV1NamespacedSecretListRequest(args [1]string, ar
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -100718,6 +102992,10 @@ func (s *Server) handleWatchCoreV1NamespacedServiceRequest(args [2]string, argsE
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -100954,6 +103232,10 @@ func (s *Server) handleWatchCoreV1NamespacedServiceAccountRequest(args [2]string
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -101186,6 +103468,10 @@ func (s *Server) handleWatchCoreV1NamespacedServiceAccountListRequest(args [1]st
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -101418,6 +103704,10 @@ func (s *Server) handleWatchCoreV1NamespacedServiceListRequest(args [1]string, a
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -101650,6 +103940,10 @@ func (s *Server) handleWatchCoreV1NodeRequest(args [1]string, argsEscaped bool, 
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -101878,6 +104172,10 @@ func (s *Server) handleWatchCoreV1NodeListRequest(args [0]string, argsEscaped bo
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -102110,6 +104408,10 @@ func (s *Server) handleWatchCoreV1PersistentVolumeRequest(args [1]string, argsEs
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -102338,6 +104640,10 @@ func (s *Server) handleWatchCoreV1PersistentVolumeClaimListForAllNamespacesReque
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -102566,6 +104872,10 @@ func (s *Server) handleWatchCoreV1PersistentVolumeListRequest(args [0]string, ar
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -102794,6 +105104,10 @@ func (s *Server) handleWatchCoreV1PodListForAllNamespacesRequest(args [0]string,
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -103022,6 +105336,10 @@ func (s *Server) handleWatchCoreV1PodTemplateListForAllNamespacesRequest(args [0
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -103250,6 +105568,10 @@ func (s *Server) handleWatchCoreV1ReplicationControllerListForAllNamespacesReque
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -103478,6 +105800,10 @@ func (s *Server) handleWatchCoreV1ResourceQuotaListForAllNamespacesRequest(args 
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -103706,6 +106032,10 @@ func (s *Server) handleWatchCoreV1SecretListForAllNamespacesRequest(args [0]stri
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -103934,6 +106264,10 @@ func (s *Server) handleWatchCoreV1ServiceAccountListForAllNamespacesRequest(args
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -104162,6 +106496,10 @@ func (s *Server) handleWatchCoreV1ServiceListForAllNamespacesRequest(args [0]str
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -104390,6 +106728,10 @@ func (s *Server) handleWatchDiscoveryV1EndpointSliceListForAllNamespacesRequest(
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -104626,6 +106968,10 @@ func (s *Server) handleWatchDiscoveryV1NamespacedEndpointSliceRequest(args [2]st
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -104858,6 +107204,10 @@ func (s *Server) handleWatchDiscoveryV1NamespacedEndpointSliceListRequest(args [
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -105086,6 +107436,10 @@ func (s *Server) handleWatchDiscoveryV1beta1EndpointSliceListForAllNamespacesReq
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -105322,6 +107676,10 @@ func (s *Server) handleWatchDiscoveryV1beta1NamespacedEndpointSliceRequest(args 
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -105554,6 +107912,10 @@ func (s *Server) handleWatchDiscoveryV1beta1NamespacedEndpointSliceListRequest(a
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -105782,6 +108144,10 @@ func (s *Server) handleWatchEventsV1EventListForAllNamespacesRequest(args [0]str
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -106018,6 +108384,10 @@ func (s *Server) handleWatchEventsV1NamespacedEventRequest(args [2]string, argsE
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -106250,6 +108620,10 @@ func (s *Server) handleWatchEventsV1NamespacedEventListRequest(args [1]string, a
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -106478,6 +108852,10 @@ func (s *Server) handleWatchEventsV1beta1EventListForAllNamespacesRequest(args [
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -106714,6 +109092,10 @@ func (s *Server) handleWatchEventsV1beta1NamespacedEventRequest(args [2]string, 
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -106946,6 +109328,10 @@ func (s *Server) handleWatchEventsV1beta1NamespacedEventListRequest(args [1]stri
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -107178,6 +109564,10 @@ func (s *Server) handleWatchFlowcontrolApiserverV1beta1FlowSchemaRequest(args [1
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -107406,6 +109796,10 @@ func (s *Server) handleWatchFlowcontrolApiserverV1beta1FlowSchemaListRequest(arg
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -107638,6 +110032,10 @@ func (s *Server) handleWatchFlowcontrolApiserverV1beta1PriorityLevelConfiguratio
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -107866,6 +110264,10 @@ func (s *Server) handleWatchFlowcontrolApiserverV1beta1PriorityLevelConfiguratio
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -108098,6 +110500,10 @@ func (s *Server) handleWatchFlowcontrolApiserverV1beta2FlowSchemaRequest(args [1
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -108326,6 +110732,10 @@ func (s *Server) handleWatchFlowcontrolApiserverV1beta2FlowSchemaListRequest(arg
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -108558,6 +110968,10 @@ func (s *Server) handleWatchFlowcontrolApiserverV1beta2PriorityLevelConfiguratio
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -108786,6 +111200,10 @@ func (s *Server) handleWatchFlowcontrolApiserverV1beta2PriorityLevelConfiguratio
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -109018,6 +111436,10 @@ func (s *Server) handleWatchInternalApiserverV1alpha1StorageVersionRequest(args 
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -109246,6 +111668,10 @@ func (s *Server) handleWatchInternalApiserverV1alpha1StorageVersionListRequest(a
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -109478,6 +111904,10 @@ func (s *Server) handleWatchNetworkingV1IngressClassRequest(args [1]string, args
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -109706,6 +112136,10 @@ func (s *Server) handleWatchNetworkingV1IngressClassListRequest(args [0]string, 
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -109934,6 +112368,10 @@ func (s *Server) handleWatchNetworkingV1IngressListForAllNamespacesRequest(args 
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -110170,6 +112608,10 @@ func (s *Server) handleWatchNetworkingV1NamespacedIngressRequest(args [2]string,
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -110402,6 +112844,10 @@ func (s *Server) handleWatchNetworkingV1NamespacedIngressListRequest(args [1]str
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -110638,6 +113084,10 @@ func (s *Server) handleWatchNetworkingV1NamespacedNetworkPolicyRequest(args [2]s
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -110870,6 +113320,10 @@ func (s *Server) handleWatchNetworkingV1NamespacedNetworkPolicyListRequest(args 
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -111098,6 +113552,10 @@ func (s *Server) handleWatchNetworkingV1NetworkPolicyListForAllNamespacesRequest
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -111330,6 +113788,10 @@ func (s *Server) handleWatchNodeV1RuntimeClassRequest(args [1]string, argsEscape
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -111558,6 +114020,10 @@ func (s *Server) handleWatchNodeV1RuntimeClassListRequest(args [0]string, argsEs
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -111790,6 +114256,10 @@ func (s *Server) handleWatchNodeV1alpha1RuntimeClassRequest(args [1]string, args
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -112018,6 +114488,10 @@ func (s *Server) handleWatchNodeV1alpha1RuntimeClassListRequest(args [0]string, 
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -112250,6 +114724,10 @@ func (s *Server) handleWatchNodeV1beta1RuntimeClassRequest(args [1]string, argsE
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -112478,6 +114956,10 @@ func (s *Server) handleWatchNodeV1beta1RuntimeClassListRequest(args [0]string, a
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -112714,6 +115196,10 @@ func (s *Server) handleWatchPolicyV1NamespacedPodDisruptionBudgetRequest(args [2
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -112946,6 +115432,10 @@ func (s *Server) handleWatchPolicyV1NamespacedPodDisruptionBudgetListRequest(arg
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -113174,6 +115664,10 @@ func (s *Server) handleWatchPolicyV1PodDisruptionBudgetListForAllNamespacesReque
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -113410,6 +115904,10 @@ func (s *Server) handleWatchPolicyV1beta1NamespacedPodDisruptionBudgetRequest(ar
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -113642,6 +116140,10 @@ func (s *Server) handleWatchPolicyV1beta1NamespacedPodDisruptionBudgetListReques
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -113870,6 +116372,10 @@ func (s *Server) handleWatchPolicyV1beta1PodDisruptionBudgetListForAllNamespaces
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -114102,6 +116608,10 @@ func (s *Server) handleWatchPolicyV1beta1PodSecurityPolicyRequest(args [1]string
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -114330,6 +116840,10 @@ func (s *Server) handleWatchPolicyV1beta1PodSecurityPolicyListRequest(args [0]st
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -114562,6 +117076,10 @@ func (s *Server) handleWatchRbacAuthorizationV1ClusterRoleRequest(args [1]string
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -114794,6 +117312,10 @@ func (s *Server) handleWatchRbacAuthorizationV1ClusterRoleBindingRequest(args [1
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -115022,6 +117544,10 @@ func (s *Server) handleWatchRbacAuthorizationV1ClusterRoleBindingListRequest(arg
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -115250,6 +117776,10 @@ func (s *Server) handleWatchRbacAuthorizationV1ClusterRoleListRequest(args [0]st
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -115486,6 +118016,10 @@ func (s *Server) handleWatchRbacAuthorizationV1NamespacedRoleRequest(args [2]str
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -115722,6 +118256,10 @@ func (s *Server) handleWatchRbacAuthorizationV1NamespacedRoleBindingRequest(args
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -115954,6 +118492,10 @@ func (s *Server) handleWatchRbacAuthorizationV1NamespacedRoleBindingListRequest(
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -116186,6 +118728,10 @@ func (s *Server) handleWatchRbacAuthorizationV1NamespacedRoleListRequest(args [1
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -116414,6 +118960,10 @@ func (s *Server) handleWatchRbacAuthorizationV1RoleBindingListForAllNamespacesRe
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -116642,6 +119192,10 @@ func (s *Server) handleWatchRbacAuthorizationV1RoleListForAllNamespacesRequest(a
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -116874,6 +119428,10 @@ func (s *Server) handleWatchSchedulingV1PriorityClassRequest(args [1]string, arg
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -117102,6 +119660,10 @@ func (s *Server) handleWatchSchedulingV1PriorityClassListRequest(args [0]string,
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -117334,6 +119896,10 @@ func (s *Server) handleWatchStorageV1CSIDriverRequest(args [1]string, argsEscape
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -117562,6 +120128,10 @@ func (s *Server) handleWatchStorageV1CSIDriverListRequest(args [0]string, argsEs
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -117794,6 +120364,10 @@ func (s *Server) handleWatchStorageV1CSINodeRequest(args [1]string, argsEscaped 
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -118022,6 +120596,10 @@ func (s *Server) handleWatchStorageV1CSINodeListRequest(args [0]string, argsEsca
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -118254,6 +120832,10 @@ func (s *Server) handleWatchStorageV1StorageClassRequest(args [1]string, argsEsc
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -118482,6 +121064,10 @@ func (s *Server) handleWatchStorageV1StorageClassListRequest(args [0]string, arg
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -118714,6 +121300,10 @@ func (s *Server) handleWatchStorageV1VolumeAttachmentRequest(args [1]string, arg
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -118942,6 +121532,10 @@ func (s *Server) handleWatchStorageV1VolumeAttachmentListRequest(args [0]string,
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -119170,6 +121764,10 @@ func (s *Server) handleWatchStorageV1alpha1CSIStorageCapacityListForAllNamespace
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -119406,6 +122004,10 @@ func (s *Server) handleWatchStorageV1alpha1NamespacedCSIStorageCapacityRequest(a
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -119638,6 +122240,10 @@ func (s *Server) handleWatchStorageV1alpha1NamespacedCSIStorageCapacityListReque
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -119866,6 +122472,10 @@ func (s *Server) handleWatchStorageV1beta1CSIStorageCapacityListForAllNamespaces
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -120102,6 +122712,10 @@ func (s *Server) handleWatchStorageV1beta1NamespacedCSIStorageCapacityRequest(ar
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,
@@ -120334,6 +122948,10 @@ func (s *Server) handleWatchStorageV1beta1NamespacedCSIStorageCapacityListReques
 					Name: "watch",
 					In:   "query",
 				}: params.Watch,
+				{
+					Name: "Accept",
+					In:   "header",
+				}: params.Accept,
 			},
 			ParamsStruct: params,
 			Raw:          r,

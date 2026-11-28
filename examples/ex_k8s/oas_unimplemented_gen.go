@@ -450,7 +450,7 @@ func (UnimplementedHandler) ConnectCoreV1PutNodeProxyWithPath(ctx context.Contex
 // Get available API versions.
 //
 // GET /apis/
-func (UnimplementedHandler) GetAPIVersions(ctx context.Context) (r GetAPIVersionsRes, _ error) {
+func (UnimplementedHandler) GetAPIVersions(ctx context.Context, params GetAPIVersionsParams) (r GetAPIVersionsRes, _ error) {
 	return r, ht.ErrNotImplemented
 }
 
@@ -459,7 +459,7 @@ func (UnimplementedHandler) GetAPIVersions(ctx context.Context) (r GetAPIVersion
 // Get information of a group.
 //
 // GET /apis/admissionregistration.k8s.io/
-func (UnimplementedHandler) GetAdmissionregistrationAPIGroup(ctx context.Context) (r GetAdmissionregistrationAPIGroupRes, _ error) {
+func (UnimplementedHandler) GetAdmissionregistrationAPIGroup(ctx context.Context, params GetAdmissionregistrationAPIGroupParams) (r GetAdmissionregistrationAPIGroupRes, _ error) {
 	return r, ht.ErrNotImplemented
 }
 
@@ -468,7 +468,7 @@ func (UnimplementedHandler) GetAdmissionregistrationAPIGroup(ctx context.Context
 // Get available resources.
 //
 // GET /apis/admissionregistration.k8s.io/v1/
-func (UnimplementedHandler) GetAdmissionregistrationV1APIResources(ctx context.Context) (r GetAdmissionregistrationV1APIResourcesRes, _ error) {
+func (UnimplementedHandler) GetAdmissionregistrationV1APIResources(ctx context.Context, params GetAdmissionregistrationV1APIResourcesParams) (r GetAdmissionregistrationV1APIResourcesRes, _ error) {
 	return r, ht.ErrNotImplemented
 }
 
@@ -477,7 +477,7 @@ func (UnimplementedHandler) GetAdmissionregistrationV1APIResources(ctx context.C
 // Get information of a group.
 //
 // GET /apis/apiextensions.k8s.io/
-func (UnimplementedHandler) GetApiextensionsAPIGroup(ctx context.Context) (r GetApiextensionsAPIGroupRes, _ error) {
+func (UnimplementedHandler) GetApiextensionsAPIGroup(ctx context.Context, params GetApiextensionsAPIGroupParams) (r GetApiextensionsAPIGroupRes, _ error) {
 	return r, ht.ErrNotImplemented
 }
 
@@ -486,7 +486,7 @@ func (UnimplementedHandler) GetApiextensionsAPIGroup(ctx context.Context) (r Get
 // Get available resources.
 //
 // GET /apis/apiextensions.k8s.io/v1/
-func (UnimplementedHandler) GetApiextensionsV1APIResources(ctx context.Context) (r GetApiextensionsV1APIResourcesRes, _ error) {
+func (UnimplementedHandler) GetApiextensionsV1APIResources(ctx context.Context, params GetApiextensionsV1APIResourcesParams) (r GetApiextensionsV1APIResourcesRes, _ error) {
 	return r, ht.ErrNotImplemented
 }
 
@@ -495,7 +495,7 @@ func (UnimplementedHandler) GetApiextensionsV1APIResources(ctx context.Context) 
 // Get information of a group.
 //
 // GET /apis/apiregistration.k8s.io/
-func (UnimplementedHandler) GetApiregistrationAPIGroup(ctx context.Context) (r GetApiregistrationAPIGroupRes, _ error) {
+func (UnimplementedHandler) GetApiregistrationAPIGroup(ctx context.Context, params GetApiregistrationAPIGroupParams) (r GetApiregistrationAPIGroupRes, _ error) {
 	return r, ht.ErrNotImplemented
 }
 
@@ -504,7 +504,7 @@ func (UnimplementedHandler) GetApiregistrationAPIGroup(ctx context.Context) (r G
 // Get available resources.
 //
 // GET /apis/apiregistration.k8s.io/v1/
-func (UnimplementedHandler) GetApiregistrationV1APIResources(ctx context.Context) (r GetApiregistrationV1APIResourcesRes, _ error) {
+func (UnimplementedHandler) GetApiregistrationV1APIResources(ctx context.Context, params GetApiregistrationV1APIResourcesParams) (r GetApiregistrationV1APIResourcesRes, _ error) {
 	return r, ht.ErrNotImplemented
 }
 
@@ -513,7 +513,7 @@ func (UnimplementedHandler) GetApiregistrationV1APIResources(ctx context.Context
 // Get information of a group.
 //
 // GET /apis/apps/
-func (UnimplementedHandler) GetAppsAPIGroup(ctx context.Context) (r GetAppsAPIGroupRes, _ error) {
+func (UnimplementedHandler) GetAppsAPIGroup(ctx context.Context, params GetAppsAPIGroupParams) (r GetAppsAPIGroupRes, _ error) {
 	return r, ht.ErrNotImplemented
 }
 
@@ -522,7 +522,7 @@ func (UnimplementedHandler) GetAppsAPIGroup(ctx context.Context) (r GetAppsAPIGr
 // Get available resources.
 //
 // GET /apis/apps/v1/
-func (UnimplementedHandler) GetAppsV1APIResources(ctx context.Context) (r GetAppsV1APIResourcesRes, _ error) {
+func (UnimplementedHandler) GetAppsV1APIResources(ctx context.Context, params GetAppsV1APIResourcesParams) (r GetAppsV1APIResourcesRes, _ error) {
 	return r, ht.ErrNotImplemented
 }
 
@@ -531,7 +531,7 @@ func (UnimplementedHandler) GetAppsV1APIResources(ctx context.Context) (r GetApp
 // Get information of a group.
 //
 // GET /apis/authentication.k8s.io/
-func (UnimplementedHandler) GetAuthenticationAPIGroup(ctx context.Context) (r GetAuthenticationAPIGroupRes, _ error) {
+func (UnimplementedHandler) GetAuthenticationAPIGroup(ctx context.Context, params GetAuthenticationAPIGroupParams) (r GetAuthenticationAPIGroupRes, _ error) {
 	return r, ht.ErrNotImplemented
 }
 
@@ -540,7 +540,7 @@ func (UnimplementedHandler) GetAuthenticationAPIGroup(ctx context.Context) (r Ge
 // Get available resources.
 //
 // GET /apis/authentication.k8s.io/v1/
-func (UnimplementedHandler) GetAuthenticationV1APIResources(ctx context.Context) (r GetAuthenticationV1APIResourcesRes, _ error) {
+func (UnimplementedHandler) GetAuthenticationV1APIResources(ctx context.Context, params GetAuthenticationV1APIResourcesParams) (r GetAuthenticationV1APIResourcesRes, _ error) {
 	return r, ht.ErrNotImplemented
 }
 
@@ -549,7 +549,7 @@ func (UnimplementedHandler) GetAuthenticationV1APIResources(ctx context.Context)
 // Get information of a group.
 //
 // GET /apis/authorization.k8s.io/
-func (UnimplementedHandler) GetAuthorizationAPIGroup(ctx context.Context) (r GetAuthorizationAPIGroupRes, _ error) {
+func (UnimplementedHandler) GetAuthorizationAPIGroup(ctx context.Context, params GetAuthorizationAPIGroupParams) (r GetAuthorizationAPIGroupRes, _ error) {
 	return r, ht.ErrNotImplemented
 }
 
@@ -558,7 +558,7 @@ func (UnimplementedHandler) GetAuthorizationAPIGroup(ctx context.Context) (r Get
 // Get available resources.
 //
 // GET /apis/authorization.k8s.io/v1/
-func (UnimplementedHandler) GetAuthorizationV1APIResources(ctx context.Context) (r GetAuthorizationV1APIResourcesRes, _ error) {
+func (UnimplementedHandler) GetAuthorizationV1APIResources(ctx context.Context, params GetAuthorizationV1APIResourcesParams) (r GetAuthorizationV1APIResourcesRes, _ error) {
 	return r, ht.ErrNotImplemented
 }
 
@@ -567,7 +567,7 @@ func (UnimplementedHandler) GetAuthorizationV1APIResources(ctx context.Context) 
 // Get information of a group.
 //
 // GET /apis/autoscaling/
-func (UnimplementedHandler) GetAutoscalingAPIGroup(ctx context.Context) (r GetAutoscalingAPIGroupRes, _ error) {
+func (UnimplementedHandler) GetAutoscalingAPIGroup(ctx context.Context, params GetAutoscalingAPIGroupParams) (r GetAutoscalingAPIGroupRes, _ error) {
 	return r, ht.ErrNotImplemented
 }
 
@@ -576,7 +576,7 @@ func (UnimplementedHandler) GetAutoscalingAPIGroup(ctx context.Context) (r GetAu
 // Get available resources.
 //
 // GET /apis/autoscaling/v1/
-func (UnimplementedHandler) GetAutoscalingV1APIResources(ctx context.Context) (r GetAutoscalingV1APIResourcesRes, _ error) {
+func (UnimplementedHandler) GetAutoscalingV1APIResources(ctx context.Context, params GetAutoscalingV1APIResourcesParams) (r GetAutoscalingV1APIResourcesRes, _ error) {
 	return r, ht.ErrNotImplemented
 }
 
@@ -585,7 +585,7 @@ func (UnimplementedHandler) GetAutoscalingV1APIResources(ctx context.Context) (r
 // Get available resources.
 //
 // GET /apis/autoscaling/v2beta1/
-func (UnimplementedHandler) GetAutoscalingV2beta1APIResources(ctx context.Context) (r GetAutoscalingV2beta1APIResourcesRes, _ error) {
+func (UnimplementedHandler) GetAutoscalingV2beta1APIResources(ctx context.Context, params GetAutoscalingV2beta1APIResourcesParams) (r GetAutoscalingV2beta1APIResourcesRes, _ error) {
 	return r, ht.ErrNotImplemented
 }
 
@@ -594,7 +594,7 @@ func (UnimplementedHandler) GetAutoscalingV2beta1APIResources(ctx context.Contex
 // Get available resources.
 //
 // GET /apis/autoscaling/v2beta2/
-func (UnimplementedHandler) GetAutoscalingV2beta2APIResources(ctx context.Context) (r GetAutoscalingV2beta2APIResourcesRes, _ error) {
+func (UnimplementedHandler) GetAutoscalingV2beta2APIResources(ctx context.Context, params GetAutoscalingV2beta2APIResourcesParams) (r GetAutoscalingV2beta2APIResourcesRes, _ error) {
 	return r, ht.ErrNotImplemented
 }
 
@@ -603,7 +603,7 @@ func (UnimplementedHandler) GetAutoscalingV2beta2APIResources(ctx context.Contex
 // Get information of a group.
 //
 // GET /apis/batch/
-func (UnimplementedHandler) GetBatchAPIGroup(ctx context.Context) (r GetBatchAPIGroupRes, _ error) {
+func (UnimplementedHandler) GetBatchAPIGroup(ctx context.Context, params GetBatchAPIGroupParams) (r GetBatchAPIGroupRes, _ error) {
 	return r, ht.ErrNotImplemented
 }
 
@@ -612,7 +612,7 @@ func (UnimplementedHandler) GetBatchAPIGroup(ctx context.Context) (r GetBatchAPI
 // Get available resources.
 //
 // GET /apis/batch/v1/
-func (UnimplementedHandler) GetBatchV1APIResources(ctx context.Context) (r GetBatchV1APIResourcesRes, _ error) {
+func (UnimplementedHandler) GetBatchV1APIResources(ctx context.Context, params GetBatchV1APIResourcesParams) (r GetBatchV1APIResourcesRes, _ error) {
 	return r, ht.ErrNotImplemented
 }
 
@@ -621,7 +621,7 @@ func (UnimplementedHandler) GetBatchV1APIResources(ctx context.Context) (r GetBa
 // Get available resources.
 //
 // GET /apis/batch/v1beta1/
-func (UnimplementedHandler) GetBatchV1beta1APIResources(ctx context.Context) (r GetBatchV1beta1APIResourcesRes, _ error) {
+func (UnimplementedHandler) GetBatchV1beta1APIResources(ctx context.Context, params GetBatchV1beta1APIResourcesParams) (r GetBatchV1beta1APIResourcesRes, _ error) {
 	return r, ht.ErrNotImplemented
 }
 
@@ -630,7 +630,7 @@ func (UnimplementedHandler) GetBatchV1beta1APIResources(ctx context.Context) (r 
 // Get information of a group.
 //
 // GET /apis/certificates.k8s.io/
-func (UnimplementedHandler) GetCertificatesAPIGroup(ctx context.Context) (r GetCertificatesAPIGroupRes, _ error) {
+func (UnimplementedHandler) GetCertificatesAPIGroup(ctx context.Context, params GetCertificatesAPIGroupParams) (r GetCertificatesAPIGroupRes, _ error) {
 	return r, ht.ErrNotImplemented
 }
 
@@ -639,7 +639,7 @@ func (UnimplementedHandler) GetCertificatesAPIGroup(ctx context.Context) (r GetC
 // Get available resources.
 //
 // GET /apis/certificates.k8s.io/v1/
-func (UnimplementedHandler) GetCertificatesV1APIResources(ctx context.Context) (r GetCertificatesV1APIResourcesRes, _ error) {
+func (UnimplementedHandler) GetCertificatesV1APIResources(ctx context.Context, params GetCertificatesV1APIResourcesParams) (r GetCertificatesV1APIResourcesRes, _ error) {
 	return r, ht.ErrNotImplemented
 }
 
@@ -657,7 +657,7 @@ func (UnimplementedHandler) GetCodeVersion(ctx context.Context) (r GetCodeVersio
 // Get information of a group.
 //
 // GET /apis/coordination.k8s.io/
-func (UnimplementedHandler) GetCoordinationAPIGroup(ctx context.Context) (r GetCoordinationAPIGroupRes, _ error) {
+func (UnimplementedHandler) GetCoordinationAPIGroup(ctx context.Context, params GetCoordinationAPIGroupParams) (r GetCoordinationAPIGroupRes, _ error) {
 	return r, ht.ErrNotImplemented
 }
 
@@ -666,7 +666,7 @@ func (UnimplementedHandler) GetCoordinationAPIGroup(ctx context.Context) (r GetC
 // Get available resources.
 //
 // GET /apis/coordination.k8s.io/v1/
-func (UnimplementedHandler) GetCoordinationV1APIResources(ctx context.Context) (r GetCoordinationV1APIResourcesRes, _ error) {
+func (UnimplementedHandler) GetCoordinationV1APIResources(ctx context.Context, params GetCoordinationV1APIResourcesParams) (r GetCoordinationV1APIResourcesRes, _ error) {
 	return r, ht.ErrNotImplemented
 }
 
@@ -675,7 +675,7 @@ func (UnimplementedHandler) GetCoordinationV1APIResources(ctx context.Context) (
 // Get available API versions.
 //
 // GET /api/
-func (UnimplementedHandler) GetCoreAPIVersions(ctx context.Context) (r GetCoreAPIVersionsRes, _ error) {
+func (UnimplementedHandler) GetCoreAPIVersions(ctx context.Context, params GetCoreAPIVersionsParams) (r GetCoreAPIVersionsRes, _ error) {
 	return r, ht.ErrNotImplemented
 }
 
@@ -684,7 +684,7 @@ func (UnimplementedHandler) GetCoreAPIVersions(ctx context.Context) (r GetCoreAP
 // Get available resources.
 //
 // GET /api/v1/
-func (UnimplementedHandler) GetCoreV1APIResources(ctx context.Context) (r GetCoreV1APIResourcesRes, _ error) {
+func (UnimplementedHandler) GetCoreV1APIResources(ctx context.Context, params GetCoreV1APIResourcesParams) (r GetCoreV1APIResourcesRes, _ error) {
 	return r, ht.ErrNotImplemented
 }
 
@@ -693,7 +693,7 @@ func (UnimplementedHandler) GetCoreV1APIResources(ctx context.Context) (r GetCor
 // Get information of a group.
 //
 // GET /apis/discovery.k8s.io/
-func (UnimplementedHandler) GetDiscoveryAPIGroup(ctx context.Context) (r GetDiscoveryAPIGroupRes, _ error) {
+func (UnimplementedHandler) GetDiscoveryAPIGroup(ctx context.Context, params GetDiscoveryAPIGroupParams) (r GetDiscoveryAPIGroupRes, _ error) {
 	return r, ht.ErrNotImplemented
 }
 
@@ -702,7 +702,7 @@ func (UnimplementedHandler) GetDiscoveryAPIGroup(ctx context.Context) (r GetDisc
 // Get available resources.
 //
 // GET /apis/discovery.k8s.io/v1/
-func (UnimplementedHandler) GetDiscoveryV1APIResources(ctx context.Context) (r GetDiscoveryV1APIResourcesRes, _ error) {
+func (UnimplementedHandler) GetDiscoveryV1APIResources(ctx context.Context, params GetDiscoveryV1APIResourcesParams) (r GetDiscoveryV1APIResourcesRes, _ error) {
 	return r, ht.ErrNotImplemented
 }
 
@@ -711,7 +711,7 @@ func (UnimplementedHandler) GetDiscoveryV1APIResources(ctx context.Context) (r G
 // Get available resources.
 //
 // GET /apis/discovery.k8s.io/v1beta1/
-func (UnimplementedHandler) GetDiscoveryV1beta1APIResources(ctx context.Context) (r GetDiscoveryV1beta1APIResourcesRes, _ error) {
+func (UnimplementedHandler) GetDiscoveryV1beta1APIResources(ctx context.Context, params GetDiscoveryV1beta1APIResourcesParams) (r GetDiscoveryV1beta1APIResourcesRes, _ error) {
 	return r, ht.ErrNotImplemented
 }
 
@@ -720,7 +720,7 @@ func (UnimplementedHandler) GetDiscoveryV1beta1APIResources(ctx context.Context)
 // Get information of a group.
 //
 // GET /apis/events.k8s.io/
-func (UnimplementedHandler) GetEventsAPIGroup(ctx context.Context) (r GetEventsAPIGroupRes, _ error) {
+func (UnimplementedHandler) GetEventsAPIGroup(ctx context.Context, params GetEventsAPIGroupParams) (r GetEventsAPIGroupRes, _ error) {
 	return r, ht.ErrNotImplemented
 }
 
@@ -729,7 +729,7 @@ func (UnimplementedHandler) GetEventsAPIGroup(ctx context.Context) (r GetEventsA
 // Get available resources.
 //
 // GET /apis/events.k8s.io/v1/
-func (UnimplementedHandler) GetEventsV1APIResources(ctx context.Context) (r GetEventsV1APIResourcesRes, _ error) {
+func (UnimplementedHandler) GetEventsV1APIResources(ctx context.Context, params GetEventsV1APIResourcesParams) (r GetEventsV1APIResourcesRes, _ error) {
 	return r, ht.ErrNotImplemented
 }
 
@@ -738,7 +738,7 @@ func (UnimplementedHandler) GetEventsV1APIResources(ctx context.Context) (r GetE
 // Get available resources.
 //
 // GET /apis/events.k8s.io/v1beta1/
-func (UnimplementedHandler) GetEventsV1beta1APIResources(ctx context.Context) (r GetEventsV1beta1APIResourcesRes, _ error) {
+func (UnimplementedHandler) GetEventsV1beta1APIResources(ctx context.Context, params GetEventsV1beta1APIResourcesParams) (r GetEventsV1beta1APIResourcesRes, _ error) {
 	return r, ht.ErrNotImplemented
 }
 
@@ -747,7 +747,7 @@ func (UnimplementedHandler) GetEventsV1beta1APIResources(ctx context.Context) (r
 // Get information of a group.
 //
 // GET /apis/flowcontrol.apiserver.k8s.io/
-func (UnimplementedHandler) GetFlowcontrolApiserverAPIGroup(ctx context.Context) (r GetFlowcontrolApiserverAPIGroupRes, _ error) {
+func (UnimplementedHandler) GetFlowcontrolApiserverAPIGroup(ctx context.Context, params GetFlowcontrolApiserverAPIGroupParams) (r GetFlowcontrolApiserverAPIGroupRes, _ error) {
 	return r, ht.ErrNotImplemented
 }
 
@@ -756,7 +756,7 @@ func (UnimplementedHandler) GetFlowcontrolApiserverAPIGroup(ctx context.Context)
 // Get available resources.
 //
 // GET /apis/flowcontrol.apiserver.k8s.io/v1beta1/
-func (UnimplementedHandler) GetFlowcontrolApiserverV1beta1APIResources(ctx context.Context) (r GetFlowcontrolApiserverV1beta1APIResourcesRes, _ error) {
+func (UnimplementedHandler) GetFlowcontrolApiserverV1beta1APIResources(ctx context.Context, params GetFlowcontrolApiserverV1beta1APIResourcesParams) (r GetFlowcontrolApiserverV1beta1APIResourcesRes, _ error) {
 	return r, ht.ErrNotImplemented
 }
 
@@ -765,7 +765,7 @@ func (UnimplementedHandler) GetFlowcontrolApiserverV1beta1APIResources(ctx conte
 // Get available resources.
 //
 // GET /apis/flowcontrol.apiserver.k8s.io/v1beta2/
-func (UnimplementedHandler) GetFlowcontrolApiserverV1beta2APIResources(ctx context.Context) (r GetFlowcontrolApiserverV1beta2APIResourcesRes, _ error) {
+func (UnimplementedHandler) GetFlowcontrolApiserverV1beta2APIResources(ctx context.Context, params GetFlowcontrolApiserverV1beta2APIResourcesParams) (r GetFlowcontrolApiserverV1beta2APIResourcesRes, _ error) {
 	return r, ht.ErrNotImplemented
 }
 
@@ -774,7 +774,7 @@ func (UnimplementedHandler) GetFlowcontrolApiserverV1beta2APIResources(ctx conte
 // Get information of a group.
 //
 // GET /apis/internal.apiserver.k8s.io/
-func (UnimplementedHandler) GetInternalApiserverAPIGroup(ctx context.Context) (r GetInternalApiserverAPIGroupRes, _ error) {
+func (UnimplementedHandler) GetInternalApiserverAPIGroup(ctx context.Context, params GetInternalApiserverAPIGroupParams) (r GetInternalApiserverAPIGroupRes, _ error) {
 	return r, ht.ErrNotImplemented
 }
 
@@ -783,7 +783,7 @@ func (UnimplementedHandler) GetInternalApiserverAPIGroup(ctx context.Context) (r
 // Get available resources.
 //
 // GET /apis/internal.apiserver.k8s.io/v1alpha1/
-func (UnimplementedHandler) GetInternalApiserverV1alpha1APIResources(ctx context.Context) (r GetInternalApiserverV1alpha1APIResourcesRes, _ error) {
+func (UnimplementedHandler) GetInternalApiserverV1alpha1APIResources(ctx context.Context, params GetInternalApiserverV1alpha1APIResourcesParams) (r GetInternalApiserverV1alpha1APIResourcesRes, _ error) {
 	return r, ht.ErrNotImplemented
 }
 
@@ -792,7 +792,7 @@ func (UnimplementedHandler) GetInternalApiserverV1alpha1APIResources(ctx context
 // Get information of a group.
 //
 // GET /apis/networking.k8s.io/
-func (UnimplementedHandler) GetNetworkingAPIGroup(ctx context.Context) (r GetNetworkingAPIGroupRes, _ error) {
+func (UnimplementedHandler) GetNetworkingAPIGroup(ctx context.Context, params GetNetworkingAPIGroupParams) (r GetNetworkingAPIGroupRes, _ error) {
 	return r, ht.ErrNotImplemented
 }
 
@@ -801,7 +801,7 @@ func (UnimplementedHandler) GetNetworkingAPIGroup(ctx context.Context) (r GetNet
 // Get available resources.
 //
 // GET /apis/networking.k8s.io/v1/
-func (UnimplementedHandler) GetNetworkingV1APIResources(ctx context.Context) (r GetNetworkingV1APIResourcesRes, _ error) {
+func (UnimplementedHandler) GetNetworkingV1APIResources(ctx context.Context, params GetNetworkingV1APIResourcesParams) (r GetNetworkingV1APIResourcesRes, _ error) {
 	return r, ht.ErrNotImplemented
 }
 
@@ -810,7 +810,7 @@ func (UnimplementedHandler) GetNetworkingV1APIResources(ctx context.Context) (r 
 // Get information of a group.
 //
 // GET /apis/node.k8s.io/
-func (UnimplementedHandler) GetNodeAPIGroup(ctx context.Context) (r GetNodeAPIGroupRes, _ error) {
+func (UnimplementedHandler) GetNodeAPIGroup(ctx context.Context, params GetNodeAPIGroupParams) (r GetNodeAPIGroupRes, _ error) {
 	return r, ht.ErrNotImplemented
 }
 
@@ -819,7 +819,7 @@ func (UnimplementedHandler) GetNodeAPIGroup(ctx context.Context) (r GetNodeAPIGr
 // Get available resources.
 //
 // GET /apis/node.k8s.io/v1/
-func (UnimplementedHandler) GetNodeV1APIResources(ctx context.Context) (r GetNodeV1APIResourcesRes, _ error) {
+func (UnimplementedHandler) GetNodeV1APIResources(ctx context.Context, params GetNodeV1APIResourcesParams) (r GetNodeV1APIResourcesRes, _ error) {
 	return r, ht.ErrNotImplemented
 }
 
@@ -828,7 +828,7 @@ func (UnimplementedHandler) GetNodeV1APIResources(ctx context.Context) (r GetNod
 // Get available resources.
 //
 // GET /apis/node.k8s.io/v1alpha1/
-func (UnimplementedHandler) GetNodeV1alpha1APIResources(ctx context.Context) (r GetNodeV1alpha1APIResourcesRes, _ error) {
+func (UnimplementedHandler) GetNodeV1alpha1APIResources(ctx context.Context, params GetNodeV1alpha1APIResourcesParams) (r GetNodeV1alpha1APIResourcesRes, _ error) {
 	return r, ht.ErrNotImplemented
 }
 
@@ -837,7 +837,7 @@ func (UnimplementedHandler) GetNodeV1alpha1APIResources(ctx context.Context) (r 
 // Get available resources.
 //
 // GET /apis/node.k8s.io/v1beta1/
-func (UnimplementedHandler) GetNodeV1beta1APIResources(ctx context.Context) (r GetNodeV1beta1APIResourcesRes, _ error) {
+func (UnimplementedHandler) GetNodeV1beta1APIResources(ctx context.Context, params GetNodeV1beta1APIResourcesParams) (r GetNodeV1beta1APIResourcesRes, _ error) {
 	return r, ht.ErrNotImplemented
 }
 
@@ -846,7 +846,7 @@ func (UnimplementedHandler) GetNodeV1beta1APIResources(ctx context.Context) (r G
 // Get information of a group.
 //
 // GET /apis/policy/
-func (UnimplementedHandler) GetPolicyAPIGroup(ctx context.Context) (r GetPolicyAPIGroupRes, _ error) {
+func (UnimplementedHandler) GetPolicyAPIGroup(ctx context.Context, params GetPolicyAPIGroupParams) (r GetPolicyAPIGroupRes, _ error) {
 	return r, ht.ErrNotImplemented
 }
 
@@ -855,7 +855,7 @@ func (UnimplementedHandler) GetPolicyAPIGroup(ctx context.Context) (r GetPolicyA
 // Get available resources.
 //
 // GET /apis/policy/v1/
-func (UnimplementedHandler) GetPolicyV1APIResources(ctx context.Context) (r GetPolicyV1APIResourcesRes, _ error) {
+func (UnimplementedHandler) GetPolicyV1APIResources(ctx context.Context, params GetPolicyV1APIResourcesParams) (r GetPolicyV1APIResourcesRes, _ error) {
 	return r, ht.ErrNotImplemented
 }
 
@@ -864,7 +864,7 @@ func (UnimplementedHandler) GetPolicyV1APIResources(ctx context.Context) (r GetP
 // Get available resources.
 //
 // GET /apis/policy/v1beta1/
-func (UnimplementedHandler) GetPolicyV1beta1APIResources(ctx context.Context) (r GetPolicyV1beta1APIResourcesRes, _ error) {
+func (UnimplementedHandler) GetPolicyV1beta1APIResources(ctx context.Context, params GetPolicyV1beta1APIResourcesParams) (r GetPolicyV1beta1APIResourcesRes, _ error) {
 	return r, ht.ErrNotImplemented
 }
 
@@ -873,7 +873,7 @@ func (UnimplementedHandler) GetPolicyV1beta1APIResources(ctx context.Context) (r
 // Get information of a group.
 //
 // GET /apis/rbac.authorization.k8s.io/
-func (UnimplementedHandler) GetRbacAuthorizationAPIGroup(ctx context.Context) (r GetRbacAuthorizationAPIGroupRes, _ error) {
+func (UnimplementedHandler) GetRbacAuthorizationAPIGroup(ctx context.Context, params GetRbacAuthorizationAPIGroupParams) (r GetRbacAuthorizationAPIGroupRes, _ error) {
 	return r, ht.ErrNotImplemented
 }
 
@@ -882,7 +882,7 @@ func (UnimplementedHandler) GetRbacAuthorizationAPIGroup(ctx context.Context) (r
 // Get available resources.
 //
 // GET /apis/rbac.authorization.k8s.io/v1/
-func (UnimplementedHandler) GetRbacAuthorizationV1APIResources(ctx context.Context) (r GetRbacAuthorizationV1APIResourcesRes, _ error) {
+func (UnimplementedHandler) GetRbacAuthorizationV1APIResources(ctx context.Context, params GetRbacAuthorizationV1APIResourcesParams) (r GetRbacAuthorizationV1APIResourcesRes, _ error) {
 	return r, ht.ErrNotImplemented
 }
 
@@ -891,7 +891,7 @@ func (UnimplementedHandler) GetRbacAuthorizationV1APIResources(ctx context.Conte
 // Get information of a group.
 //
 // GET /apis/scheduling.k8s.io/
-func (UnimplementedHandler) GetSchedulingAPIGroup(ctx context.Context) (r GetSchedulingAPIGroupRes, _ error) {
+func (UnimplementedHandler) GetSchedulingAPIGroup(ctx context.Context, params GetSchedulingAPIGroupParams) (r GetSchedulingAPIGroupRes, _ error) {
 	return r, ht.ErrNotImplemented
 }
 
@@ -900,7 +900,7 @@ func (UnimplementedHandler) GetSchedulingAPIGroup(ctx context.Context) (r GetSch
 // Get available resources.
 //
 // GET /apis/scheduling.k8s.io/v1/
-func (UnimplementedHandler) GetSchedulingV1APIResources(ctx context.Context) (r GetSchedulingV1APIResourcesRes, _ error) {
+func (UnimplementedHandler) GetSchedulingV1APIResources(ctx context.Context, params GetSchedulingV1APIResourcesParams) (r GetSchedulingV1APIResourcesRes, _ error) {
 	return r, ht.ErrNotImplemented
 }
 
@@ -927,7 +927,7 @@ func (UnimplementedHandler) GetServiceAccountIssuerOpenIDKeyset(ctx context.Cont
 // Get information of a group.
 //
 // GET /apis/storage.k8s.io/
-func (UnimplementedHandler) GetStorageAPIGroup(ctx context.Context) (r GetStorageAPIGroupRes, _ error) {
+func (UnimplementedHandler) GetStorageAPIGroup(ctx context.Context, params GetStorageAPIGroupParams) (r GetStorageAPIGroupRes, _ error) {
 	return r, ht.ErrNotImplemented
 }
 
@@ -936,7 +936,7 @@ func (UnimplementedHandler) GetStorageAPIGroup(ctx context.Context) (r GetStorag
 // Get available resources.
 //
 // GET /apis/storage.k8s.io/v1/
-func (UnimplementedHandler) GetStorageV1APIResources(ctx context.Context) (r GetStorageV1APIResourcesRes, _ error) {
+func (UnimplementedHandler) GetStorageV1APIResources(ctx context.Context, params GetStorageV1APIResourcesParams) (r GetStorageV1APIResourcesRes, _ error) {
 	return r, ht.ErrNotImplemented
 }
 
@@ -945,7 +945,7 @@ func (UnimplementedHandler) GetStorageV1APIResources(ctx context.Context) (r Get
 // Get available resources.
 //
 // GET /apis/storage.k8s.io/v1alpha1/
-func (UnimplementedHandler) GetStorageV1alpha1APIResources(ctx context.Context) (r GetStorageV1alpha1APIResourcesRes, _ error) {
+func (UnimplementedHandler) GetStorageV1alpha1APIResources(ctx context.Context, params GetStorageV1alpha1APIResourcesParams) (r GetStorageV1alpha1APIResourcesRes, _ error) {
 	return r, ht.ErrNotImplemented
 }
 
@@ -954,7 +954,7 @@ func (UnimplementedHandler) GetStorageV1alpha1APIResources(ctx context.Context) 
 // Get available resources.
 //
 // GET /apis/storage.k8s.io/v1beta1/
-func (UnimplementedHandler) GetStorageV1beta1APIResources(ctx context.Context) (r GetStorageV1beta1APIResourcesRes, _ error) {
+func (UnimplementedHandler) GetStorageV1beta1APIResources(ctx context.Context, params GetStorageV1beta1APIResourcesParams) (r GetStorageV1beta1APIResourcesRes, _ error) {
 	return r, ht.ErrNotImplemented
 }
 

@@ -1,6 +1,8 @@
 package gen
 
 import (
+	"maps"
+	"slices"
 	"strings"
 
 	"github.com/go-faster/errors"
@@ -8,6 +10,7 @@ import (
 
 	"github.com/ogen-go/ogen/gen/ir"
 	"github.com/ogen-go/ogen/internal/xslices"
+	"github.com/ogen-go/ogen/jsonschema"
 	"github.com/ogen-go/ogen/openapi"
 )
 
@@ -67,6 +70,10 @@ func (g *Generator) generateOperation(ctx *genctx, webhookName string, spec *ope
 		return nil, errors.Wrap(err, "security")
 	}
 
+	if acceptParam := acceptHeaderParameter(op, spec); acceptParam != nil {
+		op.Params = append(op.Params, acceptParam)
+	}
+
 	return op, nil
 }
 
@@ -115,4 +122,48 @@ func convertPathParts(parts openapi.Path, params []*ir.Parameter) []*ir.PathPart
 	}
 
 	return result
+}
+
+// acceptHeaderParameter returns the auto-generated parameter for the Accept
+// header, if some response of the operation has multiple content types.
+//
+// Returns nil if the parameter is not needed or can't be added.
+func acceptHeaderParameter(op *ir.Operation, spec *openapi.Operation) *ir.Parameter {
+	if op.HasRawResponse() {
+		// No parameter parsing means no parameter structure is available.
+		return nil
+	}
+
+	for _, p := range op.Params {
+		// Accept header is already defined, or the name is taken by other parameter.
+		if p.Name == "Accept" || (p.Spec.In.Header() && strings.EqualFold(p.Spec.Name, "Accept")) {
+			return nil
+		}
+	}
+
+	responses := slices.Collect(maps.Values(spec.Responses.StatusCode))
+	responses = append(responses, spec.Responses.Pattern[:]...)
+	responses = append(responses, spec.Responses.Default)
+	if !slices.ContainsFunc(responses, func(r *openapi.Response) bool {
+		return r != nil && len(r.Content) > 1
+	}) {
+		return nil
+	}
+
+	return &ir.Parameter{
+		Name: "Accept",
+		Type: &ir.Type{
+			Doc:  "Auto-generated parameter for the Accept header",
+			Kind: ir.KindStruct,
+			Name: "ht.AcceptHeader",
+		},
+		Spec: &openapi.Parameter{
+			Name:        "Accept",
+			Description: "Auto-generated parameter for the Accept header",
+			Schema: &jsonschema.Schema{
+				Type: jsonschema.String,
+			},
+			In: openapi.LocationHeader,
+		},
+	}
 }
