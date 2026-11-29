@@ -234,3 +234,37 @@ func TestPathDecoder(t *testing.T) {
 		}
 	})
 }
+
+func TestPathDecoderRepeatedDecode(t *testing.T) {
+	// Sum type parameters try each variant against the same decoder,
+	// so every call must see the whole value again.
+	for _, test := range []struct {
+		Input string
+		Style PathStyle
+	}{
+		{Input: "foo", Style: PathStyleSimple},
+		{Input: ".foo", Style: PathStyleLabel},
+		{Input: ";id=foo", Style: PathStyleMatrix},
+	} {
+		t.Run(test.Style.String(), func(t *testing.T) {
+			d := NewPathDecoder(PathDecoderConfig{
+				Param: "id",
+				Value: test.Input,
+				Style: test.Style,
+			})
+			for range 2 {
+				v, err := d.DecodeValue()
+				require.NoError(t, err)
+				require.Equal(t, "foo", v)
+			}
+
+			var items []string
+			require.NoError(t, d.DecodeArray(func(d Decoder) error {
+				v, err := d.DecodeValue()
+				items = append(items, v)
+				return err
+			}))
+			require.Equal(t, []string{"foo"}, items)
+		})
+	}
+}
