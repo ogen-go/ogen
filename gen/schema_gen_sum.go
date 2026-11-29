@@ -169,7 +169,7 @@ func canUseTypeDiscriminator(sum []*ir.Type, isOneOf bool) bool {
 	var (
 		// Collect map of variant kinds.
 		typeMap      = map[string]struct{}{}
-		collectTypes func(sum []*ir.Type)
+		collectTypes func(sum []*ir.Type) bool
 
 		getType = func(t *ir.Type) string {
 			typ := t.JSON().Type()
@@ -182,17 +182,28 @@ func canUseTypeDiscriminator(sum []*ir.Type, isOneOf bool) bool {
 			return typ
 		}
 	)
-	collectTypes = func(sum []*ir.Type) {
+	// unique reports whether typ is added for the first time.
+	unique := func(typ string) bool {
+		if _, ok := typeMap[typ]; ok {
+			return false
+		}
+		typeMap[typ] = struct{}{}
+		return true
+	}
+	collectTypes = func(sum []*ir.Type) bool {
 		for _, variant := range sum {
 			typ := getType(variant)
 			if typ == "" {
-				if variant.IsSum() {
-					collectTypes(variant.SumOf)
+				if variant.IsSum() && !collectTypes(variant.SumOf) {
+					return false
 				}
 				continue
 			}
-			typeMap[typ] = struct{}{}
+			if !unique(typ) {
+				return false
+			}
 		}
+		return true
 	}
 
 	var hasSumVariant bool
@@ -203,9 +214,14 @@ func canUseTypeDiscriminator(sum []*ir.Type, isOneOf bool) bool {
 			hasSumVariant = true
 			switch s.JSON().Sum().Type {
 			case ir.SumJSONDiscriminator, ir.SumJSONFields:
-				typeMap["Object"] = struct{}{}
+				if !unique("Object") {
+					// Several object sums cannot be distinguished by type.
+					return false
+				}
 			case ir.SumJSONPrimitive, ir.SumJSONTypeDiscriminator:
-				collectTypes(s.SumOf)
+				if !collectTypes(s.SumOf) {
+					return false
+				}
 			}
 			continue
 		case typ == "":
@@ -213,11 +229,10 @@ func canUseTypeDiscriminator(sum []*ir.Type, isOneOf bool) bool {
 			return false
 		}
 
-		if _, ok := typeMap[typ]; ok {
+		if !unique(typ) {
 			// Type kind is not unique, so we cannot distinguish variants by type.
 			return false
 		}
-		typeMap[typ] = struct{}{}
 	}
 
 	_, hasInteger := typeMap["Integer"]
