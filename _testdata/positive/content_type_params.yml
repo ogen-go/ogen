@@ -1,0 +1,78 @@
+openapi: 3.0.3
+info:
+  title: Content type parameters
+  version: 1.0.0
+paths:
+  /versioned:
+    get:
+      operationId: getVersioned
+      responses:
+        "200":
+          description: Ok
+          content:
+            "application/vnd.ogen+json; version=1":
+              schema:
+                $ref: "#/components/schemas/V1"
+            "application/vnd.ogen+json;version=2":
+              schema:
+                $ref: "#/components/schemas/V2"
+    post:
+      operationId: postVersioned
+      requestBody:
+        required: true
+        content:
+          "application/vnd.ogen+json;version=1":
+            schema:
+              $ref: "#/components/schemas/V1"
+          "application/vnd.ogen+json;version=2":
+            schema:
+              $ref: "#/components/schemas/V2"
+      responses:
+        "200":
+          description: Ok
+          content:
+            application/json:
+              schema:
+                type: string
+  /mixed:
+    get:
+      operationId: getMixed
+      responses:
+        "200":
+          description: Ok
+          content:
+            "application/vnd.ogen+json":
+              schema:
+                $ref: "#/components/schemas/V1"
+            "application/vnd.ogen+json;version=2":
+              schema:
+                $ref: "#/components/schemas/V2"
+  /sameSchema:
+    get:
+      operationId: getSameSchema
+      responses:
+        "200":
+          description: Ok
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/V1"
+            "application/json;stream=watch":
+              schema:
+                $ref: "#/components/schemas/V1"
+components:
+  schemas:
+    V1:
+      type: object
+      required: [name]
+      properties:
+        name:
+          type: string
+    V2:
+      type: object
+      required: [firstName, lastName]
+      properties:
+        firstName:
+          type: string
+        lastName:
+          type: string

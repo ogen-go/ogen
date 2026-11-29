@@ -89,7 +89,7 @@ func decode{{ $op.Name }}Response(resp *http.Response) (res {{ $op.Responses.GoT
 		return {{ if $ptr }}&{{ end }}{{ $response.NoContent.Name }}{}, nil
 	{{- end }}
 {{- else }}{{/* Decode content response */}}
-	ct, _, err := mime.ParseMediaType(resp.Header.Get("Content-Type"))
+	ct, {{ if contentsHaveParams $response.Contents }}ctParams{{ else }}_{{ end }}, err := mime.ParseMediaType(resp.Header.Get("Content-Type"))
 	if err != nil {
 		return res, errors.Wrap(err, "parse media type")
 	}
@@ -98,7 +98,7 @@ func decode{{ $op.Name }}Response(resp *http.Response) (res {{ $op.Responses.GoT
 		{{- $originalType := $media.Type }}
 		{{- $encoding := $media.Encoding }}
 		{{- if not $contentType.Mask }}
-		case ct == {{ quote $contentType }}:
+		case {{ matchContentType $contentType $response.Contents }}:
 		{{- else }}
 		case ht.MatchContentType({{ quote $contentType }}, ct):
 		{{- end }}

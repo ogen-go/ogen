@@ -292,6 +292,10 @@ func templateFunctions() template.FuncMap {
 		"print_go": ir.PrintGoValue,
 		// We use any to prevent template type matching errors
 		// for type aliases (e.g. for quoting ir.ContentType).
+		"contentsHaveParams": ir.ContentsHaveParams,
+		"matchContentType": func(t ir.ContentType, contents map[ir.ContentType]ir.Media) string {
+			return ir.MatchContentTypeExpr("ct", "ctParams", t, contents)
+		},
 		"quote": func(v any) string {
 			// Fast path for string.
 			if s, ok := v.(string); ok {
