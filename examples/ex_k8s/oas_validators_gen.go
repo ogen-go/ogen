@@ -3,6 +3,7 @@
 package api
 
 import (
+	"encoding/base64"
 	"fmt"
 
 	"github.com/go-faster/errors"
@@ -250,7 +251,7 @@ func (s *IoK8sAPIAdmissionregistrationV1WebhookClientConfig) Validate() error {
 			MinNumericSet: false,
 			MaxNumeric:    0,
 			MaxNumericSet: false,
-		}).Validate(string(s.CaBundle)); err != nil {
+		}).Validate(base64.StdEncoding.EncodeToString(s.CaBundle)); err != nil {
 			return errors.Wrap(err, "string")
 		}
 		return nil
@@ -1357,7 +1358,7 @@ func (s *IoK8sAPICertificatesV1CertificateSigningRequestSpec) Validate() error {
 			MinNumericSet: false,
 			MaxNumeric:    0,
 			MaxNumericSet: false,
-		}).Validate(string(s.Request)); err != nil {
+		}).Validate(base64.StdEncoding.EncodeToString(s.Request)); err != nil {
 			return errors.Wrap(err, "string")
 		}
 		return nil
@@ -1414,7 +1415,7 @@ func (s *IoK8sAPICertificatesV1CertificateSigningRequestStatus) Validate() error
 			MinNumericSet: false,
 			MaxNumeric:    0,
 			MaxNumericSet: false,
-		}).Validate(string(s.Certificate)); err != nil {
+		}).Validate(base64.StdEncoding.EncodeToString(s.Certificate)); err != nil {
 			return errors.Wrap(err, "string")
 		}
 		return nil
@@ -1598,7 +1599,7 @@ func (s IoK8sAPICoreV1ConfigMapBinaryData) Validate() error {
 				MinNumericSet: false,
 				MaxNumeric:    0,
 				MaxNumericSet: false,
-			}).Validate(string(elem)); err != nil {
+			}).Validate(base64.StdEncoding.EncodeToString(elem)); err != nil {
 				return errors.Wrap(err, "string")
 			}
 			return nil
@@ -2504,7 +2505,7 @@ func (s IoK8sAPICoreV1SecretData) Validate() error {
 				MinNumericSet: false,
 				MaxNumeric:    0,
 				MaxNumericSet: false,
-			}).Validate(string(elem)); err != nil {
+			}).Validate(base64.StdEncoding.EncodeToString(elem)); err != nil {
 				return errors.Wrap(err, "string")
 			}
 			return nil
@@ -5112,7 +5113,7 @@ func (s *IoK8sApiextensionsApiserverPkgApisApiextensionsV1WebhookClientConfig) V
 			MinNumericSet: false,
 			MaxNumeric:    0,
 			MaxNumericSet: false,
-		}).Validate(string(s.CaBundle)); err != nil {
+		}).Validate(base64.StdEncoding.EncodeToString(s.CaBundle)); err != nil {
 			return errors.Wrap(err, "string")
 		}
 		return nil
@@ -5418,7 +5419,7 @@ func (s *IoK8sKubeAggregatorPkgApisApiregistrationV1APIServiceSpec) Validate() e
 			MinNumericSet: false,
 			MaxNumeric:    0,
 			MaxNumericSet: false,
-		}).Validate(string(s.CaBundle)); err != nil {
+		}).Validate(base64.StdEncoding.EncodeToString(s.CaBundle)); err != nil {
 			return errors.Wrap(err, "string")
 		}
 		return nil

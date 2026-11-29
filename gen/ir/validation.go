@@ -300,3 +300,12 @@ func (t *Type) needValidation(path *walkpath) (result bool) {
 		panic(fmt.Sprintf("unreachable: %s", t.Kind))
 	}
 }
+
+// ValidateBase64 whether string validators of the type should be applied
+// to the base64 representation of the value.
+//
+// JSON encodes []byte as base64 string, while parameters and forms use raw value.
+func (t *Type) ValidateBase64() bool {
+	return t.IsPrimitive() && t.Primitive == ByteSlice &&
+		t.HasFeature("json") && !t.HasFeature("uri")
+}
