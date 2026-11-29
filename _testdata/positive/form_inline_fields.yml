@@ -1,0 +1,33 @@
+openapi: 3.0.3
+info: {title: Form inline fields, version: "1"}
+paths:
+  /nested:
+    post:
+      operationId: formNestedInline
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                meta:
+                  type: object
+                  properties:
+                    name: {type: string}
+                  additionalProperties: {type: string}
+                file: {type: string, format: binary}
+      responses:
+        '200': {description: ok}
+  /top:
+    post:
+      operationId: formTopInline
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                name: {type: string}
+              additionalProperties: true
+      responses:
+        '200': {description: ok}

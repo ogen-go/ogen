@@ -487,6 +487,11 @@ func (g *schemaGen) generate2(name string, schema *jsonschema.Schema) (ret *ir.T
 					Kind: ir.KindMap,
 					Name: s.Name + "Additional",
 				})
+				// Generate item before adding the field: field mutators may need it.
+				mapType.Item, err = item(mapType.Name, schema.Item)
+				if err != nil {
+					return nil, errors.Wrap(err, "item")
+				}
 
 				const key = "additionalProperties"
 				slot := fieldSlot{
@@ -500,11 +505,11 @@ func (g *schemaGen) generate2(name string, schema *jsonschema.Schema) (ret *ir.T
 				}, slot); err != nil {
 					return nil, err
 				}
-			}
-
-			mapType.Item, err = item(mapType.Name, schema.Item)
-			if err != nil {
-				return nil, errors.Wrap(err, "item")
+			} else {
+				mapType.Item, err = item(mapType.Name, schema.Item)
+				if err != nil {
+					return nil, errors.Wrap(err, "item")
+				}
 			}
 		}
 		if hasPatternProps {
