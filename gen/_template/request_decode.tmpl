@@ -48,7 +48,7 @@ func (s *{{ if $op.WebhookInfo }}Webhook{{ end }}Server) decode{{ $op.Name }}Req
 		return req, rawBody, close, nil
 	}
 	{{- end }}
-	ct, _, err := mime.ParseMediaType(r.Header.Get("Content-Type"))
+	ct, {{ if contentsHaveParams $op.Request.Contents }}ctParams{{ else }}_{{ end }}, err := mime.ParseMediaType(r.Header.Get("Content-Type"))
 	if err != nil {
 		return req, rawBody, close, errors.Wrap(err, "parse media type")
 	}
@@ -58,7 +58,7 @@ func (s *{{ if $op.WebhookInfo }}Webhook{{ end }}Server) decode{{ $op.Name }}Req
 	{{- $e := $media.Encoding }}
 
 	{{- if not $contentType.Mask }}
-	case ct == {{ quote $contentType }}:
+	case {{ matchContentType $contentType $op.Request.Contents }}:
 	{{- else }}
 	case ht.MatchContentType({{ quote $contentType }}, ct):
     {{- $t = ($media.Type.MustField "Content").Type }}

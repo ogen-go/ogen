@@ -46,6 +46,21 @@ func isJSONLikeEncoding(encoding ir.Encoding) bool {
 	return encoding.JSON() || encoding.ProblemJSON()
 }
 
+// sameMedia whether media types have the same schema and extensions.
+func sameMedia(a, b *openapi.MediaType) bool {
+	return a.Schema == b.Schema &&
+		a.XOgenJSONStreaming == b.XOgenJSONStreaming &&
+		a.XOgenRawResponse == b.XOgenRawResponse &&
+		a.XOgenSSEEventShape == b.XOgenSSEEventShape
+}
+
+// significantParams returns media type parameters that distinguish content
+// types, i.e. all parameters except charset.
+func significantParams(params map[string]string) map[string]string {
+	delete(params, "charset")
+	return params
+}
+
 func filterMostSpecific(contents map[string]*openapi.MediaType, log *zap.Logger) error {
 	keep := func(current, mask string) (string, bool) {
 		// Special case for "*", "**", etc.
@@ -83,9 +98,16 @@ func filterMostSpecific(contents map[string]*openapi.MediaType, log *zap.Logger)
 	}
 
 	for k := range contents {
-		contentType, _, err := mime.ParseMediaType(k)
+		contentType, params, err := mime.ParseMediaType(k)
 		if err != nil {
 			return errors.Wrapf(err, "parse content type %q", k)
+		}
+		if len(significantParams(params)) > 0 {
+			// Parameters distinguish content type from the media type without
+			// them, unless both have the same schema.
+			if bare, ok := contents[contentType]; !ok || !sameMedia(bare, contents[k]) {
+				continue
+			}
 		}
 
 		if replacement, keep := keep(k, contentType); !keep {
@@ -490,12 +512,39 @@ func (g *Generator) generateContents(
 		lastErr     error
 	)
 
+	// Content types with the same media type, but different parameters, like
+	// "application/vnd.api+json; version=1" and "application/vnd.api+json; version=2".
+	//
+	// Parameters are kept only if such content types have different schemas.
+	bases := make(map[string][]*openapi.MediaType, len(contents))
+	for _, contentType := range keys {
+		base, _, err := mime.ParseMediaType(contentType)
+		if err != nil {
+			return nil, errors.Wrapf(err, "parse content type %q", contentType)
+		}
+		bases[base] = append(bases[base], contents[contentType])
+	}
+	distinct := func(base string) bool {
+		group := bases[base]
+		for _, m := range group[1:] {
+			if !sameMedia(group[0], m) {
+				return true
+			}
+		}
+		return false
+	}
+
 	for _, contentType := range keys {
 		media := contents[contentType]
 
 		parsedContentType, encoding, err := normalizeContentEncoding(contentType, g.opt.ContentTypeAliases)
 		if err != nil {
 			return nil, errors.Wrapf(err, "parse content type %q", contentType)
+		}
+		if !strings.ContainsRune(parsedContentType, '*') && distinct(parsedContentType) {
+			// Keep parameters to distinguish content types.
+			_, params, _ := mime.ParseMediaType(contentType)
+			parsedContentType = mime.FormatMediaType(parsedContentType, significantParams(params))
 		}
 
 		typeName := name
