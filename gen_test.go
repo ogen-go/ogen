@@ -136,6 +136,9 @@ func TestGenerate(t *testing.T) {
 			"security_unsupported.yml": {
 				"mutualTLS security",
 			},
+			"form_inline_fields.yml": {
+				"complex form schema",
+			},
 		}))
 
 	t.Run("Examples", runPositive("_testdata/examples",

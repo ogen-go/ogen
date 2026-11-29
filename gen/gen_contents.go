@@ -166,6 +166,10 @@ func (g *Generator) generateFormContent(
 		if e, ok := media.Encoding[f.Tag.JSON]; ok {
 			ct = ir.Encoding(e.ContentType)
 		}
+		if f.Spec == nil {
+			// Inline fields (additionalProperties, patternProperties, sum) have no property spec.
+			return ct
+		}
 		if ct == "" && encoding.MultipartForm() && isComplexMultipartType(f.Spec.Schema) {
 			ct = ir.EncodingJSON
 		}
@@ -247,6 +251,10 @@ func (g *Generator) generateFormContent(
 	}
 
 	for _, f := range structType.Fields {
+		if f.Spec == nil {
+			// Inline field: additionalProperties, patternProperties or sum.
+			return nil, errors.Wrapf(&ErrNotImplemented{"complex form schema"}, "%s: field %s", t, f.Name)
+		}
 		tag := f.Tag.JSON
 
 		spec := &openapi.Parameter{
