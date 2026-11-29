@@ -3,7 +3,7 @@
 package api
 
 const (
-	MediaTypeSlash                  string = "*/*"
+	MediaTypeAny                    string = "*/*"
 	MediaTypeApplicationJSON        string = "application/json"
 	MediaTypeApplicationOctetStream string = "application/octet-stream"
 	MediaTypeTextPlain              string = "text/plain"

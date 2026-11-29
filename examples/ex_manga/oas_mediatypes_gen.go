@@ -4,5 +4,5 @@ package api
 
 const (
 	MediaTypeApplicationJSON string = "application/json"
-	MediaTypeImage           string = "image/*"
+	MediaTypeImageAny        string = "image/*"
 )

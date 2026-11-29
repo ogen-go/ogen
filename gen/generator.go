@@ -396,6 +396,18 @@ func (g *Generator) Operations() []*ir.Operation {
 	return g.operations
 }
 
+// mediaTypeNameSource returns a string to generate media type constant name
+// from: wildcards are named "any", e.g. "*/*" is "any" and "text/*" is
+// "text/any".
+func mediaTypeNameSource(ct ir.ContentType) string {
+	switch s := string(ct); s {
+	case "*", "*/*":
+		return "any"
+	default:
+		return strings.ReplaceAll(s, "*", "any")
+	}
+}
+
 // MediaTypes returns media type constants for content types of all responses.
 func (g *Generator) MediaTypes() ([]*ir.MediaType, error) {
 	seen := map[ir.ContentType]struct{}{}
@@ -422,7 +434,7 @@ func (g *Generator) MediaTypes() ([]*ir.MediaType, error) {
 	names := make(map[string]int, len(contentTypes))
 	result := make([]*ir.MediaType, 0, len(contentTypes))
 	for _, ct := range contentTypes {
-		name, err := g.namer().pascalNonEmpty(string(ct))
+		name, err := g.namer().pascalNonEmpty(mediaTypeNameSource(ct))
 		if err != nil {
 			return nil, errors.Wrapf(err, "media type %q", ct)
 		}
