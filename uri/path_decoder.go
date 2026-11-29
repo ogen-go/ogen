@@ -30,7 +30,14 @@ func NewPathDecoder(cfg PathDecoderConfig) *PathDecoder {
 	}
 }
 
+// reset rewinds the cursor, so every Decode* call reads the whole value.
+// Sum type decoding tries each variant against the same decoder.
+func (d *PathDecoder) reset() {
+	d.cur.pos = 0
+}
+
 func (d *PathDecoder) DecodeValue() (string, error) {
+	d.reset()
 	switch d.style {
 	case PathStyleSimple:
 		return d.cur.readAll()
@@ -63,6 +70,7 @@ func (d *PathDecoder) DecodeValue() (string, error) {
 }
 
 func (d *PathDecoder) DecodeArray(f func(d Decoder) error) error {
+	d.reset()
 	switch d.style {
 	case PathStyleSimple:
 		return parseArray(d.cur, ',', f)
@@ -135,6 +143,7 @@ func (d *PathDecoder) DecodeArray(f func(d Decoder) error) error {
 
 func (d *PathDecoder) DecodeFields(f func(name string, d Decoder) error) error {
 	adapter := func(k, v string) error { return f(k, &constval{v: v}) }
+	d.reset()
 	switch d.style {
 	case PathStyleSimple:
 		if d.explode {
