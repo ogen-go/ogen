@@ -3,6 +3,7 @@ package jsonschema
 import (
 	"encoding/json"
 
+	"github.com/go-faster/errors"
 	"github.com/go-faster/yaml"
 )
 
@@ -54,10 +55,14 @@ type RawSchema struct {
 
 // UnmarshalYAML implements yaml.Unmarshaler.
 //
-// It exists to support type lists.
+// It exists to support type lists and numeric exclusive bounds.
 // `type: [string, 'null']` is collapsed to `type: string` with Nullable set.
 func (s *RawSchema) UnmarshalYAML(node *yaml.Node) error {
 	collapsed, nullable, err := CollapseTypeNode(node)
+	if err != nil {
+		return err
+	}
+	collapsed, err = CollapseBoundsNode(collapsed)
 	if err != nil {
 		return err
 	}
@@ -75,13 +80,15 @@ func (s *RawSchema) UnmarshalYAML(node *yaml.Node) error {
 
 // UnmarshalJSON implements json.Unmarshaler.
 //
-// It exists to support type lists.
+// It exists to support type lists and numeric exclusive bounds.
 // `"type": ["string", "null"]` is collapsed to `"type": "string"` with Nullable set.
 func (s *RawSchema) UnmarshalJSON(data []byte) error {
 	type plain RawSchema
 	var val struct {
 		plain
-		Type RawType `json:"type"`
+		Type             RawType  `json:"type"`
+		ExclusiveMinimum RawBound `json:"exclusiveMinimum"`
+		ExclusiveMaximum RawBound `json:"exclusiveMaximum"`
 	}
 
 	if err := json.Unmarshal(data, &val); err != nil {
@@ -89,6 +96,12 @@ func (s *RawSchema) UnmarshalJSON(data []byte) error {
 	}
 	val.plain.Type = val.Type.Type
 	val.Nullable = val.Nullable || val.Type.Nullable
+	if err := ApplyExclusiveBound(&val.Minimum, &val.plain.ExclusiveMinimum, val.ExclusiveMinimum, true); err != nil {
+		return errors.Wrap(err, "exclusiveMinimum")
+	}
+	if err := ApplyExclusiveBound(&val.Maximum, &val.plain.ExclusiveMaximum, val.ExclusiveMaximum, false); err != nil {
+		return errors.Wrap(err, "exclusiveMaximum")
+	}
 	*s = RawSchema(val.plain)
 	return nil
 }

@@ -254,10 +254,14 @@ type Schema struct {
 
 // UnmarshalYAML implements yaml.Unmarshaler.
 //
-// It exists to support OpenAPI 3.1 type lists.
+// It exists to support OpenAPI 3.1 type lists and numeric exclusive bounds.
 // `type: [string, 'null']` is collapsed to `type: string` with Nullable set.
 func (s *Schema) UnmarshalYAML(node *yaml.Node) error {
 	collapsed, nullable, err := jsonschema.CollapseTypeNode(node)
+	if err != nil {
+		return err
+	}
+	collapsed, err = jsonschema.CollapseBoundsNode(collapsed)
 	if err != nil {
 		return err
 	}
@@ -275,13 +279,15 @@ func (s *Schema) UnmarshalYAML(node *yaml.Node) error {
 
 // UnmarshalJSON implements json.Unmarshaler.
 //
-// It exists to support OpenAPI 3.1 type lists.
+// It exists to support OpenAPI 3.1 type lists and numeric exclusive bounds.
 // `"type": ["string", "null"]` is collapsed to `"type": "string"` with Nullable set.
 func (s *Schema) UnmarshalJSON(data []byte) error {
 	type plain Schema
 	var val struct {
 		plain
-		Type jsonschema.RawType `json:"type"`
+		Type             jsonschema.RawType  `json:"type"`
+		ExclusiveMinimum jsonschema.RawBound `json:"exclusiveMinimum"`
+		ExclusiveMaximum jsonschema.RawBound `json:"exclusiveMaximum"`
 	}
 
 	if err := json.Unmarshal(data, &val); err != nil {
@@ -289,6 +295,12 @@ func (s *Schema) UnmarshalJSON(data []byte) error {
 	}
 	val.plain.Type = val.Type.Type
 	val.Nullable = val.Nullable || val.Type.Nullable
+	if err := jsonschema.ApplyExclusiveBound(&val.Minimum, &val.plain.ExclusiveMinimum, val.ExclusiveMinimum, true); err != nil {
+		return errors.Wrap(err, "exclusiveMinimum")
+	}
+	if err := jsonschema.ApplyExclusiveBound(&val.Maximum, &val.plain.ExclusiveMaximum, val.ExclusiveMaximum, false); err != nil {
+		return errors.Wrap(err, "exclusiveMaximum")
+	}
 	*s = Schema(val.plain)
 	return nil
 }
