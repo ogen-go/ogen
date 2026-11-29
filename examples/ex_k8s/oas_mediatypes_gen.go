@@ -3,7 +3,7 @@
 package api
 
 const (
-	MediaTypeSlash                            string = "*/*"
+	MediaTypeAny                              string = "*/*"
 	MediaTypeApplicationJSON                  string = "application/json"
 	MediaTypeApplicationJwkSetJSON            string = "application/jwk-set+json"
 	MediaTypeApplicationVndKubernetesProtobuf string = "application/vnd.kubernetes.protobuf"
