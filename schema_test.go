@@ -205,3 +205,23 @@ components:
 	a.Equal("string", props[1].Schema.Type)
 	a.False(props[1].Schema.Nullable)
 }
+
+func TestSchemaNumericExclusiveBounds(t *testing.T) {
+	const input = `{"type": "number", "minimum": 1, "exclusiveMinimum": 5, "exclusiveMaximum": 10}`
+	check := func(t *testing.T, s Schema) {
+		require.Equal(t, Num("5"), s.Minimum)
+		require.True(t, s.ExclusiveMinimum)
+		require.Equal(t, Num("10"), s.Maximum)
+		require.True(t, s.ExclusiveMaximum)
+	}
+	t.Run("JSON", func(t *testing.T) {
+		var s Schema
+		require.NoError(t, json.Unmarshal([]byte(input), &s))
+		check(t, s)
+	})
+	t.Run("YAML", func(t *testing.T) {
+		var s Schema
+		require.NoError(t, yaml.Unmarshal([]byte(input), &s))
+		check(t, s)
+	})
+}

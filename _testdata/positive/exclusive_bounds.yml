@@ -1,0 +1,17 @@
+openapi: 3.1.0
+info: {title: Numeric exclusive bounds, version: "1"}
+paths:
+  /x:
+    get:
+      operationId: getBounds
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  weight: {type: number, exclusiveMinimum: 0}
+                  ratio: {type: number, minimum: 0, exclusiveMaximum: 1}
+                  legacy: {type: integer, minimum: 1, exclusiveMinimum: true}
