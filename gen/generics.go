@@ -15,7 +15,9 @@ import (
 // final=true, which also boxes required fields that are still recursive.
 // Otherwise a required field may be boxed before the nullable field that
 // breaks the same cycle.
-func checkStructRecursions(s *ir.Type, final bool) error {
+//
+// Generic types created to box fields are saved to types.
+func checkStructRecursions(s *ir.Type, final bool, types *tstorage) error {
 	for _, field := range s.Fields {
 		if field.Spec == nil {
 			continue
@@ -44,13 +46,7 @@ func checkStructRecursions(s *ir.Type, final bool) error {
 				case v.OnlyNullable():
 					return ir.Pointer(t, ir.NilNull), nil
 				case v.NullableOptional():
-					t, err := boxType(t, ir.GenericVariant{
-						Optional: true,
-					})
-					if err != nil {
-						return nil, err
-					}
-					return ir.Pointer(t, ir.NilNull), nil
+					return boxRecursiveNullableOptional(t, types)
 				default:
 					// Break the Go value cycle without making the property optional or nullable.
 					return ir.Pointer(t, ir.NilInvalid), nil
@@ -66,6 +62,38 @@ func checkStructRecursions(s *ir.Type, final bool) error {
 	}
 
 	return nil
+}
+
+// boxRecursiveNullableOptional boxes optional nullable recursive field of type t.
+//
+// The result is a pointer to an optional generic, where nil pointer is null.
+func boxRecursiveNullableOptional(t *ir.Type, types *tstorage) (*ir.Type, error) {
+	opt, err := boxType(t, ir.GenericVariant{
+		Optional: true,
+	})
+	if err != nil {
+		return nil, err
+	}
+	if !opt.IsGeneric() {
+		return ir.Pointer(opt, ir.NilNull), nil
+	}
+
+	if existing, ok := types.types[opt.Name]; ok && existing.IsGeneric() {
+		switch of := existing.GenericOf; {
+		case of == t:
+			// Reuse the same optional type.
+			return ir.Pointer(existing, ir.NilNull), nil
+		case of.IsPointer() && of.PointerTo == t && of.NilSemantic == ir.NilNull:
+			// Optional pointer, nil pointer is already null.
+			return existing, nil
+		default:
+			return nil, errors.Errorf("generic type name conflict: %q", opt.Name)
+		}
+	}
+	if err := types.saveType(opt); err != nil {
+		return nil, err
+	}
+	return ir.Pointer(opt, ir.NilNull), nil
 }
 
 func boxType(t *ir.Type, v ir.GenericVariant) (*ir.Type, error) {
