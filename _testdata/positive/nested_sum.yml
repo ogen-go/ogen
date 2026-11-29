@@ -1,0 +1,62 @@
+openapi: 3.0.3
+info:
+  title: Nested sum types
+  version: 0.1.0
+paths:
+  /objects:
+    get:
+      operationId: nestedObjectSums
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ObjectSums"
+  /mixed:
+    get:
+      operationId: nestedMixedSum
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MixedSum"
+components:
+  schemas:
+    # Both variants are objects distinguished by fields, so the outer sum
+    # cannot use type discrimination.
+    ObjectSums:
+      oneOf:
+        - $ref: "#/components/schemas/Sum1"
+        - $ref: "#/components/schemas/Sum2"
+    # Object sum and a string can be distinguished by type.
+    MixedSum:
+      oneOf:
+        - $ref: "#/components/schemas/Sum1"
+        - type: string
+    Sum1:
+      oneOf:
+        - type: object
+          required: [common, unique1]
+          properties:
+            common: {type: string}
+            unique1: {type: string}
+        - type: object
+          required: [common, unique2]
+          properties:
+            common: {type: string}
+            unique2: {type: string}
+    Sum2:
+      oneOf:
+        - type: object
+          required: [common, otherUnique1]
+          properties:
+            common: {type: string}
+            otherUnique1: {type: string}
+        - type: object
+          required: [common, otherUnique2]
+          properties:
+            common: {type: string}
+            otherUnique2: {type: string}

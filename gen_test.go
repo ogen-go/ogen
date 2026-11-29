@@ -139,6 +139,9 @@ func TestGenerate(t *testing.T) {
 			"form_inline_fields.yml": {
 				"complex form schema",
 			},
+			"nested_sum.yml": {
+				"discriminator inference",
+			},
 		}))
 
 	t.Run("Examples", runPositive("_testdata/examples",
