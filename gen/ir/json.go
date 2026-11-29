@@ -155,8 +155,9 @@ func (j JSON) SumProps() (fields []*Field) {
 // where UUID is Format.
 func (j JSON) Format() string {
 	s := j.t.Schema
-	if s == nil || j.t.Primitive == String {
-		// Format is ignored for string types, like enums of formatted strings.
+	if s == nil || j.t.Primitive == String || j.t.IsAny() {
+		// Format is ignored for string types, like enums of formatted strings,
+		// and for untyped values, which are decoded as raw JSON.
 		return ""
 	}
 	typePrefix := func(f string) string {
@@ -355,7 +356,8 @@ func (j JSON) IsBase64() bool {
 // TimeFormat returns time format for json encoding and decoding.
 func (j JSON) TimeFormat() string {
 	s := j.t.Schema
-	if s == nil || s.XOgenTimeFormat == "" {
+	if s == nil || s.XOgenTimeFormat == "" || j.t.IsAny() {
+		// Format is ignored for untyped values, see Format.
 		return ""
 	}
 	return strconv.Quote(s.XOgenTimeFormat)

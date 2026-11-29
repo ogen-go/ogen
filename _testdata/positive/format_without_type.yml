@@ -1,0 +1,24 @@
+openapi: 3.0.3
+info:
+  title: Format without type
+  version: 0.1.0
+paths:
+  /timestamp:
+    get:
+      operationId: timestamp
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [date, time, uuid]
+                properties:
+                  date:
+                    format: date
+                    x-ogen-time-format: 02/01/2006
+                  time:
+                    format: time
+                  uuid:
+                    format: uuid
