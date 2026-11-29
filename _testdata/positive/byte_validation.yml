@@ -1,0 +1,47 @@
+openapi: 3.0.3
+info:
+  title: Byte validation
+  version: 1.0.0
+paths:
+  /key:
+    post:
+      operationId: postKey
+      parameters:
+        - name: token
+          in: query
+          schema:
+            type: string
+            format: byte
+            pattern: "^[a-z]+$"
+            maxLength: 4
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Key"
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Key"
+components:
+  schemas:
+    Key:
+      type: object
+      required:
+        - data
+      properties:
+        data:
+          type: string
+          format: byte
+          pattern: "^(?:[0-9a-zA-Z+/]{4})*(?:[0-9a-zA-Z+/]{2}==|[0-9a-zA-Z+/]{3}=)?$"
+          maxLength: 8
+        list:
+          type: array
+          items:
+            type: string
+            format: base64
+            minLength: 4

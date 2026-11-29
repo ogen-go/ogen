@@ -116,7 +116,7 @@
 			MinNumericSet:  {{ $v.MinNumericSet }},
 			MaxNumeric:     {{ $v.MaxNumeric }},
 			MaxNumericSet:  {{ $v.MaxNumericSet }},
-		}).Validate(string({{ $.Var }})); err != nil {
+		}).Validate({{ if $t.ValidateBase64 }}base64.StdEncoding.EncodeToString({{ $.Var }}){{ else }}string({{ $.Var }}){{ end }}); err != nil {
 			return errors.Wrap(err, "string")
 		}
 	{{- end }}
