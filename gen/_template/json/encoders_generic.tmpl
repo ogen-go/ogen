@@ -30,7 +30,15 @@ func (o {{ $.ReadOnlyReceiver }}) Encode(e *jx.Encoder{{ if $g.Format }}, format
 	e.Null()
 {{- else if $g.IsArray }}
 	{{- template "json/enc_array_elems" elem $g "o.Value" -}}
-{{- else if or ($g.IsStruct) ($g.IsMap) ($g.IsEnum) ($g.IsPointer) ($g.IsSum) ($g.IsAlias) }}
+{{- else if $g.IsPointer }}
+	{{- if $g.NilSemantic.Null }}
+	if o.Value == nil {
+		e.Null()
+		return
+	}
+	{{- end }}
+	o.Value.Encode(e)
+{{- else if or ($g.IsStruct) ($g.IsMap) ($g.IsEnum) ($g.IsSum) ($g.IsAlias) }}
 	o.Value.Encode(e)
 {{- else }}
 	{{ errorf "unexpected kind %s" $g.Kind }}
@@ -83,6 +91,15 @@ func (o *{{ $.Name }}) Decode(d *jx.Decoder{{ if $g.Format }}, format func(*jx.D
 		}
 		o.Value = v
 	{{- else if $g.IsPointer }}
+		{{- if $g.NilSemantic.Null }}
+		if d.Next() == jx.Null {
+			if err := d.Null(); err != nil {
+				return err
+			}
+			o.Value = nil
+			return nil
+		}
+		{{- end }}
 		o.Value = new({{ $g.PointerTo.Go }})
 		if err := o.Value.Decode(d); err != nil {
 			return err

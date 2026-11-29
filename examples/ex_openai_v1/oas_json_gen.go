@@ -8215,6 +8215,10 @@ func (o OptCreateAnswerRequestLogitBias) Encode(e *jx.Encoder) {
 	if !o.Set {
 		return
 	}
+	if o.Value == nil {
+		e.Null()
+		return
+	}
 	o.Value.Encode(e)
 }
 
@@ -8224,6 +8228,13 @@ func (o *OptCreateAnswerRequestLogitBias) Decode(d *jx.Decoder) error {
 		return errors.New("invalid: unable to decode OptCreateAnswerRequestLogitBias to nil")
 	}
 	o.Set = true
+	if d.Next() == jx.Null {
+		if err := d.Null(); err != nil {
+			return err
+		}
+		o.Value = nil
+		return nil
+	}
 	o.Value = new(CreateAnswerRequestLogitBias)
 	if err := o.Value.Decode(d); err != nil {
 		return err
@@ -8249,6 +8260,10 @@ func (o OptCreateChatCompletionRequestLogitBias) Encode(e *jx.Encoder) {
 	if !o.Set {
 		return
 	}
+	if o.Value == nil {
+		e.Null()
+		return
+	}
 	o.Value.Encode(e)
 }
 
@@ -8258,6 +8273,13 @@ func (o *OptCreateChatCompletionRequestLogitBias) Decode(d *jx.Decoder) error {
 		return errors.New("invalid: unable to decode OptCreateChatCompletionRequestLogitBias to nil")
 	}
 	o.Set = true
+	if d.Next() == jx.Null {
+		if err := d.Null(); err != nil {
+			return err
+		}
+		o.Value = nil
+		return nil
+	}
 	o.Value = new(CreateChatCompletionRequestLogitBias)
 	if err := o.Value.Decode(d); err != nil {
 		return err
@@ -8316,6 +8338,10 @@ func (o OptCreateClassificationRequestLogitBias) Encode(e *jx.Encoder) {
 	if !o.Set {
 		return
 	}
+	if o.Value == nil {
+		e.Null()
+		return
+	}
 	o.Value.Encode(e)
 }
 
@@ -8325,6 +8351,13 @@ func (o *OptCreateClassificationRequestLogitBias) Decode(d *jx.Decoder) error {
 		return errors.New("invalid: unable to decode OptCreateClassificationRequestLogitBias to nil")
 	}
 	o.Set = true
+	if d.Next() == jx.Null {
+		if err := d.Null(); err != nil {
+			return err
+		}
+		o.Value = nil
+		return nil
+	}
 	o.Value = new(CreateClassificationRequestLogitBias)
 	if err := o.Value.Decode(d); err != nil {
 		return err
@@ -8350,6 +8383,10 @@ func (o OptCreateCompletionRequestLogitBias) Encode(e *jx.Encoder) {
 	if !o.Set {
 		return
 	}
+	if o.Value == nil {
+		e.Null()
+		return
+	}
 	o.Value.Encode(e)
 }
 
@@ -8359,6 +8396,13 @@ func (o *OptCreateCompletionRequestLogitBias) Decode(d *jx.Decoder) error {
 		return errors.New("invalid: unable to decode OptCreateCompletionRequestLogitBias to nil")
 	}
 	o.Set = true
+	if d.Next() == jx.Null {
+		if err := d.Null(); err != nil {
+			return err
+		}
+		o.Value = nil
+		return nil
+	}
 	o.Value = new(CreateCompletionRequestLogitBias)
 	if err := o.Value.Decode(d); err != nil {
 		return err

@@ -7953,6 +7953,10 @@ func (o OptIssue1310Properties) Encode(e *jx.Encoder) {
 	if !o.Set {
 		return
 	}
+	if o.Value == nil {
+		e.Null()
+		return
+	}
 	o.Value.Encode(e)
 }
 
@@ -7962,6 +7966,13 @@ func (o *OptIssue1310Properties) Decode(d *jx.Decoder) error {
 		return errors.New("invalid: unable to decode OptIssue1310Properties to nil")
 	}
 	o.Set = true
+	if d.Next() == jx.Null {
+		if err := d.Null(); err != nil {
+			return err
+		}
+		o.Value = nil
+		return nil
+	}
 	o.Value = new(Issue1310Properties)
 	if err := o.Value.Decode(d); err != nil {
 		return err

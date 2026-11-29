@@ -197,6 +197,28 @@ func TestJSONGenerics(t *testing.T) {
 		require.Equal(t, val, decoded)
 		require.JSONEq(t, string(encoded), string(encodeObject(&decoded)))
 	})
+	t.Run("Issue1785", func(t *testing.T) {
+		t.Parallel()
+
+		// Optional nullable object without properties is generated as an
+		// optional pointer, where nil pointer is null.
+		for _, tc := range []struct {
+			Name     string
+			Input    string
+			Expected api.OptIssue1310Properties
+		}{
+			{"Absent", `{}`, api.OptIssue1310Properties{}},
+			{"Null", `{"properties":null}`, api.NewOptIssue1310Properties(nil)},
+			{"Empty", `{"properties":{}}`, api.NewOptIssue1310Properties(&api.Issue1310Properties{})},
+		} {
+			t.Run(tc.Name, func(t *testing.T) {
+				var decoded api.Issue1310
+				require.NoError(t, decoded.Decode(jx.DecodeStr(tc.Input)))
+				require.Equal(t, tc.Expected, decoded.Properties)
+				testEncode(t, &decoded, tc.Input)
+			})
+		}
+	})
 }
 
 func TestJSONArray(t *testing.T) {
