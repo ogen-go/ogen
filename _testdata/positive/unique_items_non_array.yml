@@ -1,0 +1,35 @@
+openapi: 3.0.3
+info:
+  title: uniqueItems on non-array types
+  version: 0.1.0
+paths:
+  /vertex:
+    get:
+      operationId: getVertex
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Vertex"
+components:
+  schemas:
+    # uniqueItems applies only to arrays, other types must ignore it.
+    Vertex:
+      type: object
+      uniqueItems: true
+      required: [x, y]
+      properties:
+        x:
+          type: number
+        y:
+          type: number
+        label:
+          type: string
+          uniqueItems: true
+        points:
+          type: array
+          uniqueItems: true
+          items:
+            type: integer

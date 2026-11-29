@@ -247,7 +247,8 @@ func (g *schemaGen) generate2(name string, schema *jsonschema.Schema) (ret *ir.T
 		schema.DefaultSet = implErr == nil
 	}
 
-	if schema.UniqueItems {
+	// uniqueItems applies only to arrays, other types ignore it.
+	if schema.UniqueItems && (schema.Type == jsonschema.Array || schema.Type == jsonschema.Empty) {
 		item := schema.Item
 		// Only error on truly invalid cases (nil or empty item type).
 		// Complex types (Array, Object) are now supported via Equal/Hash generation.
