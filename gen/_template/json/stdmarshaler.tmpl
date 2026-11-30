@@ -3,6 +3,11 @@
 {{- $g := $.GenericOf -}}
 // MarshalJSON implements stdjson.Marshaler.
 func (s {{ $.ReadOnlyReceiver }}) MarshalJSON() ([]byte, error) {
+{{- if and $.IsGeneric $.GenericVariant.Optional }}
+	if !s.Set {
+		return []byte("null"), nil
+	}
+{{- end }}
 	e := jx.Encoder{}
 {{- if $.IsGeneric }}
 	{{- if $g.Format }}
@@ -22,6 +27,12 @@ func (s {{ $.ReadOnlyReceiver }}) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *{{ $.Name }}) UnmarshalJSON(data []byte) error {
+{{- if and $.IsGeneric $.GenericVariant.OnlyOptional }}
+	if string(data) == "null" {
+		*s = {{ $.Name }}{}
+		return nil
+	}
+{{- end }}
 	d := jx.DecodeBytes(data)
 {{- if $.IsGeneric }}
 	{{- if $g.Format }}
