@@ -24,6 +24,7 @@ package integration
 //go:generate go run ../../cmd/ogen -v --clean --target test_content_type_params   ../../_testdata/positive/content_type_params.yml
 //go:generate go run ../../cmd/ogen -v --clean --target test_sum_params            ../../_testdata/positive/sum_params.yml
 //go:generate go run ../../cmd/ogen -v --clean --target test_sum_params_null ../../_testdata/positive/sum_params_null.yml
+//go:generate go run ../../cmd/ogen -v --clean --target test_duplicate_response_types ../../_testdata/positive/duplicate_response_types.yml
 //go:generate go run ../../cmd/ogen -v --clean --target test_sum_type_name_conflict ../../_testdata/positive/sum_type_name_conflict.yml
 //go:generate go run ../../cmd/ogen -v --clean --target test_byte_validation       ../../_testdata/positive/byte_validation.yml
 //go:generate go run ../../cmd/ogen -v --clean --target test_format_without_type   ../../_testdata/positive/format_without_type.yml
