@@ -1,0 +1,31 @@
+openapi: 3.0.3
+info:
+  title: Recursive nullable first field
+  version: 1.0.0
+paths:
+  /holder:
+    get:
+      operationId: getHolder
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Holder'
+components:
+  schemas:
+    Node:
+      type: object
+      properties:
+        next:
+          allOf:
+            - $ref: '#/components/schemas/Node'
+          nullable: true
+        name:
+          type: string
+    Holder:
+      type: object
+      properties:
+        node:
+          $ref: '#/components/schemas/Node'

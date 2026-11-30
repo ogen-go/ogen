@@ -266,6 +266,7 @@ func (g *Generator) makeOps(ops []*openapi.Operation) error {
 	}
 
 	types := g.Types()
+	fixIncompleteOptionals(g.tstorage)
 	for _, final := range []bool{false, true} {
 		for _, key := range xmaps.SortedKeys(types) {
 			if t := types[key]; t.IsStruct() {
