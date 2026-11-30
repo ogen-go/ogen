@@ -187,6 +187,7 @@ func GenerateSchema(schema *jsonschema.Schema, fs FileSystem, opts GenerateSchem
 			}
 		}
 	}
+	resolveSumTypeNames(types)
 
 	w := &writer{
 		fs: fs,
