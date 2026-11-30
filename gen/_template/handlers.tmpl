@@ -210,8 +210,14 @@ func (s *{{ if $op.WebhookInfo }}Webhook{{ end }}Server) handle{{ $op.Name }}Req
 			OperationContext: opErrContext,
 			Err: err,
 		}
+		{{- if and $.Config.Error (not $op.WebhookInfo) }}
+		if encodeErr := encodeErrorResponse(s.h.NewError(ctx, err), w, {{ if $otel }}span{{ end }}); encodeErr != nil {
+			defer recordError("DecodeParams", err)
+		}
+		{{- else }}
 		defer recordError("DecodeParams", err)
 		s.cfg.ErrorHandler(ctx, w, r, err)
+		{{- end }}
 		return
 	}
 	{{- end }}
@@ -224,8 +230,14 @@ func (s *{{ if $op.WebhookInfo }}Webhook{{ end }}Server) handle{{ $op.Name }}Req
 			OperationContext: opErrContext,
 			Err: err,
 		}
+		{{- if and $.Config.Error (not $op.WebhookInfo) }}
+		if encodeErr := encodeErrorResponse(s.h.NewError(ctx, err), w, {{ if $otel }}span{{ end }}); encodeErr != nil {
+			defer recordError("DecodeRequest", err)
+		}
+		{{- else }}
 		defer recordError("DecodeRequest", err)
 		s.cfg.ErrorHandler(ctx, w, r, err)
+		{{- end }}
 		return
 	}
 	defer func() {
