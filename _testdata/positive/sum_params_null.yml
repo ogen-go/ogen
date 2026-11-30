@@ -1,0 +1,29 @@
+openapi: 3.1.0
+info:
+  title: Nullable sum type parameters
+  version: 1.0.0
+paths:
+  /search:
+    get:
+      operationId: search
+      parameters:
+        - name: token
+          in: query
+          schema:
+            anyOf:
+              - type: integer
+              - type: string
+              - type: "null"
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [type, value]
+                properties:
+                  type:
+                    type: string
+                  value:
+                    type: string

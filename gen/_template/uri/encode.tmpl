@@ -2,7 +2,10 @@
 {{- define "uri/encode" }}
 {{- $t := $.Type }}
 {{- $var := $.Var }}
-{{- if $t.IsPrimitive }}
+{{- if $t.IsNull }}
+	// null has no URI representation, encode as empty value.
+	return e.EncodeValue("")
+{{- else if $t.IsPrimitive }}
 	{{ if $t.JSON.TimeFormat -}}
 		return e.EncodeValue({{ $var }}.Format({{ $t.JSON.TimeFormat }}))
 	{{- else -}}
@@ -61,7 +64,6 @@
 	default:
 		return errors.Errorf("invalid {{ $t.Go }} type: %q", {{ $var }}.Type)
 	}
-	return nil
 {{- else }}
 	{{ errorf "unexpected kind %s" $t.Kind }}
 {{- end }}

@@ -10898,7 +10898,6 @@ func (c *Client) sendActionsCreateWorkflowDispatch(ctx context.Context, request 
 			default:
 				return errors.Errorf("invalid WorkflowID type: %q", params.WorkflowID.Type)
 			}
-			return nil
 		}(); err != nil {
 			return res, errors.Wrap(err, "encode path")
 		}
@@ -12368,7 +12367,6 @@ func (c *Client) sendActionsDisableWorkflow(ctx context.Context, params ActionsD
 			default:
 				return errors.Errorf("invalid WorkflowID type: %q", params.WorkflowID.Type)
 			}
-			return nil
 		}(); err != nil {
 			return res, errors.Wrap(err, "encode path")
 		}
@@ -13083,7 +13081,6 @@ func (c *Client) sendActionsEnableWorkflow(ctx context.Context, params ActionsEn
 			default:
 				return errors.Errorf("invalid WorkflowID type: %q", params.WorkflowID.Type)
 			}
-			return nil
 		}(); err != nil {
 			return res, errors.Wrap(err, "encode path")
 		}
@@ -15220,7 +15217,6 @@ func (c *Client) sendActionsGetWorkflow(ctx context.Context, params ActionsGetWo
 			default:
 				return errors.Errorf("invalid WorkflowID type: %q", params.WorkflowID.Type)
 			}
-			return nil
 		}(); err != nil {
 			return res, errors.Wrap(err, "encode path")
 		}
@@ -15661,7 +15657,6 @@ func (c *Client) sendActionsGetWorkflowUsage(ctx context.Context, params Actions
 			default:
 				return errors.Errorf("invalid WorkflowID type: %q", params.WorkflowID.Type)
 			}
-			return nil
 		}(); err != nil {
 			return res, errors.Wrap(err, "encode path")
 		}
@@ -18248,7 +18243,6 @@ func (c *Client) sendActionsListWorkflowRuns(ctx context.Context, params Actions
 			default:
 				return errors.Errorf("invalid WorkflowID type: %q", params.WorkflowID.Type)
 			}
-			return nil
 		}(); err != nil {
 			return res, errors.Wrap(err, "encode path")
 		}

@@ -3,7 +3,16 @@
 {{- $t := $.Type }}
 {{- $var := $.Var }}
 {{- $tmpVar := camelSpecial (printf "%sVal" $var) }}
-{{- if $t.IsPrimitive }}
+{{- if $t.IsNull }}
+	val, err := d.DecodeValue()
+	if err != nil {
+		return err
+	}
+	if val != "" {
+		return errors.Errorf("expected null (empty value), got %q", val)
+	}
+	return nil
+{{- else if $t.IsPrimitive }}
 	val, err := d.DecodeValue()
 	if err != nil {
 		return err
