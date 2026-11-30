@@ -149,6 +149,9 @@ func (o *OptDecimal) Decode(d *jx.Decoder, format func(*jx.Decoder) (decimal2.De
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptDecimal) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e, json.EncodeExternal)
 	return e.Bytes(), nil
@@ -156,6 +159,10 @@ func (s OptDecimal) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptDecimal) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptDecimal{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d, json.DecodeExternal[decimal2.Decimal])
 }
@@ -184,6 +191,9 @@ func (o *OptDecimal2) Decode(d *jx.Decoder, format func(*jx.Decoder) (decimal3.D
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptDecimal2) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e, json.EncodeExternal)
 	return e.Bytes(), nil
@@ -191,6 +201,10 @@ func (s OptDecimal2) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptDecimal2) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptDecimal2{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d, json.DecodeExternal[decimal3.Decimal])
 }
@@ -217,6 +231,9 @@ func (o *OptUSDAmount) Decode(d *jx.Decoder) error {
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptUSDAmount) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -224,6 +241,10 @@ func (s OptUSDAmount) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptUSDAmount) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptUSDAmount{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
