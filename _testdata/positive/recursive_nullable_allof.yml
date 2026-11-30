@@ -1,0 +1,27 @@
+openapi: 3.0.3
+info:
+  title: Recursive nullable allOf
+  version: 0.1.0
+paths:
+  /error:
+    get:
+      operationId: getError
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+components:
+  schemas:
+    Error:
+      type: object
+      properties:
+        code:
+          type: string
+          nullable: true
+        cause:
+          allOf:
+            - $ref: "#/components/schemas/Error"
+          nullable: true
