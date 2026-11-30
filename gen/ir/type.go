@@ -55,6 +55,11 @@ type UniqueFieldVariant struct {
 
 // SumSpec for KindSum.
 type SumSpec struct {
+	// TypeName is the name of the generated type of sum variant selector.
+	//
+	// Defaults to sum type name with "Type" suffix.
+	TypeName string
+
 	Unique []*Field
 	// DefaultMapping is name of default mapping.
 	//
@@ -418,4 +423,12 @@ func (t *Type) NamePostfix() string {
 	default:
 		panic(fmt.Sprintf("unexpected kind: %s", t.Kind))
 	}
+}
+
+// SumTypeName returns the name of the sum variant selector type.
+func (t *Type) SumTypeName() string {
+	if n := t.SumSpec.TypeName; n != "" {
+		return n
+	}
+	return t.Name + "Type"
 }

@@ -197,6 +197,7 @@ func (g *Generator) makeIR(api *openapi.API) error {
 	if g.features.Has(SchemaEmbedStructAliases) {
 		g.embedStructAliases()
 	}
+	resolveSumTypeNames(g.tstorage.types)
 
 	// Collect types that need Equal() and Hash() methods for complex uniqueItems validation
 	g.collectEqualitySpecs()

@@ -1,0 +1,35 @@
+openapi: 3.0.3
+info: {title: Sum type name conflict, version: "1"}
+paths:
+  /foo:
+    get:
+      operationId: getFoo
+      responses:
+        "200":
+          description: ok
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Foo'}
+components:
+  schemas:
+    FooType:
+      type: string
+      enum: [A, B]
+    A:
+      type: object
+      required: [type]
+      properties:
+        type: {$ref: '#/components/schemas/FooType'}
+        x: {type: string}
+    B:
+      type: object
+      required: [type]
+      properties:
+        type: {$ref: '#/components/schemas/FooType'}
+        y: {type: integer}
+    Foo:
+      oneOf:
+        - $ref: '#/components/schemas/A'
+        - $ref: '#/components/schemas/B'
+      discriminator:
+        propertyName: type

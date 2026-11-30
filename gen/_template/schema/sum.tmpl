@@ -8,21 +8,21 @@ type {{ $.Name }} struct {
 	//
 	{{- end }}
 	// Type selects the active sum variant, switch on this field.
-	Type {{ $.Name }}Type
+	Type {{ $.SumTypeName }}
 	{{- range $s := $.SumOf }}
 		{{ $s.Name }} {{ $s.Go }}
 	{{- end }}
 }
 
-// {{ $.Name }}Type is oneOf type of {{ $.Name }}.
-type {{ $.Name }}Type string
+// {{ $.SumTypeName }} is oneOf type of {{ $.Name }}.
+type {{ $.SumTypeName }} string
 
-// Possible values for {{ $.Name }}Type.
+// Possible values for {{ $.SumTypeName }}.
 const (
 	{{- range $s := $.SumOf }}
 		{{- $entries := $.SumSpec.PickMappingEntriesFor $ $s }}
 		{{- range $e := $entries}}
-			{{ $e.Name }} {{ $.Name }}Type = {{ quote $e.Key }}
+			{{ $e.Name }} {{ $.SumTypeName }} = {{ quote $e.Key }}
 		{{- end }}
 	{{- end }}
 )
@@ -54,7 +54,7 @@ const (
 	{{- if $isMulti }}
 	// panics if `t` is not associated with {{ $s.Name }}
 	{{- end }}
-	func (s *{{ $.Go }}) Set{{ $s.Name }}({{- if $isMulti }}t {{ $.Name }}Type, {{- end }}v {{ $s.Go }}) {
+	func (s *{{ $.Go }}) Set{{ $s.Name }}({{- if $isMulti }}t {{ $.SumTypeName }}, {{- end }}v {{ $s.Go }}) {
 		{{- if $isMulti }}
 		s.Type = t
 		{{- else }}
