@@ -6,6 +6,7 @@ package api
 type OperationName = string
 
 const (
-	DataCreateOperation OperationName = "DataCreate"
-	DataGetOperation    OperationName = "DataGet"
+	DataCreateOperation  OperationName = "DataCreate"
+	DataGetOperation     OperationName = "DataGet"
+	DataGetByIDOperation OperationName = "DataGetByID"
 )
