@@ -31,6 +31,15 @@ func (UnimplementedHandler) DataGet(ctx context.Context) (r *Data, _ error) {
 	return r, ht.ErrNotImplemented
 }
 
+// DataGetByID implements dataGetByID operation.
+//
+// Retrieve data by ID.
+//
+// GET /data/{id}
+func (UnimplementedHandler) DataGetByID(ctx context.Context, params DataGetByIDParams) (r *Data, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
 // NewError creates *ErrorStatusCode from error returned by handler.
 //
 // Used for common default response.

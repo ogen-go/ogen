@@ -20,6 +20,12 @@ type Handler interface {
 	//
 	// GET /data
 	DataGet(ctx context.Context) (*Data, error)
+	// DataGetByID implements dataGetByID operation.
+	//
+	// Retrieve data by ID.
+	//
+	// GET /data/{id}
+	DataGetByID(ctx context.Context, params DataGetByIDParams) (*Data, error)
 	// NewError creates *ErrorStatusCode from error returned by handler.
 	//
 	// Used for common default response.
