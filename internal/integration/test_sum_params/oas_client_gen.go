@@ -140,7 +140,6 @@ func (c *Client) sendGetItemById(ctx context.Context, params GetItemByIdParams) 
 			default:
 				return errors.Errorf("invalid GetItemByIdID type: %q", params.ID.Type)
 			}
-			return nil
 		}(); err != nil {
 			return res, errors.Wrap(err, "encode path")
 		}
@@ -250,7 +249,6 @@ func (c *Client) sendSearchItems(ctx context.Context, params SearchItemsParams) 
 				default:
 					return errors.Errorf("invalid SearchItemsFilter type: %q", val.Type)
 				}
-				return nil
 			}
 			return nil
 		}); err != nil {

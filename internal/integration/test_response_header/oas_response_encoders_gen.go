@@ -34,7 +34,6 @@ func encodeFirstGetResponse(response *TooManyRequestsHeaders, w http.ResponseWri
 					default:
 						return errors.Errorf("invalid FirstGetTooManyRequestsRetryAfter type: %q", val.Type)
 					}
-					return nil
 				}
 				return nil
 			}); err != nil {
@@ -75,7 +74,6 @@ func encodeSecondGetResponse(response *TooManyRequestsHeaders, w http.ResponseWr
 					default:
 						return errors.Errorf("invalid FirstGetTooManyRequestsRetryAfter type: %q", val.Type)
 					}
-					return nil
 				}
 				return nil
 			}); err != nil {
