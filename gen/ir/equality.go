@@ -1,88 +1,87 @@
 package ir
 
-// EqualityMethodSpec describes how to generate an Equal method for a type.
-type EqualityMethodSpec struct {
-	// TypeName is the Go type name (e.g., "WorkflowStatus")
-	TypeName string
+import "github.com/ogen-go/ogen/internal/naming"
 
-	// Fields describes each field's equality comparison logic
-	Fields []FieldEqualitySpec
-
-	// NeedsDepthTracking indicates if this type contains nested objects
-	// requiring depth limit enforcement
-	NeedsDepthTracking bool
-
-	// MaxDepth is the configured maximum nesting depth (default: 10)
-	MaxDepth int
+// IsComparable reports whether values of t can be compared using Go == operator
+// with the expected semantics.
+//
+// Pointers are not comparable: == compares addresses, not values.
+func (t *Type) IsComparable() bool {
+	return t.isComparable(map[*Type]bool{})
 }
 
-// FieldEqualitySpec describes how to compare a single field.
-type FieldEqualitySpec struct {
-	// FieldName is the struct field name (e.g., "ID", "Description")
-	FieldName string
+func (t *Type) isComparable(visited map[*Type]bool) bool {
+	if t == nil {
+		return true
+	}
+	if r, ok := visited[t]; ok {
+		return r
+	}
+	// Assume comparable for recursive references: recursion is only possible
+	// through non-comparable types (pointers, arrays, maps).
+	visited[t] = true
 
-	// FieldType categorizes the field for comparison logic selection
-	FieldType FieldTypeCategory
-
-	// GoType is the full Go type (e.g., "string", "OptString", "*NestedObject")
-	GoType string
-
-	// IsNested indicates if this field is a nested object requiring recursive Equal() call
-	IsNested bool
-
-	// IsMap indicates if the field (or wrapped value for Optional/Nullable) is a map type
-	IsMap bool
-
-	// IsArray indicates if the field (or wrapped value for Optional/Nullable) is an array type
-	IsArray bool
-
-	// IsArrayOfStructs indicates if this is an array field where elements are structs
-	IsArrayOfStructs bool
-
-	// IsArrayOfNullable indicates if this is an array field where elements are nullable wrappers (NilT)
-	IsArrayOfNullable bool
-
-	// IsByteSlice indicates if this field is a byte slice ([]byte / jx.Raw)
-	IsByteSlice bool
+	r := true
+	switch t.Kind {
+	case KindPrimitive:
+		switch t.Primitive {
+		case ByteSlice, MAC:
+			r = false
+		}
+	case KindEnum, KindConst:
+	case KindAlias:
+		r = t.AliasTo.isComparable(visited)
+	case KindGeneric:
+		r = t.GenericOf.isComparable(visited)
+	case KindStruct:
+		for _, f := range t.Fields {
+			if !f.Type.isComparable(visited) {
+				r = false
+				break
+			}
+		}
+	case KindSum:
+		for _, v := range t.SumOf {
+			if !v.isComparable(visited) {
+				r = false
+				break
+			}
+		}
+	default:
+		// Arrays, maps, pointers, any, interfaces, streams.
+		r = false
+	}
+	visited[t] = r
+	return r
 }
 
-// FieldTypeCategory classifies fields for equality comparison.
-type FieldTypeCategory int
-
-const (
-	FieldTypePrimitive    FieldTypeCategory = iota // string, int, bool, etc.
-	FieldTypeOptional                              // OptT, OptNilT
-	FieldTypeNullable                              // NilT
-	FieldTypePointer                               // *T
-	FieldTypeNestedObject                          // struct with generated Equal()
-	FieldTypeArray                                 // []T
-	FieldTypeMap                                   // map[K]V
-)
-
-// HashMethodSpec describes how to generate a Hash method for a type.
-type HashMethodSpec struct {
-	// TypeName is the Go type name
-	TypeName string
-
-	// Fields describes each field's hashing logic
-	Fields []FieldHashSpec
-
-	// UsesNestedHash indicates if this type contains nested objects
-	// that provide their own Hash() methods
-	UsesNestedHash bool
+// NeedsUniqueValidator reports whether uniqueItems validation of array of t
+// requires generated Equal and Hash code.
+func (t *Type) NeedsUniqueValidator() bool {
+	return t.IsStruct() || !t.IsComparable()
 }
 
-// FieldHashSpec describes how to hash a single field.
-type FieldHashSpec struct {
-	// FieldName is the struct field name
-	FieldName string
+// EqualityName returns name used for generated equality helpers of t.
+func (t *Type) EqualityName() string {
+	if t.Name != "" {
+		return t.Name
+	}
+	switch {
+	case t.Is(KindPrimitive) && t.Primitive == ByteSlice:
+		return "Bytes"
+	case t.Is(KindArray):
+		return t.Item.EqualityName() + arraySuffix
+	case t.Is(KindPointer):
+		return t.PointerTo.EqualityName() + "Pointer"
+	default:
+		return naming.Capitalize(t.NamePostfix())
+	}
+}
 
-	// FieldType categorizes the field for hashing logic selection
-	FieldType FieldTypeCategory
-
-	// GoType is the full Go type
-	GoType string
-
-	// IsNested indicates if this field has a Hash() method
-	IsNested bool
+// HasEqualityMethods reports whether Equal and Hash methods are generated for t,
+// if t is used in complex uniqueItems validation.
+//
+// Otherwise, standalone functions are generated.
+func (t *Type) HasEqualityMethods() bool {
+	return t.Name != "" && t.Is(KindStruct, KindMap, KindAlias, KindSum)
 }

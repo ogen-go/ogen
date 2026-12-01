@@ -1,0 +1,105 @@
+openapi: 3.0.3
+info:
+  title: Complex uniqueItems
+  version: 1.0.0
+paths:
+  /check:
+    post:
+      operationId: check
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Payload"
+      responses:
+        "200":
+          description: OK
+components:
+  schemas:
+    Payload:
+      type: object
+      properties:
+        structs:
+          type: array
+          uniqueItems: true
+          items:
+            $ref: "#/components/schemas/Item"
+        maps:
+          type: array
+          uniqueItems: true
+          items:
+            type: object
+            additionalProperties: {}
+        sums:
+          type: array
+          uniqueItems: true
+          items:
+            $ref: "#/components/schemas/Sum"
+        aliases:
+          type: array
+          uniqueItems: true
+          items:
+            $ref: "#/components/schemas/Strings"
+        arrays:
+          type: array
+          uniqueItems: true
+          items:
+            type: array
+            items:
+              type: integer
+        anys:
+          type: array
+          uniqueItems: true
+          items: {}
+        nodes:
+          type: array
+          uniqueItems: true
+          items:
+            $ref: "#/components/schemas/Node"
+    Item:
+      type: object
+      properties:
+        name:
+          type: string
+        tags:
+          $ref: "#/components/schemas/Strings"
+        optTags:
+          type: array
+          items:
+            type: string
+        labels:
+          type: object
+          additionalProperties:
+            type: array
+            items:
+              type: string
+        children:
+          type: object
+          additionalProperties:
+            $ref: "#/components/schemas/Child"
+        bytes:
+          type: string
+          format: byte
+    Child:
+      type: object
+      properties:
+        values:
+          type: array
+          items:
+            type: integer
+    Strings:
+      type: array
+      items:
+        type: string
+    Sum:
+      oneOf:
+        - type: string
+        - $ref: "#/components/schemas/Child"
+    Node:
+      type: object
+      properties:
+        value:
+          type: string
+        next:
+          $ref: "#/components/schemas/Node"

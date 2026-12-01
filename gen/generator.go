@@ -38,8 +38,8 @@ type Generator struct {
 	webhookRouter     WebhookRouter
 	router            Router
 	imports           map[string]string
-	equalitySpecs     []*ir.EqualityMethodSpec // Types requiring Equal() methods for uniqueItems validation
-	spec              *EmbeddedSpec            // OpenAPI document to embed, nil if "server/spec" is disabled
+	equality          *equalityGen  // Equal and Hash generator for complex uniqueItems validation, nil if not needed
+	spec              *EmbeddedSpec // OpenAPI document to embed, nil if "server/spec" is disabled
 
 	features    FeatureSet      // resolved feature set, built once in NewGenerator
 	initialisms bool            // NamingCamelInitialisms feature: apply initialism rules to camelCase identifiers

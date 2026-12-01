@@ -199,12 +199,7 @@ See `jira-subset.yaml` - minimal JIRA API v3 subset:
 - Hash/Equal consistency
 - Minimal items
 
-### Suite 4: Golden File Tests (4 tests)
-- Equal() generation stability
-- Hash() generation stability
-- Regression prevention
-
-### Suite 5: JIRA Subset Tests (4 tests)
+### Suite 4: JIRA Subset Tests (4 tests)
 - Real-world JIRA patterns
 - Multiple uniqueItems arrays
 - Complete request validation
@@ -251,10 +246,8 @@ type DepthLimitError struct {
 ## Implementation Files
 
 ### Core Generation
-- `gen/ir/equality.go` - IR types for equality specs
-- `gen/gen_equality_detect.go` - Type collection and traversal
-- `gen/gen_equality.go` - Equal() and Hash() generation
-- `gen/gen_validators_unique.go` - validateUnique() generation
+- `gen/ir/equality.go` - Comparability detection
+- `gen/gen_equality.go` - Type collection, Equal(), Hash() and validateUnique() generation
 - `gen/_template/validators.tmpl` - Integration into validation
 
 ### Validation
@@ -264,14 +257,14 @@ type DepthLimitError struct {
 - `generated/` - Basic tests with 2-level nesting
 - `generated-depth-limit/` - 12-level nesting tests
 - `generated-integration/` - All field types combined
-- `generated-golden/` - Regression tests
 - `generated-jira/` - Real-world JIRA patterns
 
 ## Limitations
 
 1. **Depth Limit**: Default maximum depth is 10 to prevent stack overflow
 2. **Hash Collisions**: Possible but rare; resolved by Equal() verification
-3. **Performance**: O(n) for typical cases, worst-case O(n²) if all items hash to same value (extremely unlikely with FNV-1a)
+3. **Maps**: Hash() includes only the map length, since iteration order is random
+4. **Performance**: O(n) for typical cases, worst-case O(n²) if all items hash to same value (extremely unlikely with FNV-1a)
 
 ## Future Improvements
 
