@@ -4,6 +4,7 @@ package api
 
 import (
 	"context"
+	"io"
 	"net/url"
 	"strings"
 	"time"
@@ -16,7 +17,7 @@ import (
 	"go.opentelemetry.io/otel/attribute"
 	"go.opentelemetry.io/otel/codes"
 	"go.opentelemetry.io/otel/metric"
-	semconv "go.opentelemetry.io/otel/semconv/v1.37.0"
+	semconv "go.opentelemetry.io/otel/semconv/v1.39.0"
 	"go.opentelemetry.io/otel/trace"
 )
 
@@ -29,15 +30,15 @@ func trimTrailingSlashes(u *url.URL) {
 type Invoker interface {
 	// UpdateWorkflowMapping invokes updateWorkflowMapping operation.
 	//
-	// Sets workflow mappings for a workflow scheme. Uses uniqueItems
-	// on array of IssueTypesWorkflowMapping objects.
+	// Sets workflow mappings for a workflow scheme. Uses uniqueItems on array of IssueTypesWorkflowMapping
+	// objects.
 	//
 	// PUT /workflowscheme/{id}/workflow
 	UpdateWorkflowMapping(ctx context.Context, request *WorkflowSchemeAssociations, params UpdateWorkflowMappingParams) (UpdateWorkflowMappingRes, error)
 	// UpdateWorkflowTransitionRules invokes updateWorkflowTransitionRules operation.
 	//
-	// Updates workflow transition rules. This operation was previously blocked
-	// because it uses uniqueItems on an array of complex WorkflowTransitionRule objects.
+	// Updates workflow transition rules. This operation was previously blocked because it uses uniqueItems
+	// on an array of complex WorkflowTransitionRule objects.
 	//
 	// PUT /workflow/transitions/rules
 	UpdateWorkflowTransitionRules(ctx context.Context, request *WorkflowTransitionRules) (UpdateWorkflowTransitionRulesRes, error)
@@ -48,10 +49,6 @@ type Client struct {
 	serverURL *url.URL
 	baseClient
 }
-
-var _ Handler = struct {
-	*Client
-}{}
 
 // NewClient initializes new Client defined by OAS.
 func NewClient(serverURL string, opts ...ClientOption) (*Client, error) {
@@ -88,8 +85,8 @@ func (c *Client) requestURL(ctx context.Context) *url.URL {
 
 // UpdateWorkflowMapping invokes updateWorkflowMapping operation.
 //
-// Sets workflow mappings for a workflow scheme. Uses uniqueItems
-// on array of IssueTypesWorkflowMapping objects.
+// Sets workflow mappings for a workflow scheme. Uses uniqueItems on array of IssueTypesWorkflowMapping
+// objects.
 //
 // PUT /workflowscheme/{id}/workflow
 func (c *Client) UpdateWorkflowMapping(ctx context.Context, request *WorkflowSchemeAssociations, params UpdateWorkflowMappingParams) (UpdateWorkflowMappingRes, error) {
@@ -171,7 +168,14 @@ func (c *Client) sendUpdateWorkflowMapping(ctx context.Context, request *Workflo
 	if err != nil {
 		return res, errors.Wrap(err, "do request")
 	}
-	defer resp.Body.Close()
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
 
 	stage = "DecodeResponse"
 	result, err := decodeUpdateWorkflowMappingResponse(resp)
@@ -184,8 +188,8 @@ func (c *Client) sendUpdateWorkflowMapping(ctx context.Context, request *Workflo
 
 // UpdateWorkflowTransitionRules invokes updateWorkflowTransitionRules operation.
 //
-// Updates workflow transition rules. This operation was previously blocked
-// because it uses uniqueItems on an array of complex WorkflowTransitionRule objects.
+// Updates workflow transition rules. This operation was previously blocked because it uses uniqueItems
+// on an array of complex WorkflowTransitionRule objects.
 //
 // PUT /workflow/transitions/rules
 func (c *Client) UpdateWorkflowTransitionRules(ctx context.Context, request *WorkflowTransitionRules) (UpdateWorkflowTransitionRulesRes, error) {
@@ -248,7 +252,14 @@ func (c *Client) sendUpdateWorkflowTransitionRules(ctx context.Context, request 
 	if err != nil {
 		return res, errors.Wrap(err, "do request")
 	}
-	defer resp.Body.Close()
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
 
 	stage = "DecodeResponse"
 	result, err := decodeUpdateWorkflowTransitionRulesResponse(resp)

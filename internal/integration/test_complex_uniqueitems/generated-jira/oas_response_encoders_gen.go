@@ -7,7 +7,6 @@ import (
 
 	"github.com/go-faster/errors"
 	"github.com/go-faster/jx"
-	"go.opentelemetry.io/otel/codes"
 	"go.opentelemetry.io/otel/trace"
 )
 
@@ -16,7 +15,6 @@ func encodeUpdateWorkflowMappingResponse(response UpdateWorkflowMappingRes, w ht
 	case *WorkflowScheme:
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
-		span.SetStatus(codes.Ok, http.StatusText(200))
 
 		e := new(jx.Encoder)
 		response.Encode(e)
@@ -28,7 +26,6 @@ func encodeUpdateWorkflowMappingResponse(response UpdateWorkflowMappingRes, w ht
 
 	case *UpdateWorkflowMappingBadRequest:
 		w.WriteHeader(400)
-		span.SetStatus(codes.Error, http.StatusText(400))
 
 		return nil
 
@@ -42,7 +39,6 @@ func encodeUpdateWorkflowTransitionRulesResponse(response UpdateWorkflowTransiti
 	case *WorkflowTransitionRulesUpdate:
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
-		span.SetStatus(codes.Ok, http.StatusText(200))
 
 		e := new(jx.Encoder)
 		response.Encode(e)
@@ -54,7 +50,6 @@ func encodeUpdateWorkflowTransitionRulesResponse(response UpdateWorkflowTransiti
 
 	case *UpdateWorkflowTransitionRulesBadRequest:
 		w.WriteHeader(400)
-		span.SetStatus(codes.Error, http.StatusText(400))
 
 		return nil
 
