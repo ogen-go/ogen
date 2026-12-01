@@ -1,0 +1,41 @@
+openapi: 3.0.3
+info:
+  title: Inline type name conflicts
+  version: 1.0.0
+paths:
+  /device:
+    get:
+      operationId: getDevice
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/device'
+components:
+  schemas:
+    device:
+      type: object
+      required: [type, channels]
+      properties:
+        type:
+          $ref: '#/components/schemas/device_type'
+        ap_type:
+          $ref: '#/components/schemas/device_type_ap'
+        # Inline schema is named DeviceChannels, like the component below.
+        channels:
+          type: object
+          additionalProperties:
+            $ref: '#/components/schemas/device_channels'
+    device_channels:
+      type: array
+      items:
+        type: integer
+    device_type:
+      type: string
+      enum: [ap, switch]
+    # Conflicts with DeviceTypeAp constant of device_type enum.
+    device_type_ap:
+      type: string
+      enum: [ap]

@@ -45,6 +45,7 @@ type Generator struct {
 	initialisms bool            // NamingCamelInitialisms feature: apply initialism rules to camelCase identifiers
 	rules       *naming.Ruleset // custom initialism ruleset, nil means package default
 	stdUUID     bool            // FormatStdlibUUID feature: use the standard library uuid.UUID
+	schemaNames map[string]struct{}
 
 	log *zap.Logger
 }
@@ -172,6 +173,11 @@ func NewGenerator(spec *ogen.Spec, opts Options) (*Generator, error) {
 		}
 	}
 
+	g.schemaNames, err = g.componentSchemaNames(api)
+	if err != nil {
+		return nil, errors.Wrap(err, "component schema names")
+	}
+
 	if err := g.makeIR(api); err != nil {
 		return nil, errors.Wrap(err, "make ir")
 	}
@@ -197,7 +203,7 @@ func (g *Generator) makeIR(api *openapi.API) error {
 	if g.features.Has(SchemaEmbedStructAliases) {
 		g.embedStructAliases()
 	}
-	resolveSumTypeNames(g.tstorage.types)
+	resolveNames(g.tstorage.types)
 
 	// Collect types that need Equal() and Hash() methods for complex uniqueItems validation
 	g.collectEqualitySpecs()
@@ -461,4 +467,27 @@ func (g *Generator) Webhooks() []*ir.Operation {
 // API returns api schema.
 func (g *Generator) API() *openapi.API {
 	return g.api
+}
+
+// componentSchemaNames returns type names of component schemas.
+func (g *Generator) componentSchemaNames(api *openapi.API) (map[string]struct{}, error) {
+	names := map[string]struct{}{}
+	if api.Components == nil {
+		return names, nil
+	}
+	for key, s := range api.Components.Schemas {
+		if s != nil && s.XOgenName != "" {
+			names[s.XOgenName] = struct{}{}
+			continue
+		}
+		name, err := g.namer().pascal(key)
+		if err != nil {
+			return nil, errors.Wrapf(err, "schema %q", key)
+		}
+		if len(name) > 0 && name[0] >= '0' && name[0] <= '9' {
+			name = "R" + name
+		}
+		names[name] = struct{}{}
+	}
+	return names, nil
 }
