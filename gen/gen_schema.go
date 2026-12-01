@@ -63,6 +63,7 @@ func (g *Generator) generateSchema(
 	gen.initialisms = g.initialisms
 	gen.rules = g.rules
 	gen.stdUUID = g.stdUUID
+	gen.schemaNames = g.schemaNames
 	if o := override; o != nil {
 		if n := o.nameRef; n != nil {
 			prev := gen.nameRef
@@ -188,7 +189,7 @@ func GenerateSchema(schema *jsonschema.Schema, fs FileSystem, opts GenerateSchem
 			}
 		}
 	}
-	resolveSumTypeNames(types)
+	resolveNames(types)
 
 	w := &writer{
 		fs: fs,

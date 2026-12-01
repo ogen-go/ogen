@@ -6,6 +6,7 @@ import (
 	"path"
 	"slices"
 	"sort"
+	"strconv"
 	"strings"
 
 	"github.com/go-faster/errors"
@@ -37,6 +38,9 @@ type schemaGen struct {
 	initialisms bool            // NamingCamelInitialisms feature: apply initialism rules to camelCase identifiers
 	rules       *naming.Ruleset // custom initialism ruleset, nil means package default
 	stdUUID     bool            // FormatStdlibUUID feature: use the standard library uuid.UUID
+	// schemaNames is a set of component schema type names, inlined types
+	// must not use them.
+	schemaNames map[string]struct{}
 
 	log *zap.Logger
 }
@@ -188,6 +192,9 @@ func (g *schemaGen) generate2(name string, schema *jsonschema.Schema) (ret *ir.T
 		name = n
 	} else if len(name) > 0 && name[0] >= '0' && name[0] <= '9' {
 		name = "R" + name
+	}
+	if schema.Ref.IsZero() && schema.XOgenName == "" {
+		name = g.inlineName(name)
 	}
 
 	if schema.XOgenType != "" {
@@ -1032,5 +1039,24 @@ func (g *schemaGen) inferTypeFromValue(v any, schema *jsonschema.Schema) *ir.Typ
 		return ir.Any(schema)
 	default:
 		return ir.Any(schema)
+	}
+}
+
+// inlineName returns a name for inlined type that does not conflict
+// with component schema type names.
+//
+// For example, inlined schema of property "disallowed_channels" of schema
+// "const_device_ap" is named "ConstDeviceApDisallowedChannels", which
+// is the name of "const_device_ap_disallowed_channels" component.
+func (g *schemaGen) inlineName(name string) string {
+	if _, ok := g.schemaNames[name]; !ok {
+		return name
+	}
+	candidate := name + "Inline"
+	for i := 2; ; i++ {
+		if _, ok := g.schemaNames[candidate]; !ok {
+			return candidate
+		}
+		candidate = name + "Inline" + strconv.Itoa(i)
 	}
 }
