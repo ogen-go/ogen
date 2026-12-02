@@ -15,7 +15,7 @@ import (
 	"go.opentelemetry.io/otel/attribute"
 	"go.opentelemetry.io/otel/codes"
 	"go.opentelemetry.io/otel/metric"
-	semconv "go.opentelemetry.io/otel/semconv/v1.37.0"
+	semconv "go.opentelemetry.io/otel/semconv/v1.39.0"
 	"go.opentelemetry.io/otel/trace"
 )
 
@@ -29,13 +29,20 @@ func (c *codeRecorder) WriteHeader(status int) {
 	c.ResponseWriter.WriteHeader(status)
 }
 
+func (c *codeRecorder) Unwrap() http.ResponseWriter {
+	return c.ResponseWriter
+}
+
 // handleUpdateWorkflowMappingRequest handles updateWorkflowMapping operation.
 //
-// Sets workflow mappings for a workflow scheme. Uses uniqueItems
-// on array of IssueTypesWorkflowMapping objects.
+// Sets workflow mappings for a workflow scheme. Uses uniqueItems on array of IssueTypesWorkflowMapping
+// objects.
 //
 // PUT /workflowscheme/{id}/workflow
 func (s *Server) handleUpdateWorkflowMappingRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/workflowscheme/{id}/workflow"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -43,6 +50,8 @@ func (s *Server) handleUpdateWorkflowMappingRequest(args [1]string, argsEscaped 
 		semconv.HTTPRequestMethodKey.String("PUT"),
 		semconv.HTTPRouteKey.String("/workflowscheme/{id}/workflow"),
 	}
+	// Add attributes from config.
+	otelAttrs = append(otelAttrs, s.cfg.Attributes...)
 
 	// Start a span for this request.
 	ctx, span := s.cfg.Tracer.Start(r.Context(), UpdateWorkflowMappingOperation,
@@ -66,7 +75,7 @@ func (s *Server) handleUpdateWorkflowMappingRequest(args [1]string, argsEscaped 
 		if code != 0 {
 			codeAttr := semconv.HTTPResponseStatusCode(code)
 			attrs = append(attrs, codeAttr)
-			span.SetAttributes(codeAttr)
+			span.SetAttributes(attrs...)
 		}
 		attrOpt := metric.WithAttributes(attrs...)
 
@@ -147,7 +156,8 @@ func (s *Server) handleUpdateWorkflowMappingRequest(args [1]string, argsEscaped 
 					In:   "path",
 				}: params.ID,
 			},
-			Raw: r,
+			ParamsStruct: params,
+			Raw:          r,
 		}
 
 		type (
@@ -188,11 +198,14 @@ func (s *Server) handleUpdateWorkflowMappingRequest(args [1]string, argsEscaped 
 
 // handleUpdateWorkflowTransitionRulesRequest handles updateWorkflowTransitionRules operation.
 //
-// Updates workflow transition rules. This operation was previously blocked
-// because it uses uniqueItems on an array of complex WorkflowTransitionRule objects.
+// Updates workflow transition rules. This operation was previously blocked because it uses uniqueItems
+// on an array of complex WorkflowTransitionRule objects.
 //
 // PUT /workflow/transitions/rules
 func (s *Server) handleUpdateWorkflowTransitionRulesRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
+	// Set the matched route, so that instrumentation like otelhttp can use it
+	// as http.route.
+	r.Pattern = "/workflow/transitions/rules"
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
@@ -200,6 +213,8 @@ func (s *Server) handleUpdateWorkflowTransitionRulesRequest(args [0]string, args
 		semconv.HTTPRequestMethodKey.String("PUT"),
 		semconv.HTTPRouteKey.String("/workflow/transitions/rules"),
 	}
+	// Add attributes from config.
+	otelAttrs = append(otelAttrs, s.cfg.Attributes...)
 
 	// Start a span for this request.
 	ctx, span := s.cfg.Tracer.Start(r.Context(), UpdateWorkflowTransitionRulesOperation,
@@ -223,7 +238,7 @@ func (s *Server) handleUpdateWorkflowTransitionRulesRequest(args [0]string, args
 		if code != 0 {
 			codeAttr := semconv.HTTPResponseStatusCode(code)
 			attrs = append(attrs, codeAttr)
-			span.SetAttributes(codeAttr)
+			span.SetAttributes(attrs...)
 		}
 		attrOpt := metric.WithAttributes(attrs...)
 
@@ -289,6 +304,7 @@ func (s *Server) handleUpdateWorkflowTransitionRulesRequest(args [0]string, args
 			Body:             request,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
+			ParamsStruct:     nil,
 			Raw:              r,
 		}
 

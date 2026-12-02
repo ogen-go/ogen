@@ -438,14 +438,13 @@ func (g *Generator) WriteSource(fs FileSystem, pkgName string) error {
 		generate(fileName, t.name)
 	}
 
-	// Generate Equal() and Hash() methods for complex uniqueItems validation
-	if len(g.equalitySpecs) > 0 {
+	// Generate Equal and Hash code for complex uniqueItems validation.
+	if e := g.equality; e != nil {
 		grp.Go(func() error {
-			return g.generateEqualityMethodsWithFS(fs, pkgName)
-		})
-		// Generate validateUnique[TypeName]() functions for runtime validation
-		grp.Go(func() error {
-			return g.generateUniqueValidators(fs, pkgName)
+			if err := e.generate(fs, pkgName); err != nil {
+				return errors.Wrap(err, "generate equality")
+			}
+			return nil
 		})
 	}
 

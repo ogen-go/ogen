@@ -10,15 +10,15 @@ import (
 type Handler interface {
 	// UpdateWorkflowMapping implements updateWorkflowMapping operation.
 	//
-	// Sets workflow mappings for a workflow scheme. Uses uniqueItems
-	// on array of IssueTypesWorkflowMapping objects.
+	// Sets workflow mappings for a workflow scheme. Uses uniqueItems on array of IssueTypesWorkflowMapping
+	// objects.
 	//
 	// PUT /workflowscheme/{id}/workflow
 	UpdateWorkflowMapping(ctx context.Context, req *WorkflowSchemeAssociations, params UpdateWorkflowMappingParams) (UpdateWorkflowMappingRes, error)
 	// UpdateWorkflowTransitionRules implements updateWorkflowTransitionRules operation.
 	//
-	// Updates workflow transition rules. This operation was previously blocked
-	// because it uses uniqueItems on an array of complex WorkflowTransitionRule objects.
+	// Updates workflow transition rules. This operation was previously blocked because it uses uniqueItems
+	// on an array of complex WorkflowTransitionRule objects.
 	//
 	// PUT /workflow/transitions/rules
 	UpdateWorkflowTransitionRules(ctx context.Context, req *WorkflowTransitionRules) (UpdateWorkflowTransitionRulesRes, error)

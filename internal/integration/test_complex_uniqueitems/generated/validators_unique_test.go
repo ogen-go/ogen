@@ -260,25 +260,3 @@ func TestValidateUniqueWorkflowStatus_CollisionResolution(t *testing.T) {
 		t.Errorf("Expected indices [0, 100], got %v", dupErr.Indices)
 	}
 }
-
-// Test that StatusProperties validation also works
-func TestValidateUniqueStatusProperties_Basic(t *testing.T) {
-	items := []StatusProperties{
-		{Color: NewOptString("red"), IsDefault: NewOptBool(true)},
-		{Color: NewOptString("red"), IsDefault: NewOptBool(true)}, // Duplicate
-	}
-
-	err := validateUniqueStatusProperties(items)
-	if err == nil {
-		t.Fatal("Expected DuplicateItemsError, got nil")
-	}
-
-	dupErr, ok := err.(*validate.DuplicateItemsError)
-	if !ok {
-		t.Fatalf("Expected *validate.DuplicateItemsError, got %T", err)
-	}
-
-	if dupErr.Indices[0] != 0 || dupErr.Indices[1] != 1 {
-		t.Errorf("Expected indices [0, 1], got %v", dupErr.Indices)
-	}
-}

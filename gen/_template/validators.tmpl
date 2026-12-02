@@ -61,14 +61,14 @@
 			return errors.Wrap(err, "array")
 		}
 		{{- if $v.UniqueItems }}
-			{{- if $t.Item.IsStruct }}
-		if err := validateUnique{{ $t.Item.Name }}({{ $.Var }}); err != nil {
-			return errors.Wrap(err, "array")
-		}
-			{{- else if $t.Item.IsMAC }}
+			{{- if $t.Item.IsMAC }}
 		if err := validate.UniqueItemsFunc({{ $.Var }}, func(a, b {{ $t.Item.Go }}) bool {
 			{{- template "validate/mac_equal" $t.Item }}
 		}); err != nil {
+			return errors.Wrap(err, "array")
+		}
+			{{- else if $t.Item.NeedsUniqueValidator }}
+		if err := validateUnique{{ $t.Item.EqualityName }}({{ $.Var }}); err != nil {
 			return errors.Wrap(err, "array")
 		}
 			{{- else }}

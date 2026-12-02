@@ -15,8 +15,8 @@ var _ Handler = UnimplementedHandler{}
 
 // UpdateWorkflowMapping implements updateWorkflowMapping operation.
 //
-// Sets workflow mappings for a workflow scheme. Uses uniqueItems
-// on array of IssueTypesWorkflowMapping objects.
+// Sets workflow mappings for a workflow scheme. Uses uniqueItems on array of IssueTypesWorkflowMapping
+// objects.
 //
 // PUT /workflowscheme/{id}/workflow
 func (UnimplementedHandler) UpdateWorkflowMapping(ctx context.Context, req *WorkflowSchemeAssociations, params UpdateWorkflowMappingParams) (r UpdateWorkflowMappingRes, _ error) {
@@ -25,8 +25,8 @@ func (UnimplementedHandler) UpdateWorkflowMapping(ctx context.Context, req *Work
 
 // UpdateWorkflowTransitionRules implements updateWorkflowTransitionRules operation.
 //
-// Updates workflow transition rules. This operation was previously blocked
-// because it uses uniqueItems on an array of complex WorkflowTransitionRule objects.
+// Updates workflow transition rules. This operation was previously blocked because it uses uniqueItems
+// on an array of complex WorkflowTransitionRule objects.
 //
 // PUT /workflow/transitions/rules
 func (UnimplementedHandler) UpdateWorkflowTransitionRules(ctx context.Context, req *WorkflowTransitionRules) (r UpdateWorkflowTransitionRulesRes, _ error) {

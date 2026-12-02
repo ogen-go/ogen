@@ -73,6 +73,12 @@ package integration
 //go:generate go run ../../cmd/ogen -v --clean --target test_issue1495 ../../_testdata/positive/issue1495.yml
 //go:generate go run ../../cmd/ogen -v --clean --target test_raw_response ../../_testdata/positive/raw_response.yml
 //go:generate go run ../../cmd/ogen -v --clean --target test_non_primitive_enum ../../_testdata/positive/non_primitive_enum.json
+//go:generate go run ../../cmd/ogen -v --clean --target test_complex_uniqueitems/generated ../../_testdata/examples/complex-uniqueitems/workflow-status.yaml
+//go:generate go run ../../cmd/ogen -v --clean --target test_complex_uniqueitems/generated-deep ../../_testdata/examples/complex-uniqueitems/workflow-deep.yaml
+//go:generate go run ../../cmd/ogen -v --clean --target test_complex_uniqueitems/generated-depth-limit ../../_testdata/examples/complex-uniqueitems/depth-limit-test.yaml
+//go:generate go run ../../cmd/ogen -v --clean --target test_complex_uniqueitems/generated-integration ../../_testdata/examples/complex-uniqueitems/all-field-types.yaml
+//go:generate go run ../../cmd/ogen -v --clean --target test_complex_uniqueitems/generated-jira ../../_testdata/examples/complex-uniqueitems/jira-subset.yaml
+//go:generate go run ../../cmd/ogen -v --clean --target test_unique_items_complex ../../_testdata/positive/unique_items_complex.yml
 //go:generate go run ../../cmd/ogen -v --clean --target test_nullable_anyof_params ../../_testdata/positive/nullable_anyof_params.json
 //go:generate go run ../../cmd/ogen -v --clean --target test_alias_array_defaults ../../_testdata/positive/alias_array_defaults.yml
 //go:generate go run ../../cmd/ogen -v --clean --target test_required_nullable_recursive ../../_testdata/positive/required_nullable_recursive.yml
