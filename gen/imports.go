@@ -35,7 +35,6 @@ func defaultImports() map[string]string {
 		"go.opentelemetry.io/otel/metric":          "",
 		"go.opentelemetry.io/otel/semconv/v1.39.0": "semconv",
 		"go.opentelemetry.io/otel/trace":           "",
-		"go.uber.org/multierr":                     "",
 
 		"github.com/ogen-go/ogen/conv":       "",
 		"github.com/ogen-go/ogen/http":       "ht",
