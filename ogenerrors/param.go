@@ -6,7 +6,7 @@ import (
 
 	"github.com/go-faster/errors"
 
-	"github.com/ogen-go/ogen/openapi"
+	"github.com/ogen-go/ogen/paramloc"
 )
 
 // DecodeParamsError reports that error caused by params decoder.
@@ -44,7 +44,7 @@ func (d *DecodeParamsError) Error() string {
 // DecodeParamError reports that error caused by parameter decoder.
 type DecodeParamError struct {
 	Name string
-	In   openapi.ParameterLocation
+	In   paramloc.Location
 	Err  error
 }
 
