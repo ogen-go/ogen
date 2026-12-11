@@ -82,10 +82,9 @@ func (s *{{ if $op.WebhookInfo }}Webhook{{ end }}Server) decode{{ $op.Name }}Req
 		{{- if $media.JSONStreaming }}
 		d := jx.Decode(r.Body, -1)
         {{- else }}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
