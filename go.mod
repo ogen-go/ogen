@@ -6,7 +6,6 @@ require (
 	github.com/davecgh/go-spew v1.1.1
 	github.com/dlclark/regexp2/v2 v2.14.0
 	github.com/fatih/color v1.19.0
-	github.com/ghodss/yaml v1.0.0
 	github.com/go-faster/errors v0.8.0
 	github.com/go-faster/jx v1.2.0
 	github.com/go-faster/yaml v0.4.6
@@ -44,5 +43,4 @@ require (
 	go.opentelemetry.io/otel/log v1.48.0 // indirect
 	go.yaml.in/yaml/v3 v3.0.6 // indirect
 	golang.org/x/sys v0.50.0 // indirect
-	gopkg.in/yaml.v2 v2.4.0 // indirect
 )
