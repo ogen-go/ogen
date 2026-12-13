@@ -3,7 +3,12 @@
 package api
 
 import (
+	"fmt"
+
+	"github.com/go-faster/errors"
 	"github.com/go-faster/jx"
+	"github.com/ogen-go/ogen/json"
+	"github.com/ogen-go/ogen/validate"
 
 	std "encoding/json"
 	"testing"
@@ -34,4 +39,62 @@ func TestGetExampleOKMeta_EncodeDecode(t *testing.T) {
 
 	var typ2 GetExampleOKMeta
 	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+
+func TestOptGetExampleOKMeta_Examples(t *testing.T) {
+
+	for i, tc := range []struct {
+		Input string
+	}{
+		{Input: "null"},
+	} {
+		tc := tc
+		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
+			var typ OptGetExampleOKMeta
+
+			if err := typ.Decode(jx.DecodeStr(tc.Input)); err != nil {
+				if validateErr, ok := errors.Into[*validate.Error](err); ok {
+					t.Skipf("Validation error: %v", validateErr)
+					return
+				}
+				require.NoErrorf(t, err, "Input: %s", tc.Input)
+			}
+
+			e := jx.Encoder{}
+			typ.Encode(&e)
+			require.True(t, std.Valid(e.Bytes()), "Encoded: %s", e.Bytes())
+
+			var typ2 OptGetExampleOKMeta
+			require.NoError(t, typ2.Decode(jx.DecodeBytes(e.Bytes())))
+		})
+	}
+}
+
+func TestOptNilDateTime_Examples(t *testing.T) {
+
+	for i, tc := range []struct {
+		Input string
+	}{
+		{Input: "null"},
+	} {
+		tc := tc
+		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
+			var typ OptNilDateTime
+
+			if err := typ.Decode(jx.DecodeStr(tc.Input), json.DecodeDateTime); err != nil {
+				if validateErr, ok := errors.Into[*validate.Error](err); ok {
+					t.Skipf("Validation error: %v", validateErr)
+					return
+				}
+				require.NoErrorf(t, err, "Input: %s", tc.Input)
+			}
+
+			e := jx.Encoder{}
+			typ.Encode(&e, json.EncodeDateTime)
+			require.True(t, std.Valid(e.Bytes()), "Encoded: %s", e.Bytes())
+
+			var typ2 OptNilDateTime
+			require.NoError(t, typ2.Decode(jx.DecodeBytes(e.Bytes()), json.DecodeDateTime))
+		})
+	}
 }

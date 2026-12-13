@@ -20,3 +20,8 @@ paths:
                     type: object
                     nullable: true
                     example: null
+                  timestamp:
+                    type: string
+                    format: date-time
+                    nullable: true
+                    example: null

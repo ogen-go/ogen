@@ -9,6 +9,11 @@ func (s *GetExampleOK) SetFake() {
 			s.Meta.SetFake()
 		}
 	}
+	{
+		{
+			s.Timestamp.SetFake()
+		}
+	}
 }
 
 // SetFake set fake values.
@@ -22,4 +27,10 @@ func (s *OptGetExampleOKMeta) SetFake() {
 		elem = nil
 	}
 	s.SetTo(elem)
+}
+
+// SetFake set fake values.
+func (s *OptNilDateTime) SetFake() {
+	s.Null = true
+	s.Set = true
 }

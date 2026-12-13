@@ -9,35 +9,57 @@ import (
 )
 
 func TestExamplesJSONNull(t *testing.T) {
-	nullableObjectSchema := &jsonschema.Schema{
+	schema := &jsonschema.Schema{
 		Type:     jsonschema.Object,
 		Nullable: true,
-		Examples: []jsonschema.Example{jsonschema.Example(`null`)},
+		Examples: []jsonschema.Example{jsonschema.Example(" \nnull\t"), jsonschema.Example(`{}`)},
+	}
+	base := &Type{Kind: KindStruct, Schema: schema}
+	nullablePointer := Pointer(base, NilNull)
+	optionalPointer := Pointer(base, NilOptional)
+	nullable := Generic("Object", base, GenericVariant{Nullable: true})
+	optionalNullable := Generic("Object", nullablePointer, GenericVariant{Optional: true})
+	optional := Generic("Object", base, GenericVariant{Optional: true})
+	alias := Alias("Object", base)
+	fieldSum := &Type{Kind: KindSum, Schema: schema, SumSpec: SumSpec{Discriminator: "type"}}
+	nullSum := &Type{
+		Kind:    KindSum,
+		Schema:  schema,
+		SumSpec: SumSpec{TypeDiscriminator: true},
+		SumOf:   []*Type{base, Primitive(Null, nil)},
 	}
 
-	baseStruct := &Type{
-		Kind:   KindStruct,
-		Schema: nullableObjectSchema,
+	tests := []struct {
+		name string
+		typ  *Type
+		want []string
+	}{
+		{"base", base, []string{`{}`}},
+		{"nullable", nullable, []string{" \nnull\t"}},
+		{"optional nullable", optionalNullable, []string{" \nnull\t"}},
+		{"optional", optional, nil},
+		{"nullable pointer", nullablePointer, []string{" \nnull\t"}},
+		{"optional pointer", optionalPointer, nil},
+		{"alias", alias, nil},
+		{"field discriminator", fieldSum, []string{`{}`}},
+		{"null sum", nullSum, []string{" \nnull\t", `{}`}},
 	}
-	require.Empty(t, baseStruct.Examples())
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			require.Equal(t, tt.want, tt.typ.Examples())
+		})
+	}
+}
 
-	nullableStruct := Generic("Object", baseStruct, GenericVariant{Nullable: true})
-	require.Equal(t, []string{"null"}, nullableStruct.Examples())
-
-	optionalStruct := Generic("Object", baseStruct, GenericVariant{Optional: true})
-	require.Empty(t, optionalStruct.Examples())
-
-	nullablePrimitiveSchema := &jsonschema.Schema{
+func TestExamplesNullablePrimitive(t *testing.T) {
+	schema := &jsonschema.Schema{
 		Type:     jsonschema.String,
 		Nullable: true,
-		Examples: []jsonschema.Example{jsonschema.Example(`null`)},
+		Examples: []jsonschema.Example{jsonschema.Example(`null`), jsonschema.Example(`"value"`)},
 	}
-	basePrimitive := Primitive(String, nullablePrimitiveSchema)
-	require.Empty(t, basePrimitive.Examples())
+	base := Primitive(String, schema)
+	nullable := Generic("String", base, GenericVariant{Nullable: true})
 
-	nullablePrimitive := Generic("String", basePrimitive, GenericVariant{Nullable: true})
-	require.Equal(t, []string{"null"}, nullablePrimitive.Examples())
-
-	nullablePointer := Pointer(baseStruct, NilOptional)
-	require.Equal(t, []string{"null"}, nullablePointer.Examples())
+	require.Equal(t, []string{`"value"`}, base.Examples())
+	require.Equal(t, []string{`null`}, nullable.Examples())
 }
