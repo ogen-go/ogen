@@ -1,0 +1,22 @@
+openapi: 3.0.3
+info:
+  title: ogen issue 1843
+  description: |
+    A nullable object with a null example must generate a passing example test.
+  version: 1.0.0
+paths:
+  /:
+    get:
+      operationId: getExample
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  meta:
+                    type: object
+                    nullable: true
+                    example: null
