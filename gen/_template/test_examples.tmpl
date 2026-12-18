@@ -50,7 +50,7 @@ func Test{{ $typ.Go }}_Examples(t *testing.T) {
 			typ = make({{ $typ.Go }})
 			{{- end }}{{- end }}
 
-			if err := typ.Decode(jx.DecodeStr(tc.Input)); err != nil {
+			if err := typ.Decode(jx.DecodeStr(tc.Input){{ if and $typ.IsGeneric $typ.GenericOf.Format }}{{ if $typ.GenericOf.JSON.TimeFormat }}, json.NewTimeDecoder({{ $typ.GenericOf.JSON.TimeFormat }}){{ else }}, json.Decode{{ $typ.GenericOf.JSON.Decoder }}{{ end }}{{ end }}); err != nil {
 				if validateErr, ok := errors.Into[*validate.Error](err); ok {
 					t.Skipf("Validation error: %v", validateErr)
 					return
@@ -59,14 +59,14 @@ func Test{{ $typ.Go }}_Examples(t *testing.T) {
 			}
 
 			e := jx.Encoder{}
-			typ.Encode(&e)
+			typ.Encode(&e{{ if and $typ.IsGeneric $typ.GenericOf.Format }}{{ if $typ.GenericOf.JSON.TimeFormat }}, json.NewTimeEncoder({{ $typ.GenericOf.JSON.TimeFormat }}){{ else }}, json.Encode{{ $typ.GenericOf.JSON.Encoder }}{{ end }}{{ end }})
 			require.True(t, std.Valid(e.Bytes()), "Encoded: %s", e.Bytes())
 
 			var typ2 {{ $typ.Go }}
 			{{- if $typ.IsMap }}{{- if not $typ.Fields }}
 			typ2 = make({{ $typ.Go }})
 			{{- end }}{{- end }}
-			require.NoError(t, typ2.Decode(jx.DecodeBytes(e.Bytes())))
+			require.NoError(t, typ2.Decode(jx.DecodeBytes(e.Bytes()){{ if and $typ.IsGeneric $typ.GenericOf.Format }}{{ if $typ.GenericOf.JSON.TimeFormat }}, json.NewTimeDecoder({{ $typ.GenericOf.JSON.TimeFormat }}){{ else }}, json.Decode{{ $typ.GenericOf.JSON.Decoder }}{{ end }}{{ end }}))
 		})
 	}
 }
