@@ -44,10 +44,9 @@ func (s *Server) decodePatchAdmissionregistrationV1MutatingWebhookConfigurationR
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -84,10 +83,9 @@ func (s *Server) decodePatchAdmissionregistrationV1MutatingWebhookConfigurationR
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -124,10 +122,9 @@ func (s *Server) decodePatchAdmissionregistrationV1MutatingWebhookConfigurationR
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -195,10 +192,9 @@ func (s *Server) decodePatchAdmissionregistrationV1ValidatingWebhookConfiguratio
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -235,10 +231,9 @@ func (s *Server) decodePatchAdmissionregistrationV1ValidatingWebhookConfiguratio
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -275,10 +270,9 @@ func (s *Server) decodePatchAdmissionregistrationV1ValidatingWebhookConfiguratio
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -346,10 +340,9 @@ func (s *Server) decodePatchApiextensionsV1CustomResourceDefinitionRequest(r *ht
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -386,10 +379,9 @@ func (s *Server) decodePatchApiextensionsV1CustomResourceDefinitionRequest(r *ht
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -426,10 +418,9 @@ func (s *Server) decodePatchApiextensionsV1CustomResourceDefinitionRequest(r *ht
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -497,10 +488,9 @@ func (s *Server) decodePatchApiextensionsV1CustomResourceDefinitionStatusRequest
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -537,10 +527,9 @@ func (s *Server) decodePatchApiextensionsV1CustomResourceDefinitionStatusRequest
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -577,10 +566,9 @@ func (s *Server) decodePatchApiextensionsV1CustomResourceDefinitionStatusRequest
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -648,10 +636,9 @@ func (s *Server) decodePatchApiregistrationV1APIServiceRequest(r *http.Request) 
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -688,10 +675,9 @@ func (s *Server) decodePatchApiregistrationV1APIServiceRequest(r *http.Request) 
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -728,10 +714,9 @@ func (s *Server) decodePatchApiregistrationV1APIServiceRequest(r *http.Request) 
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -799,10 +784,9 @@ func (s *Server) decodePatchApiregistrationV1APIServiceStatusRequest(r *http.Req
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -839,10 +823,9 @@ func (s *Server) decodePatchApiregistrationV1APIServiceStatusRequest(r *http.Req
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -879,10 +862,9 @@ func (s *Server) decodePatchApiregistrationV1APIServiceStatusRequest(r *http.Req
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -950,10 +932,9 @@ func (s *Server) decodePatchAppsV1NamespacedControllerRevisionRequest(r *http.Re
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -990,10 +971,9 @@ func (s *Server) decodePatchAppsV1NamespacedControllerRevisionRequest(r *http.Re
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -1030,10 +1010,9 @@ func (s *Server) decodePatchAppsV1NamespacedControllerRevisionRequest(r *http.Re
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -1101,10 +1080,9 @@ func (s *Server) decodePatchAppsV1NamespacedDaemonSetRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -1141,10 +1119,9 @@ func (s *Server) decodePatchAppsV1NamespacedDaemonSetRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -1181,10 +1158,9 @@ func (s *Server) decodePatchAppsV1NamespacedDaemonSetRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -1252,10 +1228,9 @@ func (s *Server) decodePatchAppsV1NamespacedDaemonSetStatusRequest(r *http.Reque
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -1292,10 +1267,9 @@ func (s *Server) decodePatchAppsV1NamespacedDaemonSetStatusRequest(r *http.Reque
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -1332,10 +1306,9 @@ func (s *Server) decodePatchAppsV1NamespacedDaemonSetStatusRequest(r *http.Reque
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -1403,10 +1376,9 @@ func (s *Server) decodePatchAppsV1NamespacedDeploymentRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -1443,10 +1415,9 @@ func (s *Server) decodePatchAppsV1NamespacedDeploymentRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -1483,10 +1454,9 @@ func (s *Server) decodePatchAppsV1NamespacedDeploymentRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -1554,10 +1524,9 @@ func (s *Server) decodePatchAppsV1NamespacedDeploymentScaleRequest(r *http.Reque
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -1594,10 +1563,9 @@ func (s *Server) decodePatchAppsV1NamespacedDeploymentScaleRequest(r *http.Reque
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -1634,10 +1602,9 @@ func (s *Server) decodePatchAppsV1NamespacedDeploymentScaleRequest(r *http.Reque
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -1705,10 +1672,9 @@ func (s *Server) decodePatchAppsV1NamespacedDeploymentStatusRequest(r *http.Requ
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -1745,10 +1711,9 @@ func (s *Server) decodePatchAppsV1NamespacedDeploymentStatusRequest(r *http.Requ
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -1785,10 +1750,9 @@ func (s *Server) decodePatchAppsV1NamespacedDeploymentStatusRequest(r *http.Requ
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -1856,10 +1820,9 @@ func (s *Server) decodePatchAppsV1NamespacedReplicaSetRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -1896,10 +1859,9 @@ func (s *Server) decodePatchAppsV1NamespacedReplicaSetRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -1936,10 +1898,9 @@ func (s *Server) decodePatchAppsV1NamespacedReplicaSetRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -2007,10 +1968,9 @@ func (s *Server) decodePatchAppsV1NamespacedReplicaSetScaleRequest(r *http.Reque
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -2047,10 +2007,9 @@ func (s *Server) decodePatchAppsV1NamespacedReplicaSetScaleRequest(r *http.Reque
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -2087,10 +2046,9 @@ func (s *Server) decodePatchAppsV1NamespacedReplicaSetScaleRequest(r *http.Reque
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -2158,10 +2116,9 @@ func (s *Server) decodePatchAppsV1NamespacedReplicaSetStatusRequest(r *http.Requ
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -2198,10 +2155,9 @@ func (s *Server) decodePatchAppsV1NamespacedReplicaSetStatusRequest(r *http.Requ
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -2238,10 +2194,9 @@ func (s *Server) decodePatchAppsV1NamespacedReplicaSetStatusRequest(r *http.Requ
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -2309,10 +2264,9 @@ func (s *Server) decodePatchAppsV1NamespacedStatefulSetRequest(r *http.Request) 
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -2349,10 +2303,9 @@ func (s *Server) decodePatchAppsV1NamespacedStatefulSetRequest(r *http.Request) 
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -2389,10 +2342,9 @@ func (s *Server) decodePatchAppsV1NamespacedStatefulSetRequest(r *http.Request) 
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -2460,10 +2412,9 @@ func (s *Server) decodePatchAppsV1NamespacedStatefulSetScaleRequest(r *http.Requ
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -2500,10 +2451,9 @@ func (s *Server) decodePatchAppsV1NamespacedStatefulSetScaleRequest(r *http.Requ
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -2540,10 +2490,9 @@ func (s *Server) decodePatchAppsV1NamespacedStatefulSetScaleRequest(r *http.Requ
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -2611,10 +2560,9 @@ func (s *Server) decodePatchAppsV1NamespacedStatefulSetStatusRequest(r *http.Req
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -2651,10 +2599,9 @@ func (s *Server) decodePatchAppsV1NamespacedStatefulSetStatusRequest(r *http.Req
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -2691,10 +2638,9 @@ func (s *Server) decodePatchAppsV1NamespacedStatefulSetStatusRequest(r *http.Req
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -2762,10 +2708,9 @@ func (s *Server) decodePatchAutoscalingV1NamespacedHorizontalPodAutoscalerReques
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -2802,10 +2747,9 @@ func (s *Server) decodePatchAutoscalingV1NamespacedHorizontalPodAutoscalerReques
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -2842,10 +2786,9 @@ func (s *Server) decodePatchAutoscalingV1NamespacedHorizontalPodAutoscalerReques
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -2913,10 +2856,9 @@ func (s *Server) decodePatchAutoscalingV1NamespacedHorizontalPodAutoscalerStatus
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -2953,10 +2895,9 @@ func (s *Server) decodePatchAutoscalingV1NamespacedHorizontalPodAutoscalerStatus
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -2993,10 +2934,9 @@ func (s *Server) decodePatchAutoscalingV1NamespacedHorizontalPodAutoscalerStatus
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -3064,10 +3004,9 @@ func (s *Server) decodePatchAutoscalingV2beta1NamespacedHorizontalPodAutoscalerR
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -3104,10 +3043,9 @@ func (s *Server) decodePatchAutoscalingV2beta1NamespacedHorizontalPodAutoscalerR
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -3144,10 +3082,9 @@ func (s *Server) decodePatchAutoscalingV2beta1NamespacedHorizontalPodAutoscalerR
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -3215,10 +3152,9 @@ func (s *Server) decodePatchAutoscalingV2beta1NamespacedHorizontalPodAutoscalerS
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -3255,10 +3191,9 @@ func (s *Server) decodePatchAutoscalingV2beta1NamespacedHorizontalPodAutoscalerS
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -3295,10 +3230,9 @@ func (s *Server) decodePatchAutoscalingV2beta1NamespacedHorizontalPodAutoscalerS
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -3366,10 +3300,9 @@ func (s *Server) decodePatchAutoscalingV2beta2NamespacedHorizontalPodAutoscalerR
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -3406,10 +3339,9 @@ func (s *Server) decodePatchAutoscalingV2beta2NamespacedHorizontalPodAutoscalerR
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -3446,10 +3378,9 @@ func (s *Server) decodePatchAutoscalingV2beta2NamespacedHorizontalPodAutoscalerR
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -3517,10 +3448,9 @@ func (s *Server) decodePatchAutoscalingV2beta2NamespacedHorizontalPodAutoscalerS
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -3557,10 +3487,9 @@ func (s *Server) decodePatchAutoscalingV2beta2NamespacedHorizontalPodAutoscalerS
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -3597,10 +3526,9 @@ func (s *Server) decodePatchAutoscalingV2beta2NamespacedHorizontalPodAutoscalerS
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -3668,10 +3596,9 @@ func (s *Server) decodePatchBatchV1NamespacedCronJobRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -3708,10 +3635,9 @@ func (s *Server) decodePatchBatchV1NamespacedCronJobRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -3748,10 +3674,9 @@ func (s *Server) decodePatchBatchV1NamespacedCronJobRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -3819,10 +3744,9 @@ func (s *Server) decodePatchBatchV1NamespacedCronJobStatusRequest(r *http.Reques
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -3859,10 +3783,9 @@ func (s *Server) decodePatchBatchV1NamespacedCronJobStatusRequest(r *http.Reques
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -3899,10 +3822,9 @@ func (s *Server) decodePatchBatchV1NamespacedCronJobStatusRequest(r *http.Reques
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -3970,10 +3892,9 @@ func (s *Server) decodePatchBatchV1NamespacedJobRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -4010,10 +3931,9 @@ func (s *Server) decodePatchBatchV1NamespacedJobRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -4050,10 +3970,9 @@ func (s *Server) decodePatchBatchV1NamespacedJobRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -4121,10 +4040,9 @@ func (s *Server) decodePatchBatchV1NamespacedJobStatusRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -4161,10 +4079,9 @@ func (s *Server) decodePatchBatchV1NamespacedJobStatusRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -4201,10 +4118,9 @@ func (s *Server) decodePatchBatchV1NamespacedJobStatusRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -4272,10 +4188,9 @@ func (s *Server) decodePatchBatchV1beta1NamespacedCronJobRequest(r *http.Request
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -4312,10 +4227,9 @@ func (s *Server) decodePatchBatchV1beta1NamespacedCronJobRequest(r *http.Request
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -4352,10 +4266,9 @@ func (s *Server) decodePatchBatchV1beta1NamespacedCronJobRequest(r *http.Request
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -4423,10 +4336,9 @@ func (s *Server) decodePatchBatchV1beta1NamespacedCronJobStatusRequest(r *http.R
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -4463,10 +4375,9 @@ func (s *Server) decodePatchBatchV1beta1NamespacedCronJobStatusRequest(r *http.R
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -4503,10 +4414,9 @@ func (s *Server) decodePatchBatchV1beta1NamespacedCronJobStatusRequest(r *http.R
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -4574,10 +4484,9 @@ func (s *Server) decodePatchCertificatesV1CertificateSigningRequestRequest(r *ht
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -4614,10 +4523,9 @@ func (s *Server) decodePatchCertificatesV1CertificateSigningRequestRequest(r *ht
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -4654,10 +4562,9 @@ func (s *Server) decodePatchCertificatesV1CertificateSigningRequestRequest(r *ht
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -4725,10 +4632,9 @@ func (s *Server) decodePatchCertificatesV1CertificateSigningRequestApprovalReque
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -4765,10 +4671,9 @@ func (s *Server) decodePatchCertificatesV1CertificateSigningRequestApprovalReque
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -4805,10 +4710,9 @@ func (s *Server) decodePatchCertificatesV1CertificateSigningRequestApprovalReque
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -4876,10 +4780,9 @@ func (s *Server) decodePatchCertificatesV1CertificateSigningRequestStatusRequest
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -4916,10 +4819,9 @@ func (s *Server) decodePatchCertificatesV1CertificateSigningRequestStatusRequest
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -4956,10 +4858,9 @@ func (s *Server) decodePatchCertificatesV1CertificateSigningRequestStatusRequest
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -5027,10 +4928,9 @@ func (s *Server) decodePatchCoordinationV1NamespacedLeaseRequest(r *http.Request
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -5067,10 +4967,9 @@ func (s *Server) decodePatchCoordinationV1NamespacedLeaseRequest(r *http.Request
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -5107,10 +5006,9 @@ func (s *Server) decodePatchCoordinationV1NamespacedLeaseRequest(r *http.Request
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -5178,10 +5076,9 @@ func (s *Server) decodePatchCoreV1NamespaceRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -5218,10 +5115,9 @@ func (s *Server) decodePatchCoreV1NamespaceRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -5258,10 +5154,9 @@ func (s *Server) decodePatchCoreV1NamespaceRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -5329,10 +5224,9 @@ func (s *Server) decodePatchCoreV1NamespaceStatusRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -5369,10 +5263,9 @@ func (s *Server) decodePatchCoreV1NamespaceStatusRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -5409,10 +5302,9 @@ func (s *Server) decodePatchCoreV1NamespaceStatusRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -5480,10 +5372,9 @@ func (s *Server) decodePatchCoreV1NamespacedConfigMapRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -5520,10 +5411,9 @@ func (s *Server) decodePatchCoreV1NamespacedConfigMapRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -5560,10 +5450,9 @@ func (s *Server) decodePatchCoreV1NamespacedConfigMapRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -5631,10 +5520,9 @@ func (s *Server) decodePatchCoreV1NamespacedEndpointsRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -5671,10 +5559,9 @@ func (s *Server) decodePatchCoreV1NamespacedEndpointsRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -5711,10 +5598,9 @@ func (s *Server) decodePatchCoreV1NamespacedEndpointsRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -5782,10 +5668,9 @@ func (s *Server) decodePatchCoreV1NamespacedEventRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -5822,10 +5707,9 @@ func (s *Server) decodePatchCoreV1NamespacedEventRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -5862,10 +5746,9 @@ func (s *Server) decodePatchCoreV1NamespacedEventRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -5933,10 +5816,9 @@ func (s *Server) decodePatchCoreV1NamespacedLimitRangeRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -5973,10 +5855,9 @@ func (s *Server) decodePatchCoreV1NamespacedLimitRangeRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -6013,10 +5894,9 @@ func (s *Server) decodePatchCoreV1NamespacedLimitRangeRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -6084,10 +5964,9 @@ func (s *Server) decodePatchCoreV1NamespacedPersistentVolumeClaimRequest(r *http
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -6124,10 +6003,9 @@ func (s *Server) decodePatchCoreV1NamespacedPersistentVolumeClaimRequest(r *http
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -6164,10 +6042,9 @@ func (s *Server) decodePatchCoreV1NamespacedPersistentVolumeClaimRequest(r *http
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -6235,10 +6112,9 @@ func (s *Server) decodePatchCoreV1NamespacedPersistentVolumeClaimStatusRequest(r
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -6275,10 +6151,9 @@ func (s *Server) decodePatchCoreV1NamespacedPersistentVolumeClaimStatusRequest(r
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -6315,10 +6190,9 @@ func (s *Server) decodePatchCoreV1NamespacedPersistentVolumeClaimStatusRequest(r
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -6386,10 +6260,9 @@ func (s *Server) decodePatchCoreV1NamespacedPodRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -6426,10 +6299,9 @@ func (s *Server) decodePatchCoreV1NamespacedPodRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -6466,10 +6338,9 @@ func (s *Server) decodePatchCoreV1NamespacedPodRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -6537,10 +6408,9 @@ func (s *Server) decodePatchCoreV1NamespacedPodEphemeralcontainersRequest(r *htt
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -6577,10 +6447,9 @@ func (s *Server) decodePatchCoreV1NamespacedPodEphemeralcontainersRequest(r *htt
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -6617,10 +6486,9 @@ func (s *Server) decodePatchCoreV1NamespacedPodEphemeralcontainersRequest(r *htt
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -6688,10 +6556,9 @@ func (s *Server) decodePatchCoreV1NamespacedPodStatusRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -6728,10 +6595,9 @@ func (s *Server) decodePatchCoreV1NamespacedPodStatusRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -6768,10 +6634,9 @@ func (s *Server) decodePatchCoreV1NamespacedPodStatusRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -6839,10 +6704,9 @@ func (s *Server) decodePatchCoreV1NamespacedPodTemplateRequest(r *http.Request) 
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -6879,10 +6743,9 @@ func (s *Server) decodePatchCoreV1NamespacedPodTemplateRequest(r *http.Request) 
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -6919,10 +6782,9 @@ func (s *Server) decodePatchCoreV1NamespacedPodTemplateRequest(r *http.Request) 
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -6990,10 +6852,9 @@ func (s *Server) decodePatchCoreV1NamespacedReplicationControllerRequest(r *http
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -7030,10 +6891,9 @@ func (s *Server) decodePatchCoreV1NamespacedReplicationControllerRequest(r *http
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -7070,10 +6930,9 @@ func (s *Server) decodePatchCoreV1NamespacedReplicationControllerRequest(r *http
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -7141,10 +7000,9 @@ func (s *Server) decodePatchCoreV1NamespacedReplicationControllerScaleRequest(r 
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -7181,10 +7039,9 @@ func (s *Server) decodePatchCoreV1NamespacedReplicationControllerScaleRequest(r 
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -7221,10 +7078,9 @@ func (s *Server) decodePatchCoreV1NamespacedReplicationControllerScaleRequest(r 
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -7292,10 +7148,9 @@ func (s *Server) decodePatchCoreV1NamespacedReplicationControllerStatusRequest(r
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -7332,10 +7187,9 @@ func (s *Server) decodePatchCoreV1NamespacedReplicationControllerStatusRequest(r
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -7372,10 +7226,9 @@ func (s *Server) decodePatchCoreV1NamespacedReplicationControllerStatusRequest(r
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -7443,10 +7296,9 @@ func (s *Server) decodePatchCoreV1NamespacedResourceQuotaRequest(r *http.Request
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -7483,10 +7335,9 @@ func (s *Server) decodePatchCoreV1NamespacedResourceQuotaRequest(r *http.Request
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -7523,10 +7374,9 @@ func (s *Server) decodePatchCoreV1NamespacedResourceQuotaRequest(r *http.Request
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -7594,10 +7444,9 @@ func (s *Server) decodePatchCoreV1NamespacedResourceQuotaStatusRequest(r *http.R
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -7634,10 +7483,9 @@ func (s *Server) decodePatchCoreV1NamespacedResourceQuotaStatusRequest(r *http.R
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -7674,10 +7522,9 @@ func (s *Server) decodePatchCoreV1NamespacedResourceQuotaStatusRequest(r *http.R
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -7745,10 +7592,9 @@ func (s *Server) decodePatchCoreV1NamespacedSecretRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -7785,10 +7631,9 @@ func (s *Server) decodePatchCoreV1NamespacedSecretRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -7825,10 +7670,9 @@ func (s *Server) decodePatchCoreV1NamespacedSecretRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -7896,10 +7740,9 @@ func (s *Server) decodePatchCoreV1NamespacedServiceRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -7936,10 +7779,9 @@ func (s *Server) decodePatchCoreV1NamespacedServiceRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -7976,10 +7818,9 @@ func (s *Server) decodePatchCoreV1NamespacedServiceRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -8047,10 +7888,9 @@ func (s *Server) decodePatchCoreV1NamespacedServiceAccountRequest(r *http.Reques
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -8087,10 +7927,9 @@ func (s *Server) decodePatchCoreV1NamespacedServiceAccountRequest(r *http.Reques
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -8127,10 +7966,9 @@ func (s *Server) decodePatchCoreV1NamespacedServiceAccountRequest(r *http.Reques
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -8198,10 +8036,9 @@ func (s *Server) decodePatchCoreV1NamespacedServiceStatusRequest(r *http.Request
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -8238,10 +8075,9 @@ func (s *Server) decodePatchCoreV1NamespacedServiceStatusRequest(r *http.Request
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -8278,10 +8114,9 @@ func (s *Server) decodePatchCoreV1NamespacedServiceStatusRequest(r *http.Request
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -8349,10 +8184,9 @@ func (s *Server) decodePatchCoreV1NodeRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -8389,10 +8223,9 @@ func (s *Server) decodePatchCoreV1NodeRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -8429,10 +8262,9 @@ func (s *Server) decodePatchCoreV1NodeRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -8500,10 +8332,9 @@ func (s *Server) decodePatchCoreV1NodeStatusRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -8540,10 +8371,9 @@ func (s *Server) decodePatchCoreV1NodeStatusRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -8580,10 +8410,9 @@ func (s *Server) decodePatchCoreV1NodeStatusRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -8651,10 +8480,9 @@ func (s *Server) decodePatchCoreV1PersistentVolumeRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -8691,10 +8519,9 @@ func (s *Server) decodePatchCoreV1PersistentVolumeRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -8731,10 +8558,9 @@ func (s *Server) decodePatchCoreV1PersistentVolumeRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -8802,10 +8628,9 @@ func (s *Server) decodePatchCoreV1PersistentVolumeStatusRequest(r *http.Request)
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -8842,10 +8667,9 @@ func (s *Server) decodePatchCoreV1PersistentVolumeStatusRequest(r *http.Request)
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -8882,10 +8706,9 @@ func (s *Server) decodePatchCoreV1PersistentVolumeStatusRequest(r *http.Request)
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -8953,10 +8776,9 @@ func (s *Server) decodePatchDiscoveryV1NamespacedEndpointSliceRequest(r *http.Re
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -8993,10 +8815,9 @@ func (s *Server) decodePatchDiscoveryV1NamespacedEndpointSliceRequest(r *http.Re
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -9033,10 +8854,9 @@ func (s *Server) decodePatchDiscoveryV1NamespacedEndpointSliceRequest(r *http.Re
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -9104,10 +8924,9 @@ func (s *Server) decodePatchDiscoveryV1beta1NamespacedEndpointSliceRequest(r *ht
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -9144,10 +8963,9 @@ func (s *Server) decodePatchDiscoveryV1beta1NamespacedEndpointSliceRequest(r *ht
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -9184,10 +9002,9 @@ func (s *Server) decodePatchDiscoveryV1beta1NamespacedEndpointSliceRequest(r *ht
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -9255,10 +9072,9 @@ func (s *Server) decodePatchEventsV1NamespacedEventRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -9295,10 +9111,9 @@ func (s *Server) decodePatchEventsV1NamespacedEventRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -9335,10 +9150,9 @@ func (s *Server) decodePatchEventsV1NamespacedEventRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -9406,10 +9220,9 @@ func (s *Server) decodePatchEventsV1beta1NamespacedEventRequest(r *http.Request)
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -9446,10 +9259,9 @@ func (s *Server) decodePatchEventsV1beta1NamespacedEventRequest(r *http.Request)
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -9486,10 +9298,9 @@ func (s *Server) decodePatchEventsV1beta1NamespacedEventRequest(r *http.Request)
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -9557,10 +9368,9 @@ func (s *Server) decodePatchFlowcontrolApiserverV1beta1FlowSchemaRequest(r *http
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -9597,10 +9407,9 @@ func (s *Server) decodePatchFlowcontrolApiserverV1beta1FlowSchemaRequest(r *http
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -9637,10 +9446,9 @@ func (s *Server) decodePatchFlowcontrolApiserverV1beta1FlowSchemaRequest(r *http
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -9708,10 +9516,9 @@ func (s *Server) decodePatchFlowcontrolApiserverV1beta1FlowSchemaStatusRequest(r
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -9748,10 +9555,9 @@ func (s *Server) decodePatchFlowcontrolApiserverV1beta1FlowSchemaStatusRequest(r
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -9788,10 +9594,9 @@ func (s *Server) decodePatchFlowcontrolApiserverV1beta1FlowSchemaStatusRequest(r
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -9859,10 +9664,9 @@ func (s *Server) decodePatchFlowcontrolApiserverV1beta1PriorityLevelConfiguratio
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -9899,10 +9703,9 @@ func (s *Server) decodePatchFlowcontrolApiserverV1beta1PriorityLevelConfiguratio
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -9939,10 +9742,9 @@ func (s *Server) decodePatchFlowcontrolApiserverV1beta1PriorityLevelConfiguratio
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -10010,10 +9812,9 @@ func (s *Server) decodePatchFlowcontrolApiserverV1beta1PriorityLevelConfiguratio
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -10050,10 +9851,9 @@ func (s *Server) decodePatchFlowcontrolApiserverV1beta1PriorityLevelConfiguratio
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -10090,10 +9890,9 @@ func (s *Server) decodePatchFlowcontrolApiserverV1beta1PriorityLevelConfiguratio
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -10161,10 +9960,9 @@ func (s *Server) decodePatchFlowcontrolApiserverV1beta2FlowSchemaRequest(r *http
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -10201,10 +9999,9 @@ func (s *Server) decodePatchFlowcontrolApiserverV1beta2FlowSchemaRequest(r *http
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -10241,10 +10038,9 @@ func (s *Server) decodePatchFlowcontrolApiserverV1beta2FlowSchemaRequest(r *http
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -10312,10 +10108,9 @@ func (s *Server) decodePatchFlowcontrolApiserverV1beta2FlowSchemaStatusRequest(r
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -10352,10 +10147,9 @@ func (s *Server) decodePatchFlowcontrolApiserverV1beta2FlowSchemaStatusRequest(r
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -10392,10 +10186,9 @@ func (s *Server) decodePatchFlowcontrolApiserverV1beta2FlowSchemaStatusRequest(r
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -10463,10 +10256,9 @@ func (s *Server) decodePatchFlowcontrolApiserverV1beta2PriorityLevelConfiguratio
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -10503,10 +10295,9 @@ func (s *Server) decodePatchFlowcontrolApiserverV1beta2PriorityLevelConfiguratio
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -10543,10 +10334,9 @@ func (s *Server) decodePatchFlowcontrolApiserverV1beta2PriorityLevelConfiguratio
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -10614,10 +10404,9 @@ func (s *Server) decodePatchFlowcontrolApiserverV1beta2PriorityLevelConfiguratio
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -10654,10 +10443,9 @@ func (s *Server) decodePatchFlowcontrolApiserverV1beta2PriorityLevelConfiguratio
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -10694,10 +10482,9 @@ func (s *Server) decodePatchFlowcontrolApiserverV1beta2PriorityLevelConfiguratio
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -10765,10 +10552,9 @@ func (s *Server) decodePatchInternalApiserverV1alpha1StorageVersionRequest(r *ht
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -10805,10 +10591,9 @@ func (s *Server) decodePatchInternalApiserverV1alpha1StorageVersionRequest(r *ht
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -10845,10 +10630,9 @@ func (s *Server) decodePatchInternalApiserverV1alpha1StorageVersionRequest(r *ht
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -10916,10 +10700,9 @@ func (s *Server) decodePatchInternalApiserverV1alpha1StorageVersionStatusRequest
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -10956,10 +10739,9 @@ func (s *Server) decodePatchInternalApiserverV1alpha1StorageVersionStatusRequest
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -10996,10 +10778,9 @@ func (s *Server) decodePatchInternalApiserverV1alpha1StorageVersionStatusRequest
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -11067,10 +10848,9 @@ func (s *Server) decodePatchNetworkingV1IngressClassRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -11107,10 +10887,9 @@ func (s *Server) decodePatchNetworkingV1IngressClassRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -11147,10 +10926,9 @@ func (s *Server) decodePatchNetworkingV1IngressClassRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -11218,10 +10996,9 @@ func (s *Server) decodePatchNetworkingV1NamespacedIngressRequest(r *http.Request
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -11258,10 +11035,9 @@ func (s *Server) decodePatchNetworkingV1NamespacedIngressRequest(r *http.Request
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -11298,10 +11074,9 @@ func (s *Server) decodePatchNetworkingV1NamespacedIngressRequest(r *http.Request
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -11369,10 +11144,9 @@ func (s *Server) decodePatchNetworkingV1NamespacedIngressStatusRequest(r *http.R
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -11409,10 +11183,9 @@ func (s *Server) decodePatchNetworkingV1NamespacedIngressStatusRequest(r *http.R
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -11449,10 +11222,9 @@ func (s *Server) decodePatchNetworkingV1NamespacedIngressStatusRequest(r *http.R
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -11520,10 +11292,9 @@ func (s *Server) decodePatchNetworkingV1NamespacedNetworkPolicyRequest(r *http.R
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -11560,10 +11331,9 @@ func (s *Server) decodePatchNetworkingV1NamespacedNetworkPolicyRequest(r *http.R
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -11600,10 +11370,9 @@ func (s *Server) decodePatchNetworkingV1NamespacedNetworkPolicyRequest(r *http.R
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -11671,10 +11440,9 @@ func (s *Server) decodePatchNodeV1RuntimeClassRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -11711,10 +11479,9 @@ func (s *Server) decodePatchNodeV1RuntimeClassRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -11751,10 +11518,9 @@ func (s *Server) decodePatchNodeV1RuntimeClassRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -11822,10 +11588,9 @@ func (s *Server) decodePatchNodeV1alpha1RuntimeClassRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -11862,10 +11627,9 @@ func (s *Server) decodePatchNodeV1alpha1RuntimeClassRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -11902,10 +11666,9 @@ func (s *Server) decodePatchNodeV1alpha1RuntimeClassRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -11973,10 +11736,9 @@ func (s *Server) decodePatchNodeV1beta1RuntimeClassRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -12013,10 +11775,9 @@ func (s *Server) decodePatchNodeV1beta1RuntimeClassRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -12053,10 +11814,9 @@ func (s *Server) decodePatchNodeV1beta1RuntimeClassRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -12124,10 +11884,9 @@ func (s *Server) decodePatchPolicyV1NamespacedPodDisruptionBudgetRequest(r *http
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -12164,10 +11923,9 @@ func (s *Server) decodePatchPolicyV1NamespacedPodDisruptionBudgetRequest(r *http
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -12204,10 +11962,9 @@ func (s *Server) decodePatchPolicyV1NamespacedPodDisruptionBudgetRequest(r *http
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -12275,10 +12032,9 @@ func (s *Server) decodePatchPolicyV1NamespacedPodDisruptionBudgetStatusRequest(r
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -12315,10 +12071,9 @@ func (s *Server) decodePatchPolicyV1NamespacedPodDisruptionBudgetStatusRequest(r
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -12355,10 +12110,9 @@ func (s *Server) decodePatchPolicyV1NamespacedPodDisruptionBudgetStatusRequest(r
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -12426,10 +12180,9 @@ func (s *Server) decodePatchPolicyV1beta1NamespacedPodDisruptionBudgetRequest(r 
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -12466,10 +12219,9 @@ func (s *Server) decodePatchPolicyV1beta1NamespacedPodDisruptionBudgetRequest(r 
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -12506,10 +12258,9 @@ func (s *Server) decodePatchPolicyV1beta1NamespacedPodDisruptionBudgetRequest(r 
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -12577,10 +12328,9 @@ func (s *Server) decodePatchPolicyV1beta1NamespacedPodDisruptionBudgetStatusRequ
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -12617,10 +12367,9 @@ func (s *Server) decodePatchPolicyV1beta1NamespacedPodDisruptionBudgetStatusRequ
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -12657,10 +12406,9 @@ func (s *Server) decodePatchPolicyV1beta1NamespacedPodDisruptionBudgetStatusRequ
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -12728,10 +12476,9 @@ func (s *Server) decodePatchPolicyV1beta1PodSecurityPolicyRequest(r *http.Reques
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -12768,10 +12515,9 @@ func (s *Server) decodePatchPolicyV1beta1PodSecurityPolicyRequest(r *http.Reques
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -12808,10 +12554,9 @@ func (s *Server) decodePatchPolicyV1beta1PodSecurityPolicyRequest(r *http.Reques
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -12879,10 +12624,9 @@ func (s *Server) decodePatchRbacAuthorizationV1ClusterRoleRequest(r *http.Reques
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -12919,10 +12663,9 @@ func (s *Server) decodePatchRbacAuthorizationV1ClusterRoleRequest(r *http.Reques
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -12959,10 +12702,9 @@ func (s *Server) decodePatchRbacAuthorizationV1ClusterRoleRequest(r *http.Reques
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -13030,10 +12772,9 @@ func (s *Server) decodePatchRbacAuthorizationV1ClusterRoleBindingRequest(r *http
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -13070,10 +12811,9 @@ func (s *Server) decodePatchRbacAuthorizationV1ClusterRoleBindingRequest(r *http
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -13110,10 +12850,9 @@ func (s *Server) decodePatchRbacAuthorizationV1ClusterRoleBindingRequest(r *http
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -13181,10 +12920,9 @@ func (s *Server) decodePatchRbacAuthorizationV1NamespacedRoleRequest(r *http.Req
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -13221,10 +12959,9 @@ func (s *Server) decodePatchRbacAuthorizationV1NamespacedRoleRequest(r *http.Req
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -13261,10 +12998,9 @@ func (s *Server) decodePatchRbacAuthorizationV1NamespacedRoleRequest(r *http.Req
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -13332,10 +13068,9 @@ func (s *Server) decodePatchRbacAuthorizationV1NamespacedRoleBindingRequest(r *h
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -13372,10 +13107,9 @@ func (s *Server) decodePatchRbacAuthorizationV1NamespacedRoleBindingRequest(r *h
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -13412,10 +13146,9 @@ func (s *Server) decodePatchRbacAuthorizationV1NamespacedRoleBindingRequest(r *h
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -13483,10 +13216,9 @@ func (s *Server) decodePatchSchedulingV1PriorityClassRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -13523,10 +13255,9 @@ func (s *Server) decodePatchSchedulingV1PriorityClassRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -13563,10 +13294,9 @@ func (s *Server) decodePatchSchedulingV1PriorityClassRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -13634,10 +13364,9 @@ func (s *Server) decodePatchStorageV1CSIDriverRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -13674,10 +13403,9 @@ func (s *Server) decodePatchStorageV1CSIDriverRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -13714,10 +13442,9 @@ func (s *Server) decodePatchStorageV1CSIDriverRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -13785,10 +13512,9 @@ func (s *Server) decodePatchStorageV1CSINodeRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -13825,10 +13551,9 @@ func (s *Server) decodePatchStorageV1CSINodeRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -13865,10 +13590,9 @@ func (s *Server) decodePatchStorageV1CSINodeRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -13936,10 +13660,9 @@ func (s *Server) decodePatchStorageV1StorageClassRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -13976,10 +13699,9 @@ func (s *Server) decodePatchStorageV1StorageClassRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -14016,10 +13738,9 @@ func (s *Server) decodePatchStorageV1StorageClassRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -14087,10 +13808,9 @@ func (s *Server) decodePatchStorageV1VolumeAttachmentRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -14127,10 +13847,9 @@ func (s *Server) decodePatchStorageV1VolumeAttachmentRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -14167,10 +13886,9 @@ func (s *Server) decodePatchStorageV1VolumeAttachmentRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -14238,10 +13956,9 @@ func (s *Server) decodePatchStorageV1VolumeAttachmentStatusRequest(r *http.Reque
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -14278,10 +13995,9 @@ func (s *Server) decodePatchStorageV1VolumeAttachmentStatusRequest(r *http.Reque
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -14318,10 +14034,9 @@ func (s *Server) decodePatchStorageV1VolumeAttachmentStatusRequest(r *http.Reque
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -14389,10 +14104,9 @@ func (s *Server) decodePatchStorageV1alpha1NamespacedCSIStorageCapacityRequest(r
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -14429,10 +14143,9 @@ func (s *Server) decodePatchStorageV1alpha1NamespacedCSIStorageCapacityRequest(r
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -14469,10 +14182,9 @@ func (s *Server) decodePatchStorageV1alpha1NamespacedCSIStorageCapacityRequest(r
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -14540,10 +14252,9 @@ func (s *Server) decodePatchStorageV1beta1NamespacedCSIStorageCapacityRequest(r 
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -14580,10 +14291,9 @@ func (s *Server) decodePatchStorageV1beta1NamespacedCSIStorageCapacityRequest(r 
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -14620,10 +14330,9 @@ func (s *Server) decodePatchStorageV1beta1NamespacedCSIStorageCapacityRequest(r 
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
