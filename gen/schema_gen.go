@@ -382,7 +382,10 @@ func (g *schemaGen) generate2(name string, schema *jsonschema.Schema) (ret *ir.T
 			original      string
 			nameDefinedAt location.Pointer
 		}
-		fieldNames := map[string]fieldSlot{}
+		if hasProps {
+			s.Fields = make([]*ir.Field, 0, len(schema.Properties))
+		}
+		fieldNames := make(map[string]fieldSlot, len(schema.Properties))
 
 		addField := func(f *ir.Field, adding fieldSlot) error {
 			if m := g.fieldMut; m != nil {

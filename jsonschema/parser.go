@@ -269,6 +269,73 @@ func validateGoIdent(ident string) error {
 	}
 }
 
+var schemaTypes = map[string]SchemaType{
+	"object":  Object,
+	"array":   Array,
+	"string":  String,
+	"integer": Integer,
+	"number":  Number,
+	"boolean": Boolean,
+	"null":    Null,
+	"":        Empty,
+}
+
+func makeAllowedSchemaFields() map[string]map[string]struct{} {
+	allowed := map[string]map[string]struct{}{
+		"object": {
+			"required":          {},
+			"properties":        {},
+			"patternProperties": {},
+			"minProperties":     {},
+			"maxProperties":     {},
+			"minLength":         {},
+			"maxLength":         {},
+		},
+		"array": {
+			"items":       {},
+			"maxItems":    {},
+			"minItems":    {},
+			"uniqueItems": {},
+		},
+		"string": {
+			"maxLength": {},
+			"minLength": {},
+			"pattern":   {},
+		},
+		"integer": {
+			"multipleOf":       {},
+			"maximum":          {},
+			"minimum":          {},
+			"exclusiveMaximum": {},
+			"exclusiveMinimum": {},
+		},
+		"number": {
+			"multipleOf":       {},
+			"maximum":          {},
+			"minimum":          {},
+			"exclusiveMaximum": {},
+			"exclusiveMinimum": {},
+		},
+		"boolean": {},
+		"null":    {},
+	}
+
+	for _, fset := range allowed {
+		// Generic fields.
+		for _, f := range []string{
+			"type", "enum", "const", "nullable", "format", "default",
+			"oneOf", "anyOf", "allOf", "discriminator",
+			"description", "example", "examples", "deprecated",
+			"additionalProperties", "xml",
+		} {
+			fset[f] = struct{}{}
+		}
+	}
+	return allowed
+}
+
+var allowedSchemaFields = makeAllowedSchemaFields()
+
 func (p *Parser) parseSchema(schema *RawSchema, ctx *jsonpointer.ResolveCtx, hook func(*Schema) *Schema) (_ *Schema, err error) {
 	if schema == nil {
 		return nil, nil
@@ -352,74 +419,14 @@ func (p *Parser) parseSchema(schema *RawSchema, ctx *jsonpointer.ResolveCtx, hoo
 		}
 	}
 
-	typ, ok := map[string]SchemaType{
-		"object":  Object,
-		"array":   Array,
-		"string":  String,
-		"integer": Integer,
-		"number":  Number,
-		"boolean": Boolean,
-		"null":    Null,
-		"":        Empty,
-	}[schema.Type]
+	typ, ok := schemaTypes[schema.Type]
 	if !ok {
 		err := errors.Errorf("unexpected schema type: %q", schema.Type)
 		return nil, wrapField("type", err)
 	}
 
 	if schema.Type != "" {
-		allowed := map[string]map[string]struct{}{
-			"object": {
-				"required":          {},
-				"properties":        {},
-				"patternProperties": {},
-				"minProperties":     {},
-				"maxProperties":     {},
-				"minLength":         {},
-				"maxLength":         {},
-			},
-			"array": {
-				"items":       {},
-				"maxItems":    {},
-				"minItems":    {},
-				"uniqueItems": {},
-			},
-			"string": {
-				"maxLength": {},
-				"minLength": {},
-				"pattern":   {},
-			},
-			"integer": {
-				"multipleOf":       {},
-				"maximum":          {},
-				"minimum":          {},
-				"exclusiveMaximum": {},
-				"exclusiveMinimum": {},
-			},
-			"number": {
-				"multipleOf":       {},
-				"maximum":          {},
-				"minimum":          {},
-				"exclusiveMaximum": {},
-				"exclusiveMinimum": {},
-			},
-			"boolean": {},
-			"null":    {},
-		}
-
-		for _, fset := range allowed {
-			// Generic fields.
-			for _, f := range []string{
-				"type", "enum", "const", "nullable", "format", "default",
-				"oneOf", "anyOf", "allOf", "discriminator",
-				"description", "example", "examples", "deprecated",
-				"additionalProperties", "xml",
-			} {
-				fset[f] = struct{}{}
-			}
-		}
-
-		if allowedFields, ok := allowed[schema.Type]; ok {
+		if allowedFields, ok := allowedSchemaFields[schema.Type]; ok {
 			fields, err := getRawSchemaFields(schema)
 			if err != nil {
 				return nil, err
@@ -544,6 +551,7 @@ func (p *Parser) parseSchema(schema *RawSchema, ctx *jsonpointer.ResolveCtx, hoo
 		}
 
 		propsLoc := schema.Common.Field("properties")
+		s.Properties = slices.Grow(s.Properties, len(schema.Properties))
 		for _, propSpec := range schema.Properties {
 			prop, err := p.parse(propSpec.Schema, ctx)
 			if err != nil {

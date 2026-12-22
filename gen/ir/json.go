@@ -116,6 +116,9 @@ func (j JSON) Fields() (fields JSONFields) {
 		if t := f.Tag.JSON; t == "" || slices.Contains(j.except, t) {
 			continue
 		}
+		if fields == nil {
+			fields = make(JSONFields, 0, len(j.t.Fields))
+		}
 		fields = append(fields, f)
 	}
 	return fields

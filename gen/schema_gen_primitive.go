@@ -160,14 +160,17 @@ func (g *schemaGen) validateEnumValues(s *jsonschema.Schema) error {
 	}
 }
 
+// Keep the generator's read-only lookup separate from maps returned to callers.
+var primitiveFormats = TypeFormatMapping()
+
 func (g *schemaGen) parseSimple(schema *jsonschema.Schema) *ir.Type {
-	mapping := TypeFormatMapping()
+	mapping := primitiveFormats[schema.Type]
 
 	// TODO(tdakkota): check ContentEncoding field
-	t, found := mapping[schema.Type][schema.Format]
+	t, found := mapping[schema.Format]
 	if !found {
 		// Fallback to default.
-		t = mapping[schema.Type][""]
+		t = mapping[""]
 	}
 	if t == ir.UUID && g.stdUUID {
 		t = ir.StdUUID

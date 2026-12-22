@@ -11,6 +11,16 @@ import (
 	"github.com/ogen-go/ogen/jsonschema"
 )
 
+func TestTypeFormatMappingIndependent(t *testing.T) {
+	mapping := TypeFormatMapping()
+	delete(mapping[jsonschema.Integer], "int32")
+	delete(mapping, jsonschema.String)
+
+	require.Equal(t, ir.Int32, TypeFormatMapping()[jsonschema.Integer]["int32"])
+	require.Equal(t, ir.String, TypeFormatMapping()[jsonschema.String][""])
+	require.Equal(t, ir.Int32, primitiveFormats[jsonschema.Integer]["int32"])
+}
+
 func TestParseSimpleIntegerFormats(t *testing.T) {
 	tests := []struct {
 		format string
