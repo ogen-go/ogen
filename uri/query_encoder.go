@@ -1,7 +1,6 @@
 package uri
 
 import (
-	"fmt"
 	"io"
 	"mime/multipart"
 	"net/textproto"
@@ -71,8 +70,7 @@ func (e *QueryEncoder) WriteMultipart(w *multipart.Writer) error {
 
 func (e *QueryEncoder) writeMultipartField(w *multipart.Writer, key, value string) error {
 	h := make(textproto.MIMEHeader)
-	h.Set("Content-Disposition",
-		fmt.Sprintf(`form-data; name="%s"`, escapeQuotes(key)))
+	h.Set("Content-Disposition", `form-data; name="`+escapeQuotes(key)+`"`)
 	if contentType, ok := e.ct[key]; ok {
 		h.Set("Content-Type", contentType)
 	}

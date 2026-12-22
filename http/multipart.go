@@ -2,7 +2,7 @@ package http
 
 import (
 	"crypto/rand"
-	"fmt"
+	"encoding/hex"
 	"io"
 	"mime/multipart"
 )
@@ -12,7 +12,9 @@ func randomBoundary() string {
 	if _, err := io.ReadFull(rand.Reader, buf[:]); err != nil {
 		panic(err)
 	}
-	return fmt.Sprintf("%x", buf[:])
+	var encoded [2 * len(buf)]byte
+	hex.Encode(encoded[:], buf[:])
+	return string(encoded[:])
 }
 
 // CreateMultipartBody is helper for streaming multipart/form-data.

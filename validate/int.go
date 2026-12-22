@@ -1,7 +1,7 @@
 package validate
 
 import (
-	"fmt"
+	"strconv"
 
 	"github.com/go-faster/errors"
 
@@ -83,7 +83,7 @@ func (t Int) Validate(v int64) error {
 
 	// Validate pattern on string representation
 	if r := t.Pattern; r != nil {
-		str := fmt.Sprintf("%d", v)
+		str := strconv.FormatInt(v, 10)
 		match, err := r.MatchString(str)
 		if err != nil {
 			return errors.Wrap(err, "execute regex")

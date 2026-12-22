@@ -4,6 +4,8 @@ import (
 	"testing"
 
 	"github.com/stretchr/testify/assert"
+
+	"github.com/ogen-go/ogen/ogenregex"
 )
 
 func TestInt_Set(t *testing.T) {
@@ -72,6 +74,16 @@ func TestInt_Setters(t *testing.T) {
 	}
 }
 
+func BenchmarkIntValidatePattern(b *testing.B) {
+	v := Int{Pattern: ogenregex.MustCompile(`^[0-9]+$`)}
+	b.ReportAllocs()
+	for b.Loop() {
+		if err := v.Validate(12345678); err != nil {
+			b.Fatal(err)
+		}
+	}
+}
+
 func TestInt_Validate(t *testing.T) {
 	for _, tc := range []struct {
 		Name      string
@@ -80,6 +92,17 @@ func TestInt_Validate(t *testing.T) {
 		Valid     bool
 	}{
 		{Name: "Zero", Valid: true},
+		{
+			Name:      "PatternOk",
+			Validator: Int{Pattern: ogenregex.MustCompile(`^12345$`)},
+			Value:     12345,
+			Valid:     true,
+		},
+		{
+			Name:      "PatternErr",
+			Validator: Int{Pattern: ogenregex.MustCompile(`^12345$`)},
+			Value:     12346,
+		},
 		{
 			Name:      "MaxOk",
 			Validator: Int{Max: 10, MaxSet: true},

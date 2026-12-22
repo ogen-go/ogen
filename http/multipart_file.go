@@ -1,7 +1,6 @@
 package http
 
 import (
-	"fmt"
 	"io"
 	"mime/multipart"
 	"net/textproto"
@@ -31,8 +30,7 @@ func (m MultipartFile) headers(fieldName string) (h textproto.MIMEHeader) {
 		h[k] = slices.Clone(v)
 	}
 
-	disposition := fmt.Sprintf(`form-data; name="%s"; filename="%s"`,
-		escapeQuotes(fieldName), escapeQuotes(m.Name))
+	disposition := `form-data; name="` + escapeQuotes(fieldName) + `"; filename="` + escapeQuotes(m.Name) + `"`
 	h.Set("Content-Disposition", disposition)
 	if _, ok := h["Content-Type"]; !ok {
 		h.Set("Content-Type", "application/octet-stream")

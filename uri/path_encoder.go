@@ -78,39 +78,6 @@ func (e *PathEncoder) Result() (r string, _ error) {
 		}
 		return e.array()
 	case typeObject:
-		type styleKey struct {
-			style   PathStyle
-			explode bool
-		}
-		type objectChars struct {
-			kvSep, fieldSep string
-		}
-
-		chars, ok := map[styleKey]objectChars{
-			{PathStyleSimple, false}: {",", ","},
-			{PathStyleSimple, true}:  {"=", ","},
-
-			{PathStyleLabel, false}: {",", ","},
-			{PathStyleLabel, true}:  {"=", "."},
-
-			{PathStyleMatrix, false}: {",", ","},
-			{PathStyleMatrix, true}:  {"=", ";"},
-		}[styleKey{e.style, e.explode}]
-
-		for i, f := range e.fields {
-			if ok {
-				if err := checkNotContains(f.Name, chars.kvSep); err != nil {
-					return "", err
-				}
-				if err := checkNotContains(f.Value, chars.fieldSep); err != nil {
-					return "", err
-				}
-			}
-			e.fields[i] = Field{
-				Name:  url.PathEscape(f.Name),
-				Value: url.PathEscape(f.Value),
-			}
-		}
 		return e.object()
 	default:
 		panic(fmt.Sprintf("unexpected value type: %T", e.typ))
@@ -133,15 +100,7 @@ func (e *PathEncoder) value() (string, error) {
 func (e *PathEncoder) array() (string, error) {
 	switch e.style {
 	case PathStyleSimple:
-		var result []rune
-		ll := len(e.items)
-		for i := range ll {
-			result = append(result, []rune(e.items[i])...)
-			if i != ll-1 {
-				result = append(result, ',')
-			}
-		}
-		return string(result), nil
+		return strings.Join(e.items, ","), nil
 	case PathStyleLabel:
 		if !e.explode {
 			return "." + strings.Join(e.items, ","), nil
@@ -159,31 +118,40 @@ func (e *PathEncoder) array() (string, error) {
 }
 
 func (e *PathEncoder) object() (string, error) {
+	kvSep, fieldSep := ",", ","
+	if e.explode {
+		kvSep = "="
+		switch e.style {
+		case PathStyleLabel:
+			fieldSep = "."
+		case PathStyleMatrix:
+			fieldSep = ";"
+		}
+	}
+	for i, f := range e.fields {
+		if err := checkNotContains(f.Name, kvSep); err != nil {
+			return "", err
+		}
+		if err := checkNotContains(f.Value, fieldSep); err != nil {
+			return "", err
+		}
+		e.fields[i] = Field{
+			Name:  url.PathEscape(f.Name),
+			Value: url.PathEscape(f.Value),
+		}
+	}
+
+	obj := encodeObject(kvSep[0], fieldSep[0], e.fields)
 	switch e.style {
 	case PathStyleSimple:
-		if e.explode {
-			const kvSep, fieldSep = '=', ','
-			return encodeObject(kvSep, fieldSep, e.fields), nil
-		}
-
-		const kvSep, fieldSep = ',', ','
-		return encodeObject(kvSep, fieldSep, e.fields), nil
-
+		return obj, nil
 	case PathStyleLabel:
-		var kvSep, fieldSep byte = ',', ','
-		if e.explode {
-			kvSep, fieldSep = '=', '.'
-		}
-		return "." + encodeObject(kvSep, fieldSep, e.fields), nil
-
+		return "." + obj, nil
 	case PathStyleMatrix:
 		if !e.explode {
-			const kvSep, fieldSep = ',', ','
-			return ";" + e.param + "=" + encodeObject(kvSep, fieldSep, e.fields), nil
+			return ";" + e.param + "=" + obj, nil
 		}
-		const kvSep, fieldSep = '=', ';'
-		return ";" + encodeObject(kvSep, fieldSep, e.fields), nil
-
+		return ";" + obj, nil
 	default:
 		panic("unreachable")
 	}

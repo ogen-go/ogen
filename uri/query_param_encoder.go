@@ -118,27 +118,15 @@ func (e *queryParamEncoder) encodeObject() error {
 			return nil
 		}
 
-		const (
-			kvSep    = ","
-			fieldSep = ","
-		)
-		var out strings.Builder
-
-		for i, f := range e.fields {
-			if err := checkNotContains(f.Name, kvSep); err != nil {
+		for _, f := range e.fields {
+			if err := checkNotContains(f.Name, ","); err != nil {
 				return err
 			}
-			if err := checkNotContains(f.Value, fieldSep); err != nil {
+			if err := checkNotContains(f.Value, ","); err != nil {
 				return err
-			}
-
-			out.WriteString(f.Name + fieldSep + f.Value)
-			if i != len(e.fields)-1 {
-				out.WriteString(kvSep)
 			}
 		}
-
-		e.values[e.paramName] = []string{out.String()}
+		e.values[e.paramName] = []string{encodeObject(',', ',', e.fields)}
 		return nil
 
 	case QueryStyleSpaceDelimited:

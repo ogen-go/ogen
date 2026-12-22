@@ -2,6 +2,7 @@ package http_test
 
 import (
 	"errors"
+	"strings"
 	"testing"
 
 	"github.com/ogen-go/ogen/http"
@@ -52,6 +53,14 @@ func TestUnmarshalText(t *testing.T) {
 		err := actual.UnmarshalText([]byte{})
 		require.NoError(t, err)
 		require.Equal(t, http.AcceptHeader(nil), actual)
+	})
+	t.Run("many segments", func(t *testing.T) {
+		var actual http.AcceptHeader
+		require.NoError(t, actual.UnmarshalText([]byte(strings.Repeat(", ", 1024))))
+		require.Nil(t, actual)
+		require.NoError(t, actual.UnmarshalText([]byte(strings.Repeat("text/*,", 10)+"application/json")))
+		require.Len(t, actual, 11)
+		require.Equal(t, "application/json", actual[10])
 	})
 	t.Run("only whitespace", func(t *testing.T) {
 		actual := http.AcceptHeaderNew()
@@ -120,6 +129,27 @@ func (d testEncoderDecoder) EncodeArray(f func(e uri.Encoder) error) error {
 }
 func (d testEncoderDecoder) EncodeField(name string, f func(e uri.Encoder) error) error {
 	panic("not implemented")
+}
+
+func BenchmarkAcceptHeader(b *testing.B) {
+	h := http.AcceptHeaderNew("application/json", "application/xml", "text/*")
+	b.Run("EncodeURI", func(b *testing.B) {
+		e := &testEncoderDecoder{}
+		for b.Loop() {
+			if err := h.EncodeURI(e); err != nil {
+				b.Fatal(err)
+			}
+		}
+	})
+	b.Run("DecodeURI", func(b *testing.B) {
+		d := &testEncoderDecoder{value: "application/json, application/xml, text/*"}
+		var dst http.AcceptHeader
+		for b.Loop() {
+			if err := dst.DecodeURI(d); err != nil {
+				b.Fatal(err)
+			}
+		}
+	})
 }
 
 func TestDecodeURI(t *testing.T) {

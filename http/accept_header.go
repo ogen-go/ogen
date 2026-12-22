@@ -31,14 +31,22 @@ func (s AcceptHeader) MarshalText() ([]byte, error) {
 
 // UnmarshalText implements encoding.TextUnmarshaler.
 func (s *AcceptHeader) UnmarshalText(data []byte) error {
+	*s = parseAcceptHeader(string(data))
+	return nil
+}
+
+func parseAcceptHeader(data string) AcceptHeader {
 	var result AcceptHeader
-	for segment := range strings.SplitSeq(string(data), ",") {
+	for segment := range strings.SplitSeq(data, ",") {
 		if mediaRange := parseMediaRange(segment); mediaRange != "" {
+			if result == nil {
+				// Bound the hint for headers with many empty segments.
+				result = make(AcceptHeader, 0, min(1+strings.Count(data, ","), 8))
+			}
 			result = append(result, mediaRange)
 		}
 	}
-	*s = result
-	return nil
+	return result
 }
 
 // parseMediaRange normalizes a single media range of the Accept header.
@@ -48,8 +56,8 @@ func (s *AcceptHeader) UnmarshalText(data []byte) error {
 func parseMediaRange(segment string) string {
 	typ, params, _ := strings.Cut(segment, ";")
 	typ = strings.ToLower(strings.TrimSpace(typ))
-	if typ == "" {
-		return ""
+	if typ == "" || params == "" {
+		return typ
 	}
 
 	var b strings.Builder
@@ -106,10 +114,7 @@ func (s *AcceptHeader) DecodeURI(d uri.Decoder) error {
 	if err != nil {
 		return errors.Wrap(err, "decode accept header")
 	}
-	err = s.UnmarshalText([]byte(val))
-	if err != nil {
-		return errors.Wrap(err, "decode accept header")
-	}
+	*s = parseAcceptHeader(val)
 	return nil
 }
 
@@ -120,12 +125,7 @@ func (s *AcceptHeader) EncodeURI(e uri.Encoder) error {
 	if len(*s) == 0 {
 		return nil
 	}
-	val, err := s.MarshalText()
-	if err != nil {
-		return errors.Wrap(err, "encode accept header")
-	}
-	err = e.EncodeValue(string(val))
-	if err != nil {
+	if err := e.EncodeValue(strings.Join(*s, ", ")); err != nil {
 		return errors.Wrap(err, "encode accept header")
 	}
 	return nil
