@@ -267,17 +267,18 @@ func (c *Client) sendDataOnly(ctx context.Context) (res *DataOnlyOK, err error) 
 		semconv.URLTemplateKey.String("/data-only"),
 	}
 	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+	attrOpt := metric.WithAttributes(otelAttrs...)
 
 	// Run stopwatch.
 	startTime := time.Now()
 	defer func() {
 		// Use floating point division here for higher precision (instead of Millisecond method).
 		elapsedDuration := time.Since(startTime)
-		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), attrOpt)
 	}()
 
 	// Increment request counter.
-	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+	c.requests.Add(ctx, 1, attrOpt)
 
 	// Start a span for this request.
 	ctx, span := c.cfg.Tracer.Start(ctx, DataOnlyOperation,
@@ -290,7 +291,7 @@ func (c *Client) sendDataOnly(ctx context.Context) (res *DataOnlyOK, err error) 
 		if err != nil {
 			span.RecordError(err)
 			span.SetStatus(codes.Error, stage)
-			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+			c.errors.Add(ctx, 1, attrOpt)
 		}
 		span.End()
 	}()
@@ -404,17 +405,18 @@ func (c *Client) sendDataOnlyString(ctx context.Context) (res *DataOnlyStringOK,
 		semconv.URLTemplateKey.String("/data-only-string"),
 	}
 	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+	attrOpt := metric.WithAttributes(otelAttrs...)
 
 	// Run stopwatch.
 	startTime := time.Now()
 	defer func() {
 		// Use floating point division here for higher precision (instead of Millisecond method).
 		elapsedDuration := time.Since(startTime)
-		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), attrOpt)
 	}()
 
 	// Increment request counter.
-	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+	c.requests.Add(ctx, 1, attrOpt)
 
 	// Start a span for this request.
 	ctx, span := c.cfg.Tracer.Start(ctx, DataOnlyStringOperation,
@@ -427,7 +429,7 @@ func (c *Client) sendDataOnlyString(ctx context.Context) (res *DataOnlyStringOK,
 		if err != nil {
 			span.RecordError(err)
 			span.SetStatus(codes.Error, stage)
-			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+			c.errors.Add(ctx, 1, attrOpt)
 		}
 		span.End()
 	}()
@@ -541,17 +543,18 @@ func (c *Client) sendDataOnlyTime(ctx context.Context) (res *DataOnlyTimeOK, err
 		semconv.URLTemplateKey.String("/data-only-time"),
 	}
 	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+	attrOpt := metric.WithAttributes(otelAttrs...)
 
 	// Run stopwatch.
 	startTime := time.Now()
 	defer func() {
 		// Use floating point division here for higher precision (instead of Millisecond method).
 		elapsedDuration := time.Since(startTime)
-		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), attrOpt)
 	}()
 
 	// Increment request counter.
-	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+	c.requests.Add(ctx, 1, attrOpt)
 
 	// Start a span for this request.
 	ctx, span := c.cfg.Tracer.Start(ctx, DataOnlyTimeOperation,
@@ -564,7 +567,7 @@ func (c *Client) sendDataOnlyTime(ctx context.Context) (res *DataOnlyTimeOK, err
 		if err != nil {
 			span.RecordError(err)
 			span.SetStatus(codes.Error, stage)
-			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+			c.errors.Add(ctx, 1, attrOpt)
 		}
 		span.End()
 	}()
@@ -678,17 +681,18 @@ func (c *Client) sendFullEvents(ctx context.Context) (res *FullEventsOK, err err
 		semconv.URLTemplateKey.String("/full"),
 	}
 	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+	attrOpt := metric.WithAttributes(otelAttrs...)
 
 	// Run stopwatch.
 	startTime := time.Now()
 	defer func() {
 		// Use floating point division here for higher precision (instead of Millisecond method).
 		elapsedDuration := time.Since(startTime)
-		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), attrOpt)
 	}()
 
 	// Increment request counter.
-	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+	c.requests.Add(ctx, 1, attrOpt)
 
 	// Start a span for this request.
 	ctx, span := c.cfg.Tracer.Start(ctx, FullEventsOperation,
@@ -701,7 +705,7 @@ func (c *Client) sendFullEvents(ctx context.Context) (res *FullEventsOK, err err
 		if err != nil {
 			span.RecordError(err)
 			span.SetStatus(codes.Error, stage)
-			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+			c.errors.Add(ctx, 1, attrOpt)
 		}
 		span.End()
 	}()
@@ -815,17 +819,18 @@ func (c *Client) sendOptionalStream(ctx context.Context, params OptionalStreamPa
 		semconv.URLTemplateKey.String("/optional-stream"),
 	}
 	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+	attrOpt := metric.WithAttributes(otelAttrs...)
 
 	// Run stopwatch.
 	startTime := time.Now()
 	defer func() {
 		// Use floating point division here for higher precision (instead of Millisecond method).
 		elapsedDuration := time.Since(startTime)
-		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), attrOpt)
 	}()
 
 	// Increment request counter.
-	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+	c.requests.Add(ctx, 1, attrOpt)
 
 	// Start a span for this request.
 	ctx, span := c.cfg.Tracer.Start(ctx, OptionalStreamOperation,
@@ -838,7 +843,7 @@ func (c *Client) sendOptionalStream(ctx context.Context, params OptionalStreamPa
 		if err != nil {
 			span.RecordError(err)
 			span.SetStatus(codes.Error, stage)
-			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+			c.errors.Add(ctx, 1, attrOpt)
 		}
 		span.End()
 	}()
@@ -973,17 +978,18 @@ func (c *Client) sendWithHeaders(ctx context.Context) (res *WithHeadersOKHeaders
 		semconv.URLTemplateKey.String("/with-headers"),
 	}
 	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+	attrOpt := metric.WithAttributes(otelAttrs...)
 
 	// Run stopwatch.
 	startTime := time.Now()
 	defer func() {
 		// Use floating point division here for higher precision (instead of Millisecond method).
 		elapsedDuration := time.Since(startTime)
-		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), attrOpt)
 	}()
 
 	// Increment request counter.
-	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+	c.requests.Add(ctx, 1, attrOpt)
 
 	// Start a span for this request.
 	ctx, span := c.cfg.Tracer.Start(ctx, WithHeadersOperation,
@@ -996,7 +1002,7 @@ func (c *Client) sendWithHeaders(ctx context.Context) (res *WithHeadersOKHeaders
 		if err != nil {
 			span.RecordError(err)
 			span.SetStatus(codes.Error, stage)
-			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+			c.errors.Add(ctx, 1, attrOpt)
 		}
 		span.End()
 	}()

@@ -68,15 +68,12 @@ func (s *Server) handleDataGetFormatRequest(args [5]string, argsEscaped bool, w 
 	defer func() {
 		elapsedDuration := time.Since(startTime)
 
-		attrSet := labeler.AttributeSet()
-		attrs := attrSet.ToSlice()
 		code := statusWriter.status
-		if code != 0 {
-			codeAttr := semconv.HTTPResponseStatusCode(code)
-			attrs = append(attrs, codeAttr)
-			span.SetAttributes(attrs...)
+		attrSet := labeler.responseAttributes(code)
+		if code != 0 && span.IsRecording() {
+			span.SetAttributes(attrSet.ToSlice()...)
 		}
-		attrOpt := metric.WithAttributes(attrs...)
+		attrOpt := metric.WithAttributeSet(attrSet)
 
 		// Increment request counter.
 		s.requests.Add(ctx, 1, attrOpt)
@@ -98,13 +95,7 @@ func (s *Server) handleDataGetFormatRequest(args [5]string, argsEscaped bool, w 
 				span.SetStatus(codes.Error, stage)
 			}
 
-			attrSet := labeler.AttributeSet()
-			attrs := attrSet.ToSlice()
-			if code != 0 {
-				attrs = append(attrs, semconv.HTTPResponseStatusCode(code))
-			}
-
-			s.errors.Add(ctx, 1, metric.WithAttributes(attrs...))
+			s.errors.Add(ctx, 1, metric.WithAttributeSet(labeler.responseAttributes(code)))
 		}
 		err          error
 		opErrContext = ogenerrors.OperationContext{
@@ -229,15 +220,12 @@ func (s *Server) handleDefaultTestRequest(args [0]string, argsEscaped bool, w ht
 	defer func() {
 		elapsedDuration := time.Since(startTime)
 
-		attrSet := labeler.AttributeSet()
-		attrs := attrSet.ToSlice()
 		code := statusWriter.status
-		if code != 0 {
-			codeAttr := semconv.HTTPResponseStatusCode(code)
-			attrs = append(attrs, codeAttr)
-			span.SetAttributes(attrs...)
+		attrSet := labeler.responseAttributes(code)
+		if code != 0 && span.IsRecording() {
+			span.SetAttributes(attrSet.ToSlice()...)
 		}
-		attrOpt := metric.WithAttributes(attrs...)
+		attrOpt := metric.WithAttributeSet(attrSet)
 
 		// Increment request counter.
 		s.requests.Add(ctx, 1, attrOpt)
@@ -259,13 +247,7 @@ func (s *Server) handleDefaultTestRequest(args [0]string, argsEscaped bool, w ht
 				span.SetStatus(codes.Error, stage)
 			}
 
-			attrSet := labeler.AttributeSet()
-			attrs := attrSet.ToSlice()
-			if code != 0 {
-				attrs = append(attrs, semconv.HTTPResponseStatusCode(code))
-			}
-
-			s.errors.Add(ctx, 1, metric.WithAttributes(attrs...))
+			s.errors.Add(ctx, 1, metric.WithAttributeSet(labeler.responseAttributes(code)))
 		}
 		err          error
 		opErrContext = ogenerrors.OperationContext{
@@ -395,15 +377,12 @@ func (s *Server) handleErrorGetRequest(args [0]string, argsEscaped bool, w http.
 	defer func() {
 		elapsedDuration := time.Since(startTime)
 
-		attrSet := labeler.AttributeSet()
-		attrs := attrSet.ToSlice()
 		code := statusWriter.status
-		if code != 0 {
-			codeAttr := semconv.HTTPResponseStatusCode(code)
-			attrs = append(attrs, codeAttr)
-			span.SetAttributes(attrs...)
+		attrSet := labeler.responseAttributes(code)
+		if code != 0 && span.IsRecording() {
+			span.SetAttributes(attrSet.ToSlice()...)
 		}
-		attrOpt := metric.WithAttributes(attrs...)
+		attrOpt := metric.WithAttributeSet(attrSet)
 
 		// Increment request counter.
 		s.requests.Add(ctx, 1, attrOpt)
@@ -425,13 +404,7 @@ func (s *Server) handleErrorGetRequest(args [0]string, argsEscaped bool, w http.
 				span.SetStatus(codes.Error, stage)
 			}
 
-			attrSet := labeler.AttributeSet()
-			attrs := attrSet.ToSlice()
-			if code != 0 {
-				attrs = append(attrs, semconv.HTTPResponseStatusCode(code))
-			}
-
-			s.errors.Add(ctx, 1, metric.WithAttributes(attrs...))
+			s.errors.Add(ctx, 1, metric.WithAttributeSet(labeler.responseAttributes(code)))
 		}
 		err error
 	)
@@ -523,15 +496,12 @@ func (s *Server) handleFoobarGetRequest(args [0]string, argsEscaped bool, w http
 	defer func() {
 		elapsedDuration := time.Since(startTime)
 
-		attrSet := labeler.AttributeSet()
-		attrs := attrSet.ToSlice()
 		code := statusWriter.status
-		if code != 0 {
-			codeAttr := semconv.HTTPResponseStatusCode(code)
-			attrs = append(attrs, codeAttr)
-			span.SetAttributes(attrs...)
+		attrSet := labeler.responseAttributes(code)
+		if code != 0 && span.IsRecording() {
+			span.SetAttributes(attrSet.ToSlice()...)
 		}
-		attrOpt := metric.WithAttributes(attrs...)
+		attrOpt := metric.WithAttributeSet(attrSet)
 
 		// Increment request counter.
 		s.requests.Add(ctx, 1, attrOpt)
@@ -553,13 +523,7 @@ func (s *Server) handleFoobarGetRequest(args [0]string, argsEscaped bool, w http
 				span.SetStatus(codes.Error, stage)
 			}
 
-			attrSet := labeler.AttributeSet()
-			attrs := attrSet.ToSlice()
-			if code != 0 {
-				attrs = append(attrs, semconv.HTTPResponseStatusCode(code))
-			}
-
-			s.errors.Add(ctx, 1, metric.WithAttributes(attrs...))
+			s.errors.Add(ctx, 1, metric.WithAttributeSet(labeler.responseAttributes(code)))
 		}
 		err          error
 		opErrContext = ogenerrors.OperationContext{
@@ -674,15 +638,12 @@ func (s *Server) handleFoobarPostRequest(args [0]string, argsEscaped bool, w htt
 	defer func() {
 		elapsedDuration := time.Since(startTime)
 
-		attrSet := labeler.AttributeSet()
-		attrs := attrSet.ToSlice()
 		code := statusWriter.status
-		if code != 0 {
-			codeAttr := semconv.HTTPResponseStatusCode(code)
-			attrs = append(attrs, codeAttr)
-			span.SetAttributes(attrs...)
+		attrSet := labeler.responseAttributes(code)
+		if code != 0 && span.IsRecording() {
+			span.SetAttributes(attrSet.ToSlice()...)
 		}
-		attrOpt := metric.WithAttributes(attrs...)
+		attrOpt := metric.WithAttributeSet(attrSet)
 
 		// Increment request counter.
 		s.requests.Add(ctx, 1, attrOpt)
@@ -704,13 +665,7 @@ func (s *Server) handleFoobarPostRequest(args [0]string, argsEscaped bool, w htt
 				span.SetStatus(codes.Error, stage)
 			}
 
-			attrSet := labeler.AttributeSet()
-			attrs := attrSet.ToSlice()
-			if code != 0 {
-				attrs = append(attrs, semconv.HTTPResponseStatusCode(code))
-			}
-
-			s.errors.Add(ctx, 1, metric.WithAttributes(attrs...))
+			s.errors.Add(ctx, 1, metric.WithAttributeSet(labeler.responseAttributes(code)))
 		}
 		err          error
 		opErrContext = ogenerrors.OperationContext{
@@ -818,15 +773,12 @@ func (s *Server) handleFoobarPutRequest(args [0]string, argsEscaped bool, w http
 	defer func() {
 		elapsedDuration := time.Since(startTime)
 
-		attrSet := labeler.AttributeSet()
-		attrs := attrSet.ToSlice()
 		code := statusWriter.status
-		if code != 0 {
-			codeAttr := semconv.HTTPResponseStatusCode(code)
-			attrs = append(attrs, codeAttr)
-			span.SetAttributes(attrs...)
+		attrSet := labeler.responseAttributes(code)
+		if code != 0 && span.IsRecording() {
+			span.SetAttributes(attrSet.ToSlice()...)
 		}
-		attrOpt := metric.WithAttributes(attrs...)
+		attrOpt := metric.WithAttributeSet(attrSet)
 
 		// Increment request counter.
 		s.requests.Add(ctx, 1, attrOpt)
@@ -848,13 +800,7 @@ func (s *Server) handleFoobarPutRequest(args [0]string, argsEscaped bool, w http
 				span.SetStatus(codes.Error, stage)
 			}
 
-			attrSet := labeler.AttributeSet()
-			attrs := attrSet.ToSlice()
-			if code != 0 {
-				attrs = append(attrs, semconv.HTTPResponseStatusCode(code))
-			}
-
-			s.errors.Add(ctx, 1, metric.WithAttributes(attrs...))
+			s.errors.Add(ctx, 1, metric.WithAttributeSet(labeler.responseAttributes(code)))
 		}
 		err error
 	)
@@ -944,15 +890,12 @@ func (s *Server) handleNoAdditionalPropertiesTestRequest(args [0]string, argsEsc
 	defer func() {
 		elapsedDuration := time.Since(startTime)
 
-		attrSet := labeler.AttributeSet()
-		attrs := attrSet.ToSlice()
 		code := statusWriter.status
-		if code != 0 {
-			codeAttr := semconv.HTTPResponseStatusCode(code)
-			attrs = append(attrs, codeAttr)
-			span.SetAttributes(attrs...)
+		attrSet := labeler.responseAttributes(code)
+		if code != 0 && span.IsRecording() {
+			span.SetAttributes(attrSet.ToSlice()...)
 		}
-		attrOpt := metric.WithAttributes(attrs...)
+		attrOpt := metric.WithAttributeSet(attrSet)
 
 		// Increment request counter.
 		s.requests.Add(ctx, 1, attrOpt)
@@ -974,13 +917,7 @@ func (s *Server) handleNoAdditionalPropertiesTestRequest(args [0]string, argsEsc
 				span.SetStatus(codes.Error, stage)
 			}
 
-			attrSet := labeler.AttributeSet()
-			attrs := attrSet.ToSlice()
-			if code != 0 {
-				attrs = append(attrs, semconv.HTTPResponseStatusCode(code))
-			}
-
-			s.errors.Add(ctx, 1, metric.WithAttributes(attrs...))
+			s.errors.Add(ctx, 1, metric.WithAttributeSet(labeler.responseAttributes(code)))
 		}
 		err error
 	)
@@ -1070,15 +1007,12 @@ func (s *Server) handleNullableDefaultResponseRequest(args [0]string, argsEscape
 	defer func() {
 		elapsedDuration := time.Since(startTime)
 
-		attrSet := labeler.AttributeSet()
-		attrs := attrSet.ToSlice()
 		code := statusWriter.status
-		if code != 0 {
-			codeAttr := semconv.HTTPResponseStatusCode(code)
-			attrs = append(attrs, codeAttr)
-			span.SetAttributes(attrs...)
+		attrSet := labeler.responseAttributes(code)
+		if code != 0 && span.IsRecording() {
+			span.SetAttributes(attrSet.ToSlice()...)
 		}
-		attrOpt := metric.WithAttributes(attrs...)
+		attrOpt := metric.WithAttributeSet(attrSet)
 
 		// Increment request counter.
 		s.requests.Add(ctx, 1, attrOpt)
@@ -1100,13 +1034,7 @@ func (s *Server) handleNullableDefaultResponseRequest(args [0]string, argsEscape
 				span.SetStatus(codes.Error, stage)
 			}
 
-			attrSet := labeler.AttributeSet()
-			attrs := attrSet.ToSlice()
-			if code != 0 {
-				attrs = append(attrs, semconv.HTTPResponseStatusCode(code))
-			}
-
-			s.errors.Add(ctx, 1, metric.WithAttributes(attrs...))
+			s.errors.Add(ctx, 1, metric.WithAttributeSet(labeler.responseAttributes(code)))
 		}
 		err error
 	)
@@ -1196,15 +1124,12 @@ func (s *Server) handleOneofBugRequest(args [0]string, argsEscaped bool, w http.
 	defer func() {
 		elapsedDuration := time.Since(startTime)
 
-		attrSet := labeler.AttributeSet()
-		attrs := attrSet.ToSlice()
 		code := statusWriter.status
-		if code != 0 {
-			codeAttr := semconv.HTTPResponseStatusCode(code)
-			attrs = append(attrs, codeAttr)
-			span.SetAttributes(attrs...)
+		attrSet := labeler.responseAttributes(code)
+		if code != 0 && span.IsRecording() {
+			span.SetAttributes(attrSet.ToSlice()...)
 		}
-		attrOpt := metric.WithAttributes(attrs...)
+		attrOpt := metric.WithAttributeSet(attrSet)
 
 		// Increment request counter.
 		s.requests.Add(ctx, 1, attrOpt)
@@ -1226,13 +1151,7 @@ func (s *Server) handleOneofBugRequest(args [0]string, argsEscaped bool, w http.
 				span.SetStatus(codes.Error, stage)
 			}
 
-			attrSet := labeler.AttributeSet()
-			attrs := attrSet.ToSlice()
-			if code != 0 {
-				attrs = append(attrs, semconv.HTTPResponseStatusCode(code))
-			}
-
-			s.errors.Add(ctx, 1, metric.WithAttributes(attrs...))
+			s.errors.Add(ctx, 1, metric.WithAttributeSet(labeler.responseAttributes(code)))
 		}
 		err          error
 		opErrContext = ogenerrors.OperationContext{
@@ -1340,15 +1259,12 @@ func (s *Server) handlePatternRecursiveMapGetRequest(args [0]string, argsEscaped
 	defer func() {
 		elapsedDuration := time.Since(startTime)
 
-		attrSet := labeler.AttributeSet()
-		attrs := attrSet.ToSlice()
 		code := statusWriter.status
-		if code != 0 {
-			codeAttr := semconv.HTTPResponseStatusCode(code)
-			attrs = append(attrs, codeAttr)
-			span.SetAttributes(attrs...)
+		attrSet := labeler.responseAttributes(code)
+		if code != 0 && span.IsRecording() {
+			span.SetAttributes(attrSet.ToSlice()...)
 		}
-		attrOpt := metric.WithAttributes(attrs...)
+		attrOpt := metric.WithAttributeSet(attrSet)
 
 		// Increment request counter.
 		s.requests.Add(ctx, 1, attrOpt)
@@ -1370,13 +1286,7 @@ func (s *Server) handlePatternRecursiveMapGetRequest(args [0]string, argsEscaped
 				span.SetStatus(codes.Error, stage)
 			}
 
-			attrSet := labeler.AttributeSet()
-			attrs := attrSet.ToSlice()
-			if code != 0 {
-				attrs = append(attrs, semconv.HTTPResponseStatusCode(code))
-			}
-
-			s.errors.Add(ctx, 1, metric.WithAttributes(attrs...))
+			s.errors.Add(ctx, 1, metric.WithAttributeSet(labeler.responseAttributes(code)))
 		}
 		err error
 	)
@@ -1468,15 +1378,12 @@ func (s *Server) handlePetCreateRequest(args [0]string, argsEscaped bool, w http
 	defer func() {
 		elapsedDuration := time.Since(startTime)
 
-		attrSet := labeler.AttributeSet()
-		attrs := attrSet.ToSlice()
 		code := statusWriter.status
-		if code != 0 {
-			codeAttr := semconv.HTTPResponseStatusCode(code)
-			attrs = append(attrs, codeAttr)
-			span.SetAttributes(attrs...)
+		attrSet := labeler.responseAttributes(code)
+		if code != 0 && span.IsRecording() {
+			span.SetAttributes(attrSet.ToSlice()...)
 		}
-		attrOpt := metric.WithAttributes(attrs...)
+		attrOpt := metric.WithAttributeSet(attrSet)
 
 		// Increment request counter.
 		s.requests.Add(ctx, 1, attrOpt)
@@ -1498,13 +1405,7 @@ func (s *Server) handlePetCreateRequest(args [0]string, argsEscaped bool, w http
 				span.SetStatus(codes.Error, stage)
 			}
 
-			attrSet := labeler.AttributeSet()
-			attrs := attrSet.ToSlice()
-			if code != 0 {
-				attrs = append(attrs, semconv.HTTPResponseStatusCode(code))
-			}
-
-			s.errors.Add(ctx, 1, metric.WithAttributes(attrs...))
+			s.errors.Add(ctx, 1, metric.WithAttributeSet(labeler.responseAttributes(code)))
 		}
 		err          error
 		opErrContext = ogenerrors.OperationContext{
@@ -1615,15 +1516,12 @@ func (s *Server) handlePetFriendsNamesByIDRequest(args [1]string, argsEscaped bo
 	defer func() {
 		elapsedDuration := time.Since(startTime)
 
-		attrSet := labeler.AttributeSet()
-		attrs := attrSet.ToSlice()
 		code := statusWriter.status
-		if code != 0 {
-			codeAttr := semconv.HTTPResponseStatusCode(code)
-			attrs = append(attrs, codeAttr)
-			span.SetAttributes(attrs...)
+		attrSet := labeler.responseAttributes(code)
+		if code != 0 && span.IsRecording() {
+			span.SetAttributes(attrSet.ToSlice()...)
 		}
-		attrOpt := metric.WithAttributes(attrs...)
+		attrOpt := metric.WithAttributeSet(attrSet)
 
 		// Increment request counter.
 		s.requests.Add(ctx, 1, attrOpt)
@@ -1645,13 +1543,7 @@ func (s *Server) handlePetFriendsNamesByIDRequest(args [1]string, argsEscaped bo
 				span.SetStatus(codes.Error, stage)
 			}
 
-			attrSet := labeler.AttributeSet()
-			attrs := attrSet.ToSlice()
-			if code != 0 {
-				attrs = append(attrs, semconv.HTTPResponseStatusCode(code))
-			}
-
-			s.errors.Add(ctx, 1, metric.WithAttributes(attrs...))
+			s.errors.Add(ctx, 1, metric.WithAttributeSet(labeler.responseAttributes(code)))
 		}
 		err          error
 		opErrContext = ogenerrors.OperationContext{
@@ -1762,15 +1654,12 @@ func (s *Server) handlePetGetRequest(args [0]string, argsEscaped bool, w http.Re
 	defer func() {
 		elapsedDuration := time.Since(startTime)
 
-		attrSet := labeler.AttributeSet()
-		attrs := attrSet.ToSlice()
 		code := statusWriter.status
-		if code != 0 {
-			codeAttr := semconv.HTTPResponseStatusCode(code)
-			attrs = append(attrs, codeAttr)
-			span.SetAttributes(attrs...)
+		attrSet := labeler.responseAttributes(code)
+		if code != 0 && span.IsRecording() {
+			span.SetAttributes(attrSet.ToSlice()...)
 		}
-		attrOpt := metric.WithAttributes(attrs...)
+		attrOpt := metric.WithAttributeSet(attrSet)
 
 		// Increment request counter.
 		s.requests.Add(ctx, 1, attrOpt)
@@ -1792,13 +1681,7 @@ func (s *Server) handlePetGetRequest(args [0]string, argsEscaped bool, w http.Re
 				span.SetStatus(codes.Error, stage)
 			}
 
-			attrSet := labeler.AttributeSet()
-			attrs := attrSet.ToSlice()
-			if code != 0 {
-				attrs = append(attrs, semconv.HTTPResponseStatusCode(code))
-			}
-
-			s.errors.Add(ctx, 1, metric.WithAttributes(attrs...))
+			s.errors.Add(ctx, 1, metric.WithAttributeSet(labeler.responseAttributes(code)))
 		}
 		err          error
 		opErrContext = ogenerrors.OperationContext{
@@ -1921,15 +1804,12 @@ func (s *Server) handlePetGetAvatarByIDRequest(args [0]string, argsEscaped bool,
 	defer func() {
 		elapsedDuration := time.Since(startTime)
 
-		attrSet := labeler.AttributeSet()
-		attrs := attrSet.ToSlice()
 		code := statusWriter.status
-		if code != 0 {
-			codeAttr := semconv.HTTPResponseStatusCode(code)
-			attrs = append(attrs, codeAttr)
-			span.SetAttributes(attrs...)
+		attrSet := labeler.responseAttributes(code)
+		if code != 0 && span.IsRecording() {
+			span.SetAttributes(attrSet.ToSlice()...)
 		}
-		attrOpt := metric.WithAttributes(attrs...)
+		attrOpt := metric.WithAttributeSet(attrSet)
 
 		// Increment request counter.
 		s.requests.Add(ctx, 1, attrOpt)
@@ -1951,13 +1831,7 @@ func (s *Server) handlePetGetAvatarByIDRequest(args [0]string, argsEscaped bool,
 				span.SetStatus(codes.Error, stage)
 			}
 
-			attrSet := labeler.AttributeSet()
-			attrs := attrSet.ToSlice()
-			if code != 0 {
-				attrs = append(attrs, semconv.HTTPResponseStatusCode(code))
-			}
-
-			s.errors.Add(ctx, 1, metric.WithAttributes(attrs...))
+			s.errors.Add(ctx, 1, metric.WithAttributeSet(labeler.responseAttributes(code)))
 		}
 		err          error
 		opErrContext = ogenerrors.OperationContext{
@@ -2068,15 +1942,12 @@ func (s *Server) handlePetGetAvatarByNameRequest(args [1]string, argsEscaped boo
 	defer func() {
 		elapsedDuration := time.Since(startTime)
 
-		attrSet := labeler.AttributeSet()
-		attrs := attrSet.ToSlice()
 		code := statusWriter.status
-		if code != 0 {
-			codeAttr := semconv.HTTPResponseStatusCode(code)
-			attrs = append(attrs, codeAttr)
-			span.SetAttributes(attrs...)
+		attrSet := labeler.responseAttributes(code)
+		if code != 0 && span.IsRecording() {
+			span.SetAttributes(attrSet.ToSlice()...)
 		}
-		attrOpt := metric.WithAttributes(attrs...)
+		attrOpt := metric.WithAttributeSet(attrSet)
 
 		// Increment request counter.
 		s.requests.Add(ctx, 1, attrOpt)
@@ -2098,13 +1969,7 @@ func (s *Server) handlePetGetAvatarByNameRequest(args [1]string, argsEscaped boo
 				span.SetStatus(codes.Error, stage)
 			}
 
-			attrSet := labeler.AttributeSet()
-			attrs := attrSet.ToSlice()
-			if code != 0 {
-				attrs = append(attrs, semconv.HTTPResponseStatusCode(code))
-			}
-
-			s.errors.Add(ctx, 1, metric.WithAttributes(attrs...))
+			s.errors.Add(ctx, 1, metric.WithAttributeSet(labeler.responseAttributes(code)))
 		}
 		err          error
 		opErrContext = ogenerrors.OperationContext{
@@ -2215,15 +2080,12 @@ func (s *Server) handlePetGetByNameRequest(args [1]string, argsEscaped bool, w h
 	defer func() {
 		elapsedDuration := time.Since(startTime)
 
-		attrSet := labeler.AttributeSet()
-		attrs := attrSet.ToSlice()
 		code := statusWriter.status
-		if code != 0 {
-			codeAttr := semconv.HTTPResponseStatusCode(code)
-			attrs = append(attrs, codeAttr)
-			span.SetAttributes(attrs...)
+		attrSet := labeler.responseAttributes(code)
+		if code != 0 && span.IsRecording() {
+			span.SetAttributes(attrSet.ToSlice()...)
 		}
-		attrOpt := metric.WithAttributes(attrs...)
+		attrOpt := metric.WithAttributeSet(attrSet)
 
 		// Increment request counter.
 		s.requests.Add(ctx, 1, attrOpt)
@@ -2245,13 +2107,7 @@ func (s *Server) handlePetGetByNameRequest(args [1]string, argsEscaped bool, w h
 				span.SetStatus(codes.Error, stage)
 			}
 
-			attrSet := labeler.AttributeSet()
-			attrs := attrSet.ToSlice()
-			if code != 0 {
-				attrs = append(attrs, semconv.HTTPResponseStatusCode(code))
-			}
-
-			s.errors.Add(ctx, 1, metric.WithAttributes(attrs...))
+			s.errors.Add(ctx, 1, metric.WithAttributeSet(labeler.responseAttributes(code)))
 		}
 		err          error
 		opErrContext = ogenerrors.OperationContext{
@@ -2362,15 +2218,12 @@ func (s *Server) handlePetNameByIDRequest(args [1]string, argsEscaped bool, w ht
 	defer func() {
 		elapsedDuration := time.Since(startTime)
 
-		attrSet := labeler.AttributeSet()
-		attrs := attrSet.ToSlice()
 		code := statusWriter.status
-		if code != 0 {
-			codeAttr := semconv.HTTPResponseStatusCode(code)
-			attrs = append(attrs, codeAttr)
-			span.SetAttributes(attrs...)
+		attrSet := labeler.responseAttributes(code)
+		if code != 0 && span.IsRecording() {
+			span.SetAttributes(attrSet.ToSlice()...)
 		}
-		attrOpt := metric.WithAttributes(attrs...)
+		attrOpt := metric.WithAttributeSet(attrSet)
 
 		// Increment request counter.
 		s.requests.Add(ctx, 1, attrOpt)
@@ -2392,13 +2245,7 @@ func (s *Server) handlePetNameByIDRequest(args [1]string, argsEscaped bool, w ht
 				span.SetStatus(codes.Error, stage)
 			}
 
-			attrSet := labeler.AttributeSet()
-			attrs := attrSet.ToSlice()
-			if code != 0 {
-				attrs = append(attrs, semconv.HTTPResponseStatusCode(code))
-			}
-
-			s.errors.Add(ctx, 1, metric.WithAttributes(attrs...))
+			s.errors.Add(ctx, 1, metric.WithAttributeSet(labeler.responseAttributes(code)))
 		}
 		err          error
 		opErrContext = ogenerrors.OperationContext{
@@ -2506,15 +2353,12 @@ func (s *Server) handlePetUpdateNameAliasPostRequest(args [0]string, argsEscaped
 	defer func() {
 		elapsedDuration := time.Since(startTime)
 
-		attrSet := labeler.AttributeSet()
-		attrs := attrSet.ToSlice()
 		code := statusWriter.status
-		if code != 0 {
-			codeAttr := semconv.HTTPResponseStatusCode(code)
-			attrs = append(attrs, codeAttr)
-			span.SetAttributes(attrs...)
+		attrSet := labeler.responseAttributes(code)
+		if code != 0 && span.IsRecording() {
+			span.SetAttributes(attrSet.ToSlice()...)
 		}
-		attrOpt := metric.WithAttributes(attrs...)
+		attrOpt := metric.WithAttributeSet(attrSet)
 
 		// Increment request counter.
 		s.requests.Add(ctx, 1, attrOpt)
@@ -2536,13 +2380,7 @@ func (s *Server) handlePetUpdateNameAliasPostRequest(args [0]string, argsEscaped
 				span.SetStatus(codes.Error, stage)
 			}
 
-			attrSet := labeler.AttributeSet()
-			attrs := attrSet.ToSlice()
-			if code != 0 {
-				attrs = append(attrs, semconv.HTTPResponseStatusCode(code))
-			}
-
-			s.errors.Add(ctx, 1, metric.WithAttributes(attrs...))
+			s.errors.Add(ctx, 1, metric.WithAttributeSet(labeler.responseAttributes(code)))
 		}
 		err          error
 		opErrContext = ogenerrors.OperationContext{
@@ -2650,15 +2488,12 @@ func (s *Server) handlePetUpdateNamePostRequest(args [0]string, argsEscaped bool
 	defer func() {
 		elapsedDuration := time.Since(startTime)
 
-		attrSet := labeler.AttributeSet()
-		attrs := attrSet.ToSlice()
 		code := statusWriter.status
-		if code != 0 {
-			codeAttr := semconv.HTTPResponseStatusCode(code)
-			attrs = append(attrs, codeAttr)
-			span.SetAttributes(attrs...)
+		attrSet := labeler.responseAttributes(code)
+		if code != 0 && span.IsRecording() {
+			span.SetAttributes(attrSet.ToSlice()...)
 		}
-		attrOpt := metric.WithAttributes(attrs...)
+		attrOpt := metric.WithAttributeSet(attrSet)
 
 		// Increment request counter.
 		s.requests.Add(ctx, 1, attrOpt)
@@ -2680,13 +2515,7 @@ func (s *Server) handlePetUpdateNamePostRequest(args [0]string, argsEscaped bool
 				span.SetStatus(codes.Error, stage)
 			}
 
-			attrSet := labeler.AttributeSet()
-			attrs := attrSet.ToSlice()
-			if code != 0 {
-				attrs = append(attrs, semconv.HTTPResponseStatusCode(code))
-			}
-
-			s.errors.Add(ctx, 1, metric.WithAttributes(attrs...))
+			s.errors.Add(ctx, 1, metric.WithAttributeSet(labeler.responseAttributes(code)))
 		}
 		err          error
 		opErrContext = ogenerrors.OperationContext{
@@ -2797,15 +2626,12 @@ func (s *Server) handlePetUploadAvatarByIDRequest(args [0]string, argsEscaped bo
 	defer func() {
 		elapsedDuration := time.Since(startTime)
 
-		attrSet := labeler.AttributeSet()
-		attrs := attrSet.ToSlice()
 		code := statusWriter.status
-		if code != 0 {
-			codeAttr := semconv.HTTPResponseStatusCode(code)
-			attrs = append(attrs, codeAttr)
-			span.SetAttributes(attrs...)
+		attrSet := labeler.responseAttributes(code)
+		if code != 0 && span.IsRecording() {
+			span.SetAttributes(attrSet.ToSlice()...)
 		}
-		attrOpt := metric.WithAttributes(attrs...)
+		attrOpt := metric.WithAttributeSet(attrSet)
 
 		// Increment request counter.
 		s.requests.Add(ctx, 1, attrOpt)
@@ -2827,13 +2653,7 @@ func (s *Server) handlePetUploadAvatarByIDRequest(args [0]string, argsEscaped bo
 				span.SetStatus(codes.Error, stage)
 			}
 
-			attrSet := labeler.AttributeSet()
-			attrs := attrSet.ToSlice()
-			if code != 0 {
-				attrs = append(attrs, semconv.HTTPResponseStatusCode(code))
-			}
-
-			s.errors.Add(ctx, 1, metric.WithAttributes(attrs...))
+			s.errors.Add(ctx, 1, metric.WithAttributeSet(labeler.responseAttributes(code)))
 		}
 		err          error
 		opErrContext = ogenerrors.OperationContext{
@@ -2956,15 +2776,12 @@ func (s *Server) handleRecursiveArrayGetRequest(args [0]string, argsEscaped bool
 	defer func() {
 		elapsedDuration := time.Since(startTime)
 
-		attrSet := labeler.AttributeSet()
-		attrs := attrSet.ToSlice()
 		code := statusWriter.status
-		if code != 0 {
-			codeAttr := semconv.HTTPResponseStatusCode(code)
-			attrs = append(attrs, codeAttr)
-			span.SetAttributes(attrs...)
+		attrSet := labeler.responseAttributes(code)
+		if code != 0 && span.IsRecording() {
+			span.SetAttributes(attrSet.ToSlice()...)
 		}
-		attrOpt := metric.WithAttributes(attrs...)
+		attrOpt := metric.WithAttributeSet(attrSet)
 
 		// Increment request counter.
 		s.requests.Add(ctx, 1, attrOpt)
@@ -2986,13 +2803,7 @@ func (s *Server) handleRecursiveArrayGetRequest(args [0]string, argsEscaped bool
 				span.SetStatus(codes.Error, stage)
 			}
 
-			attrSet := labeler.AttributeSet()
-			attrs := attrSet.ToSlice()
-			if code != 0 {
-				attrs = append(attrs, semconv.HTTPResponseStatusCode(code))
-			}
-
-			s.errors.Add(ctx, 1, metric.WithAttributes(attrs...))
+			s.errors.Add(ctx, 1, metric.WithAttributeSet(labeler.responseAttributes(code)))
 		}
 		err error
 	)
@@ -3081,15 +2892,12 @@ func (s *Server) handleRecursiveMapGetRequest(args [0]string, argsEscaped bool, 
 	defer func() {
 		elapsedDuration := time.Since(startTime)
 
-		attrSet := labeler.AttributeSet()
-		attrs := attrSet.ToSlice()
 		code := statusWriter.status
-		if code != 0 {
-			codeAttr := semconv.HTTPResponseStatusCode(code)
-			attrs = append(attrs, codeAttr)
-			span.SetAttributes(attrs...)
+		attrSet := labeler.responseAttributes(code)
+		if code != 0 && span.IsRecording() {
+			span.SetAttributes(attrSet.ToSlice()...)
 		}
-		attrOpt := metric.WithAttributes(attrs...)
+		attrOpt := metric.WithAttributeSet(attrSet)
 
 		// Increment request counter.
 		s.requests.Add(ctx, 1, attrOpt)
@@ -3111,13 +2919,7 @@ func (s *Server) handleRecursiveMapGetRequest(args [0]string, argsEscaped bool, 
 				span.SetStatus(codes.Error, stage)
 			}
 
-			attrSet := labeler.AttributeSet()
-			attrs := attrSet.ToSlice()
-			if code != 0 {
-				attrs = append(attrs, semconv.HTTPResponseStatusCode(code))
-			}
-
-			s.errors.Add(ctx, 1, metric.WithAttributes(attrs...))
+			s.errors.Add(ctx, 1, metric.WithAttributeSet(labeler.responseAttributes(code)))
 		}
 		err error
 	)
@@ -3207,15 +3009,12 @@ func (s *Server) handleSecurityTestRequest(args [0]string, argsEscaped bool, w h
 	defer func() {
 		elapsedDuration := time.Since(startTime)
 
-		attrSet := labeler.AttributeSet()
-		attrs := attrSet.ToSlice()
 		code := statusWriter.status
-		if code != 0 {
-			codeAttr := semconv.HTTPResponseStatusCode(code)
-			attrs = append(attrs, codeAttr)
-			span.SetAttributes(attrs...)
+		attrSet := labeler.responseAttributes(code)
+		if code != 0 && span.IsRecording() {
+			span.SetAttributes(attrSet.ToSlice()...)
 		}
-		attrOpt := metric.WithAttributes(attrs...)
+		attrOpt := metric.WithAttributeSet(attrSet)
 
 		// Increment request counter.
 		s.requests.Add(ctx, 1, attrOpt)
@@ -3237,13 +3036,7 @@ func (s *Server) handleSecurityTestRequest(args [0]string, argsEscaped bool, w h
 				span.SetStatus(codes.Error, stage)
 			}
 
-			attrSet := labeler.AttributeSet()
-			attrs := attrSet.ToSlice()
-			if code != 0 {
-				attrs = append(attrs, semconv.HTTPResponseStatusCode(code))
-			}
-
-			s.errors.Add(ctx, 1, metric.WithAttributes(attrs...))
+			s.errors.Add(ctx, 1, metric.WithAttributeSet(labeler.responseAttributes(code)))
 		}
 		err          error
 		opErrContext = ogenerrors.OperationContext{
@@ -3380,15 +3173,12 @@ func (s *Server) handleStringIntMapGetRequest(args [0]string, argsEscaped bool, 
 	defer func() {
 		elapsedDuration := time.Since(startTime)
 
-		attrSet := labeler.AttributeSet()
-		attrs := attrSet.ToSlice()
 		code := statusWriter.status
-		if code != 0 {
-			codeAttr := semconv.HTTPResponseStatusCode(code)
-			attrs = append(attrs, codeAttr)
-			span.SetAttributes(attrs...)
+		attrSet := labeler.responseAttributes(code)
+		if code != 0 && span.IsRecording() {
+			span.SetAttributes(attrSet.ToSlice()...)
 		}
-		attrOpt := metric.WithAttributes(attrs...)
+		attrOpt := metric.WithAttributeSet(attrSet)
 
 		// Increment request counter.
 		s.requests.Add(ctx, 1, attrOpt)
@@ -3410,13 +3200,7 @@ func (s *Server) handleStringIntMapGetRequest(args [0]string, argsEscaped bool, 
 				span.SetStatus(codes.Error, stage)
 			}
 
-			attrSet := labeler.AttributeSet()
-			attrs := attrSet.ToSlice()
-			if code != 0 {
-				attrs = append(attrs, semconv.HTTPResponseStatusCode(code))
-			}
-
-			s.errors.Add(ctx, 1, metric.WithAttributes(attrs...))
+			s.errors.Add(ctx, 1, metric.WithAttributeSet(labeler.responseAttributes(code)))
 		}
 		err error
 	)
@@ -3506,15 +3290,12 @@ func (s *Server) handleTestDecimalValidationRequest(args [0]string, argsEscaped 
 	defer func() {
 		elapsedDuration := time.Since(startTime)
 
-		attrSet := labeler.AttributeSet()
-		attrs := attrSet.ToSlice()
 		code := statusWriter.status
-		if code != 0 {
-			codeAttr := semconv.HTTPResponseStatusCode(code)
-			attrs = append(attrs, codeAttr)
-			span.SetAttributes(attrs...)
+		attrSet := labeler.responseAttributes(code)
+		if code != 0 && span.IsRecording() {
+			span.SetAttributes(attrSet.ToSlice()...)
 		}
-		attrOpt := metric.WithAttributes(attrs...)
+		attrOpt := metric.WithAttributeSet(attrSet)
 
 		// Increment request counter.
 		s.requests.Add(ctx, 1, attrOpt)
@@ -3536,13 +3317,7 @@ func (s *Server) handleTestDecimalValidationRequest(args [0]string, argsEscaped 
 				span.SetStatus(codes.Error, stage)
 			}
 
-			attrSet := labeler.AttributeSet()
-			attrs := attrSet.ToSlice()
-			if code != 0 {
-				attrs = append(attrs, semconv.HTTPResponseStatusCode(code))
-			}
-
-			s.errors.Add(ctx, 1, metric.WithAttributes(attrs...))
+			s.errors.Add(ctx, 1, metric.WithAttributeSet(labeler.responseAttributes(code)))
 		}
 		err          error
 		opErrContext = ogenerrors.OperationContext{
@@ -3651,15 +3426,12 @@ func (s *Server) handleTestFloatValidationRequest(args [0]string, argsEscaped bo
 	defer func() {
 		elapsedDuration := time.Since(startTime)
 
-		attrSet := labeler.AttributeSet()
-		attrs := attrSet.ToSlice()
 		code := statusWriter.status
-		if code != 0 {
-			codeAttr := semconv.HTTPResponseStatusCode(code)
-			attrs = append(attrs, codeAttr)
-			span.SetAttributes(attrs...)
+		attrSet := labeler.responseAttributes(code)
+		if code != 0 && span.IsRecording() {
+			span.SetAttributes(attrSet.ToSlice()...)
 		}
-		attrOpt := metric.WithAttributes(attrs...)
+		attrOpt := metric.WithAttributeSet(attrSet)
 
 		// Increment request counter.
 		s.requests.Add(ctx, 1, attrOpt)
@@ -3681,13 +3453,7 @@ func (s *Server) handleTestFloatValidationRequest(args [0]string, argsEscaped bo
 				span.SetStatus(codes.Error, stage)
 			}
 
-			attrSet := labeler.AttributeSet()
-			attrs := attrSet.ToSlice()
-			if code != 0 {
-				attrs = append(attrs, semconv.HTTPResponseStatusCode(code))
-			}
-
-			s.errors.Add(ctx, 1, metric.WithAttributes(attrs...))
+			s.errors.Add(ctx, 1, metric.WithAttributeSet(labeler.responseAttributes(code)))
 		}
 		err          error
 		opErrContext = ogenerrors.OperationContext{
@@ -3796,15 +3562,12 @@ func (s *Server) handleTestInlineOneofRequest(args [0]string, argsEscaped bool, 
 	defer func() {
 		elapsedDuration := time.Since(startTime)
 
-		attrSet := labeler.AttributeSet()
-		attrs := attrSet.ToSlice()
 		code := statusWriter.status
-		if code != 0 {
-			codeAttr := semconv.HTTPResponseStatusCode(code)
-			attrs = append(attrs, codeAttr)
-			span.SetAttributes(attrs...)
+		attrSet := labeler.responseAttributes(code)
+		if code != 0 && span.IsRecording() {
+			span.SetAttributes(attrSet.ToSlice()...)
 		}
-		attrOpt := metric.WithAttributes(attrs...)
+		attrOpt := metric.WithAttributeSet(attrSet)
 
 		// Increment request counter.
 		s.requests.Add(ctx, 1, attrOpt)
@@ -3826,13 +3589,7 @@ func (s *Server) handleTestInlineOneofRequest(args [0]string, argsEscaped bool, 
 				span.SetStatus(codes.Error, stage)
 			}
 
-			attrSet := labeler.AttributeSet()
-			attrs := attrSet.ToSlice()
-			if code != 0 {
-				attrs = append(attrs, semconv.HTTPResponseStatusCode(code))
-			}
-
-			s.errors.Add(ctx, 1, metric.WithAttributes(attrs...))
+			s.errors.Add(ctx, 1, metric.WithAttributeSet(labeler.responseAttributes(code)))
 		}
 		err error
 	)
@@ -3922,15 +3679,12 @@ func (s *Server) handleTestIssue1310Request(args [0]string, argsEscaped bool, w 
 	defer func() {
 		elapsedDuration := time.Since(startTime)
 
-		attrSet := labeler.AttributeSet()
-		attrs := attrSet.ToSlice()
 		code := statusWriter.status
-		if code != 0 {
-			codeAttr := semconv.HTTPResponseStatusCode(code)
-			attrs = append(attrs, codeAttr)
-			span.SetAttributes(attrs...)
+		attrSet := labeler.responseAttributes(code)
+		if code != 0 && span.IsRecording() {
+			span.SetAttributes(attrSet.ToSlice()...)
 		}
-		attrOpt := metric.WithAttributes(attrs...)
+		attrOpt := metric.WithAttributeSet(attrSet)
 
 		// Increment request counter.
 		s.requests.Add(ctx, 1, attrOpt)
@@ -3952,13 +3706,7 @@ func (s *Server) handleTestIssue1310Request(args [0]string, argsEscaped bool, w 
 				span.SetStatus(codes.Error, stage)
 			}
 
-			attrSet := labeler.AttributeSet()
-			attrs := attrSet.ToSlice()
-			if code != 0 {
-				attrs = append(attrs, semconv.HTTPResponseStatusCode(code))
-			}
-
-			s.errors.Add(ctx, 1, metric.WithAttributes(attrs...))
+			s.errors.Add(ctx, 1, metric.WithAttributeSet(labeler.responseAttributes(code)))
 		}
 		err error
 	)
@@ -4048,15 +3796,12 @@ func (s *Server) handleTestIssue1461Request(args [0]string, argsEscaped bool, w 
 	defer func() {
 		elapsedDuration := time.Since(startTime)
 
-		attrSet := labeler.AttributeSet()
-		attrs := attrSet.ToSlice()
 		code := statusWriter.status
-		if code != 0 {
-			codeAttr := semconv.HTTPResponseStatusCode(code)
-			attrs = append(attrs, codeAttr)
-			span.SetAttributes(attrs...)
+		attrSet := labeler.responseAttributes(code)
+		if code != 0 && span.IsRecording() {
+			span.SetAttributes(attrSet.ToSlice()...)
 		}
-		attrOpt := metric.WithAttributes(attrs...)
+		attrOpt := metric.WithAttributeSet(attrSet)
 
 		// Increment request counter.
 		s.requests.Add(ctx, 1, attrOpt)
@@ -4078,13 +3823,7 @@ func (s *Server) handleTestIssue1461Request(args [0]string, argsEscaped bool, w 
 				span.SetStatus(codes.Error, stage)
 			}
 
-			attrSet := labeler.AttributeSet()
-			attrs := attrSet.ToSlice()
-			if code != 0 {
-				attrs = append(attrs, semconv.HTTPResponseStatusCode(code))
-			}
-
-			s.errors.Add(ctx, 1, metric.WithAttributes(attrs...))
+			s.errors.Add(ctx, 1, metric.WithAttributeSet(labeler.responseAttributes(code)))
 		}
 		err error
 	)
@@ -4174,15 +3913,12 @@ func (s *Server) handleTestNullableOneofsRequest(args [0]string, argsEscaped boo
 	defer func() {
 		elapsedDuration := time.Since(startTime)
 
-		attrSet := labeler.AttributeSet()
-		attrs := attrSet.ToSlice()
 		code := statusWriter.status
-		if code != 0 {
-			codeAttr := semconv.HTTPResponseStatusCode(code)
-			attrs = append(attrs, codeAttr)
-			span.SetAttributes(attrs...)
+		attrSet := labeler.responseAttributes(code)
+		if code != 0 && span.IsRecording() {
+			span.SetAttributes(attrSet.ToSlice()...)
 		}
-		attrOpt := metric.WithAttributes(attrs...)
+		attrOpt := metric.WithAttributeSet(attrSet)
 
 		// Increment request counter.
 		s.requests.Add(ctx, 1, attrOpt)
@@ -4204,13 +3940,7 @@ func (s *Server) handleTestNullableOneofsRequest(args [0]string, argsEscaped boo
 				span.SetStatus(codes.Error, stage)
 			}
 
-			attrSet := labeler.AttributeSet()
-			attrs := attrSet.ToSlice()
-			if code != 0 {
-				attrs = append(attrs, semconv.HTTPResponseStatusCode(code))
-			}
-
-			s.errors.Add(ctx, 1, metric.WithAttributes(attrs...))
+			s.errors.Add(ctx, 1, metric.WithAttributeSet(labeler.responseAttributes(code)))
 		}
 		err error
 	)
@@ -4300,15 +4030,12 @@ func (s *Server) handleTestTupleRequest(args [0]string, argsEscaped bool, w http
 	defer func() {
 		elapsedDuration := time.Since(startTime)
 
-		attrSet := labeler.AttributeSet()
-		attrs := attrSet.ToSlice()
 		code := statusWriter.status
-		if code != 0 {
-			codeAttr := semconv.HTTPResponseStatusCode(code)
-			attrs = append(attrs, codeAttr)
-			span.SetAttributes(attrs...)
+		attrSet := labeler.responseAttributes(code)
+		if code != 0 && span.IsRecording() {
+			span.SetAttributes(attrSet.ToSlice()...)
 		}
-		attrOpt := metric.WithAttributes(attrs...)
+		attrOpt := metric.WithAttributeSet(attrSet)
 
 		// Increment request counter.
 		s.requests.Add(ctx, 1, attrOpt)
@@ -4330,13 +4057,7 @@ func (s *Server) handleTestTupleRequest(args [0]string, argsEscaped bool, w http
 				span.SetStatus(codes.Error, stage)
 			}
 
-			attrSet := labeler.AttributeSet()
-			attrs := attrSet.ToSlice()
-			if code != 0 {
-				attrs = append(attrs, semconv.HTTPResponseStatusCode(code))
-			}
-
-			s.errors.Add(ctx, 1, metric.WithAttributes(attrs...))
+			s.errors.Add(ctx, 1, metric.WithAttributeSet(labeler.responseAttributes(code)))
 		}
 		err error
 	)
@@ -4426,15 +4147,12 @@ func (s *Server) handleTestTupleNamedRequest(args [0]string, argsEscaped bool, w
 	defer func() {
 		elapsedDuration := time.Since(startTime)
 
-		attrSet := labeler.AttributeSet()
-		attrs := attrSet.ToSlice()
 		code := statusWriter.status
-		if code != 0 {
-			codeAttr := semconv.HTTPResponseStatusCode(code)
-			attrs = append(attrs, codeAttr)
-			span.SetAttributes(attrs...)
+		attrSet := labeler.responseAttributes(code)
+		if code != 0 && span.IsRecording() {
+			span.SetAttributes(attrSet.ToSlice()...)
 		}
-		attrOpt := metric.WithAttributes(attrs...)
+		attrOpt := metric.WithAttributeSet(attrSet)
 
 		// Increment request counter.
 		s.requests.Add(ctx, 1, attrOpt)
@@ -4456,13 +4174,7 @@ func (s *Server) handleTestTupleNamedRequest(args [0]string, argsEscaped bool, w
 				span.SetStatus(codes.Error, stage)
 			}
 
-			attrSet := labeler.AttributeSet()
-			attrs := attrSet.ToSlice()
-			if code != 0 {
-				attrs = append(attrs, semconv.HTTPResponseStatusCode(code))
-			}
-
-			s.errors.Add(ctx, 1, metric.WithAttributes(attrs...))
+			s.errors.Add(ctx, 1, metric.WithAttributeSet(labeler.responseAttributes(code)))
 		}
 		err error
 	)
@@ -4552,15 +4264,12 @@ func (s *Server) handleTestUniqueItemsRequest(args [0]string, argsEscaped bool, 
 	defer func() {
 		elapsedDuration := time.Since(startTime)
 
-		attrSet := labeler.AttributeSet()
-		attrs := attrSet.ToSlice()
 		code := statusWriter.status
-		if code != 0 {
-			codeAttr := semconv.HTTPResponseStatusCode(code)
-			attrs = append(attrs, codeAttr)
-			span.SetAttributes(attrs...)
+		attrSet := labeler.responseAttributes(code)
+		if code != 0 && span.IsRecording() {
+			span.SetAttributes(attrSet.ToSlice()...)
 		}
-		attrOpt := metric.WithAttributes(attrs...)
+		attrOpt := metric.WithAttributeSet(attrSet)
 
 		// Increment request counter.
 		s.requests.Add(ctx, 1, attrOpt)
@@ -4582,13 +4291,7 @@ func (s *Server) handleTestUniqueItemsRequest(args [0]string, argsEscaped bool, 
 				span.SetStatus(codes.Error, stage)
 			}
 
-			attrSet := labeler.AttributeSet()
-			attrs := attrSet.ToSlice()
-			if code != 0 {
-				attrs = append(attrs, semconv.HTTPResponseStatusCode(code))
-			}
-
-			s.errors.Add(ctx, 1, metric.WithAttributes(attrs...))
+			s.errors.Add(ctx, 1, metric.WithAttributeSet(labeler.responseAttributes(code)))
 		}
 		err error
 	)

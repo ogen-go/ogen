@@ -97,17 +97,18 @@ func (c *Client) sendFooGet(ctx context.Context, params FooGetParams) (res *FooG
 		semconv.URLTemplateKey.String("/foo"),
 	}
 	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+	attrOpt := metric.WithAttributes(otelAttrs...)
 
 	// Run stopwatch.
 	startTime := time.Now()
 	defer func() {
 		// Use floating point division here for higher precision (instead of Millisecond method).
 		elapsedDuration := time.Since(startTime)
-		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), attrOpt)
 	}()
 
 	// Increment request counter.
-	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+	c.requests.Add(ctx, 1, attrOpt)
 
 	// Start a span for this request.
 	ctx, span := c.cfg.Tracer.Start(ctx, FooGetOperation,
@@ -120,7 +121,7 @@ func (c *Client) sendFooGet(ctx context.Context, params FooGetParams) (res *FooG
 		if err != nil {
 			span.RecordError(err)
 			span.SetStatus(codes.Error, stage)
-			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+			c.errors.Add(ctx, 1, attrOpt)
 		}
 		span.End()
 	}()
@@ -188,17 +189,18 @@ func (c *Client) sendFooPatch(ctx context.Context, request FooPatchReq) (res *Fo
 		semconv.URLTemplateKey.String("/foo"),
 	}
 	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+	attrOpt := metric.WithAttributes(otelAttrs...)
 
 	// Run stopwatch.
 	startTime := time.Now()
 	defer func() {
 		// Use floating point division here for higher precision (instead of Millisecond method).
 		elapsedDuration := time.Since(startTime)
-		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), attrOpt)
 	}()
 
 	// Increment request counter.
-	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+	c.requests.Add(ctx, 1, attrOpt)
 
 	// Start a span for this request.
 	ctx, span := c.cfg.Tracer.Start(ctx, FooPatchOperation,
@@ -211,7 +213,7 @@ func (c *Client) sendFooPatch(ctx context.Context, request FooPatchReq) (res *Fo
 		if err != nil {
 			span.RecordError(err)
 			span.SetStatus(codes.Error, stage)
-			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+			c.errors.Add(ctx, 1, attrOpt)
 		}
 		span.End()
 	}()
@@ -313,17 +315,18 @@ func (c *Client) sendFooPost(ctx context.Context, request FooPostReq) (res *FooP
 		semconv.URLTemplateKey.String("/foo"),
 	}
 	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+	attrOpt := metric.WithAttributes(otelAttrs...)
 
 	// Run stopwatch.
 	startTime := time.Now()
 	defer func() {
 		// Use floating point division here for higher precision (instead of Millisecond method).
 		elapsedDuration := time.Since(startTime)
-		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), attrOpt)
 	}()
 
 	// Increment request counter.
-	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+	c.requests.Add(ctx, 1, attrOpt)
 
 	// Start a span for this request.
 	ctx, span := c.cfg.Tracer.Start(ctx, FooPostOperation,
@@ -336,7 +339,7 @@ func (c *Client) sendFooPost(ctx context.Context, request FooPostReq) (res *FooP
 		if err != nil {
 			span.RecordError(err)
 			span.SetStatus(codes.Error, stage)
-			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+			c.errors.Add(ctx, 1, attrOpt)
 		}
 		span.End()
 	}()

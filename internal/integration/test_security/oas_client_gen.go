@@ -102,17 +102,18 @@ func (c *Client) sendCustomSecurity(ctx context.Context) (res *CustomSecurityOK,
 		semconv.URLTemplateKey.String("/customSecurity"),
 	}
 	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+	attrOpt := metric.WithAttributes(otelAttrs...)
 
 	// Run stopwatch.
 	startTime := time.Now()
 	defer func() {
 		// Use floating point division here for higher precision (instead of Millisecond method).
 		elapsedDuration := time.Since(startTime)
-		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), attrOpt)
 	}()
 
 	// Increment request counter.
-	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+	c.requests.Add(ctx, 1, attrOpt)
 
 	// Start a span for this request.
 	ctx, span := c.cfg.Tracer.Start(ctx, CustomSecurityOperation,
@@ -125,7 +126,7 @@ func (c *Client) sendCustomSecurity(ctx context.Context) (res *CustomSecurityOK,
 		if err != nil {
 			span.RecordError(err)
 			span.SetStatus(codes.Error, stage)
-			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+			c.errors.Add(ctx, 1, attrOpt)
 		}
 		span.End()
 	}()
@@ -213,17 +214,18 @@ func (c *Client) sendDisjointSecurity(ctx context.Context) (res *DisjointSecurit
 		semconv.URLTemplateKey.String("/disjointSecurity"),
 	}
 	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+	attrOpt := metric.WithAttributes(otelAttrs...)
 
 	// Run stopwatch.
 	startTime := time.Now()
 	defer func() {
 		// Use floating point division here for higher precision (instead of Millisecond method).
 		elapsedDuration := time.Since(startTime)
-		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), attrOpt)
 	}()
 
 	// Increment request counter.
-	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+	c.requests.Add(ctx, 1, attrOpt)
 
 	// Start a span for this request.
 	ctx, span := c.cfg.Tracer.Start(ctx, DisjointSecurityOperation,
@@ -236,7 +238,7 @@ func (c *Client) sendDisjointSecurity(ctx context.Context) (res *DisjointSecurit
 		if err != nil {
 			span.RecordError(err)
 			span.SetStatus(codes.Error, stage)
-			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+			c.errors.Add(ctx, 1, attrOpt)
 		}
 		span.End()
 	}()
@@ -358,17 +360,18 @@ func (c *Client) sendIntersectSecurity(ctx context.Context) (res *IntersectSecur
 		semconv.URLTemplateKey.String("/intersectSecurity"),
 	}
 	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+	attrOpt := metric.WithAttributes(otelAttrs...)
 
 	// Run stopwatch.
 	startTime := time.Now()
 	defer func() {
 		// Use floating point division here for higher precision (instead of Millisecond method).
 		elapsedDuration := time.Since(startTime)
-		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), attrOpt)
 	}()
 
 	// Increment request counter.
-	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+	c.requests.Add(ctx, 1, attrOpt)
 
 	// Start a span for this request.
 	ctx, span := c.cfg.Tracer.Start(ctx, IntersectSecurityOperation,
@@ -381,7 +384,7 @@ func (c *Client) sendIntersectSecurity(ctx context.Context) (res *IntersectSecur
 		if err != nil {
 			span.RecordError(err)
 			span.SetStatus(codes.Error, stage)
-			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+			c.errors.Add(ctx, 1, attrOpt)
 		}
 		span.End()
 	}()
@@ -492,17 +495,18 @@ func (c *Client) sendOptionalSecurity(ctx context.Context) (res *OptionalSecurit
 		semconv.URLTemplateKey.String("/optionalSecurity"),
 	}
 	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+	attrOpt := metric.WithAttributes(otelAttrs...)
 
 	// Run stopwatch.
 	startTime := time.Now()
 	defer func() {
 		// Use floating point division here for higher precision (instead of Millisecond method).
 		elapsedDuration := time.Since(startTime)
-		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), attrOpt)
 	}()
 
 	// Increment request counter.
-	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+	c.requests.Add(ctx, 1, attrOpt)
 
 	// Start a span for this request.
 	ctx, span := c.cfg.Tracer.Start(ctx, OptionalSecurityOperation,
@@ -515,7 +519,7 @@ func (c *Client) sendOptionalSecurity(ctx context.Context) (res *OptionalSecurit
 		if err != nil {
 			span.RecordError(err)
 			span.SetStatus(codes.Error, stage)
-			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+			c.errors.Add(ctx, 1, attrOpt)
 		}
 		span.End()
 	}()

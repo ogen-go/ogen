@@ -6,6 +6,7 @@ import (
 	"context"
 
 	"go.opentelemetry.io/otel/attribute"
+	semconv "go.opentelemetry.io/otel/semconv/v1.39.0"
 )
 
 // Labeler is used to allow adding custom attributes to the server request metrics.
@@ -21,6 +22,17 @@ func (l *Labeler) Add(attrs ...attribute.KeyValue) {
 // AttributeSet returns the attributes added to the Labeler as an attribute.Set.
 func (l *Labeler) AttributeSet() attribute.Set {
 	return attribute.NewSet(l.attrs...)
+}
+
+func (l *Labeler) responseAttributes(code int) attribute.Set {
+	if code == 0 {
+		return l.AttributeSet()
+	}
+	// NewSet may reorder its arguments. Keep the labeler's attributes intact.
+	attrs := make([]attribute.KeyValue, len(l.attrs)+1)
+	copy(attrs, l.attrs)
+	attrs[len(l.attrs)] = semconv.HTTPResponseStatusCode(code)
+	return attribute.NewSet(attrs...)
 }
 
 type labelerContextKey struct{}
