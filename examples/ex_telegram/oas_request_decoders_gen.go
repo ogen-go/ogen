@@ -44,10 +44,9 @@ func (s *Server) decodeAddStickerToSetRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -123,10 +122,9 @@ func (s *Server) decodeAnswerCallbackQueryRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -202,10 +200,9 @@ func (s *Server) decodeAnswerInlineQueryRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -281,10 +278,9 @@ func (s *Server) decodeAnswerPreCheckoutQueryRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -352,10 +348,9 @@ func (s *Server) decodeAnswerShippingQueryRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -431,10 +426,9 @@ func (s *Server) decodeApproveChatJoinRequestRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -502,10 +496,9 @@ func (s *Server) decodeBanChatMemberRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -573,10 +566,9 @@ func (s *Server) decodeBanChatSenderChatRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -644,10 +636,9 @@ func (s *Server) decodeCopyMessageRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -723,10 +714,9 @@ func (s *Server) decodeCreateChatInviteLinkRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -802,10 +792,9 @@ func (s *Server) decodeCreateNewStickerSetRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -881,10 +870,9 @@ func (s *Server) decodeDeclineChatJoinRequestRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -952,10 +940,9 @@ func (s *Server) decodeDeleteChatPhotoRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -1023,10 +1010,9 @@ func (s *Server) decodeDeleteChatStickerSetRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -1094,10 +1080,9 @@ func (s *Server) decodeDeleteMessageRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -1168,10 +1153,9 @@ func (s *Server) decodeDeleteMyCommandsRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, nil
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -1240,10 +1224,9 @@ func (s *Server) decodeDeleteStickerFromSetRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -1314,10 +1297,9 @@ func (s *Server) decodeDeleteWebhookRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, nil
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -1386,10 +1368,9 @@ func (s *Server) decodeEditChatInviteLinkRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -1465,10 +1446,9 @@ func (s *Server) decodeEditMessageCaptionRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -1544,10 +1524,9 @@ func (s *Server) decodeEditMessageLiveLocationRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -1623,10 +1602,9 @@ func (s *Server) decodeEditMessageMediaRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -1702,10 +1680,9 @@ func (s *Server) decodeEditMessageReplyMarkupRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -1781,10 +1758,9 @@ func (s *Server) decodeEditMessageTextRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -1860,10 +1836,9 @@ func (s *Server) decodeExportChatInviteLinkRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -1931,10 +1906,9 @@ func (s *Server) decodeForwardMessageRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -2002,10 +1976,9 @@ func (s *Server) decodeGetChatRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -2073,10 +2046,9 @@ func (s *Server) decodeGetChatAdministratorsRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -2144,10 +2116,9 @@ func (s *Server) decodeGetChatMemberRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -2215,10 +2186,9 @@ func (s *Server) decodeGetChatMemberCountRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -2286,10 +2256,9 @@ func (s *Server) decodeGetFileRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -2357,10 +2326,9 @@ func (s *Server) decodeGetGameHighScoresRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -2431,10 +2399,9 @@ func (s *Server) decodeGetMyCommandsRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, nil
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -2503,10 +2470,9 @@ func (s *Server) decodeGetStickerSetRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -2577,10 +2543,9 @@ func (s *Server) decodeGetUpdatesRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, nil
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -2664,10 +2629,9 @@ func (s *Server) decodeGetUserProfilePhotosRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -2743,10 +2707,9 @@ func (s *Server) decodeLeaveChatRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -2814,10 +2777,9 @@ func (s *Server) decodePinChatMessageRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -2885,10 +2847,9 @@ func (s *Server) decodePromoteChatMemberRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -2956,10 +2917,9 @@ func (s *Server) decodeRestrictChatMemberRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -3027,10 +2987,9 @@ func (s *Server) decodeRevokeChatInviteLinkRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -3098,10 +3057,9 @@ func (s *Server) decodeSendAnimationRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -3177,10 +3135,9 @@ func (s *Server) decodeSendAudioRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -3256,10 +3213,9 @@ func (s *Server) decodeSendChatActionRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -3327,10 +3283,9 @@ func (s *Server) decodeSendContactRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -3406,10 +3361,9 @@ func (s *Server) decodeSendDiceRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -3485,10 +3439,9 @@ func (s *Server) decodeSendDocumentRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -3564,10 +3517,9 @@ func (s *Server) decodeSendGameRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -3643,10 +3595,9 @@ func (s *Server) decodeSendInvoiceRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -3722,10 +3673,9 @@ func (s *Server) decodeSendLocationRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -3801,10 +3751,9 @@ func (s *Server) decodeSendMediaGroupRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -3880,10 +3829,9 @@ func (s *Server) decodeSendMessageRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -3959,10 +3907,9 @@ func (s *Server) decodeSendPhotoRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -4038,10 +3985,9 @@ func (s *Server) decodeSendPollRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -4117,10 +4063,9 @@ func (s *Server) decodeSendStickerRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -4196,10 +4141,9 @@ func (s *Server) decodeSendVenueRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -4275,10 +4219,9 @@ func (s *Server) decodeSendVideoRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -4354,10 +4297,9 @@ func (s *Server) decodeSendVideoNoteRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -4433,10 +4375,9 @@ func (s *Server) decodeSendVoiceRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -4512,10 +4453,9 @@ func (s *Server) decodeSetChatAdministratorCustomTitleRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -4591,10 +4531,9 @@ func (s *Server) decodeSetChatDescriptionRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -4670,10 +4609,9 @@ func (s *Server) decodeSetChatPermissionsRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -4741,10 +4679,9 @@ func (s *Server) decodeSetChatPhotoRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -4812,10 +4749,9 @@ func (s *Server) decodeSetChatStickerSetRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -4883,10 +4819,9 @@ func (s *Server) decodeSetChatTitleRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -4962,10 +4897,9 @@ func (s *Server) decodeSetGameScoreRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -5033,10 +4967,9 @@ func (s *Server) decodeSetMyCommandsRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -5112,10 +5045,9 @@ func (s *Server) decodeSetPassportDataErrorsRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -5191,10 +5123,9 @@ func (s *Server) decodeSetStickerPositionInSetRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -5262,10 +5193,9 @@ func (s *Server) decodeSetStickerSetThumbRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -5333,10 +5263,9 @@ func (s *Server) decodeSetWebhookRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -5404,10 +5333,9 @@ func (s *Server) decodeStopMessageLiveLocationRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -5483,10 +5411,9 @@ func (s *Server) decodeStopPollRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -5562,10 +5489,9 @@ func (s *Server) decodeUnbanChatMemberRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -5633,10 +5559,9 @@ func (s *Server) decodeUnbanChatSenderChatRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -5704,10 +5629,9 @@ func (s *Server) decodeUnpinAllChatMessagesRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -5775,10 +5699,9 @@ func (s *Server) decodeUnpinChatMessageRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -5846,10 +5769,9 @@ func (s *Server) decodeUploadStickerFileRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}

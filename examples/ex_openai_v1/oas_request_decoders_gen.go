@@ -48,10 +48,9 @@ func (s *Server) decodeCreateAnswerRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -127,10 +126,9 @@ func (s *Server) decodeCreateChatCompletionRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -206,10 +204,9 @@ func (s *Server) decodeCreateClassificationRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -285,10 +282,9 @@ func (s *Server) decodeCreateCompletionRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -364,10 +360,9 @@ func (s *Server) decodeCreateEditRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -443,10 +438,9 @@ func (s *Server) decodeCreateEmbeddingRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -623,10 +617,9 @@ func (s *Server) decodeCreateFineTuneRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -702,10 +695,9 @@ func (s *Server) decodeCreateImageRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -1348,10 +1340,9 @@ func (s *Server) decodeCreateModerationRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -1427,10 +1418,9 @@ func (s *Server) decodeCreateSearchRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}

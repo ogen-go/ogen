@@ -47,10 +47,9 @@ func (s *Server) decodeAllOfWithSiblingExtensionsRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -126,10 +125,9 @@ func (s *Server) decodeAllOfWithSiblingPropertiesRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -205,10 +203,9 @@ func (s *Server) decodeMultiAllOfWithSiblingPropertiesRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -276,10 +273,9 @@ func (s *Server) decodeNullableStringsRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -374,10 +370,9 @@ func (s *Server) decodeObjectsWithConflictingArrayPropertyRequest(r *http.Reques
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -453,10 +448,9 @@ func (s *Server) decodeObjectsWithConflictingPropertiesRequest(r *http.Request) 
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -536,10 +530,9 @@ func (s *Server) decodeReferencedAllOfNullableRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, nil
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -760,10 +753,9 @@ func (s *Server) decodeReferencedAllofRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -960,10 +952,9 @@ func (s *Server) decodeReferencedAllofOptionalRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, nil
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -1156,10 +1147,9 @@ func (s *Server) decodeSimpleIntegerRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -1247,10 +1237,9 @@ func (s *Server) decodeSimpleObjectsRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -1318,10 +1307,9 @@ func (s *Server) decodeStringsNotypeRequest(r *http.Request) (
 		if r.ContentLength == 0 {
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
-		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		body := r.Body
+		closers = append(closers, body.Close)
+		buf, err := io.ReadAll(body)
 		if err != nil {
 			return req, rawBody, close, err
 		}
