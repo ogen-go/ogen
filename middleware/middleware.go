@@ -5,7 +5,7 @@ import (
 	"context"
 	"net/http"
 
-	"github.com/ogen-go/ogen/openapi"
+	"github.com/ogen-go/ogen/paramloc"
 )
 
 // ParameterKey is a map key for parameters.
@@ -13,35 +13,35 @@ type ParameterKey struct {
 	// Name is the name of the parameter.
 	Name string
 	// In is the location of the parameter.
-	In openapi.ParameterLocation
+	In paramloc.Location
 }
 
 // Parameters is a map of parameters.
 type Parameters map[ParameterKey]any
 
-func (p Parameters) find(name string, in openapi.ParameterLocation) (v any, ok bool) {
+func (p Parameters) find(name string, in paramloc.Location) (v any, ok bool) {
 	v, ok = p[ParameterKey{Name: name, In: in}]
 	return v, ok
 }
 
 // Query returns a parameter from the query.
 func (p Parameters) Query(name string) (any, bool) {
-	return p.find(name, openapi.LocationQuery)
+	return p.find(name, paramloc.Query)
 }
 
 // Header returns a parameter from the header.
 func (p Parameters) Header(name string) (any, bool) {
-	return p.find(name, openapi.LocationHeader)
+	return p.find(name, paramloc.Header)
 }
 
 // Path returns a parameter from the path.
 func (p Parameters) Path(name string) (any, bool) {
-	return p.find(name, openapi.LocationPath)
+	return p.find(name, paramloc.Path)
 }
 
 // Cookie returns a parameter from the cookie.
 func (p Parameters) Cookie(name string) (any, bool) {
-	return p.find(name, openapi.LocationCookie)
+	return p.find(name, paramloc.Cookie)
 }
 
 // Request is request context type for middleware.
