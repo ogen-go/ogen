@@ -170,6 +170,16 @@ func sameBase(t, tt *ir.Type) bool {
 		tt = tt.GenericOf
 	}
 
+	// Struct without fields is wrapped as a pointer. The struct may be empty
+	// or incomplete, see fixIncompleteOptionals.
+	if t.IsPointer() {
+		t = t.PointerTo
+	}
+
+	if tt.IsPointer() {
+		tt = tt.PointerTo
+	}
+
 	if t.Kind == ir.KindAlias && tt.Kind == ir.KindAlias && t.Name == tt.Name {
 		return true
 	}

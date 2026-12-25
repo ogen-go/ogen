@@ -1,0 +1,67 @@
+openapi: 3.0.3
+info: {title: Optional pointer name conflict, version: "1"}
+paths:
+  /1:
+    get:
+      operationId: getNullable
+      responses:
+        "200":
+          description: ok
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Nullable'}
+  /2:
+    get:
+      operationId: getNotNullable
+      responses:
+        "200":
+          description: ok
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/NotNullable'}
+  /3:
+    get:
+      operationId: getNode
+      responses:
+        "200":
+          description: ok
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Node'}
+  /4:
+    get:
+      operationId: getHolder
+      responses:
+        "200":
+          description: ok
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Holder'}
+components:
+  schemas:
+    Obj:
+      type: object
+      nullable: true
+    Nullable:
+      type: object
+      nullable: true
+      properties:
+        obj: {$ref: '#/components/schemas/Obj'}
+    NotNullable:
+      type: object
+      properties:
+        obj: {$ref: '#/components/schemas/Obj'}
+    # First field is recursive, so the optional type is created
+    # before the struct has any fields.
+    Node:
+      type: object
+      properties:
+        next:
+          allOf:
+            - $ref: '#/components/schemas/Node'
+          nullable: true
+        name: {type: string}
+    Holder:
+      type: object
+      properties:
+        node: {$ref: '#/components/schemas/Node'}
