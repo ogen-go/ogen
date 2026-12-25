@@ -1,10 +1,10 @@
 package jsonpointer
 
 import (
+	"encoding/json"
 	"fmt"
 	"testing"
 
-	helperyaml "github.com/ghodss/yaml"
 	"github.com/go-faster/yaml"
 	"github.com/stretchr/testify/require"
 )
@@ -16,12 +16,10 @@ func getNode(t require.TestingT, input []byte) *yaml.Node {
 }
 
 func getOutput(t require.TestingT, got *yaml.Node) string {
-	data, err := yaml.Marshal(got)
+	var v any
+	require.NoError(t, got.Decode(&v))
+	data, err := json.Marshal(v)
 	require.NoError(t, err)
-
-	data, err = helperyaml.YAMLToJSON(data)
-	require.NoError(t, err)
-
 	return string(data)
 }
 
