@@ -4,7 +4,6 @@ package techempower
 
 import (
 	"context"
-	"io"
 	"net/url"
 	"strings"
 	"time"
@@ -199,11 +198,11 @@ func (c *Client) sendCaching(ctx context.Context, params CachingParams) (res Wor
 	}
 	body := resp.Body
 	defer func() {
-		// Drain the body to EOF before closing, so the underlying
-		// connection can be reused by the Transport regardless of the
-		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
-		_, _ = io.Copy(io.Discard, body)
-		_ = body.Close()
+		// Drain a bounded amount of the body before closing so the connection
+		// can be reused without blocking on a stalled body.
+		// See https://github.com/ogen-go/ogen/issues/1670 and
+		// https://github.com/ogen-go/ogen/issues/1849.
+		ht.DrainClose(body)
 	}()
 
 	stage = "DecodeResponse"
@@ -280,11 +279,11 @@ func (c *Client) sendDB(ctx context.Context) (res *WorldObject, err error) {
 	}
 	body := resp.Body
 	defer func() {
-		// Drain the body to EOF before closing, so the underlying
-		// connection can be reused by the Transport regardless of the
-		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
-		_, _ = io.Copy(io.Discard, body)
-		_ = body.Close()
+		// Drain a bounded amount of the body before closing so the connection
+		// can be reused without blocking on a stalled body.
+		// See https://github.com/ogen-go/ogen/issues/1670 and
+		// https://github.com/ogen-go/ogen/issues/1849.
+		ht.DrainClose(body)
 	}()
 
 	stage = "DecodeResponse"
@@ -362,11 +361,11 @@ func (c *Client) sendJSON(ctx context.Context) (res *HelloWorld, err error) {
 	}
 	body := resp.Body
 	defer func() {
-		// Drain the body to EOF before closing, so the underlying
-		// connection can be reused by the Transport regardless of the
-		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
-		_, _ = io.Copy(io.Discard, body)
-		_ = body.Close()
+		// Drain a bounded amount of the body before closing so the connection
+		// can be reused without blocking on a stalled body.
+		// See https://github.com/ogen-go/ogen/issues/1670 and
+		// https://github.com/ogen-go/ogen/issues/1849.
+		ht.DrainClose(body)
 	}()
 
 	stage = "DecodeResponse"
@@ -463,11 +462,11 @@ func (c *Client) sendQueries(ctx context.Context, params QueriesParams) (res Wor
 	}
 	body := resp.Body
 	defer func() {
-		// Drain the body to EOF before closing, so the underlying
-		// connection can be reused by the Transport regardless of the
-		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
-		_, _ = io.Copy(io.Discard, body)
-		_ = body.Close()
+		// Drain a bounded amount of the body before closing so the connection
+		// can be reused without blocking on a stalled body.
+		// See https://github.com/ogen-go/ogen/issues/1670 and
+		// https://github.com/ogen-go/ogen/issues/1849.
+		ht.DrainClose(body)
 	}()
 
 	stage = "DecodeResponse"
@@ -563,11 +562,11 @@ func (c *Client) sendUpdates(ctx context.Context, params UpdatesParams) (res Wor
 	}
 	body := resp.Body
 	defer func() {
-		// Drain the body to EOF before closing, so the underlying
-		// connection can be reused by the Transport regardless of the
-		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
-		_, _ = io.Copy(io.Discard, body)
-		_ = body.Close()
+		// Drain a bounded amount of the body before closing so the connection
+		// can be reused without blocking on a stalled body.
+		// See https://github.com/ogen-go/ogen/issues/1670 and
+		// https://github.com/ogen-go/ogen/issues/1849.
+		ht.DrainClose(body)
 	}()
 
 	stage = "DecodeResponse"

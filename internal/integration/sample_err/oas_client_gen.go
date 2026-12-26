@@ -4,7 +4,6 @@ package api
 
 import (
 	"context"
-	"io"
 	"net/url"
 	"strings"
 	"time"
@@ -154,11 +153,11 @@ func (c *Client) sendDataCreate(ctx context.Context, request OptData) (res *Data
 	}
 	body := resp.Body
 	defer func() {
-		// Drain the body to EOF before closing, so the underlying
-		// connection can be reused by the Transport regardless of the
-		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
-		_, _ = io.Copy(io.Discard, body)
-		_ = body.Close()
+		// Drain a bounded amount of the body before closing so the connection
+		// can be reused without blocking on a stalled body.
+		// See https://github.com/ogen-go/ogen/issues/1670 and
+		// https://github.com/ogen-go/ogen/issues/1849.
+		ht.DrainClose(body)
 	}()
 
 	stage = "DecodeResponse"
@@ -234,11 +233,11 @@ func (c *Client) sendDataGet(ctx context.Context) (res *Data, err error) {
 	}
 	body := resp.Body
 	defer func() {
-		// Drain the body to EOF before closing, so the underlying
-		// connection can be reused by the Transport regardless of the
-		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
-		_, _ = io.Copy(io.Discard, body)
-		_ = body.Close()
+		// Drain a bounded amount of the body before closing so the connection
+		// can be reused without blocking on a stalled body.
+		// See https://github.com/ogen-go/ogen/issues/1670 and
+		// https://github.com/ogen-go/ogen/issues/1849.
+		ht.DrainClose(body)
 	}()
 
 	stage = "DecodeResponse"
@@ -332,11 +331,11 @@ func (c *Client) sendDataGetByID(ctx context.Context, params DataGetByIDParams) 
 	}
 	body := resp.Body
 	defer func() {
-		// Drain the body to EOF before closing, so the underlying
-		// connection can be reused by the Transport regardless of the
-		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
-		_, _ = io.Copy(io.Discard, body)
-		_ = body.Close()
+		// Drain a bounded amount of the body before closing so the connection
+		// can be reused without blocking on a stalled body.
+		// See https://github.com/ogen-go/ogen/issues/1670 and
+		// https://github.com/ogen-go/ogen/issues/1849.
+		ht.DrainClose(body)
 	}()
 
 	stage = "DecodeResponse"
