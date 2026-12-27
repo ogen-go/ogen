@@ -4,6 +4,7 @@ type {{ $.Name }} {{ $.Primitive }}
 
 const (
 	{{- range $variant := $.EnumVariants }}
+	{{- template "godoc" $variant.GoDoc }}
 	{{ $variant.Name }} {{ $.Name }} = {{ $variant.ValueGo }}
 	{{- end }}
 )

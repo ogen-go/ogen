@@ -297,6 +297,11 @@ func (g *schemaGen) collectSumVariants(
 ) (sum []*ir.Type, _ error) {
 	// TODO(tdakkota): convert oneOf+null into generic
 
+	schemas = slices.Clone(schemas)
+	for i, s := range schemas {
+		schemas[i] = transformAnnotatedEnum(s)
+	}
+
 	for _, s := range schemas {
 		if s != nil && s.Nullable {
 			nullT := ir.Primitive(ir.Null, nil)

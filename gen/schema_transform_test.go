@@ -658,3 +658,81 @@ func assertNotSum(t *testing.T, result *ir.Type) {
 	a := require.New(t)
 	a.NotEqual(ir.KindSum, result.Kind, "Expected non-sum type")
 }
+
+func TestTransformAnnotatedEnum(t *testing.T) {
+	constOf := func(typ jsonschema.SchemaType, value any, description string) *jsonschema.Schema {
+		return &jsonschema.Schema{Type: typ, Const: value, ConstSet: true, Description: description}
+	}
+	dog := constOf(jsonschema.String, "dog", "Loyal.")
+	cat := constOf(jsonschema.String, "cat", "")
+	null := &jsonschema.Schema{Type: jsonschema.Null}
+
+	t.Run("Enum", func(t *testing.T) {
+		pets := jsonschema.Schema{
+			Type:             jsonschema.String,
+			Enum:             []any{"dog", "cat"},
+			EnumDescriptions: []string{"Loyal.", ""},
+		}
+		nullablePets := pets
+		nullablePets.Nullable = true
+
+		for _, tt := range []struct {
+			name   string
+			schema jsonschema.Schema
+			want   jsonschema.Schema
+		}{
+			{"OneOf", jsonschema.Schema{OneOf: []*jsonschema.Schema{dog, cat}}, pets},
+			{"AnyOf", jsonschema.Schema{AnyOf: []*jsonschema.Schema{dog, cat}}, pets},
+			{
+				"ParentType",
+				jsonschema.Schema{
+					Type:  jsonschema.String,
+					OneOf: []*jsonschema.Schema{constOf("", "dog", "Loyal."), constOf("", "cat", "")},
+				},
+				pets,
+			},
+			{"NullType", jsonschema.Schema{OneOf: []*jsonschema.Schema{dog, null, cat}}, nullablePets},
+			{"NullConst", jsonschema.Schema{OneOf: []*jsonschema.Schema{dog, cat, constOf("", nil, "")}}, nullablePets},
+		} {
+			t.Run(tt.name, func(t *testing.T) {
+				require.Equal(t, &tt.want, transformAnnotatedEnum(&tt.schema))
+			})
+		}
+	})
+
+	t.Run("Unchanged", func(t *testing.T) {
+		patterned := constOf(jsonschema.String, "cat", "")
+		patterned.Pattern = "^c"
+		uuid := constOf(jsonschema.String, "cat", "")
+		uuid.Format = "uuid"
+
+		for _, tt := range []struct {
+			name   string
+			schema *jsonschema.Schema
+		}{
+			{"Nil", nil},
+			{"NoVariants", createPrimitiveSchema(jsonschema.String)},
+			{"NilVariant", &jsonschema.Schema{OneOf: []*jsonschema.Schema{dog, nil}}},
+			{"SingleVariant", &jsonschema.Schema{AnyOf: []*jsonschema.Schema{dog}}},
+			{"NotConst", &jsonschema.Schema{OneOf: []*jsonschema.Schema{dog, createPrimitiveSchema(jsonschema.String)}}},
+			{"NoType", &jsonschema.Schema{OneOf: []*jsonschema.Schema{constOf("", "dog", ""), constOf("", "cat", "")}}},
+			{"DifferentTypes", &jsonschema.Schema{OneOf: []*jsonschema.Schema{dog, constOf(jsonschema.Integer, int64(1), "")}}},
+			{"DifferentFormats", &jsonschema.Schema{OneOf: []*jsonschema.Schema{dog, uuid}}},
+			{"ParentTypeMismatch", &jsonschema.Schema{Type: jsonschema.Object, OneOf: []*jsonschema.Schema{dog, cat}}},
+			{"DuplicateValue", &jsonschema.Schema{OneOf: []*jsonschema.Schema{dog, dog}}},
+			{"OtherConstraints", &jsonschema.Schema{OneOf: []*jsonschema.Schema{dog, patterned}}},
+			{"OneOfAndAnyOf", &jsonschema.Schema{OneOf: []*jsonschema.Schema{dog, cat}, AnyOf: []*jsonschema.Schema{dog, cat}}},
+			{
+				"Object",
+				&jsonschema.Schema{OneOf: []*jsonschema.Schema{
+					constOf(jsonschema.Object, map[string]any{"a": int64(1)}, ""),
+					constOf(jsonschema.Object, map[string]any{"a": int64(2)}, ""),
+				}},
+			},
+		} {
+			t.Run(tt.name, func(t *testing.T) {
+				require.Same(t, tt.schema, transformAnnotatedEnum(tt.schema))
+			})
+		}
+	})
+}

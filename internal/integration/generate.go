@@ -58,6 +58,7 @@ package integration
 //go:generate go run ../../cmd/ogen -v --clean --target test_additional_operations ../../_testdata/positive/additional_operations.yml
 //
 //go:generate go run ../../cmd/ogen -v --clean -target test_enum_naming       ../../_testdata/positive/enum_naming.yml
+//go:generate go run ../../cmd/ogen -v --clean -target test_annotated_enum    ../../_testdata/positive/annotated_enum.yml
 //go:generate go run ../../cmd/ogen -v --clean -target test_naming_extensions ../../_testdata/positive/naming_extensions.json
 //go:generate go run ../../cmd/ogen -v --clean -target test_param_naming_extensions ../../_testdata/positive/param_naming_extensions.json
 //go:generate go run ../../cmd/ogen -v --clean -target test_type_extension ../../_testdata/positive/type_extension.yml

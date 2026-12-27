@@ -72,10 +72,14 @@ func (g *schemaGen) enum(name string, t *ir.Type, schema *jsonschema.Schema) (*i
 			return nil, errors.Wrapf(err, "variant %q [%d]", fmt.Sprintf("%v", v), idx)
 		}
 
-		variants = append(variants, &ir.EnumVariant{
+		variant := &ir.EnumVariant{
 			Name:  variantName,
 			Value: v,
-		})
+		}
+		if idx < len(schema.EnumDescriptions) {
+			variant.Description = schema.EnumDescriptions[idx]
+		}
+		variants = append(variants, variant)
 	}
 
 	return &ir.Type{

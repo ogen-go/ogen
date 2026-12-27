@@ -63,6 +63,7 @@ type Schema struct {
 	AdditionalProperties *bool             // Whether Object has additional properties.
 	PatternProperties    []PatternProperty // Only for Object.
 	Enum                 []any             // Only for Enum.
+	EnumDescriptions     []string          // Descriptions of Enum values, set by generator for oneOf/anyOf of const.
 	Const                any               // Only for Const.
 	ConstSet             bool              // Whether Const is set.
 	Properties           []Property        // Only for Object.

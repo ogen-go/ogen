@@ -135,6 +135,7 @@ func (g *schemaGen) generate(name string, schema *jsonschema.Schema, optional bo
 	if err != nil {
 		return nil, errors.Wrap(err, "flatten allOf")
 	}
+	schema = transformAnnotatedEnum(schema)
 
 	t, err := g.generate2(name, schema)
 	if err != nil {
