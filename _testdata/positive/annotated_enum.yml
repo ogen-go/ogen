@@ -1,0 +1,118 @@
+openapi: 3.1.0
+info:
+  title: Annotated enumerations
+  version: 0.1.0
+paths:
+  /pet:
+    post:
+      operationId: createPet
+      parameters:
+        - name: sort
+          in: query
+          schema:
+            $ref: "#/components/schemas/SortOrder"
+        - name: priority
+          in: header
+          required: true
+          schema:
+            $ref: "#/components/schemas/Priority"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Pet"
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Pet"
+components:
+  schemas:
+    Pet:
+      type: object
+      required: [type, size, status]
+      properties:
+        type:
+          $ref: "#/components/schemas/PetType"
+        size:
+          $ref: "#/components/schemas/PetSize"
+        status:
+          $ref: "#/components/schemas/PetStatus"
+        weight:
+          $ref: "#/components/schemas/PetWeight"
+        tag:
+          $ref: "#/components/schemas/PetTag"
+        previousType:
+          description: Reference wrapped with allOf.
+          allOf:
+            - $ref: "#/components/schemas/PetType"
+    PetType:
+      description: Kind of the pet.
+      oneOf:
+        - type: string
+          const: dog
+          title: Dog
+          description: A loyal canine companion.
+        - type: string
+          const: cat
+          title: Cat
+          description: |
+            A self-sufficient feline.
+
+            May ignore you.
+        - type: string
+          const: guinea-pig
+    SortOrder:
+      description: Type is defined by the parent schema.
+      type: string
+      default: asc
+      oneOf:
+        - const: asc
+          description: Oldest first.
+        - const: desc
+          description: Newest first.
+    Priority:
+      type: integer
+      anyOf:
+        - const: 1
+          description: Can wait.
+        - const: 2
+          description: Drop everything.
+    PetSize:
+      description: Nullable enumeration.
+      anyOf:
+        - type: string
+          const: small
+          description: Fits in a pocket.
+        - type: string
+          const: big
+        - type: "null"
+    PetStatus:
+      description: Null is defined by const.
+      oneOf:
+        - type: string
+          const: available
+        - type: string
+          const: sold
+        - const: null
+    PetWeight:
+      oneOf:
+        - type: number
+          const: 1
+          description: Light.
+        - type: number
+          const: 2.5
+          description: Heavy.
+    PetTag:
+      description: Annotated enumeration as a variant of a sum type.
+      oneOf:
+        - type: integer
+        - oneOf:
+            - type: string
+              const: friendly
+              description: Likes everyone.
+            - type: string
+              const: shy
