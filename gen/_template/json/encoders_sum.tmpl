@@ -106,11 +106,32 @@ func (s *{{ $.Name }}) Decode(d *jx.Decoder) error {
 	if typ := d.Next(); typ != jx.Object {
 		return errors.Errorf("unexpected json type %q", typ)
 	}
+	{{- $matches := and $d.Fields (sumFieldMatches $) }}
 
+	{{ if $d.Fields -}}
+	{{- if $matches.ArrayFallback }}
+	var arrayFallback {{ $.SumTypeName }}
+	{{- end }}
+	{{- if $matches.Required }}
+	var seen [{{ len $matches.Required }}]bool
+	{{- end }}
+	{{- range $v := $matches.Variants }}
+	var match{{ $v.VariantType }} bool
+	{{- end }}
+	{{- else }}
 	var found bool
+	{{- end }}
 	if err := d.Capture(func(d *jx.Decoder) error {
 		return d.ObjBytes(func(d *jx.Decoder, key []byte) error {
-    		{{- if $d.Discriminator -}}
+			{{- if and $d.Fields $matches.Required }}
+			switch string(key) {
+			{{- range $name, $index := $matches.Required }}
+			case {{ quote $name }}:
+				seen[{{ $index }}] = true
+			{{- end }}
+			}
+			{{- end }}
+			{{- if $d.Discriminator -}}
 			if found {
 				return d.Skip()
 			}
@@ -156,13 +177,7 @@ func (s *{{ $.Name }}) Decode(d *jx.Decoder) error {
 				}
 						{{- end }}
 					{{- end }}
-				match := {{ $v.VariantType }}
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
+				match{{ $v.VariantType }} = true
 				{{- else if needsArrayElementDiscrimination $variants }}
 				// Array element discrimination: peek into array to check first element type
 				if typ := d.Next(); typ != jx.Array {
@@ -178,9 +193,8 @@ func (s *{{ $.Name }}) Decode(d *jx.Decoder) error {
 					if !iter.Next() {
 						// Empty array - use first variant as default
 						{{- $firstVariant := index (dedupeVariantsByArrayElementType $variants) 0 }}
-						if !found {
-							found = true
-							s.Type = {{ $firstVariant.VariantType }}
+						if arrayFallback == "" {
+							arrayFallback = {{ $firstVariant.VariantType }}
 						}
 						return nil
 					}
@@ -189,13 +203,7 @@ func (s *{{ $.Name }}) Decode(d *jx.Decoder) error {
 					{{- range $v := dedupeVariantsByArrayElementType $variants }}
 					{{- if $v.ArrayElementType }}
 					case {{ $v.ArrayElementType }}:
-						match := {{ $v.VariantType }}
-						if found && s.Type != match {
-							s.Type = ""
-							return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-						}
-						found = true
-						s.Type = match
+						match{{ $v.VariantType }} = true
 					{{- end }}
 					{{- end }}
 					}
@@ -214,13 +222,7 @@ func (s *{{ $.Name }}) Decode(d *jx.Decoder) error {
 						{{- else }}
 				case {{ $v.FieldType }}:
 						{{- end }}
-					match := {{ $v.VariantType }}
-					if found && s.Type != match {
-						s.Type = ""
-						return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-					}
-					found = true
-					s.Type = match
+					match{{ $v.VariantType }} = true
 					{{- end }}
 					{{- end }}
 				default:
@@ -242,13 +244,7 @@ func (s *{{ $.Name }}) Decode(d *jx.Decoder) error {
 				switch string(value) {
 					{{- range $enumValue, $variantType := $discriminator.ValueToVariant }}
 				case {{ quote $enumValue }}:
-					match := {{ $variantType }}
-					if found && s.Type != match {
-						s.Type = ""
-						return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-					}
-					found = true
-					s.Type = match
+					match{{ $variantType }} = true
 					{{- end }}
 				default:
 					// Unknown enum value, ignore and continue
@@ -262,12 +258,49 @@ func (s *{{ $.Name }}) Decode(d *jx.Decoder) error {
 	}); err != nil {
 		return errors.Wrap(err, "capture")
 	}
-	if !found {
-		{{- if $.SumSpec.DefaultMapping }}
-		s.Type = {{ $.SumSpec.DefaultMapping }}{{ $.Name }}
-		{{- else }}
-		return errors.New("unable to detect sum type variant")
+	{{- if $d.Fields }}
+	// A discriminating field only identifies a candidate. Check required keys
+	// after scanning the entire object so field order does not affect the result.
+	var match {{ $.SumTypeName }}
+	{{- range $i, $v := $matches.Variants }}
+	if match{{ $v.VariantType }}{{ range $idx := $v.Required }} && seen[{{ $idx }}]{{ end }} {
+		{{- if $i }}
+		if match != "" {
+			s.Type = ""
+			return errors.Errorf("multiple oneOf matches: (%v, %v)", match, {{ $v.VariantType }})
+		}
 		{{- end }}
+		match = {{ $v.VariantType }}
+	}
+	{{- end }}
+	{{- if $matches.ArrayFallback }}
+	if match == "" {
+		match = arrayFallback
+	}
+	{{- end }}
+	{{- if $.SumSpec.DefaultMapping }}
+	if match == "" {
+		match = {{ $.SumSpec.DefaultMapping }}{{ $.Name }}
+	}
+	{{- else if $matches.Required }}
+	if match == "" {
+		// Let an incomplete candidate's decoder report the missing fields.
+		switch {
+		{{- range $v := $matches.Variants }}
+		{{- if $v.Required }}
+		case match{{ $v.VariantType }}:
+			match = {{ $v.VariantType }}
+		{{- end }}
+		{{- end }}
+		}
+	}
+	{{- end }}
+	s.Type = match
+	if match == "" {
+	{{- else }}
+	if !found {
+	{{- end }}
+		return errors.New("unable to detect sum type variant")
 	}
 	switch s.Type {
 	{{- range $s := $.SumOf }}
