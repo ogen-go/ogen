@@ -61,9 +61,32 @@ func (s *AnyValue) Decode(d *jx.Decoder) error {
 		return errors.Errorf("unexpected json type %q", typ)
 	}
 
-	var found bool
+	var seen [7]bool
+	var matchStringValueAnyValue bool
+	var matchBoolValueAnyValue bool
+	var matchIntValueAnyValue bool
+	var matchDoubleValueAnyValue bool
+	var matchArrayValueAnyValue bool
+	var matchKvlistValueAnyValue bool
+	var matchBytesValueAnyValue bool
 	if err := d.Capture(func(d *jx.Decoder) error {
 		return d.ObjBytes(func(d *jx.Decoder, key []byte) error {
+			switch string(key) {
+			case "arrayValue":
+				seen[4] = true
+			case "boolValue":
+				seen[1] = true
+			case "bytesValue":
+				seen[6] = true
+			case "doubleValue":
+				seen[3] = true
+			case "intValue":
+				seen[2] = true
+			case "kvlistValue":
+				seen[5] = true
+			case "stringValue":
+				seen[0] = true
+			}
 			switch string(key) {
 			case "arrayValue":
 				// Type-based discrimination: check if field has expected JSON type
@@ -71,98 +94,124 @@ func (s *AnyValue) Decode(d *jx.Decoder) error {
 					// Field exists but has wrong type, not a match for this variant
 					return d.Skip()
 				}
-				match := ArrayValueAnyValue
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
+				matchArrayValueAnyValue = true
 			case "boolValue":
 				// Type-based discrimination: check if field has expected JSON type
 				if typ := d.Next(); typ != jx.Bool {
 					// Field exists but has wrong type, not a match for this variant
 					return d.Skip()
 				}
-				match := BoolValueAnyValue
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
+				matchBoolValueAnyValue = true
 			case "bytesValue":
 				// Type-based discrimination: check if field has expected JSON type
 				if typ := d.Next(); typ != jx.String {
 					// Field exists but has wrong type, not a match for this variant
 					return d.Skip()
 				}
-				match := BytesValueAnyValue
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
+				matchBytesValueAnyValue = true
 			case "doubleValue":
 				// Type-based discrimination: check if field has expected JSON type
 				if typ := d.Next(); typ != jx.Number {
 					// Field exists but has wrong type, not a match for this variant
 					return d.Skip()
 				}
-				match := DoubleValueAnyValue
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
+				matchDoubleValueAnyValue = true
 			case "intValue":
 				// Type-based discrimination: check if field has expected JSON type
 				if typ := d.Next(); typ != jx.String {
 					// Field exists but has wrong type, not a match for this variant
 					return d.Skip()
 				}
-				match := IntValueAnyValue
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
+				matchIntValueAnyValue = true
 			case "kvlistValue":
 				// Type-based discrimination: check if field has expected JSON type
 				if typ := d.Next(); typ != jx.Array {
 					// Field exists but has wrong type, not a match for this variant
 					return d.Skip()
 				}
-				match := KvlistValueAnyValue
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
+				matchKvlistValueAnyValue = true
 			case "stringValue":
 				// Type-based discrimination: check if field has expected JSON type
 				if typ := d.Next(); typ != jx.String {
 					// Field exists but has wrong type, not a match for this variant
 					return d.Skip()
 				}
-				match := StringValueAnyValue
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
+				matchStringValueAnyValue = true
 			}
 			return d.Skip()
 		})
 	}); err != nil {
 		return errors.Wrap(err, "capture")
 	}
-	if !found {
+	// A discriminating field only identifies a candidate. Check required keys
+	// after scanning the entire object so field order does not affect the result.
+	var match AnyValueType
+	if matchStringValueAnyValue && seen[0] {
+		match = StringValueAnyValue
+	}
+	if matchBoolValueAnyValue && seen[1] {
+		if match != "" {
+			s.Type = ""
+			return errors.Errorf("multiple oneOf matches: (%v, %v)", match, BoolValueAnyValue)
+		}
+		match = BoolValueAnyValue
+	}
+	if matchIntValueAnyValue && seen[2] {
+		if match != "" {
+			s.Type = ""
+			return errors.Errorf("multiple oneOf matches: (%v, %v)", match, IntValueAnyValue)
+		}
+		match = IntValueAnyValue
+	}
+	if matchDoubleValueAnyValue && seen[3] {
+		if match != "" {
+			s.Type = ""
+			return errors.Errorf("multiple oneOf matches: (%v, %v)", match, DoubleValueAnyValue)
+		}
+		match = DoubleValueAnyValue
+	}
+	if matchArrayValueAnyValue && seen[4] {
+		if match != "" {
+			s.Type = ""
+			return errors.Errorf("multiple oneOf matches: (%v, %v)", match, ArrayValueAnyValue)
+		}
+		match = ArrayValueAnyValue
+	}
+	if matchKvlistValueAnyValue && seen[5] {
+		if match != "" {
+			s.Type = ""
+			return errors.Errorf("multiple oneOf matches: (%v, %v)", match, KvlistValueAnyValue)
+		}
+		match = KvlistValueAnyValue
+	}
+	if matchBytesValueAnyValue && seen[6] {
+		if match != "" {
+			s.Type = ""
+			return errors.Errorf("multiple oneOf matches: (%v, %v)", match, BytesValueAnyValue)
+		}
+		match = BytesValueAnyValue
+	}
+	if match == "" {
+		// Let an incomplete candidate's decoder report the missing fields.
+		switch {
+		case matchStringValueAnyValue:
+			match = StringValueAnyValue
+		case matchBoolValueAnyValue:
+			match = BoolValueAnyValue
+		case matchIntValueAnyValue:
+			match = IntValueAnyValue
+		case matchDoubleValueAnyValue:
+			match = DoubleValueAnyValue
+		case matchArrayValueAnyValue:
+			match = ArrayValueAnyValue
+		case matchKvlistValueAnyValue:
+			match = KvlistValueAnyValue
+		case matchBytesValueAnyValue:
+			match = BytesValueAnyValue
+		}
+	}
+	s.Type = match
+	if match == "" {
 		return errors.New("unable to detect sum type variant")
 	}
 	switch s.Type {

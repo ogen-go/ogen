@@ -602,9 +602,19 @@ func (s *DataDescription) Decode(d *jx.Decoder) error {
 		return errors.Errorf("unexpected json type %q", typ)
 	}
 
-	var found bool
+	var seen [3]bool
+	var matchDescriptionDetailedDataDescription bool
+	var matchDescriptionSimpleDataDescription bool
 	if err := d.Capture(func(d *jx.Decoder) error {
 		return d.ObjBytes(func(d *jx.Decoder, key []byte) error {
+			switch string(key) {
+			case "count":
+				seen[1] = true
+			case "description":
+				seen[2] = true
+			case "name":
+				seen[0] = true
+			}
 			switch string(key) {
 			case "count":
 				// Type-based discrimination: check if field has expected JSON type
@@ -612,54 +622,53 @@ func (s *DataDescription) Decode(d *jx.Decoder) error {
 					// Field exists but has wrong type, not a match for this variant
 					return d.Skip()
 				}
-				match := DescriptionDetailedDataDescription
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
+				matchDescriptionDetailedDataDescription = true
 			case "description":
 				// Type-based discrimination: check if field has expected JSON type
 				if typ := d.Next(); typ != jx.String {
 					// Field exists but has wrong type, not a match for this variant
 					return d.Skip()
 				}
-				match := DescriptionSimpleDataDescription
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
+				matchDescriptionSimpleDataDescription = true
 			case "id":
-				match := DescriptionDetailedDataDescription
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
+				matchDescriptionDetailedDataDescription = true
 			case "name":
 				// Type-based discrimination: check if field has expected JSON type
 				if typ := d.Next(); typ != jx.String {
 					// Field exists but has wrong type, not a match for this variant
 					return d.Skip()
 				}
-				match := DescriptionDetailedDataDescription
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
+				matchDescriptionDetailedDataDescription = true
 			}
 			return d.Skip()
 		})
 	}); err != nil {
 		return errors.Wrap(err, "capture")
 	}
-	if !found {
+	// A discriminating field only identifies a candidate. Check required keys
+	// after scanning the entire object so field order does not affect the result.
+	var match DataDescriptionType
+	if matchDescriptionDetailedDataDescription && seen[0] && seen[1] {
+		match = DescriptionDetailedDataDescription
+	}
+	if matchDescriptionSimpleDataDescription && seen[2] {
+		if match != "" {
+			s.Type = ""
+			return errors.Errorf("multiple oneOf matches: (%v, %v)", match, DescriptionSimpleDataDescription)
+		}
+		match = DescriptionSimpleDataDescription
+	}
+	if match == "" {
+		// Let an incomplete candidate's decoder report the missing fields.
+		switch {
+		case matchDescriptionDetailedDataDescription:
+			match = DescriptionDetailedDataDescription
+		case matchDescriptionSimpleDataDescription:
+			match = DescriptionSimpleDataDescription
+		}
+	}
+	s.Type = match
+	if match == "" {
 		return errors.New("unable to detect sum type variant")
 	}
 	switch s.Type {
@@ -2644,7 +2653,8 @@ func (s *InlineUniqueFieldsOneOfSum) Decode(d *jx.Decoder) error {
 		return errors.Errorf("unexpected json type %q", typ)
 	}
 
-	var found bool
+	var matchInlineOneOfFooInlineUniqueFieldsOneOfSum bool
+	var matchInlineOneOfBarInlineUniqueFieldsOneOfSum bool
 	if err := d.Capture(func(d *jx.Decoder) error {
 		return d.ObjBytes(func(d *jx.Decoder, key []byte) error {
 			switch string(key) {
@@ -2654,33 +2664,35 @@ func (s *InlineUniqueFieldsOneOfSum) Decode(d *jx.Decoder) error {
 					// Field exists but has wrong type, not a match for this variant
 					return d.Skip()
 				}
-				match := InlineOneOfBarInlineUniqueFieldsOneOfSum
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
+				matchInlineOneOfBarInlineUniqueFieldsOneOfSum = true
 			case "foo":
 				// Type-based discrimination: check if field has expected JSON type
 				if typ := d.Next(); typ != jx.String {
 					// Field exists but has wrong type, not a match for this variant
 					return d.Skip()
 				}
-				match := InlineOneOfFooInlineUniqueFieldsOneOfSum
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
+				matchInlineOneOfFooInlineUniqueFieldsOneOfSum = true
 			}
 			return d.Skip()
 		})
 	}); err != nil {
 		return errors.Wrap(err, "capture")
 	}
-	if !found {
+	// A discriminating field only identifies a candidate. Check required keys
+	// after scanning the entire object so field order does not affect the result.
+	var match InlineUniqueFieldsOneOfSumType
+	if matchInlineOneOfFooInlineUniqueFieldsOneOfSum {
+		match = InlineOneOfFooInlineUniqueFieldsOneOfSum
+	}
+	if matchInlineOneOfBarInlineUniqueFieldsOneOfSum {
+		if match != "" {
+			s.Type = ""
+			return errors.Errorf("multiple oneOf matches: (%v, %v)", match, InlineOneOfBarInlineUniqueFieldsOneOfSum)
+		}
+		match = InlineOneOfBarInlineUniqueFieldsOneOfSum
+	}
+	s.Type = match
+	if match == "" {
 		return errors.New("unable to detect sum type variant")
 	}
 	switch s.Type {
@@ -2889,9 +2901,27 @@ func (s *Issue143) Decode(d *jx.Decoder) error {
 		return errors.Errorf("unexpected json type %q", typ)
 	}
 
-	var found bool
+	var seen [6]bool
+	var matchIssue1430Issue143 bool
+	var matchIssue1431Issue143 bool
+	var matchIssue1432Issue143 bool
+	var matchIssue1433Issue143 bool
 	if err := d.Capture(func(d *jx.Decoder) error {
 		return d.ObjBytes(func(d *jx.Decoder, key []byte) error {
+			switch string(key) {
+			case "common-1":
+				seen[0] = true
+			case "common-2":
+				seen[1] = true
+			case "unique-1":
+				seen[2] = true
+			case "unique-2":
+				seen[3] = true
+			case "unique-3":
+				seen[4] = true
+			case "unique-4":
+				seen[5] = true
+			}
 			switch string(key) {
 			case "unique-1":
 				// Type-based discrimination: check if field has expected JSON type
@@ -2899,59 +2929,76 @@ func (s *Issue143) Decode(d *jx.Decoder) error {
 					// Field exists but has wrong type, not a match for this variant
 					return d.Skip()
 				}
-				match := Issue1430Issue143
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
+				matchIssue1430Issue143 = true
 			case "unique-2":
 				// Type-based discrimination: check if field has expected JSON type
 				if typ := d.Next(); typ != jx.String {
 					// Field exists but has wrong type, not a match for this variant
 					return d.Skip()
 				}
-				match := Issue1431Issue143
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
+				matchIssue1431Issue143 = true
 			case "unique-3":
 				// Type-based discrimination: check if field has expected JSON type
 				if typ := d.Next(); typ != jx.String {
 					// Field exists but has wrong type, not a match for this variant
 					return d.Skip()
 				}
-				match := Issue1432Issue143
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
+				matchIssue1432Issue143 = true
 			case "unique-4":
 				// Type-based discrimination: check if field has expected JSON type
 				if typ := d.Next(); typ != jx.String {
 					// Field exists but has wrong type, not a match for this variant
 					return d.Skip()
 				}
-				match := Issue1433Issue143
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
+				matchIssue1433Issue143 = true
 			}
 			return d.Skip()
 		})
 	}); err != nil {
 		return errors.Wrap(err, "capture")
 	}
-	if !found {
+	// A discriminating field only identifies a candidate. Check required keys
+	// after scanning the entire object so field order does not affect the result.
+	var match Issue143Type
+	if matchIssue1430Issue143 && seen[0] && seen[1] && seen[2] {
+		match = Issue1430Issue143
+	}
+	if matchIssue1431Issue143 && seen[0] && seen[1] && seen[3] {
+		if match != "" {
+			s.Type = ""
+			return errors.Errorf("multiple oneOf matches: (%v, %v)", match, Issue1431Issue143)
+		}
+		match = Issue1431Issue143
+	}
+	if matchIssue1432Issue143 && seen[0] && seen[1] && seen[4] {
+		if match != "" {
+			s.Type = ""
+			return errors.Errorf("multiple oneOf matches: (%v, %v)", match, Issue1432Issue143)
+		}
+		match = Issue1432Issue143
+	}
+	if matchIssue1433Issue143 && seen[5] {
+		if match != "" {
+			s.Type = ""
+			return errors.Errorf("multiple oneOf matches: (%v, %v)", match, Issue1433Issue143)
+		}
+		match = Issue1433Issue143
+	}
+	if match == "" {
+		// Let an incomplete candidate's decoder report the missing fields.
+		switch {
+		case matchIssue1430Issue143:
+			match = Issue1430Issue143
+		case matchIssue1431Issue143:
+			match = Issue1431Issue143
+		case matchIssue1432Issue143:
+			match = Issue1432Issue143
+		case matchIssue1433Issue143:
+			match = Issue1433Issue143
+		}
+	}
+	s.Type = match
+	if match == "" {
 		return errors.New("unable to detect sum type variant")
 	}
 	switch s.Type {
@@ -5325,7 +5372,8 @@ func (s *MergeUniqueFieldsOneOfSum) Decode(d *jx.Decoder) error {
 		return errors.Errorf("unexpected json type %q", typ)
 	}
 
-	var found bool
+	var matchInlineOneOfFooMergeUniqueFieldsOneOfSum bool
+	var matchInlineOneOfBarMergeUniqueFieldsOneOfSum bool
 	if err := d.Capture(func(d *jx.Decoder) error {
 		return d.ObjBytes(func(d *jx.Decoder, key []byte) error {
 			switch string(key) {
@@ -5335,33 +5383,35 @@ func (s *MergeUniqueFieldsOneOfSum) Decode(d *jx.Decoder) error {
 					// Field exists but has wrong type, not a match for this variant
 					return d.Skip()
 				}
-				match := InlineOneOfBarMergeUniqueFieldsOneOfSum
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
+				matchInlineOneOfBarMergeUniqueFieldsOneOfSum = true
 			case "foo":
 				// Type-based discrimination: check if field has expected JSON type
 				if typ := d.Next(); typ != jx.String {
 					// Field exists but has wrong type, not a match for this variant
 					return d.Skip()
 				}
-				match := InlineOneOfFooMergeUniqueFieldsOneOfSum
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
+				matchInlineOneOfFooMergeUniqueFieldsOneOfSum = true
 			}
 			return d.Skip()
 		})
 	}); err != nil {
 		return errors.Wrap(err, "capture")
 	}
-	if !found {
+	// A discriminating field only identifies a candidate. Check required keys
+	// after scanning the entire object so field order does not affect the result.
+	var match MergeUniqueFieldsOneOfSumType
+	if matchInlineOneOfFooMergeUniqueFieldsOneOfSum {
+		match = InlineOneOfFooMergeUniqueFieldsOneOfSum
+	}
+	if matchInlineOneOfBarMergeUniqueFieldsOneOfSum {
+		if match != "" {
+			s.Type = ""
+			return errors.Errorf("multiple oneOf matches: (%v, %v)", match, InlineOneOfBarMergeUniqueFieldsOneOfSum)
+		}
+		match = InlineOneOfBarMergeUniqueFieldsOneOfSum
+	}
+	s.Type = match
+	if match == "" {
 		return errors.New("unable to detect sum type variant")
 	}
 	switch s.Type {
@@ -6927,9 +6977,16 @@ func (s *OneVariantHasNoUniqueFields) Decode(d *jx.Decoder) error {
 		return errors.Errorf("unexpected json type %q", typ)
 	}
 
-	var found bool
+	var seen [2]bool
+	var matchOneVariantHasNoUniqueFields1OneVariantHasNoUniqueFields bool
 	if err := d.Capture(func(d *jx.Decoder) error {
 		return d.ObjBytes(func(d *jx.Decoder, key []byte) error {
+			switch string(key) {
+			case "a":
+				seen[0] = true
+			case "c":
+				seen[1] = true
+			}
 			switch string(key) {
 			case "d":
 				// Type-based discrimination: check if field has expected JSON type
@@ -6937,21 +6994,25 @@ func (s *OneVariantHasNoUniqueFields) Decode(d *jx.Decoder) error {
 					// Field exists but has wrong type, not a match for this variant
 					return d.Skip()
 				}
-				match := OneVariantHasNoUniqueFields1OneVariantHasNoUniqueFields
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
+				matchOneVariantHasNoUniqueFields1OneVariantHasNoUniqueFields = true
 			}
 			return d.Skip()
 		})
 	}); err != nil {
 		return errors.Wrap(err, "capture")
 	}
-	if !found {
-		s.Type = OneVariantHasNoUniqueFields0OneVariantHasNoUniqueFields
+	// A discriminating field only identifies a candidate. Check required keys
+	// after scanning the entire object so field order does not affect the result.
+	var match OneVariantHasNoUniqueFieldsType
+	if matchOneVariantHasNoUniqueFields1OneVariantHasNoUniqueFields && seen[0] && seen[1] {
+		match = OneVariantHasNoUniqueFields1OneVariantHasNoUniqueFields
+	}
+	if match == "" {
+		match = OneVariantHasNoUniqueFields0OneVariantHasNoUniqueFields
+	}
+	s.Type = match
+	if match == "" {
+		return errors.New("unable to detect sum type variant")
 	}
 	switch s.Type {
 	case OneVariantHasNoUniqueFields0OneVariantHasNoUniqueFields:

@@ -153,30 +153,24 @@ func (s *DataContent) Decode(d *jx.Decoder) error {
 		return errors.Errorf("unexpected json type %q", typ)
 	}
 
-	var found bool
+	var seen [1]bool
+	var matchBinaryDataDataContent bool
+	var matchStructuredDataDataContent bool
 	if err := d.Capture(func(d *jx.Decoder) error {
 		return d.ObjBytes(func(d *jx.Decoder, key []byte) error {
+			switch string(key) {
+			case "data":
+				seen[0] = true
+			}
 			switch string(key) {
 			case "data":
 				// Multiple variants have this field - use type checking to discriminate
 				typ := d.Next()
 				switch typ {
 				case jx.String:
-					match := BinaryDataDataContent
-					if found && s.Type != match {
-						s.Type = ""
-						return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-					}
-					found = true
-					s.Type = match
+					matchBinaryDataDataContent = true
 				case jx.Object:
-					match := StructuredDataDataContent
-					if found && s.Type != match {
-						s.Type = ""
-						return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-					}
-					found = true
-					s.Type = match
+					matchStructuredDataDataContent = true
 				default:
 					// Unknown type for this field
 					return d.Skip()
@@ -187,33 +181,44 @@ func (s *DataContent) Decode(d *jx.Decoder) error {
 					// Field exists but has wrong type, not a match for this variant
 					return d.Skip()
 				}
-				match := StructuredDataDataContent
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
+				matchStructuredDataDataContent = true
 			case "size":
 				// Type-based discrimination: check if field has expected JSON type
 				if typ := d.Next(); typ != jx.Number {
 					// Field exists but has wrong type, not a match for this variant
 					return d.Skip()
 				}
-				match := BinaryDataDataContent
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
+				matchBinaryDataDataContent = true
 			}
 			return d.Skip()
 		})
 	}); err != nil {
 		return errors.Wrap(err, "capture")
 	}
-	if !found {
+	// A discriminating field only identifies a candidate. Check required keys
+	// after scanning the entire object so field order does not affect the result.
+	var match DataContentType
+	if matchBinaryDataDataContent && seen[0] {
+		match = BinaryDataDataContent
+	}
+	if matchStructuredDataDataContent && seen[0] {
+		if match != "" {
+			s.Type = ""
+			return errors.Errorf("multiple oneOf matches: (%v, %v)", match, StructuredDataDataContent)
+		}
+		match = StructuredDataDataContent
+	}
+	if match == "" {
+		// Let an incomplete candidate's decoder report the missing fields.
+		switch {
+		case matchBinaryDataDataContent:
+			match = BinaryDataDataContent
+		case matchStructuredDataDataContent:
+			match = StructuredDataDataContent
+		}
+	}
+	s.Type = match
+	if match == "" {
 		return errors.New("unable to detect sum type variant")
 	}
 	switch s.Type {
@@ -514,9 +519,17 @@ func (s *Message) Decode(d *jx.Decoder) error {
 		return errors.Errorf("unexpected json type %q", typ)
 	}
 
-	var found bool
+	var seen [2]bool
+	var matchTextMessageMessage bool
+	var matchDataMessageMessage bool
 	if err := d.Capture(func(d *jx.Decoder) error {
 		return d.ObjBytes(func(d *jx.Decoder, key []byte) error {
+			switch string(key) {
+			case "content":
+				seen[1] = true
+			case "sender":
+				seen[0] = true
+			}
 			switch string(key) {
 			case "encoding":
 				// Type-based discrimination: check if field has expected JSON type
@@ -524,33 +537,44 @@ func (s *Message) Decode(d *jx.Decoder) error {
 					// Field exists but has wrong type, not a match for this variant
 					return d.Skip()
 				}
-				match := DataMessageMessage
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
+				matchDataMessageMessage = true
 			case "messageType":
 				// Type-based discrimination: check if field has expected JSON type
 				if typ := d.Next(); typ != jx.String {
 					// Field exists but has wrong type, not a match for this variant
 					return d.Skip()
 				}
-				match := TextMessageMessage
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
+				matchTextMessageMessage = true
 			}
 			return d.Skip()
 		})
 	}); err != nil {
 		return errors.Wrap(err, "capture")
 	}
-	if !found {
+	// A discriminating field only identifies a candidate. Check required keys
+	// after scanning the entire object so field order does not affect the result.
+	var match MessageType
+	if matchTextMessageMessage && seen[0] && seen[1] {
+		match = TextMessageMessage
+	}
+	if matchDataMessageMessage && seen[0] && seen[1] {
+		if match != "" {
+			s.Type = ""
+			return errors.Errorf("multiple oneOf matches: (%v, %v)", match, DataMessageMessage)
+		}
+		match = DataMessageMessage
+	}
+	if match == "" {
+		// Let an incomplete candidate's decoder report the missing fields.
+		switch {
+		case matchTextMessageMessage:
+			match = TextMessageMessage
+		case matchDataMessageMessage:
+			match = DataMessageMessage
+		}
+	}
+	s.Type = match
+	if match == "" {
 		return errors.New("unable to detect sum type variant")
 	}
 	switch s.Type {
@@ -959,9 +983,16 @@ func (s *TextContent) Decode(d *jx.Decoder) error {
 		return errors.Errorf("unexpected json type %q", typ)
 	}
 
-	var found bool
+	var seen [2]bool
+	var matchFormattedTextTextContent bool
 	if err := d.Capture(func(d *jx.Decoder) error {
 		return d.ObjBytes(func(d *jx.Decoder, key []byte) error {
+			switch string(key) {
+			case "format":
+				seen[1] = true
+			case "text":
+				seen[0] = true
+			}
 			switch string(key) {
 			case "format":
 				// Type-based discrimination: check if field has expected JSON type
@@ -969,21 +1000,25 @@ func (s *TextContent) Decode(d *jx.Decoder) error {
 					// Field exists but has wrong type, not a match for this variant
 					return d.Skip()
 				}
-				match := FormattedTextTextContent
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
+				matchFormattedTextTextContent = true
 			}
 			return d.Skip()
 		})
 	}); err != nil {
 		return errors.Wrap(err, "capture")
 	}
-	if !found {
-		s.Type = PlainTextTextContent
+	// A discriminating field only identifies a candidate. Check required keys
+	// after scanning the entire object so field order does not affect the result.
+	var match TextContentType
+	if matchFormattedTextTextContent && seen[0] && seen[1] {
+		match = FormattedTextTextContent
+	}
+	if match == "" {
+		match = PlainTextTextContent
+	}
+	s.Type = match
+	if match == "" {
+		return errors.New("unable to detect sum type variant")
 	}
 	switch s.Type {
 	case PlainTextTextContent:
