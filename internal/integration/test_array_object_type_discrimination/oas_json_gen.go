@@ -165,30 +165,26 @@ func (s *Resource) Decode(d *jx.Decoder) error {
 		return errors.Errorf("unexpected json type %q", typ)
 	}
 
-	var found bool
+	var seen [2]bool
+	var matchCollectionResourceResource bool
+	var matchSingleResourceResource bool
 	if err := d.Capture(func(d *jx.Decoder) error {
 		return d.ObjBytes(func(d *jx.Decoder, key []byte) error {
+			switch string(key) {
+			case "items":
+				seen[1] = true
+			case "name":
+				seen[0] = true
+			}
 			switch string(key) {
 			case "items":
 				// Multiple variants have this field - use type checking to discriminate
 				typ := d.Next()
 				switch typ {
 				case jx.Array:
-					match := CollectionResourceResource
-					if found && s.Type != match {
-						s.Type = ""
-						return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-					}
-					found = true
-					s.Type = match
+					matchCollectionResourceResource = true
 				case jx.Object:
-					match := SingleResourceResource
-					if found && s.Type != match {
-						s.Type = ""
-						return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-					}
-					found = true
-					s.Type = match
+					matchSingleResourceResource = true
 				default:
 					// Unknown type for this field
 					return d.Skip()
@@ -199,7 +195,30 @@ func (s *Resource) Decode(d *jx.Decoder) error {
 	}); err != nil {
 		return errors.Wrap(err, "capture")
 	}
-	if !found {
+	// A discriminating field only identifies a candidate. Check required keys
+	// after scanning the entire object so field order does not affect the result.
+	var match ResourceType
+	if matchCollectionResourceResource && seen[0] && seen[1] {
+		match = CollectionResourceResource
+	}
+	if matchSingleResourceResource && seen[0] && seen[1] {
+		if match != "" {
+			s.Type = ""
+			return errors.Errorf("multiple oneOf matches: (%v, %v)", match, SingleResourceResource)
+		}
+		match = SingleResourceResource
+	}
+	if match == "" {
+		// Let an incomplete candidate's decoder report the missing fields.
+		switch {
+		case matchCollectionResourceResource:
+			match = CollectionResourceResource
+		case matchSingleResourceResource:
+			match = SingleResourceResource
+		}
+	}
+	s.Type = match
+	if match == "" {
 		return errors.New("unable to detect sum type variant")
 	}
 	switch s.Type {

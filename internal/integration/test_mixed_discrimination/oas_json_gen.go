@@ -45,30 +45,29 @@ func (s *Event) Decode(d *jx.Decoder) error {
 		return errors.Errorf("unexpected json type %q", typ)
 	}
 
-	var found bool
+	var seen [3]bool
+	var matchUserEventEvent bool
+	var matchSystemEventEvent bool
+	var matchMetricEventEvent bool
 	if err := d.Capture(func(d *jx.Decoder) error {
 		return d.ObjBytes(func(d *jx.Decoder, key []byte) error {
+			switch string(key) {
+			case "severity":
+				seen[2] = true
+			case "timestamp":
+				seen[0] = true
+			case "userId":
+				seen[1] = true
+			}
 			switch string(key) {
 			case "severity":
 				// Multiple variants have this field - use type checking to discriminate
 				typ := d.Next()
 				switch typ {
 				case jx.Number:
-					match := MetricEventEvent
-					if found && s.Type != match {
-						s.Type = ""
-						return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-					}
-					found = true
-					s.Type = match
+					matchMetricEventEvent = true
 				case jx.String:
-					match := SystemEventEvent
-					if found && s.Type != match {
-						s.Type = ""
-						return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-					}
-					found = true
-					s.Type = match
+					matchSystemEventEvent = true
 				default:
 					// Unknown type for this field
 					return d.Skip()
@@ -79,20 +78,46 @@ func (s *Event) Decode(d *jx.Decoder) error {
 					// Field exists but has wrong type, not a match for this variant
 					return d.Skip()
 				}
-				match := UserEventEvent
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
+				matchUserEventEvent = true
 			}
 			return d.Skip()
 		})
 	}); err != nil {
 		return errors.Wrap(err, "capture")
 	}
-	if !found {
+	// A discriminating field only identifies a candidate. Check required keys
+	// after scanning the entire object so field order does not affect the result.
+	var match EventType
+	if matchUserEventEvent && seen[0] && seen[1] {
+		match = UserEventEvent
+	}
+	if matchSystemEventEvent && seen[0] && seen[2] {
+		if match != "" {
+			s.Type = ""
+			return errors.Errorf("multiple oneOf matches: (%v, %v)", match, SystemEventEvent)
+		}
+		match = SystemEventEvent
+	}
+	if matchMetricEventEvent && seen[0] && seen[2] {
+		if match != "" {
+			s.Type = ""
+			return errors.Errorf("multiple oneOf matches: (%v, %v)", match, MetricEventEvent)
+		}
+		match = MetricEventEvent
+	}
+	if match == "" {
+		// Let an incomplete candidate's decoder report the missing fields.
+		switch {
+		case matchUserEventEvent:
+			match = UserEventEvent
+		case matchSystemEventEvent:
+			match = SystemEventEvent
+		case matchMetricEventEvent:
+			match = MetricEventEvent
+		}
+	}
+	s.Type = match
+	if match == "" {
 		return errors.New("unable to detect sum type variant")
 	}
 	switch s.Type {

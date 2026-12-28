@@ -337,6 +337,7 @@ func templateFunctions() template.FuncMap {
 		"isObjectParam":                    isObjectParam,
 		"paramObjectFields":                paramObjectFields,
 		"uniqueResponseTypes":              uniqueResponseTypes,
+		"sumFieldMatches":                  sumFieldMatches,
 		"dedupeVariantsByType":             dedupeVariantsByType,
 		"needsArrayElementDiscrimination":  needsArrayElementDiscrimination,
 		"dedupeVariantsByArrayElementType": dedupeVariantsByArrayElementType,
@@ -423,6 +424,47 @@ func uniqueResponseTypes(responses []ir.ResponseInfo) []ir.ResponseInfo {
 	}
 
 	return unique
+}
+
+type sumMatch struct {
+	VariantType string
+	Required    []int
+}
+
+type sumMatches struct {
+	Variants      []sumMatch
+	Required      map[string]int
+	ArrayFallback bool
+}
+
+// sumFieldMatches assigns one presence flag per required JSON key, including
+// keys shared by multiple variants that cannot discriminate on their own.
+func sumFieldMatches(sum *ir.Type) sumMatches {
+	m := sumMatches{Required: make(map[string]int)}
+	for _, variant := range sum.SumOf {
+		if variant.Name == sum.SumSpec.DefaultMapping {
+			continue
+		}
+		v := sumMatch{VariantType: variant.Name + sum.Name}
+		for _, f := range variant.JSON().Fields() {
+			if f.Spec == nil || !f.Spec.Required {
+				continue
+			}
+			key := f.Tag.JSON
+			if _, ok := m.Required[key]; !ok {
+				m.Required[key] = len(m.Required)
+			}
+			v.Required = append(v.Required, m.Required[key])
+		}
+		m.Variants = append(m.Variants, v)
+	}
+	for _, variants := range sum.SumSpec.UniqueFields {
+		if needsArrayElementDiscrimination(variants) {
+			m.ArrayFallback = true
+			break
+		}
+	}
+	return m
 }
 
 // dedupeVariantsByType deduplicates variants by their FieldType to avoid duplicate type checks.

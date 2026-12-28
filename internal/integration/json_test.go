@@ -864,6 +864,33 @@ func TestJSONSum(t *testing.T) {
 			})
 		}
 	})
+	t.Run("DataDescription", func(t *testing.T) {
+		simple := api.NewDescriptionSimpleDataDescription(api.DescriptionSimple{Description: "ok"})
+		detailed := api.NewDescriptionDetailedDataDescription(api.DescriptionDetailed{Name: "n", Count: 1})
+		for _, tc := range []struct {
+			Input    string
+			Expected api.DataDescription
+			Error    string
+		}{
+			{`{"description":"ok","name":"n"}`, simple, ""},
+			{`{"name":"n","description":"ok"}`, simple, ""},
+			{`{"description":"ok","count":1}`, simple, ""},
+			{`{"description":"ok","id":1}`, simple, ""},
+			{`{"name":"n","count":1}`, detailed, ""},
+			{`{"name":"n"}`, api.DataDescription{}, "count (field required)"},
+			{`{"name":"n","description":"ok","count":1}`, api.DataDescription{}, "multiple oneOf matches"},
+		} {
+			t.Run(tc.Input, func(t *testing.T) {
+				var got api.DataDescription
+				if err := got.Decode(jx.DecodeStr(tc.Input)); tc.Error != "" {
+					require.ErrorContains(t, err, tc.Error)
+				} else {
+					require.NoError(t, err)
+					require.Equal(t, tc.Expected, got)
+				}
+			})
+		}
+	})
 	t.Run("OneVariantHasNoUniqueFields", func(t *testing.T) {
 		for i, tc := range []struct {
 			Input    string

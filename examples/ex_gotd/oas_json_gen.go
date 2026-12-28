@@ -21728,9 +21728,40 @@ func (s *InputMessageContent) Decode(d *jx.Decoder) error {
 		return errors.Errorf("unexpected json type %q", typ)
 	}
 
-	var found bool
+	var seen [12]bool
+	var matchInputTextMessageContentInputMessageContent bool
+	var matchInputLocationMessageContentInputMessageContent bool
+	var matchInputVenueMessageContentInputMessageContent bool
+	var matchInputContactMessageContentInputMessageContent bool
+	var matchInputInvoiceMessageContentInputMessageContent bool
 	if err := d.Capture(func(d *jx.Decoder) error {
 		return d.ObjBytes(func(d *jx.Decoder, key []byte) error {
+			switch string(key) {
+			case "address":
+				seen[4] = true
+			case "currency":
+				seen[10] = true
+			case "description":
+				seen[7] = true
+			case "first_name":
+				seen[6] = true
+			case "latitude":
+				seen[1] = true
+			case "longitude":
+				seen[2] = true
+			case "message_text":
+				seen[0] = true
+			case "payload":
+				seen[8] = true
+			case "phone_number":
+				seen[5] = true
+			case "prices":
+				seen[11] = true
+			case "provider_token":
+				seen[9] = true
+			case "title":
+				seen[3] = true
+			}
 			switch string(key) {
 			case "address":
 				// Type-based discrimination: check if field has expected JSON type
@@ -21738,475 +21769,309 @@ func (s *InputMessageContent) Decode(d *jx.Decoder) error {
 					// Field exists but has wrong type, not a match for this variant
 					return d.Skip()
 				}
-				match := InputVenueMessageContentInputMessageContent
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
+				matchInputVenueMessageContentInputMessageContent = true
 			case "currency":
 				// Type-based discrimination: check if field has expected JSON type
 				if typ := d.Next(); typ != jx.String {
 					// Field exists but has wrong type, not a match for this variant
 					return d.Skip()
 				}
-				match := InputInvoiceMessageContentInputMessageContent
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
+				matchInputInvoiceMessageContentInputMessageContent = true
 			case "description":
 				// Type-based discrimination: check if field has expected JSON type
 				if typ := d.Next(); typ != jx.String {
 					// Field exists but has wrong type, not a match for this variant
 					return d.Skip()
 				}
-				match := InputInvoiceMessageContentInputMessageContent
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
+				matchInputInvoiceMessageContentInputMessageContent = true
 			case "disable_web_page_preview":
 				// Type-based discrimination: check if field has expected JSON type
 				if typ := d.Next(); typ != jx.Bool {
 					// Field exists but has wrong type, not a match for this variant
 					return d.Skip()
 				}
-				match := InputTextMessageContentInputMessageContent
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
+				matchInputTextMessageContentInputMessageContent = true
 			case "entities":
 				// Type-based discrimination: check if field has expected JSON type
 				if typ := d.Next(); typ != jx.Array {
 					// Field exists but has wrong type, not a match for this variant
 					return d.Skip()
 				}
-				match := InputTextMessageContentInputMessageContent
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
+				matchInputTextMessageContentInputMessageContent = true
 			case "first_name":
 				// Type-based discrimination: check if field has expected JSON type
 				if typ := d.Next(); typ != jx.String {
 					// Field exists but has wrong type, not a match for this variant
 					return d.Skip()
 				}
-				match := InputContactMessageContentInputMessageContent
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
+				matchInputContactMessageContentInputMessageContent = true
 			case "foursquare_id":
 				// Type-based discrimination: check if field has expected JSON type
 				if typ := d.Next(); typ != jx.String {
 					// Field exists but has wrong type, not a match for this variant
 					return d.Skip()
 				}
-				match := InputVenueMessageContentInputMessageContent
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
+				matchInputVenueMessageContentInputMessageContent = true
 			case "foursquare_type":
 				// Type-based discrimination: check if field has expected JSON type
 				if typ := d.Next(); typ != jx.String {
 					// Field exists but has wrong type, not a match for this variant
 					return d.Skip()
 				}
-				match := InputVenueMessageContentInputMessageContent
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
+				matchInputVenueMessageContentInputMessageContent = true
 			case "google_place_id":
 				// Type-based discrimination: check if field has expected JSON type
 				if typ := d.Next(); typ != jx.String {
 					// Field exists but has wrong type, not a match for this variant
 					return d.Skip()
 				}
-				match := InputVenueMessageContentInputMessageContent
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
+				matchInputVenueMessageContentInputMessageContent = true
 			case "google_place_type":
 				// Type-based discrimination: check if field has expected JSON type
 				if typ := d.Next(); typ != jx.String {
 					// Field exists but has wrong type, not a match for this variant
 					return d.Skip()
 				}
-				match := InputVenueMessageContentInputMessageContent
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
+				matchInputVenueMessageContentInputMessageContent = true
 			case "heading":
 				// Type-based discrimination: check if field has expected JSON type
 				if typ := d.Next(); typ != jx.Number {
 					// Field exists but has wrong type, not a match for this variant
 					return d.Skip()
 				}
-				match := InputLocationMessageContentInputMessageContent
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
+				matchInputLocationMessageContentInputMessageContent = true
 			case "horizontal_accuracy":
 				// Type-based discrimination: check if field has expected JSON type
 				if typ := d.Next(); typ != jx.Number {
 					// Field exists but has wrong type, not a match for this variant
 					return d.Skip()
 				}
-				match := InputLocationMessageContentInputMessageContent
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
+				matchInputLocationMessageContentInputMessageContent = true
 			case "is_flexible":
 				// Type-based discrimination: check if field has expected JSON type
 				if typ := d.Next(); typ != jx.Bool {
 					// Field exists but has wrong type, not a match for this variant
 					return d.Skip()
 				}
-				match := InputInvoiceMessageContentInputMessageContent
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
+				matchInputInvoiceMessageContentInputMessageContent = true
 			case "last_name":
 				// Type-based discrimination: check if field has expected JSON type
 				if typ := d.Next(); typ != jx.String {
 					// Field exists but has wrong type, not a match for this variant
 					return d.Skip()
 				}
-				match := InputContactMessageContentInputMessageContent
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
+				matchInputContactMessageContentInputMessageContent = true
 			case "live_period":
 				// Type-based discrimination: check if field has expected JSON type
 				if typ := d.Next(); typ != jx.Number {
 					// Field exists but has wrong type, not a match for this variant
 					return d.Skip()
 				}
-				match := InputLocationMessageContentInputMessageContent
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
+				matchInputLocationMessageContentInputMessageContent = true
 			case "max_tip_amount":
 				// Type-based discrimination: check if field has expected JSON type
 				if typ := d.Next(); typ != jx.Number {
 					// Field exists but has wrong type, not a match for this variant
 					return d.Skip()
 				}
-				match := InputInvoiceMessageContentInputMessageContent
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
+				matchInputInvoiceMessageContentInputMessageContent = true
 			case "message_text":
 				// Type-based discrimination: check if field has expected JSON type
 				if typ := d.Next(); typ != jx.String {
 					// Field exists but has wrong type, not a match for this variant
 					return d.Skip()
 				}
-				match := InputTextMessageContentInputMessageContent
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
+				matchInputTextMessageContentInputMessageContent = true
 			case "need_email":
 				// Type-based discrimination: check if field has expected JSON type
 				if typ := d.Next(); typ != jx.Bool {
 					// Field exists but has wrong type, not a match for this variant
 					return d.Skip()
 				}
-				match := InputInvoiceMessageContentInputMessageContent
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
+				matchInputInvoiceMessageContentInputMessageContent = true
 			case "need_name":
 				// Type-based discrimination: check if field has expected JSON type
 				if typ := d.Next(); typ != jx.Bool {
 					// Field exists but has wrong type, not a match for this variant
 					return d.Skip()
 				}
-				match := InputInvoiceMessageContentInputMessageContent
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
+				matchInputInvoiceMessageContentInputMessageContent = true
 			case "need_phone_number":
 				// Type-based discrimination: check if field has expected JSON type
 				if typ := d.Next(); typ != jx.Bool {
 					// Field exists but has wrong type, not a match for this variant
 					return d.Skip()
 				}
-				match := InputInvoiceMessageContentInputMessageContent
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
+				matchInputInvoiceMessageContentInputMessageContent = true
 			case "need_shipping_address":
 				// Type-based discrimination: check if field has expected JSON type
 				if typ := d.Next(); typ != jx.Bool {
 					// Field exists but has wrong type, not a match for this variant
 					return d.Skip()
 				}
-				match := InputInvoiceMessageContentInputMessageContent
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
+				matchInputInvoiceMessageContentInputMessageContent = true
 			case "parse_mode":
 				// Type-based discrimination: check if field has expected JSON type
 				if typ := d.Next(); typ != jx.String {
 					// Field exists but has wrong type, not a match for this variant
 					return d.Skip()
 				}
-				match := InputTextMessageContentInputMessageContent
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
+				matchInputTextMessageContentInputMessageContent = true
 			case "payload":
 				// Type-based discrimination: check if field has expected JSON type
 				if typ := d.Next(); typ != jx.String {
 					// Field exists but has wrong type, not a match for this variant
 					return d.Skip()
 				}
-				match := InputInvoiceMessageContentInputMessageContent
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
+				matchInputInvoiceMessageContentInputMessageContent = true
 			case "phone_number":
 				// Type-based discrimination: check if field has expected JSON type
 				if typ := d.Next(); typ != jx.String {
 					// Field exists but has wrong type, not a match for this variant
 					return d.Skip()
 				}
-				match := InputContactMessageContentInputMessageContent
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
+				matchInputContactMessageContentInputMessageContent = true
 			case "photo_height":
 				// Type-based discrimination: check if field has expected JSON type
 				if typ := d.Next(); typ != jx.Number {
 					// Field exists but has wrong type, not a match for this variant
 					return d.Skip()
 				}
-				match := InputInvoiceMessageContentInputMessageContent
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
+				matchInputInvoiceMessageContentInputMessageContent = true
 			case "photo_size":
 				// Type-based discrimination: check if field has expected JSON type
 				if typ := d.Next(); typ != jx.Number {
 					// Field exists but has wrong type, not a match for this variant
 					return d.Skip()
 				}
-				match := InputInvoiceMessageContentInputMessageContent
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
+				matchInputInvoiceMessageContentInputMessageContent = true
 			case "photo_url":
 				// Type-based discrimination: check if field has expected JSON type
 				if typ := d.Next(); typ != jx.String {
 					// Field exists but has wrong type, not a match for this variant
 					return d.Skip()
 				}
-				match := InputInvoiceMessageContentInputMessageContent
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
+				matchInputInvoiceMessageContentInputMessageContent = true
 			case "photo_width":
 				// Type-based discrimination: check if field has expected JSON type
 				if typ := d.Next(); typ != jx.Number {
 					// Field exists but has wrong type, not a match for this variant
 					return d.Skip()
 				}
-				match := InputInvoiceMessageContentInputMessageContent
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
+				matchInputInvoiceMessageContentInputMessageContent = true
 			case "prices":
 				// Type-based discrimination: check if field has expected JSON type
 				if typ := d.Next(); typ != jx.Array {
 					// Field exists but has wrong type, not a match for this variant
 					return d.Skip()
 				}
-				match := InputInvoiceMessageContentInputMessageContent
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
+				matchInputInvoiceMessageContentInputMessageContent = true
 			case "provider_data":
 				// Type-based discrimination: check if field has expected JSON type
 				if typ := d.Next(); typ != jx.String {
 					// Field exists but has wrong type, not a match for this variant
 					return d.Skip()
 				}
-				match := InputInvoiceMessageContentInputMessageContent
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
+				matchInputInvoiceMessageContentInputMessageContent = true
 			case "provider_token":
 				// Type-based discrimination: check if field has expected JSON type
 				if typ := d.Next(); typ != jx.String {
 					// Field exists but has wrong type, not a match for this variant
 					return d.Skip()
 				}
-				match := InputInvoiceMessageContentInputMessageContent
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
+				matchInputInvoiceMessageContentInputMessageContent = true
 			case "proximity_alert_radius":
 				// Type-based discrimination: check if field has expected JSON type
 				if typ := d.Next(); typ != jx.Number {
 					// Field exists but has wrong type, not a match for this variant
 					return d.Skip()
 				}
-				match := InputLocationMessageContentInputMessageContent
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
+				matchInputLocationMessageContentInputMessageContent = true
 			case "send_email_to_provider":
 				// Type-based discrimination: check if field has expected JSON type
 				if typ := d.Next(); typ != jx.Bool {
 					// Field exists but has wrong type, not a match for this variant
 					return d.Skip()
 				}
-				match := InputInvoiceMessageContentInputMessageContent
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
+				matchInputInvoiceMessageContentInputMessageContent = true
 			case "send_phone_number_to_provider":
 				// Type-based discrimination: check if field has expected JSON type
 				if typ := d.Next(); typ != jx.Bool {
 					// Field exists but has wrong type, not a match for this variant
 					return d.Skip()
 				}
-				match := InputInvoiceMessageContentInputMessageContent
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
+				matchInputInvoiceMessageContentInputMessageContent = true
 			case "suggested_tip_amounts":
 				// Type-based discrimination: check if field has expected JSON type
 				if typ := d.Next(); typ != jx.Array {
 					// Field exists but has wrong type, not a match for this variant
 					return d.Skip()
 				}
-				match := InputInvoiceMessageContentInputMessageContent
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
+				matchInputInvoiceMessageContentInputMessageContent = true
 			case "vcard":
 				// Type-based discrimination: check if field has expected JSON type
 				if typ := d.Next(); typ != jx.String {
 					// Field exists but has wrong type, not a match for this variant
 					return d.Skip()
 				}
-				match := InputContactMessageContentInputMessageContent
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
+				matchInputContactMessageContentInputMessageContent = true
 			}
 			return d.Skip()
 		})
 	}); err != nil {
 		return errors.Wrap(err, "capture")
 	}
-	if !found {
+	// A discriminating field only identifies a candidate. Check required keys
+	// after scanning the entire object so field order does not affect the result.
+	var match InputMessageContentType
+	if matchInputTextMessageContentInputMessageContent && seen[0] {
+		match = InputTextMessageContentInputMessageContent
+	}
+	if matchInputLocationMessageContentInputMessageContent && seen[1] && seen[2] {
+		if match != "" {
+			s.Type = ""
+			return errors.Errorf("multiple oneOf matches: (%v, %v)", match, InputLocationMessageContentInputMessageContent)
+		}
+		match = InputLocationMessageContentInputMessageContent
+	}
+	if matchInputVenueMessageContentInputMessageContent && seen[1] && seen[2] && seen[3] && seen[4] {
+		if match != "" {
+			s.Type = ""
+			return errors.Errorf("multiple oneOf matches: (%v, %v)", match, InputVenueMessageContentInputMessageContent)
+		}
+		match = InputVenueMessageContentInputMessageContent
+	}
+	if matchInputContactMessageContentInputMessageContent && seen[5] && seen[6] {
+		if match != "" {
+			s.Type = ""
+			return errors.Errorf("multiple oneOf matches: (%v, %v)", match, InputContactMessageContentInputMessageContent)
+		}
+		match = InputContactMessageContentInputMessageContent
+	}
+	if matchInputInvoiceMessageContentInputMessageContent && seen[3] && seen[7] && seen[8] && seen[9] && seen[10] && seen[11] {
+		if match != "" {
+			s.Type = ""
+			return errors.Errorf("multiple oneOf matches: (%v, %v)", match, InputInvoiceMessageContentInputMessageContent)
+		}
+		match = InputInvoiceMessageContentInputMessageContent
+	}
+	if match == "" {
+		// Let an incomplete candidate's decoder report the missing fields.
+		switch {
+		case matchInputTextMessageContentInputMessageContent:
+			match = InputTextMessageContentInputMessageContent
+		case matchInputLocationMessageContentInputMessageContent:
+			match = InputLocationMessageContentInputMessageContent
+		case matchInputVenueMessageContentInputMessageContent:
+			match = InputVenueMessageContentInputMessageContent
+		case matchInputContactMessageContentInputMessageContent:
+			match = InputContactMessageContentInputMessageContent
+		case matchInputInvoiceMessageContentInputMessageContent:
+			match = InputInvoiceMessageContentInputMessageContent
+		}
+	}
+	s.Type = match
+	if match == "" {
 		return errors.New("unable to detect sum type variant")
 	}
 	switch s.Type {
@@ -39732,9 +39597,23 @@ func (s *SendReplyMarkup) Decode(d *jx.Decoder) error {
 		return errors.Errorf("unexpected json type %q", typ)
 	}
 
-	var found bool
+	var seen [4]bool
+	var matchInlineKeyboardMarkupSendReplyMarkup bool
+	var matchReplyKeyboardMarkupSendReplyMarkup bool
+	var matchReplyKeyboardRemoveSendReplyMarkup bool
+	var matchForceReplySendReplyMarkup bool
 	if err := d.Capture(func(d *jx.Decoder) error {
 		return d.ObjBytes(func(d *jx.Decoder, key []byte) error {
+			switch string(key) {
+			case "force_reply":
+				seen[3] = true
+			case "inline_keyboard":
+				seen[0] = true
+			case "keyboard":
+				seen[1] = true
+			case "remove_keyboard":
+				seen[2] = true
+			}
 			switch string(key) {
 			case "force_reply":
 				// Type-based discrimination: check if field has expected JSON type
@@ -39742,85 +39621,90 @@ func (s *SendReplyMarkup) Decode(d *jx.Decoder) error {
 					// Field exists but has wrong type, not a match for this variant
 					return d.Skip()
 				}
-				match := ForceReplySendReplyMarkup
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
+				matchForceReplySendReplyMarkup = true
 			case "inline_keyboard":
 				// Type-based discrimination: check if field has expected JSON type
 				if typ := d.Next(); typ != jx.Array {
 					// Field exists but has wrong type, not a match for this variant
 					return d.Skip()
 				}
-				match := InlineKeyboardMarkupSendReplyMarkup
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
+				matchInlineKeyboardMarkupSendReplyMarkup = true
 			case "keyboard":
 				// Type-based discrimination: check if field has expected JSON type
 				if typ := d.Next(); typ != jx.Array {
 					// Field exists but has wrong type, not a match for this variant
 					return d.Skip()
 				}
-				match := ReplyKeyboardMarkupSendReplyMarkup
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
+				matchReplyKeyboardMarkupSendReplyMarkup = true
 			case "one_time_keyboard":
 				// Type-based discrimination: check if field has expected JSON type
 				if typ := d.Next(); typ != jx.Bool {
 					// Field exists but has wrong type, not a match for this variant
 					return d.Skip()
 				}
-				match := ReplyKeyboardMarkupSendReplyMarkup
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
+				matchReplyKeyboardMarkupSendReplyMarkup = true
 			case "remove_keyboard":
 				// Type-based discrimination: check if field has expected JSON type
 				if typ := d.Next(); typ != jx.Bool {
 					// Field exists but has wrong type, not a match for this variant
 					return d.Skip()
 				}
-				match := ReplyKeyboardRemoveSendReplyMarkup
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
+				matchReplyKeyboardRemoveSendReplyMarkup = true
 			case "resize_keyboard":
 				// Type-based discrimination: check if field has expected JSON type
 				if typ := d.Next(); typ != jx.Bool {
 					// Field exists but has wrong type, not a match for this variant
 					return d.Skip()
 				}
-				match := ReplyKeyboardMarkupSendReplyMarkup
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
+				matchReplyKeyboardMarkupSendReplyMarkup = true
 			}
 			return d.Skip()
 		})
 	}); err != nil {
 		return errors.Wrap(err, "capture")
 	}
-	if !found {
+	// A discriminating field only identifies a candidate. Check required keys
+	// after scanning the entire object so field order does not affect the result.
+	var match SendReplyMarkupType
+	if matchInlineKeyboardMarkupSendReplyMarkup && seen[0] {
+		match = InlineKeyboardMarkupSendReplyMarkup
+	}
+	if matchReplyKeyboardMarkupSendReplyMarkup && seen[1] {
+		if match != "" {
+			s.Type = ""
+			return errors.Errorf("multiple oneOf matches: (%v, %v)", match, ReplyKeyboardMarkupSendReplyMarkup)
+		}
+		match = ReplyKeyboardMarkupSendReplyMarkup
+	}
+	if matchReplyKeyboardRemoveSendReplyMarkup && seen[2] {
+		if match != "" {
+			s.Type = ""
+			return errors.Errorf("multiple oneOf matches: (%v, %v)", match, ReplyKeyboardRemoveSendReplyMarkup)
+		}
+		match = ReplyKeyboardRemoveSendReplyMarkup
+	}
+	if matchForceReplySendReplyMarkup && seen[3] {
+		if match != "" {
+			s.Type = ""
+			return errors.Errorf("multiple oneOf matches: (%v, %v)", match, ForceReplySendReplyMarkup)
+		}
+		match = ForceReplySendReplyMarkup
+	}
+	if match == "" {
+		// Let an incomplete candidate's decoder report the missing fields.
+		switch {
+		case matchInlineKeyboardMarkupSendReplyMarkup:
+			match = InlineKeyboardMarkupSendReplyMarkup
+		case matchReplyKeyboardMarkupSendReplyMarkup:
+			match = ReplyKeyboardMarkupSendReplyMarkup
+		case matchReplyKeyboardRemoveSendReplyMarkup:
+			match = ReplyKeyboardRemoveSendReplyMarkup
+		case matchForceReplySendReplyMarkup:
+			match = ForceReplySendReplyMarkup
+		}
+	}
+	s.Type = match
+	if match == "" {
 		return errors.New("unable to detect sum type variant")
 	}
 	switch s.Type {

@@ -3219,7 +3219,8 @@ func (s *UserPostingPostOK) Decode(d *jx.Decoder) error {
 		return errors.Errorf("unexpected json type %q", typ)
 	}
 
-	var found bool
+	var matchPostingNewThreadUserPostingPostOK bool
+	var matchPostingNewPostUserPostingPostOK bool
 	if err := d.Capture(func(d *jx.Decoder) error {
 		return d.ObjBytes(func(d *jx.Decoder, key []byte) error {
 			switch string(key) {
@@ -3229,33 +3230,35 @@ func (s *UserPostingPostOK) Decode(d *jx.Decoder) error {
 					// Field exists but has wrong type, not a match for this variant
 					return d.Skip()
 				}
-				match := PostingNewPostUserPostingPostOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
+				matchPostingNewPostUserPostingPostOK = true
 			case "thread":
 				// Type-based discrimination: check if field has expected JSON type
 				if typ := d.Next(); typ != jx.Number {
 					// Field exists but has wrong type, not a match for this variant
 					return d.Skip()
 				}
-				match := PostingNewThreadUserPostingPostOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
+				matchPostingNewThreadUserPostingPostOK = true
 			}
 			return d.Skip()
 		})
 	}); err != nil {
 		return errors.Wrap(err, "capture")
 	}
-	if !found {
+	// A discriminating field only identifies a candidate. Check required keys
+	// after scanning the entire object so field order does not affect the result.
+	var match UserPostingPostOKType
+	if matchPostingNewThreadUserPostingPostOK {
+		match = PostingNewThreadUserPostingPostOK
+	}
+	if matchPostingNewPostUserPostingPostOK {
+		if match != "" {
+			s.Type = ""
+			return errors.Errorf("multiple oneOf matches: (%v, %v)", match, PostingNewPostUserPostingPostOK)
+		}
+		match = PostingNewPostUserPostingPostOK
+	}
+	s.Type = match
+	if match == "" {
 		return errors.New("unable to detect sum type variant")
 	}
 	switch s.Type {

@@ -1798,9 +1798,19 @@ func (s *ChatCompletionRequestAssistantMessageContentPart) Decode(d *jx.Decoder)
 		return errors.Errorf("unexpected json type %q", typ)
 	}
 
-	var found bool
+	var seen [3]bool
+	var matchChatCompletionRequestMessageContentPartTextChatCompletionRequestAssistantMessageContentPart bool
+	var matchChatCompletionRequestMessageContentPartRefusalChatCompletionRequestAssistantMessageContentPart bool
 	if err := d.Capture(func(d *jx.Decoder) error {
 		return d.ObjBytes(func(d *jx.Decoder, key []byte) error {
+			switch string(key) {
+			case "refusal":
+				seen[2] = true
+			case "text":
+				seen[0] = true
+			case "type":
+				seen[1] = true
+			}
 			switch string(key) {
 			case "refusal":
 				// Type-based discrimination: check if field has expected JSON type
@@ -1808,26 +1818,14 @@ func (s *ChatCompletionRequestAssistantMessageContentPart) Decode(d *jx.Decoder)
 					// Field exists but has wrong type, not a match for this variant
 					return d.Skip()
 				}
-				match := ChatCompletionRequestMessageContentPartRefusalChatCompletionRequestAssistantMessageContentPart
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
+				matchChatCompletionRequestMessageContentPartRefusalChatCompletionRequestAssistantMessageContentPart = true
 			case "text":
 				// Type-based discrimination: check if field has expected JSON type
 				if typ := d.Next(); typ != jx.String {
 					// Field exists but has wrong type, not a match for this variant
 					return d.Skip()
 				}
-				match := ChatCompletionRequestMessageContentPartTextChatCompletionRequestAssistantMessageContentPart
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
+				matchChatCompletionRequestMessageContentPartTextChatCompletionRequestAssistantMessageContentPart = true
 			case "type":
 				// Value-based discrimination: check enum value
 				if typ := d.Next(); typ != jx.String {
@@ -1839,21 +1837,9 @@ func (s *ChatCompletionRequestAssistantMessageContentPart) Decode(d *jx.Decoder)
 				}
 				switch string(value) {
 				case "refusal":
-					match := ChatCompletionRequestMessageContentPartRefusalChatCompletionRequestAssistantMessageContentPart
-					if found && s.Type != match {
-						s.Type = ""
-						return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-					}
-					found = true
-					s.Type = match
+					matchChatCompletionRequestMessageContentPartRefusalChatCompletionRequestAssistantMessageContentPart = true
 				case "text":
-					match := ChatCompletionRequestMessageContentPartTextChatCompletionRequestAssistantMessageContentPart
-					if found && s.Type != match {
-						s.Type = ""
-						return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-					}
-					found = true
-					s.Type = match
+					matchChatCompletionRequestMessageContentPartTextChatCompletionRequestAssistantMessageContentPart = true
 				default:
 					// Unknown enum value, ignore and continue
 				}
@@ -1864,7 +1850,30 @@ func (s *ChatCompletionRequestAssistantMessageContentPart) Decode(d *jx.Decoder)
 	}); err != nil {
 		return errors.Wrap(err, "capture")
 	}
-	if !found {
+	// A discriminating field only identifies a candidate. Check required keys
+	// after scanning the entire object so field order does not affect the result.
+	var match ChatCompletionRequestAssistantMessageContentPartType
+	if matchChatCompletionRequestMessageContentPartTextChatCompletionRequestAssistantMessageContentPart && seen[0] && seen[1] {
+		match = ChatCompletionRequestMessageContentPartTextChatCompletionRequestAssistantMessageContentPart
+	}
+	if matchChatCompletionRequestMessageContentPartRefusalChatCompletionRequestAssistantMessageContentPart && seen[2] && seen[1] {
+		if match != "" {
+			s.Type = ""
+			return errors.Errorf("multiple oneOf matches: (%v, %v)", match, ChatCompletionRequestMessageContentPartRefusalChatCompletionRequestAssistantMessageContentPart)
+		}
+		match = ChatCompletionRequestMessageContentPartRefusalChatCompletionRequestAssistantMessageContentPart
+	}
+	if match == "" {
+		// Let an incomplete candidate's decoder report the missing fields.
+		switch {
+		case matchChatCompletionRequestMessageContentPartTextChatCompletionRequestAssistantMessageContentPart:
+			match = ChatCompletionRequestMessageContentPartTextChatCompletionRequestAssistantMessageContentPart
+		case matchChatCompletionRequestMessageContentPartRefusalChatCompletionRequestAssistantMessageContentPart:
+			match = ChatCompletionRequestMessageContentPartRefusalChatCompletionRequestAssistantMessageContentPart
+		}
+	}
+	s.Type = match
+	if match == "" {
 		return errors.New("unable to detect sum type variant")
 	}
 	switch s.Type {
@@ -2479,9 +2488,25 @@ func (s *ChatCompletionRequestMessage) Decode(d *jx.Decoder) error {
 		return errors.Errorf("unexpected json type %q", typ)
 	}
 
-	var found bool
+	var seen [4]bool
+	var matchChatCompletionRequestDeveloperMessageChatCompletionRequestMessage bool
+	var matchChatCompletionRequestSystemMessageChatCompletionRequestMessage bool
+	var matchChatCompletionRequestUserMessageChatCompletionRequestMessage bool
+	var matchChatCompletionRequestAssistantMessageChatCompletionRequestMessage bool
+	var matchChatCompletionRequestToolMessageChatCompletionRequestMessage bool
+	var matchChatCompletionRequestFunctionMessageChatCompletionRequestMessage bool
 	if err := d.Capture(func(d *jx.Decoder) error {
 		return d.ObjBytes(func(d *jx.Decoder, key []byte) error {
+			switch string(key) {
+			case "content":
+				seen[0] = true
+			case "name":
+				seen[3] = true
+			case "role":
+				seen[1] = true
+			case "tool_call_id":
+				seen[2] = true
+			}
 			switch string(key) {
 			case "audio":
 				// Type-based discrimination: check if field has expected JSON type (nullable)
@@ -2490,13 +2515,7 @@ func (s *ChatCompletionRequestMessage) Decode(d *jx.Decoder) error {
 					// Field exists but has wrong type, not a match for this variant
 					return d.Skip()
 				}
-				match := ChatCompletionRequestAssistantMessageChatCompletionRequestMessage
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
+				matchChatCompletionRequestAssistantMessageChatCompletionRequestMessage = true
 			case "content":
 				// Type-based discrimination: check if field has expected JSON type (nullable)
 				typ := d.Next()
@@ -2504,13 +2523,7 @@ func (s *ChatCompletionRequestMessage) Decode(d *jx.Decoder) error {
 					// Field exists but has wrong type, not a match for this variant
 					return d.Skip()
 				}
-				match := ChatCompletionRequestFunctionMessageChatCompletionRequestMessage
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
+				matchChatCompletionRequestFunctionMessageChatCompletionRequestMessage = true
 			case "function_call":
 				// Type-based discrimination: check if field has expected JSON type (nullable)
 				typ := d.Next()
@@ -2518,13 +2531,7 @@ func (s *ChatCompletionRequestMessage) Decode(d *jx.Decoder) error {
 					// Field exists but has wrong type, not a match for this variant
 					return d.Skip()
 				}
-				match := ChatCompletionRequestAssistantMessageChatCompletionRequestMessage
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
+				matchChatCompletionRequestAssistantMessageChatCompletionRequestMessage = true
 			case "refusal":
 				// Type-based discrimination: check if field has expected JSON type (nullable)
 				typ := d.Next()
@@ -2532,39 +2539,21 @@ func (s *ChatCompletionRequestMessage) Decode(d *jx.Decoder) error {
 					// Field exists but has wrong type, not a match for this variant
 					return d.Skip()
 				}
-				match := ChatCompletionRequestAssistantMessageChatCompletionRequestMessage
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
+				matchChatCompletionRequestAssistantMessageChatCompletionRequestMessage = true
 			case "tool_call_id":
 				// Type-based discrimination: check if field has expected JSON type
 				if typ := d.Next(); typ != jx.String {
 					// Field exists but has wrong type, not a match for this variant
 					return d.Skip()
 				}
-				match := ChatCompletionRequestToolMessageChatCompletionRequestMessage
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
+				matchChatCompletionRequestToolMessageChatCompletionRequestMessage = true
 			case "tool_calls":
 				// Type-based discrimination: check if field has expected JSON type
 				if typ := d.Next(); typ != jx.Array {
 					// Field exists but has wrong type, not a match for this variant
 					return d.Skip()
 				}
-				match := ChatCompletionRequestAssistantMessageChatCompletionRequestMessage
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
+				matchChatCompletionRequestAssistantMessageChatCompletionRequestMessage = true
 			case "role":
 				// Value-based discrimination: check enum value
 				if typ := d.Next(); typ != jx.String {
@@ -2576,53 +2565,17 @@ func (s *ChatCompletionRequestMessage) Decode(d *jx.Decoder) error {
 				}
 				switch string(value) {
 				case "assistant":
-					match := ChatCompletionRequestAssistantMessageChatCompletionRequestMessage
-					if found && s.Type != match {
-						s.Type = ""
-						return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-					}
-					found = true
-					s.Type = match
+					matchChatCompletionRequestAssistantMessageChatCompletionRequestMessage = true
 				case "developer":
-					match := ChatCompletionRequestDeveloperMessageChatCompletionRequestMessage
-					if found && s.Type != match {
-						s.Type = ""
-						return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-					}
-					found = true
-					s.Type = match
+					matchChatCompletionRequestDeveloperMessageChatCompletionRequestMessage = true
 				case "function":
-					match := ChatCompletionRequestFunctionMessageChatCompletionRequestMessage
-					if found && s.Type != match {
-						s.Type = ""
-						return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-					}
-					found = true
-					s.Type = match
+					matchChatCompletionRequestFunctionMessageChatCompletionRequestMessage = true
 				case "system":
-					match := ChatCompletionRequestSystemMessageChatCompletionRequestMessage
-					if found && s.Type != match {
-						s.Type = ""
-						return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-					}
-					found = true
-					s.Type = match
+					matchChatCompletionRequestSystemMessageChatCompletionRequestMessage = true
 				case "tool":
-					match := ChatCompletionRequestToolMessageChatCompletionRequestMessage
-					if found && s.Type != match {
-						s.Type = ""
-						return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-					}
-					found = true
-					s.Type = match
+					matchChatCompletionRequestToolMessageChatCompletionRequestMessage = true
 				case "user":
-					match := ChatCompletionRequestUserMessageChatCompletionRequestMessage
-					if found && s.Type != match {
-						s.Type = ""
-						return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-					}
-					found = true
-					s.Type = match
+					matchChatCompletionRequestUserMessageChatCompletionRequestMessage = true
 				default:
 					// Unknown enum value, ignore and continue
 				}
@@ -2633,7 +2586,66 @@ func (s *ChatCompletionRequestMessage) Decode(d *jx.Decoder) error {
 	}); err != nil {
 		return errors.Wrap(err, "capture")
 	}
-	if !found {
+	// A discriminating field only identifies a candidate. Check required keys
+	// after scanning the entire object so field order does not affect the result.
+	var match ChatCompletionRequestMessageType
+	if matchChatCompletionRequestDeveloperMessageChatCompletionRequestMessage && seen[0] && seen[1] {
+		match = ChatCompletionRequestDeveloperMessageChatCompletionRequestMessage
+	}
+	if matchChatCompletionRequestSystemMessageChatCompletionRequestMessage && seen[0] && seen[1] {
+		if match != "" {
+			s.Type = ""
+			return errors.Errorf("multiple oneOf matches: (%v, %v)", match, ChatCompletionRequestSystemMessageChatCompletionRequestMessage)
+		}
+		match = ChatCompletionRequestSystemMessageChatCompletionRequestMessage
+	}
+	if matchChatCompletionRequestUserMessageChatCompletionRequestMessage && seen[0] && seen[1] {
+		if match != "" {
+			s.Type = ""
+			return errors.Errorf("multiple oneOf matches: (%v, %v)", match, ChatCompletionRequestUserMessageChatCompletionRequestMessage)
+		}
+		match = ChatCompletionRequestUserMessageChatCompletionRequestMessage
+	}
+	if matchChatCompletionRequestAssistantMessageChatCompletionRequestMessage && seen[1] {
+		if match != "" {
+			s.Type = ""
+			return errors.Errorf("multiple oneOf matches: (%v, %v)", match, ChatCompletionRequestAssistantMessageChatCompletionRequestMessage)
+		}
+		match = ChatCompletionRequestAssistantMessageChatCompletionRequestMessage
+	}
+	if matchChatCompletionRequestToolMessageChatCompletionRequestMessage && seen[0] && seen[1] && seen[2] {
+		if match != "" {
+			s.Type = ""
+			return errors.Errorf("multiple oneOf matches: (%v, %v)", match, ChatCompletionRequestToolMessageChatCompletionRequestMessage)
+		}
+		match = ChatCompletionRequestToolMessageChatCompletionRequestMessage
+	}
+	if matchChatCompletionRequestFunctionMessageChatCompletionRequestMessage && seen[0] && seen[3] && seen[1] {
+		if match != "" {
+			s.Type = ""
+			return errors.Errorf("multiple oneOf matches: (%v, %v)", match, ChatCompletionRequestFunctionMessageChatCompletionRequestMessage)
+		}
+		match = ChatCompletionRequestFunctionMessageChatCompletionRequestMessage
+	}
+	if match == "" {
+		// Let an incomplete candidate's decoder report the missing fields.
+		switch {
+		case matchChatCompletionRequestDeveloperMessageChatCompletionRequestMessage:
+			match = ChatCompletionRequestDeveloperMessageChatCompletionRequestMessage
+		case matchChatCompletionRequestSystemMessageChatCompletionRequestMessage:
+			match = ChatCompletionRequestSystemMessageChatCompletionRequestMessage
+		case matchChatCompletionRequestUserMessageChatCompletionRequestMessage:
+			match = ChatCompletionRequestUserMessageChatCompletionRequestMessage
+		case matchChatCompletionRequestAssistantMessageChatCompletionRequestMessage:
+			match = ChatCompletionRequestAssistantMessageChatCompletionRequestMessage
+		case matchChatCompletionRequestToolMessageChatCompletionRequestMessage:
+			match = ChatCompletionRequestToolMessageChatCompletionRequestMessage
+		case matchChatCompletionRequestFunctionMessageChatCompletionRequestMessage:
+			match = ChatCompletionRequestFunctionMessageChatCompletionRequestMessage
+		}
+	}
+	s.Type = match
+	if match == "" {
 		return errors.New("unable to detect sum type variant")
 	}
 	switch s.Type {
@@ -4494,9 +4506,25 @@ func (s *ChatCompletionRequestUserMessageContentPart) Decode(d *jx.Decoder) erro
 		return errors.Errorf("unexpected json type %q", typ)
 	}
 
-	var found bool
+	var seen [5]bool
+	var matchChatCompletionRequestMessageContentPartTextChatCompletionRequestUserMessageContentPart bool
+	var matchChatCompletionRequestMessageContentPartImageChatCompletionRequestUserMessageContentPart bool
+	var matchChatCompletionRequestMessageContentPartAudioChatCompletionRequestUserMessageContentPart bool
+	var matchChatCompletionRequestMessageContentPartFileChatCompletionRequestUserMessageContentPart bool
 	if err := d.Capture(func(d *jx.Decoder) error {
 		return d.ObjBytes(func(d *jx.Decoder, key []byte) error {
+			switch string(key) {
+			case "file":
+				seen[4] = true
+			case "image_url":
+				seen[2] = true
+			case "input_audio":
+				seen[3] = true
+			case "text":
+				seen[0] = true
+			case "type":
+				seen[1] = true
+			}
 			switch string(key) {
 			case "file":
 				// Type-based discrimination: check if field has expected JSON type
@@ -4504,52 +4532,28 @@ func (s *ChatCompletionRequestUserMessageContentPart) Decode(d *jx.Decoder) erro
 					// Field exists but has wrong type, not a match for this variant
 					return d.Skip()
 				}
-				match := ChatCompletionRequestMessageContentPartFileChatCompletionRequestUserMessageContentPart
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
+				matchChatCompletionRequestMessageContentPartFileChatCompletionRequestUserMessageContentPart = true
 			case "image_url":
 				// Type-based discrimination: check if field has expected JSON type
 				if typ := d.Next(); typ != jx.Object {
 					// Field exists but has wrong type, not a match for this variant
 					return d.Skip()
 				}
-				match := ChatCompletionRequestMessageContentPartImageChatCompletionRequestUserMessageContentPart
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
+				matchChatCompletionRequestMessageContentPartImageChatCompletionRequestUserMessageContentPart = true
 			case "input_audio":
 				// Type-based discrimination: check if field has expected JSON type
 				if typ := d.Next(); typ != jx.Object {
 					// Field exists but has wrong type, not a match for this variant
 					return d.Skip()
 				}
-				match := ChatCompletionRequestMessageContentPartAudioChatCompletionRequestUserMessageContentPart
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
+				matchChatCompletionRequestMessageContentPartAudioChatCompletionRequestUserMessageContentPart = true
 			case "text":
 				// Type-based discrimination: check if field has expected JSON type
 				if typ := d.Next(); typ != jx.String {
 					// Field exists but has wrong type, not a match for this variant
 					return d.Skip()
 				}
-				match := ChatCompletionRequestMessageContentPartTextChatCompletionRequestUserMessageContentPart
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
+				matchChatCompletionRequestMessageContentPartTextChatCompletionRequestUserMessageContentPart = true
 			case "type":
 				// Value-based discrimination: check enum value
 				if typ := d.Next(); typ != jx.String {
@@ -4561,37 +4565,13 @@ func (s *ChatCompletionRequestUserMessageContentPart) Decode(d *jx.Decoder) erro
 				}
 				switch string(value) {
 				case "file":
-					match := ChatCompletionRequestMessageContentPartFileChatCompletionRequestUserMessageContentPart
-					if found && s.Type != match {
-						s.Type = ""
-						return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-					}
-					found = true
-					s.Type = match
+					matchChatCompletionRequestMessageContentPartFileChatCompletionRequestUserMessageContentPart = true
 				case "image_url":
-					match := ChatCompletionRequestMessageContentPartImageChatCompletionRequestUserMessageContentPart
-					if found && s.Type != match {
-						s.Type = ""
-						return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-					}
-					found = true
-					s.Type = match
+					matchChatCompletionRequestMessageContentPartImageChatCompletionRequestUserMessageContentPart = true
 				case "input_audio":
-					match := ChatCompletionRequestMessageContentPartAudioChatCompletionRequestUserMessageContentPart
-					if found && s.Type != match {
-						s.Type = ""
-						return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-					}
-					found = true
-					s.Type = match
+					matchChatCompletionRequestMessageContentPartAudioChatCompletionRequestUserMessageContentPart = true
 				case "text":
-					match := ChatCompletionRequestMessageContentPartTextChatCompletionRequestUserMessageContentPart
-					if found && s.Type != match {
-						s.Type = ""
-						return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-					}
-					found = true
-					s.Type = match
+					matchChatCompletionRequestMessageContentPartTextChatCompletionRequestUserMessageContentPart = true
 				default:
 					// Unknown enum value, ignore and continue
 				}
@@ -4602,7 +4582,48 @@ func (s *ChatCompletionRequestUserMessageContentPart) Decode(d *jx.Decoder) erro
 	}); err != nil {
 		return errors.Wrap(err, "capture")
 	}
-	if !found {
+	// A discriminating field only identifies a candidate. Check required keys
+	// after scanning the entire object so field order does not affect the result.
+	var match ChatCompletionRequestUserMessageContentPartType
+	if matchChatCompletionRequestMessageContentPartTextChatCompletionRequestUserMessageContentPart && seen[0] && seen[1] {
+		match = ChatCompletionRequestMessageContentPartTextChatCompletionRequestUserMessageContentPart
+	}
+	if matchChatCompletionRequestMessageContentPartImageChatCompletionRequestUserMessageContentPart && seen[2] && seen[1] {
+		if match != "" {
+			s.Type = ""
+			return errors.Errorf("multiple oneOf matches: (%v, %v)", match, ChatCompletionRequestMessageContentPartImageChatCompletionRequestUserMessageContentPart)
+		}
+		match = ChatCompletionRequestMessageContentPartImageChatCompletionRequestUserMessageContentPart
+	}
+	if matchChatCompletionRequestMessageContentPartAudioChatCompletionRequestUserMessageContentPart && seen[3] && seen[1] {
+		if match != "" {
+			s.Type = ""
+			return errors.Errorf("multiple oneOf matches: (%v, %v)", match, ChatCompletionRequestMessageContentPartAudioChatCompletionRequestUserMessageContentPart)
+		}
+		match = ChatCompletionRequestMessageContentPartAudioChatCompletionRequestUserMessageContentPart
+	}
+	if matchChatCompletionRequestMessageContentPartFileChatCompletionRequestUserMessageContentPart && seen[4] && seen[1] {
+		if match != "" {
+			s.Type = ""
+			return errors.Errorf("multiple oneOf matches: (%v, %v)", match, ChatCompletionRequestMessageContentPartFileChatCompletionRequestUserMessageContentPart)
+		}
+		match = ChatCompletionRequestMessageContentPartFileChatCompletionRequestUserMessageContentPart
+	}
+	if match == "" {
+		// Let an incomplete candidate's decoder report the missing fields.
+		switch {
+		case matchChatCompletionRequestMessageContentPartTextChatCompletionRequestUserMessageContentPart:
+			match = ChatCompletionRequestMessageContentPartTextChatCompletionRequestUserMessageContentPart
+		case matchChatCompletionRequestMessageContentPartImageChatCompletionRequestUserMessageContentPart:
+			match = ChatCompletionRequestMessageContentPartImageChatCompletionRequestUserMessageContentPart
+		case matchChatCompletionRequestMessageContentPartAudioChatCompletionRequestUserMessageContentPart:
+			match = ChatCompletionRequestMessageContentPartAudioChatCompletionRequestUserMessageContentPart
+		case matchChatCompletionRequestMessageContentPartFileChatCompletionRequestUserMessageContentPart:
+			match = ChatCompletionRequestMessageContentPartFileChatCompletionRequestUserMessageContentPart
+		}
+	}
+	s.Type = match
+	if match == "" {
 		return errors.New("unable to detect sum type variant")
 	}
 	switch s.Type {
@@ -7302,9 +7323,19 @@ func (s *CodeInterpreterToolOutput) Decode(d *jx.Decoder) error {
 		return errors.Errorf("unexpected json type %q", typ)
 	}
 
-	var found bool
+	var seen [3]bool
+	var matchCodeInterpreterTextOutputCodeInterpreterToolOutput bool
+	var matchCodeInterpreterFileOutputCodeInterpreterToolOutput bool
 	if err := d.Capture(func(d *jx.Decoder) error {
 		return d.ObjBytes(func(d *jx.Decoder, key []byte) error {
+			switch string(key) {
+			case "files":
+				seen[2] = true
+			case "logs":
+				seen[0] = true
+			case "type":
+				seen[1] = true
+			}
 			switch string(key) {
 			case "files":
 				// Type-based discrimination: check if field has expected JSON type
@@ -7312,26 +7343,14 @@ func (s *CodeInterpreterToolOutput) Decode(d *jx.Decoder) error {
 					// Field exists but has wrong type, not a match for this variant
 					return d.Skip()
 				}
-				match := CodeInterpreterFileOutputCodeInterpreterToolOutput
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
+				matchCodeInterpreterFileOutputCodeInterpreterToolOutput = true
 			case "logs":
 				// Type-based discrimination: check if field has expected JSON type
 				if typ := d.Next(); typ != jx.String {
 					// Field exists but has wrong type, not a match for this variant
 					return d.Skip()
 				}
-				match := CodeInterpreterTextOutputCodeInterpreterToolOutput
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
+				matchCodeInterpreterTextOutputCodeInterpreterToolOutput = true
 			case "type":
 				// Value-based discrimination: check enum value
 				if typ := d.Next(); typ != jx.String {
@@ -7343,21 +7362,9 @@ func (s *CodeInterpreterToolOutput) Decode(d *jx.Decoder) error {
 				}
 				switch string(value) {
 				case "files":
-					match := CodeInterpreterFileOutputCodeInterpreterToolOutput
-					if found && s.Type != match {
-						s.Type = ""
-						return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-					}
-					found = true
-					s.Type = match
+					matchCodeInterpreterFileOutputCodeInterpreterToolOutput = true
 				case "logs":
-					match := CodeInterpreterTextOutputCodeInterpreterToolOutput
-					if found && s.Type != match {
-						s.Type = ""
-						return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-					}
-					found = true
-					s.Type = match
+					matchCodeInterpreterTextOutputCodeInterpreterToolOutput = true
 				default:
 					// Unknown enum value, ignore and continue
 				}
@@ -7368,7 +7375,30 @@ func (s *CodeInterpreterToolOutput) Decode(d *jx.Decoder) error {
 	}); err != nil {
 		return errors.Wrap(err, "capture")
 	}
-	if !found {
+	// A discriminating field only identifies a candidate. Check required keys
+	// after scanning the entire object so field order does not affect the result.
+	var match CodeInterpreterToolOutputType
+	if matchCodeInterpreterTextOutputCodeInterpreterToolOutput && seen[0] && seen[1] {
+		match = CodeInterpreterTextOutputCodeInterpreterToolOutput
+	}
+	if matchCodeInterpreterFileOutputCodeInterpreterToolOutput && seen[2] && seen[1] {
+		if match != "" {
+			s.Type = ""
+			return errors.Errorf("multiple oneOf matches: (%v, %v)", match, CodeInterpreterFileOutputCodeInterpreterToolOutput)
+		}
+		match = CodeInterpreterFileOutputCodeInterpreterToolOutput
+	}
+	if match == "" {
+		// Let an incomplete candidate's decoder report the missing fields.
+		switch {
+		case matchCodeInterpreterTextOutputCodeInterpreterToolOutput:
+			match = CodeInterpreterTextOutputCodeInterpreterToolOutput
+		case matchCodeInterpreterFileOutputCodeInterpreterToolOutput:
+			match = CodeInterpreterFileOutputCodeInterpreterToolOutput
+		}
+	}
+	s.Type = match
+	if match == "" {
 		return errors.New("unable to detect sum type variant")
 	}
 	switch s.Type {
@@ -8212,9 +8242,38 @@ func (s *ComputerAction) Decode(d *jx.Decoder) error {
 		return errors.Errorf("unexpected json type %q", typ)
 	}
 
-	var found bool
+	var seen [9]bool
+	var matchClickComputerAction bool
+	var matchDoubleClickComputerAction bool
+	var matchDragComputerAction bool
+	var matchKeyPressComputerAction bool
+	var matchMoveComputerAction bool
+	var matchScreenshotComputerAction bool
+	var matchScrollComputerAction bool
+	var matchTypeValueComputerAction bool
+	var matchWaitComputerAction bool
 	if err := d.Capture(func(d *jx.Decoder) error {
 		return d.ObjBytes(func(d *jx.Decoder, key []byte) error {
+			switch string(key) {
+			case "button":
+				seen[0] = true
+			case "keys":
+				seen[5] = true
+			case "path":
+				seen[4] = true
+			case "scroll_x":
+				seen[6] = true
+			case "scroll_y":
+				seen[7] = true
+			case "text":
+				seen[8] = true
+			case "type":
+				seen[1] = true
+			case "x":
+				seen[2] = true
+			case "y":
+				seen[3] = true
+			}
 			switch string(key) {
 			case "button":
 				// Type-based discrimination: check if field has expected JSON type
@@ -8222,78 +8281,42 @@ func (s *ComputerAction) Decode(d *jx.Decoder) error {
 					// Field exists but has wrong type, not a match for this variant
 					return d.Skip()
 				}
-				match := ClickComputerAction
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
+				matchClickComputerAction = true
 			case "keys":
 				// Type-based discrimination: check if field has expected JSON type
 				if typ := d.Next(); typ != jx.Array {
 					// Field exists but has wrong type, not a match for this variant
 					return d.Skip()
 				}
-				match := KeyPressComputerAction
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
+				matchKeyPressComputerAction = true
 			case "path":
 				// Type-based discrimination: check if field has expected JSON type
 				if typ := d.Next(); typ != jx.Array {
 					// Field exists but has wrong type, not a match for this variant
 					return d.Skip()
 				}
-				match := DragComputerAction
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
+				matchDragComputerAction = true
 			case "scroll_x":
 				// Type-based discrimination: check if field has expected JSON type
 				if typ := d.Next(); typ != jx.Number {
 					// Field exists but has wrong type, not a match for this variant
 					return d.Skip()
 				}
-				match := ScrollComputerAction
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
+				matchScrollComputerAction = true
 			case "scroll_y":
 				// Type-based discrimination: check if field has expected JSON type
 				if typ := d.Next(); typ != jx.Number {
 					// Field exists but has wrong type, not a match for this variant
 					return d.Skip()
 				}
-				match := ScrollComputerAction
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
+				matchScrollComputerAction = true
 			case "text":
 				// Type-based discrimination: check if field has expected JSON type
 				if typ := d.Next(); typ != jx.String {
 					// Field exists but has wrong type, not a match for this variant
 					return d.Skip()
 				}
-				match := TypeValueComputerAction
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
+				matchTypeValueComputerAction = true
 			case "type":
 				// Value-based discrimination: check enum value
 				if typ := d.Next(); typ != jx.String {
@@ -8305,77 +8328,23 @@ func (s *ComputerAction) Decode(d *jx.Decoder) error {
 				}
 				switch string(value) {
 				case "click":
-					match := ClickComputerAction
-					if found && s.Type != match {
-						s.Type = ""
-						return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-					}
-					found = true
-					s.Type = match
+					matchClickComputerAction = true
 				case "double_click":
-					match := DoubleClickComputerAction
-					if found && s.Type != match {
-						s.Type = ""
-						return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-					}
-					found = true
-					s.Type = match
+					matchDoubleClickComputerAction = true
 				case "drag":
-					match := DragComputerAction
-					if found && s.Type != match {
-						s.Type = ""
-						return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-					}
-					found = true
-					s.Type = match
+					matchDragComputerAction = true
 				case "keypress":
-					match := KeyPressComputerAction
-					if found && s.Type != match {
-						s.Type = ""
-						return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-					}
-					found = true
-					s.Type = match
+					matchKeyPressComputerAction = true
 				case "move":
-					match := MoveComputerAction
-					if found && s.Type != match {
-						s.Type = ""
-						return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-					}
-					found = true
-					s.Type = match
+					matchMoveComputerAction = true
 				case "screenshot":
-					match := ScreenshotComputerAction
-					if found && s.Type != match {
-						s.Type = ""
-						return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-					}
-					found = true
-					s.Type = match
+					matchScreenshotComputerAction = true
 				case "scroll":
-					match := ScrollComputerAction
-					if found && s.Type != match {
-						s.Type = ""
-						return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-					}
-					found = true
-					s.Type = match
+					matchScrollComputerAction = true
 				case "type":
-					match := TypeValueComputerAction
-					if found && s.Type != match {
-						s.Type = ""
-						return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-					}
-					found = true
-					s.Type = match
+					matchTypeValueComputerAction = true
 				case "wait":
-					match := WaitComputerAction
-					if found && s.Type != match {
-						s.Type = ""
-						return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-					}
-					found = true
-					s.Type = match
+					matchWaitComputerAction = true
 				default:
 					// Unknown enum value, ignore and continue
 				}
@@ -8386,7 +8355,93 @@ func (s *ComputerAction) Decode(d *jx.Decoder) error {
 	}); err != nil {
 		return errors.Wrap(err, "capture")
 	}
-	if !found {
+	// A discriminating field only identifies a candidate. Check required keys
+	// after scanning the entire object so field order does not affect the result.
+	var match ComputerActionType
+	if matchClickComputerAction && seen[0] && seen[1] && seen[2] && seen[3] {
+		match = ClickComputerAction
+	}
+	if matchDoubleClickComputerAction && seen[1] && seen[2] && seen[3] {
+		if match != "" {
+			s.Type = ""
+			return errors.Errorf("multiple oneOf matches: (%v, %v)", match, DoubleClickComputerAction)
+		}
+		match = DoubleClickComputerAction
+	}
+	if matchDragComputerAction && seen[4] && seen[1] {
+		if match != "" {
+			s.Type = ""
+			return errors.Errorf("multiple oneOf matches: (%v, %v)", match, DragComputerAction)
+		}
+		match = DragComputerAction
+	}
+	if matchKeyPressComputerAction && seen[5] && seen[1] {
+		if match != "" {
+			s.Type = ""
+			return errors.Errorf("multiple oneOf matches: (%v, %v)", match, KeyPressComputerAction)
+		}
+		match = KeyPressComputerAction
+	}
+	if matchMoveComputerAction && seen[1] && seen[2] && seen[3] {
+		if match != "" {
+			s.Type = ""
+			return errors.Errorf("multiple oneOf matches: (%v, %v)", match, MoveComputerAction)
+		}
+		match = MoveComputerAction
+	}
+	if matchScreenshotComputerAction && seen[1] {
+		if match != "" {
+			s.Type = ""
+			return errors.Errorf("multiple oneOf matches: (%v, %v)", match, ScreenshotComputerAction)
+		}
+		match = ScreenshotComputerAction
+	}
+	if matchScrollComputerAction && seen[6] && seen[7] && seen[1] && seen[2] && seen[3] {
+		if match != "" {
+			s.Type = ""
+			return errors.Errorf("multiple oneOf matches: (%v, %v)", match, ScrollComputerAction)
+		}
+		match = ScrollComputerAction
+	}
+	if matchTypeValueComputerAction && seen[8] && seen[1] {
+		if match != "" {
+			s.Type = ""
+			return errors.Errorf("multiple oneOf matches: (%v, %v)", match, TypeValueComputerAction)
+		}
+		match = TypeValueComputerAction
+	}
+	if matchWaitComputerAction && seen[1] {
+		if match != "" {
+			s.Type = ""
+			return errors.Errorf("multiple oneOf matches: (%v, %v)", match, WaitComputerAction)
+		}
+		match = WaitComputerAction
+	}
+	if match == "" {
+		// Let an incomplete candidate's decoder report the missing fields.
+		switch {
+		case matchClickComputerAction:
+			match = ClickComputerAction
+		case matchDoubleClickComputerAction:
+			match = DoubleClickComputerAction
+		case matchDragComputerAction:
+			match = DragComputerAction
+		case matchKeyPressComputerAction:
+			match = KeyPressComputerAction
+		case matchMoveComputerAction:
+			match = MoveComputerAction
+		case matchScreenshotComputerAction:
+			match = ScreenshotComputerAction
+		case matchScrollComputerAction:
+			match = ScrollComputerAction
+		case matchTypeValueComputerAction:
+			match = TypeValueComputerAction
+		case matchWaitComputerAction:
+			match = WaitComputerAction
+		}
+	}
+	s.Type = match
+	if match == "" {
 		return errors.New("unable to detect sum type variant")
 	}
 	switch s.Type {
@@ -10793,9 +10848,18 @@ func (s *CreateChatCompletionRequestResponseFormat) Decode(d *jx.Decoder) error 
 		return errors.Errorf("unexpected json type %q", typ)
 	}
 
-	var found bool
+	var seen [2]bool
+	var matchResponseFormatTextCreateChatCompletionRequestResponseFormat bool
+	var matchResponseFormatJsonSchemaCreateChatCompletionRequestResponseFormat bool
+	var matchResponseFormatJsonObjectCreateChatCompletionRequestResponseFormat bool
 	if err := d.Capture(func(d *jx.Decoder) error {
 		return d.ObjBytes(func(d *jx.Decoder, key []byte) error {
+			switch string(key) {
+			case "json_schema":
+				seen[1] = true
+			case "type":
+				seen[0] = true
+			}
 			switch string(key) {
 			case "json_schema":
 				// Type-based discrimination: check if field has expected JSON type
@@ -10803,13 +10867,7 @@ func (s *CreateChatCompletionRequestResponseFormat) Decode(d *jx.Decoder) error 
 					// Field exists but has wrong type, not a match for this variant
 					return d.Skip()
 				}
-				match := ResponseFormatJsonSchemaCreateChatCompletionRequestResponseFormat
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
+				matchResponseFormatJsonSchemaCreateChatCompletionRequestResponseFormat = true
 			case "type":
 				// Value-based discrimination: check enum value
 				if typ := d.Next(); typ != jx.String {
@@ -10821,29 +10879,11 @@ func (s *CreateChatCompletionRequestResponseFormat) Decode(d *jx.Decoder) error 
 				}
 				switch string(value) {
 				case "json_object":
-					match := ResponseFormatJsonObjectCreateChatCompletionRequestResponseFormat
-					if found && s.Type != match {
-						s.Type = ""
-						return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-					}
-					found = true
-					s.Type = match
+					matchResponseFormatJsonObjectCreateChatCompletionRequestResponseFormat = true
 				case "json_schema":
-					match := ResponseFormatJsonSchemaCreateChatCompletionRequestResponseFormat
-					if found && s.Type != match {
-						s.Type = ""
-						return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-					}
-					found = true
-					s.Type = match
+					matchResponseFormatJsonSchemaCreateChatCompletionRequestResponseFormat = true
 				case "text":
-					match := ResponseFormatTextCreateChatCompletionRequestResponseFormat
-					if found && s.Type != match {
-						s.Type = ""
-						return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-					}
-					found = true
-					s.Type = match
+					matchResponseFormatTextCreateChatCompletionRequestResponseFormat = true
 				default:
 					// Unknown enum value, ignore and continue
 				}
@@ -10854,7 +10894,39 @@ func (s *CreateChatCompletionRequestResponseFormat) Decode(d *jx.Decoder) error 
 	}); err != nil {
 		return errors.Wrap(err, "capture")
 	}
-	if !found {
+	// A discriminating field only identifies a candidate. Check required keys
+	// after scanning the entire object so field order does not affect the result.
+	var match CreateChatCompletionRequestResponseFormatType
+	if matchResponseFormatTextCreateChatCompletionRequestResponseFormat && seen[0] {
+		match = ResponseFormatTextCreateChatCompletionRequestResponseFormat
+	}
+	if matchResponseFormatJsonSchemaCreateChatCompletionRequestResponseFormat && seen[1] && seen[0] {
+		if match != "" {
+			s.Type = ""
+			return errors.Errorf("multiple oneOf matches: (%v, %v)", match, ResponseFormatJsonSchemaCreateChatCompletionRequestResponseFormat)
+		}
+		match = ResponseFormatJsonSchemaCreateChatCompletionRequestResponseFormat
+	}
+	if matchResponseFormatJsonObjectCreateChatCompletionRequestResponseFormat && seen[0] {
+		if match != "" {
+			s.Type = ""
+			return errors.Errorf("multiple oneOf matches: (%v, %v)", match, ResponseFormatJsonObjectCreateChatCompletionRequestResponseFormat)
+		}
+		match = ResponseFormatJsonObjectCreateChatCompletionRequestResponseFormat
+	}
+	if match == "" {
+		// Let an incomplete candidate's decoder report the missing fields.
+		switch {
+		case matchResponseFormatTextCreateChatCompletionRequestResponseFormat:
+			match = ResponseFormatTextCreateChatCompletionRequestResponseFormat
+		case matchResponseFormatJsonSchemaCreateChatCompletionRequestResponseFormat:
+			match = ResponseFormatJsonSchemaCreateChatCompletionRequestResponseFormat
+		case matchResponseFormatJsonObjectCreateChatCompletionRequestResponseFormat:
+			match = ResponseFormatJsonObjectCreateChatCompletionRequestResponseFormat
+		}
+	}
+	s.Type = match
+	if match == "" {
 		return errors.New("unable to detect sum type variant")
 	}
 	switch s.Type {
@@ -15741,9 +15813,20 @@ func (s *InputContent) Decode(d *jx.Decoder) error {
 		return errors.Errorf("unexpected json type %q", typ)
 	}
 
-	var found bool
+	var seen [3]bool
+	var matchInputTextContentInputContent bool
+	var matchInputImageContentInputContent bool
+	var matchInputFileContentInputContent bool
 	if err := d.Capture(func(d *jx.Decoder) error {
 		return d.ObjBytes(func(d *jx.Decoder, key []byte) error {
+			switch string(key) {
+			case "detail":
+				seen[2] = true
+			case "text":
+				seen[0] = true
+			case "type":
+				seen[1] = true
+			}
 			switch string(key) {
 			case "detail":
 				// Type-based discrimination: check if field has expected JSON type
@@ -15751,39 +15834,21 @@ func (s *InputContent) Decode(d *jx.Decoder) error {
 					// Field exists but has wrong type, not a match for this variant
 					return d.Skip()
 				}
-				match := InputImageContentInputContent
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
+				matchInputImageContentInputContent = true
 			case "file_data":
 				// Type-based discrimination: check if field has expected JSON type
 				if typ := d.Next(); typ != jx.String {
 					// Field exists but has wrong type, not a match for this variant
 					return d.Skip()
 				}
-				match := InputFileContentInputContent
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
+				matchInputFileContentInputContent = true
 			case "filename":
 				// Type-based discrimination: check if field has expected JSON type
 				if typ := d.Next(); typ != jx.String {
 					// Field exists but has wrong type, not a match for this variant
 					return d.Skip()
 				}
-				match := InputFileContentInputContent
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
+				matchInputFileContentInputContent = true
 			case "image_url":
 				// Type-based discrimination: check if field has expected JSON type (nullable)
 				typ := d.Next()
@@ -15791,26 +15856,14 @@ func (s *InputContent) Decode(d *jx.Decoder) error {
 					// Field exists but has wrong type, not a match for this variant
 					return d.Skip()
 				}
-				match := InputImageContentInputContent
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
+				matchInputImageContentInputContent = true
 			case "text":
 				// Type-based discrimination: check if field has expected JSON type
 				if typ := d.Next(); typ != jx.String {
 					// Field exists but has wrong type, not a match for this variant
 					return d.Skip()
 				}
-				match := InputTextContentInputContent
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
+				matchInputTextContentInputContent = true
 			case "type":
 				// Value-based discrimination: check enum value
 				if typ := d.Next(); typ != jx.String {
@@ -15822,29 +15875,11 @@ func (s *InputContent) Decode(d *jx.Decoder) error {
 				}
 				switch string(value) {
 				case "input_file":
-					match := InputFileContentInputContent
-					if found && s.Type != match {
-						s.Type = ""
-						return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-					}
-					found = true
-					s.Type = match
+					matchInputFileContentInputContent = true
 				case "input_image":
-					match := InputImageContentInputContent
-					if found && s.Type != match {
-						s.Type = ""
-						return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-					}
-					found = true
-					s.Type = match
+					matchInputImageContentInputContent = true
 				case "input_text":
-					match := InputTextContentInputContent
-					if found && s.Type != match {
-						s.Type = ""
-						return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-					}
-					found = true
-					s.Type = match
+					matchInputTextContentInputContent = true
 				default:
 					// Unknown enum value, ignore and continue
 				}
@@ -15855,7 +15890,39 @@ func (s *InputContent) Decode(d *jx.Decoder) error {
 	}); err != nil {
 		return errors.Wrap(err, "capture")
 	}
-	if !found {
+	// A discriminating field only identifies a candidate. Check required keys
+	// after scanning the entire object so field order does not affect the result.
+	var match InputContentType
+	if matchInputTextContentInputContent && seen[0] && seen[1] {
+		match = InputTextContentInputContent
+	}
+	if matchInputImageContentInputContent && seen[2] && seen[1] {
+		if match != "" {
+			s.Type = ""
+			return errors.Errorf("multiple oneOf matches: (%v, %v)", match, InputImageContentInputContent)
+		}
+		match = InputImageContentInputContent
+	}
+	if matchInputFileContentInputContent && seen[1] {
+		if match != "" {
+			s.Type = ""
+			return errors.Errorf("multiple oneOf matches: (%v, %v)", match, InputFileContentInputContent)
+		}
+		match = InputFileContentInputContent
+	}
+	if match == "" {
+		// Let an incomplete candidate's decoder report the missing fields.
+		switch {
+		case matchInputTextContentInputContent:
+			match = InputTextContentInputContent
+		case matchInputImageContentInputContent:
+			match = InputImageContentInputContent
+		case matchInputFileContentInputContent:
+			match = InputFileContentInputContent
+		}
+	}
+	s.Type = match
+	if match == "" {
 		return errors.New("unable to detect sum type variant")
 	}
 	switch s.Type {
@@ -21641,9 +21708,21 @@ func (s *OutputContent) Decode(d *jx.Decoder) error {
 		return errors.Errorf("unexpected json type %q", typ)
 	}
 
-	var found bool
+	var seen [4]bool
+	var matchOutputTextContentOutputContent bool
+	var matchRefusalContentOutputContent bool
 	if err := d.Capture(func(d *jx.Decoder) error {
 		return d.ObjBytes(func(d *jx.Decoder, key []byte) error {
+			switch string(key) {
+			case "annotations":
+				seen[0] = true
+			case "refusal":
+				seen[3] = true
+			case "text":
+				seen[1] = true
+			case "type":
+				seen[2] = true
+			}
 			switch string(key) {
 			case "annotations":
 				// Type-based discrimination: check if field has expected JSON type
@@ -21651,39 +21730,21 @@ func (s *OutputContent) Decode(d *jx.Decoder) error {
 					// Field exists but has wrong type, not a match for this variant
 					return d.Skip()
 				}
-				match := OutputTextContentOutputContent
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
+				matchOutputTextContentOutputContent = true
 			case "refusal":
 				// Type-based discrimination: check if field has expected JSON type
 				if typ := d.Next(); typ != jx.String {
 					// Field exists but has wrong type, not a match for this variant
 					return d.Skip()
 				}
-				match := RefusalContentOutputContent
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
+				matchRefusalContentOutputContent = true
 			case "text":
 				// Type-based discrimination: check if field has expected JSON type
 				if typ := d.Next(); typ != jx.String {
 					// Field exists but has wrong type, not a match for this variant
 					return d.Skip()
 				}
-				match := OutputTextContentOutputContent
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
+				matchOutputTextContentOutputContent = true
 			case "type":
 				// Value-based discrimination: check enum value
 				if typ := d.Next(); typ != jx.String {
@@ -21695,21 +21756,9 @@ func (s *OutputContent) Decode(d *jx.Decoder) error {
 				}
 				switch string(value) {
 				case "output_text":
-					match := OutputTextContentOutputContent
-					if found && s.Type != match {
-						s.Type = ""
-						return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-					}
-					found = true
-					s.Type = match
+					matchOutputTextContentOutputContent = true
 				case "refusal":
-					match := RefusalContentOutputContent
-					if found && s.Type != match {
-						s.Type = ""
-						return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-					}
-					found = true
-					s.Type = match
+					matchRefusalContentOutputContent = true
 				default:
 					// Unknown enum value, ignore and continue
 				}
@@ -21720,7 +21769,30 @@ func (s *OutputContent) Decode(d *jx.Decoder) error {
 	}); err != nil {
 		return errors.Wrap(err, "capture")
 	}
-	if !found {
+	// A discriminating field only identifies a candidate. Check required keys
+	// after scanning the entire object so field order does not affect the result.
+	var match OutputContentType
+	if matchOutputTextContentOutputContent && seen[0] && seen[1] && seen[2] {
+		match = OutputTextContentOutputContent
+	}
+	if matchRefusalContentOutputContent && seen[3] && seen[2] {
+		if match != "" {
+			s.Type = ""
+			return errors.Errorf("multiple oneOf matches: (%v, %v)", match, RefusalContentOutputContent)
+		}
+		match = RefusalContentOutputContent
+	}
+	if match == "" {
+		// Let an incomplete candidate's decoder report the missing fields.
+		switch {
+		case matchOutputTextContentOutputContent:
+			match = OutputTextContentOutputContent
+		case matchRefusalContentOutputContent:
+			match = RefusalContentOutputContent
+		}
+	}
+	s.Type = match
+	if match == "" {
 		return errors.New("unable to detect sum type variant")
 	}
 	switch s.Type {
@@ -33637,9 +33709,20 @@ func (s *TextResponseFormatConfiguration) Decode(d *jx.Decoder) error {
 		return errors.Errorf("unexpected json type %q", typ)
 	}
 
-	var found bool
+	var seen [3]bool
+	var matchResponseFormatTextTextResponseFormatConfiguration bool
+	var matchTextResponseFormatJsonSchemaTextResponseFormatConfiguration bool
+	var matchResponseFormatJsonObjectTextResponseFormatConfiguration bool
 	if err := d.Capture(func(d *jx.Decoder) error {
 		return d.ObjBytes(func(d *jx.Decoder, key []byte) error {
+			switch string(key) {
+			case "name":
+				seen[1] = true
+			case "schema":
+				seen[2] = true
+			case "type":
+				seen[0] = true
+			}
 			switch string(key) {
 			case "description":
 				// Type-based discrimination: check if field has expected JSON type
@@ -33647,39 +33730,21 @@ func (s *TextResponseFormatConfiguration) Decode(d *jx.Decoder) error {
 					// Field exists but has wrong type, not a match for this variant
 					return d.Skip()
 				}
-				match := TextResponseFormatJsonSchemaTextResponseFormatConfiguration
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
+				matchTextResponseFormatJsonSchemaTextResponseFormatConfiguration = true
 			case "name":
 				// Type-based discrimination: check if field has expected JSON type
 				if typ := d.Next(); typ != jx.String {
 					// Field exists but has wrong type, not a match for this variant
 					return d.Skip()
 				}
-				match := TextResponseFormatJsonSchemaTextResponseFormatConfiguration
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
+				matchTextResponseFormatJsonSchemaTextResponseFormatConfiguration = true
 			case "schema":
 				// Type-based discrimination: check if field has expected JSON type
 				if typ := d.Next(); typ != jx.Object {
 					// Field exists but has wrong type, not a match for this variant
 					return d.Skip()
 				}
-				match := TextResponseFormatJsonSchemaTextResponseFormatConfiguration
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
+				matchTextResponseFormatJsonSchemaTextResponseFormatConfiguration = true
 			case "strict":
 				// Type-based discrimination: check if field has expected JSON type (nullable)
 				typ := d.Next()
@@ -33687,13 +33752,7 @@ func (s *TextResponseFormatConfiguration) Decode(d *jx.Decoder) error {
 					// Field exists but has wrong type, not a match for this variant
 					return d.Skip()
 				}
-				match := TextResponseFormatJsonSchemaTextResponseFormatConfiguration
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
+				matchTextResponseFormatJsonSchemaTextResponseFormatConfiguration = true
 			case "type":
 				// Value-based discrimination: check enum value
 				if typ := d.Next(); typ != jx.String {
@@ -33705,29 +33764,11 @@ func (s *TextResponseFormatConfiguration) Decode(d *jx.Decoder) error {
 				}
 				switch string(value) {
 				case "json_object":
-					match := ResponseFormatJsonObjectTextResponseFormatConfiguration
-					if found && s.Type != match {
-						s.Type = ""
-						return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-					}
-					found = true
-					s.Type = match
+					matchResponseFormatJsonObjectTextResponseFormatConfiguration = true
 				case "json_schema":
-					match := TextResponseFormatJsonSchemaTextResponseFormatConfiguration
-					if found && s.Type != match {
-						s.Type = ""
-						return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-					}
-					found = true
-					s.Type = match
+					matchTextResponseFormatJsonSchemaTextResponseFormatConfiguration = true
 				case "text":
-					match := ResponseFormatTextTextResponseFormatConfiguration
-					if found && s.Type != match {
-						s.Type = ""
-						return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-					}
-					found = true
-					s.Type = match
+					matchResponseFormatTextTextResponseFormatConfiguration = true
 				default:
 					// Unknown enum value, ignore and continue
 				}
@@ -33738,7 +33779,39 @@ func (s *TextResponseFormatConfiguration) Decode(d *jx.Decoder) error {
 	}); err != nil {
 		return errors.Wrap(err, "capture")
 	}
-	if !found {
+	// A discriminating field only identifies a candidate. Check required keys
+	// after scanning the entire object so field order does not affect the result.
+	var match TextResponseFormatConfigurationType
+	if matchResponseFormatTextTextResponseFormatConfiguration && seen[0] {
+		match = ResponseFormatTextTextResponseFormatConfiguration
+	}
+	if matchTextResponseFormatJsonSchemaTextResponseFormatConfiguration && seen[1] && seen[2] && seen[0] {
+		if match != "" {
+			s.Type = ""
+			return errors.Errorf("multiple oneOf matches: (%v, %v)", match, TextResponseFormatJsonSchemaTextResponseFormatConfiguration)
+		}
+		match = TextResponseFormatJsonSchemaTextResponseFormatConfiguration
+	}
+	if matchResponseFormatJsonObjectTextResponseFormatConfiguration && seen[0] {
+		if match != "" {
+			s.Type = ""
+			return errors.Errorf("multiple oneOf matches: (%v, %v)", match, ResponseFormatJsonObjectTextResponseFormatConfiguration)
+		}
+		match = ResponseFormatJsonObjectTextResponseFormatConfiguration
+	}
+	if match == "" {
+		// Let an incomplete candidate's decoder report the missing fields.
+		switch {
+		case matchResponseFormatTextTextResponseFormatConfiguration:
+			match = ResponseFormatTextTextResponseFormatConfiguration
+		case matchTextResponseFormatJsonSchemaTextResponseFormatConfiguration:
+			match = TextResponseFormatJsonSchemaTextResponseFormatConfiguration
+		case matchResponseFormatJsonObjectTextResponseFormatConfiguration:
+			match = ResponseFormatJsonObjectTextResponseFormatConfiguration
+		}
+	}
+	s.Type = match
+	if match == "" {
 		return errors.New("unable to detect sum type variant")
 	}
 	switch s.Type {

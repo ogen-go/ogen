@@ -44,9 +44,18 @@ func (s *ObjectEnum) Decode(d *jx.Decoder) error {
 		return errors.Errorf("unexpected json type %q", typ)
 	}
 
-	var found bool
+	var seen [2]bool
+	var matchObjectEnumFooObjectEnum bool
+	var matchObjectEnumBarObjectEnum bool
+	var matchObjectEnumBazObjectEnum bool
 	if err := d.Capture(func(d *jx.Decoder) error {
 		return d.ObjBytes(func(d *jx.Decoder, key []byte) error {
+			switch string(key) {
+			case "type":
+				seen[0] = true
+			case "value":
+				seen[1] = true
+			}
 			switch string(key) {
 			case "type":
 				// Value-based discrimination: check enum value
@@ -59,29 +68,11 @@ func (s *ObjectEnum) Decode(d *jx.Decoder) error {
 				}
 				switch string(value) {
 				case "bar":
-					match := ObjectEnumBarObjectEnum
-					if found && s.Type != match {
-						s.Type = ""
-						return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-					}
-					found = true
-					s.Type = match
+					matchObjectEnumBarObjectEnum = true
 				case "baz":
-					match := ObjectEnumBazObjectEnum
-					if found && s.Type != match {
-						s.Type = ""
-						return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-					}
-					found = true
-					s.Type = match
+					matchObjectEnumBazObjectEnum = true
 				case "foo":
-					match := ObjectEnumFooObjectEnum
-					if found && s.Type != match {
-						s.Type = ""
-						return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-					}
-					found = true
-					s.Type = match
+					matchObjectEnumFooObjectEnum = true
 				default:
 					// Unknown enum value, ignore and continue
 				}
@@ -92,7 +83,39 @@ func (s *ObjectEnum) Decode(d *jx.Decoder) error {
 	}); err != nil {
 		return errors.Wrap(err, "capture")
 	}
-	if !found {
+	// A discriminating field only identifies a candidate. Check required keys
+	// after scanning the entire object so field order does not affect the result.
+	var match ObjectEnumType
+	if matchObjectEnumFooObjectEnum && seen[0] && seen[1] {
+		match = ObjectEnumFooObjectEnum
+	}
+	if matchObjectEnumBarObjectEnum && seen[0] && seen[1] {
+		if match != "" {
+			s.Type = ""
+			return errors.Errorf("multiple oneOf matches: (%v, %v)", match, ObjectEnumBarObjectEnum)
+		}
+		match = ObjectEnumBarObjectEnum
+	}
+	if matchObjectEnumBazObjectEnum && seen[0] && seen[1] {
+		if match != "" {
+			s.Type = ""
+			return errors.Errorf("multiple oneOf matches: (%v, %v)", match, ObjectEnumBazObjectEnum)
+		}
+		match = ObjectEnumBazObjectEnum
+	}
+	if match == "" {
+		// Let an incomplete candidate's decoder report the missing fields.
+		switch {
+		case matchObjectEnumFooObjectEnum:
+			match = ObjectEnumFooObjectEnum
+		case matchObjectEnumBarObjectEnum:
+			match = ObjectEnumBarObjectEnum
+		case matchObjectEnumBazObjectEnum:
+			match = ObjectEnumBazObjectEnum
+		}
+	}
+	s.Type = match
+	if match == "" {
 		return errors.New("unable to detect sum type variant")
 	}
 	switch s.Type {

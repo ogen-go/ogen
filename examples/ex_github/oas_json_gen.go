@@ -21763,9 +21763,15 @@ func (s *ChecksCreateReqSum) Decode(d *jx.Decoder) error {
 		return errors.Errorf("unexpected json type %q", typ)
 	}
 
-	var found bool
+	var seen [1]bool
+	var matchChecksCreateReqSum0ChecksCreateReqSum bool
+	var matchChecksCreateReqSum1ChecksCreateReqSum bool
 	if err := d.Capture(func(d *jx.Decoder) error {
 		return d.ObjBytes(func(d *jx.Decoder, key []byte) error {
+			switch string(key) {
+			case "status":
+				seen[0] = true
+			}
 			switch string(key) {
 			case "status":
 				// Value-based discrimination: check enum value
@@ -21778,29 +21784,11 @@ func (s *ChecksCreateReqSum) Decode(d *jx.Decoder) error {
 				}
 				switch string(value) {
 				case "completed":
-					match := ChecksCreateReqSum0ChecksCreateReqSum
-					if found && s.Type != match {
-						s.Type = ""
-						return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-					}
-					found = true
-					s.Type = match
+					matchChecksCreateReqSum0ChecksCreateReqSum = true
 				case "in_progress":
-					match := ChecksCreateReqSum1ChecksCreateReqSum
-					if found && s.Type != match {
-						s.Type = ""
-						return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-					}
-					found = true
-					s.Type = match
+					matchChecksCreateReqSum1ChecksCreateReqSum = true
 				case "queued":
-					match := ChecksCreateReqSum1ChecksCreateReqSum
-					if found && s.Type != match {
-						s.Type = ""
-						return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-					}
-					found = true
-					s.Type = match
+					matchChecksCreateReqSum1ChecksCreateReqSum = true
 				default:
 					// Unknown enum value, ignore and continue
 				}
@@ -21811,7 +21799,28 @@ func (s *ChecksCreateReqSum) Decode(d *jx.Decoder) error {
 	}); err != nil {
 		return errors.Wrap(err, "capture")
 	}
-	if !found {
+	// A discriminating field only identifies a candidate. Check required keys
+	// after scanning the entire object so field order does not affect the result.
+	var match ChecksCreateReqSumType
+	if matchChecksCreateReqSum0ChecksCreateReqSum && seen[0] {
+		match = ChecksCreateReqSum0ChecksCreateReqSum
+	}
+	if matchChecksCreateReqSum1ChecksCreateReqSum {
+		if match != "" {
+			s.Type = ""
+			return errors.Errorf("multiple oneOf matches: (%v, %v)", match, ChecksCreateReqSum1ChecksCreateReqSum)
+		}
+		match = ChecksCreateReqSum1ChecksCreateReqSum
+	}
+	if match == "" {
+		// Let an incomplete candidate's decoder report the missing fields.
+		switch {
+		case matchChecksCreateReqSum0ChecksCreateReqSum:
+			match = ChecksCreateReqSum0ChecksCreateReqSum
+		}
+	}
+	s.Type = match
+	if match == "" {
 		return errors.New("unable to detect sum type variant")
 	}
 	switch s.Type {
@@ -176571,9 +176580,86 @@ func (s *UsersGetAuthenticatedOK) Decode(d *jx.Decoder) error {
 		return errors.Errorf("unexpected json type %q", typ)
 	}
 
-	var found bool
+	var seen [37]bool
+	var matchPrivateUserUsersGetAuthenticatedOK bool
 	if err := d.Capture(func(d *jx.Decoder) error {
 		return d.ObjBytes(func(d *jx.Decoder, key []byte) error {
+			switch string(key) {
+			case "avatar_url":
+				seen[3] = true
+			case "bio":
+				seen[24] = true
+			case "blog":
+				seen[20] = true
+			case "collaborators":
+				seen[35] = true
+			case "company":
+				seen[19] = true
+			case "created_at":
+				seen[29] = true
+			case "disk_usage":
+				seen[34] = true
+			case "email":
+				seen[22] = true
+			case "events_url":
+				seen[14] = true
+			case "followers":
+				seen[27] = true
+			case "followers_url":
+				seen[7] = true
+			case "following":
+				seen[28] = true
+			case "following_url":
+				seen[8] = true
+			case "gists_url":
+				seen[9] = true
+			case "gravatar_id":
+				seen[4] = true
+			case "hireable":
+				seen[23] = true
+			case "html_url":
+				seen[6] = true
+			case "id":
+				seen[1] = true
+			case "location":
+				seen[21] = true
+			case "login":
+				seen[0] = true
+			case "name":
+				seen[18] = true
+			case "node_id":
+				seen[2] = true
+			case "organizations_url":
+				seen[12] = true
+			case "owned_private_repos":
+				seen[33] = true
+			case "private_gists":
+				seen[31] = true
+			case "public_gists":
+				seen[26] = true
+			case "public_repos":
+				seen[25] = true
+			case "received_events_url":
+				seen[15] = true
+			case "repos_url":
+				seen[13] = true
+			case "site_admin":
+				seen[17] = true
+			case "starred_url":
+				seen[10] = true
+			case "subscriptions_url":
+				seen[11] = true
+			case "total_private_repos":
+				seen[32] = true
+			case "two_factor_authentication":
+				seen[36] = true
+			case "type":
+				seen[16] = true
+			case "updated_at":
+				seen[30] = true
+			case "url":
+				seen[5] = true
+			}
 			switch string(key) {
 			case "business_plus":
 				// Type-based discrimination: check if field has expected JSON type
@@ -176581,47 +176667,39 @@ func (s *UsersGetAuthenticatedOK) Decode(d *jx.Decoder) error {
 					// Field exists but has wrong type, not a match for this variant
 					return d.Skip()
 				}
-				match := PrivateUserUsersGetAuthenticatedOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
+				matchPrivateUserUsersGetAuthenticatedOK = true
 			case "ldap_dn":
 				// Type-based discrimination: check if field has expected JSON type
 				if typ := d.Next(); typ != jx.String {
 					// Field exists but has wrong type, not a match for this variant
 					return d.Skip()
 				}
-				match := PrivateUserUsersGetAuthenticatedOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
+				matchPrivateUserUsersGetAuthenticatedOK = true
 			case "two_factor_authentication":
 				// Type-based discrimination: check if field has expected JSON type
 				if typ := d.Next(); typ != jx.Bool {
 					// Field exists but has wrong type, not a match for this variant
 					return d.Skip()
 				}
-				match := PrivateUserUsersGetAuthenticatedOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
+				matchPrivateUserUsersGetAuthenticatedOK = true
 			}
 			return d.Skip()
 		})
 	}); err != nil {
 		return errors.Wrap(err, "capture")
 	}
-	if !found {
-		s.Type = PublicUserUsersGetAuthenticatedOK
+	// A discriminating field only identifies a candidate. Check required keys
+	// after scanning the entire object so field order does not affect the result.
+	var match UsersGetAuthenticatedOKType
+	if matchPrivateUserUsersGetAuthenticatedOK && seen[0] && seen[1] && seen[2] && seen[3] && seen[4] && seen[5] && seen[6] && seen[7] && seen[8] && seen[9] && seen[10] && seen[11] && seen[12] && seen[13] && seen[14] && seen[15] && seen[16] && seen[17] && seen[18] && seen[19] && seen[20] && seen[21] && seen[22] && seen[23] && seen[24] && seen[25] && seen[26] && seen[27] && seen[28] && seen[29] && seen[30] && seen[31] && seen[32] && seen[33] && seen[34] && seen[35] && seen[36] {
+		match = PrivateUserUsersGetAuthenticatedOK
+	}
+	if match == "" {
+		match = PublicUserUsersGetAuthenticatedOK
+	}
+	s.Type = match
+	if match == "" {
+		return errors.New("unable to detect sum type variant")
 	}
 	switch s.Type {
 	case PrivateUserUsersGetAuthenticatedOK:
@@ -176718,9 +176796,86 @@ func (s *UsersGetByUsernameOK) Decode(d *jx.Decoder) error {
 		return errors.Errorf("unexpected json type %q", typ)
 	}
 
-	var found bool
+	var seen [37]bool
+	var matchPrivateUserUsersGetByUsernameOK bool
 	if err := d.Capture(func(d *jx.Decoder) error {
 		return d.ObjBytes(func(d *jx.Decoder, key []byte) error {
+			switch string(key) {
+			case "avatar_url":
+				seen[3] = true
+			case "bio":
+				seen[24] = true
+			case "blog":
+				seen[20] = true
+			case "collaborators":
+				seen[35] = true
+			case "company":
+				seen[19] = true
+			case "created_at":
+				seen[29] = true
+			case "disk_usage":
+				seen[34] = true
+			case "email":
+				seen[22] = true
+			case "events_url":
+				seen[14] = true
+			case "followers":
+				seen[27] = true
+			case "followers_url":
+				seen[7] = true
+			case "following":
+				seen[28] = true
+			case "following_url":
+				seen[8] = true
+			case "gists_url":
+				seen[9] = true
+			case "gravatar_id":
+				seen[4] = true
+			case "hireable":
+				seen[23] = true
+			case "html_url":
+				seen[6] = true
+			case "id":
+				seen[1] = true
+			case "location":
+				seen[21] = true
+			case "login":
+				seen[0] = true
+			case "name":
+				seen[18] = true
+			case "node_id":
+				seen[2] = true
+			case "organizations_url":
+				seen[12] = true
+			case "owned_private_repos":
+				seen[33] = true
+			case "private_gists":
+				seen[31] = true
+			case "public_gists":
+				seen[26] = true
+			case "public_repos":
+				seen[25] = true
+			case "received_events_url":
+				seen[15] = true
+			case "repos_url":
+				seen[13] = true
+			case "site_admin":
+				seen[17] = true
+			case "starred_url":
+				seen[10] = true
+			case "subscriptions_url":
+				seen[11] = true
+			case "total_private_repos":
+				seen[32] = true
+			case "two_factor_authentication":
+				seen[36] = true
+			case "type":
+				seen[16] = true
+			case "updated_at":
+				seen[30] = true
+			case "url":
+				seen[5] = true
+			}
 			switch string(key) {
 			case "business_plus":
 				// Type-based discrimination: check if field has expected JSON type
@@ -176728,47 +176883,39 @@ func (s *UsersGetByUsernameOK) Decode(d *jx.Decoder) error {
 					// Field exists but has wrong type, not a match for this variant
 					return d.Skip()
 				}
-				match := PrivateUserUsersGetByUsernameOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
+				matchPrivateUserUsersGetByUsernameOK = true
 			case "ldap_dn":
 				// Type-based discrimination: check if field has expected JSON type
 				if typ := d.Next(); typ != jx.String {
 					// Field exists but has wrong type, not a match for this variant
 					return d.Skip()
 				}
-				match := PrivateUserUsersGetByUsernameOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
+				matchPrivateUserUsersGetByUsernameOK = true
 			case "two_factor_authentication":
 				// Type-based discrimination: check if field has expected JSON type
 				if typ := d.Next(); typ != jx.Bool {
 					// Field exists but has wrong type, not a match for this variant
 					return d.Skip()
 				}
-				match := PrivateUserUsersGetByUsernameOK
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
+				matchPrivateUserUsersGetByUsernameOK = true
 			}
 			return d.Skip()
 		})
 	}); err != nil {
 		return errors.Wrap(err, "capture")
 	}
-	if !found {
-		s.Type = PublicUserUsersGetByUsernameOK
+	// A discriminating field only identifies a candidate. Check required keys
+	// after scanning the entire object so field order does not affect the result.
+	var match UsersGetByUsernameOKType
+	if matchPrivateUserUsersGetByUsernameOK && seen[0] && seen[1] && seen[2] && seen[3] && seen[4] && seen[5] && seen[6] && seen[7] && seen[8] && seen[9] && seen[10] && seen[11] && seen[12] && seen[13] && seen[14] && seen[15] && seen[16] && seen[17] && seen[18] && seen[19] && seen[20] && seen[21] && seen[22] && seen[23] && seen[24] && seen[25] && seen[26] && seen[27] && seen[28] && seen[29] && seen[30] && seen[31] && seen[32] && seen[33] && seen[34] && seen[35] && seen[36] {
+		match = PrivateUserUsersGetByUsernameOK
+	}
+	if match == "" {
+		match = PublicUserUsersGetByUsernameOK
+	}
+	s.Type = match
+	if match == "" {
+		return errors.New("unable to detect sum type variant")
 	}
 	switch s.Type {
 	case PrivateUserUsersGetByUsernameOK:

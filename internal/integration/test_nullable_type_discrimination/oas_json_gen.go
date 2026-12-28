@@ -40,9 +40,15 @@ func (s *Data) Decode(d *jx.Decoder) error {
 		return errors.Errorf("unexpected json type %q", typ)
 	}
 
-	var found bool
+	var seen [1]bool
+	var matchStringDataData bool
+	var matchNumberDataData bool
 	if err := d.Capture(func(d *jx.Decoder) error {
 		return d.ObjBytes(func(d *jx.Decoder, key []byte) error {
+			switch string(key) {
+			case "name":
+				seen[0] = true
+			}
 			switch string(key) {
 			case "count":
 				// Type-based discrimination: check if field has expected JSON type (nullable)
@@ -51,13 +57,7 @@ func (s *Data) Decode(d *jx.Decoder) error {
 					// Field exists but has wrong type, not a match for this variant
 					return d.Skip()
 				}
-				match := NumberDataData
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
+				matchNumberDataData = true
 			case "metadata":
 				// Type-based discrimination: check if field has expected JSON type (nullable)
 				typ := d.Next()
@@ -65,20 +65,37 @@ func (s *Data) Decode(d *jx.Decoder) error {
 					// Field exists but has wrong type, not a match for this variant
 					return d.Skip()
 				}
-				match := StringDataData
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
+				matchStringDataData = true
 			}
 			return d.Skip()
 		})
 	}); err != nil {
 		return errors.Wrap(err, "capture")
 	}
-	if !found {
+	// A discriminating field only identifies a candidate. Check required keys
+	// after scanning the entire object so field order does not affect the result.
+	var match DataType
+	if matchStringDataData && seen[0] {
+		match = StringDataData
+	}
+	if matchNumberDataData && seen[0] {
+		if match != "" {
+			s.Type = ""
+			return errors.Errorf("multiple oneOf matches: (%v, %v)", match, NumberDataData)
+		}
+		match = NumberDataData
+	}
+	if match == "" {
+		// Let an incomplete candidate's decoder report the missing fields.
+		switch {
+		case matchStringDataData:
+			match = StringDataData
+		case matchNumberDataData:
+			match = NumberDataData
+		}
+	}
+	s.Type = match
+	if match == "" {
 		return errors.New("unable to detect sum type variant")
 	}
 	switch s.Type {

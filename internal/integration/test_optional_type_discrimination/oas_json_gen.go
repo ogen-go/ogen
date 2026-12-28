@@ -170,30 +170,24 @@ func (s *Config) Decode(d *jx.Decoder) error {
 		return errors.Errorf("unexpected json type %q", typ)
 	}
 
-	var found bool
+	var seen [1]bool
+	var matchServerConfigConfig bool
+	var matchClientConfigConfig bool
 	if err := d.Capture(func(d *jx.Decoder) error {
 		return d.ObjBytes(func(d *jx.Decoder, key []byte) error {
+			switch string(key) {
+			case "host":
+				seen[0] = true
+			}
 			switch string(key) {
 			case "port":
 				// Multiple variants have this field - use type checking to discriminate
 				typ := d.Next()
 				switch typ {
 				case jx.String:
-					match := ClientConfigConfig
-					if found && s.Type != match {
-						s.Type = ""
-						return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-					}
-					found = true
-					s.Type = match
+					matchClientConfigConfig = true
 				case jx.Number:
-					match := ServerConfigConfig
-					if found && s.Type != match {
-						s.Type = ""
-						return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-					}
-					found = true
-					s.Type = match
+					matchServerConfigConfig = true
 				default:
 					// Unknown type for this field
 					return d.Skip()
@@ -204,7 +198,30 @@ func (s *Config) Decode(d *jx.Decoder) error {
 	}); err != nil {
 		return errors.Wrap(err, "capture")
 	}
-	if !found {
+	// A discriminating field only identifies a candidate. Check required keys
+	// after scanning the entire object so field order does not affect the result.
+	var match ConfigType
+	if matchServerConfigConfig && seen[0] {
+		match = ServerConfigConfig
+	}
+	if matchClientConfigConfig && seen[0] {
+		if match != "" {
+			s.Type = ""
+			return errors.Errorf("multiple oneOf matches: (%v, %v)", match, ClientConfigConfig)
+		}
+		match = ClientConfigConfig
+	}
+	if match == "" {
+		// Let an incomplete candidate's decoder report the missing fields.
+		switch {
+		case matchServerConfigConfig:
+			match = ServerConfigConfig
+		case matchClientConfigConfig:
+			match = ClientConfigConfig
+		}
+	}
+	s.Type = match
+	if match == "" {
 		return errors.New("unable to detect sum type variant")
 	}
 	switch s.Type {
