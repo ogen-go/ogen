@@ -208,6 +208,7 @@ func TestMatchesContentType(t *testing.T) {
 			{"*/*", "application/json", true},
 			{"Application/JSON", "application/json", true},
 			{"text/html, application/xml;q=0.9", "application/json", false},
+			{"application/vnd.x;a=1;b=2", "application/vnd.x;b=2;a=1", true},
 		} {
 			var in http.AcceptHeader
 			require.NoError(t, in.UnmarshalText([]byte(tt.accept)))
