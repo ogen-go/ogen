@@ -1,6 +1,7 @@
 package http
 
 import (
+	"slices"
 	"strings"
 
 	"github.com/go-faster/errors"
@@ -52,8 +53,7 @@ func parseMediaRange(segment string) string {
 		return ""
 	}
 
-	var b strings.Builder
-	b.WriteString(typ)
+	var normalized []string
 	for param := range strings.SplitSeq(params, ";") {
 		param = strings.TrimSpace(param)
 		if param == "" {
@@ -65,12 +65,15 @@ func parseMediaRange(segment string) string {
 			// Weight separates media type parameters from accept extensions.
 			break
 		}
-		b.WriteByte(';')
-		b.WriteString(strings.ToLower(key))
-		b.WriteByte('=')
-		b.WriteString(strings.TrimSpace(value))
+		normalized = append(normalized, strings.ToLower(key)+"="+strings.TrimSpace(value))
 	}
-	return b.String()
+	// Media type parameters are unordered, so sort them to make
+	// equivalent media ranges compare equal.
+	slices.Sort(normalized)
+	if len(normalized) == 0 {
+		return typ
+	}
+	return typ + ";" + strings.Join(normalized, ";")
 }
 
 // MatchesContentType returns true if the given content type is
