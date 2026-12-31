@@ -83,6 +83,7 @@ package integration
 //go:generate go run ../../cmd/ogen -v --clean --target test_alias_array_defaults ../../_testdata/positive/alias_array_defaults.yml
 //go:generate go run ../../cmd/ogen -v --clean --target test_required_nullable_recursive ../../_testdata/positive/required_nullable_recursive.yml
 //go:generate go run ../../cmd/ogen -v --clean --target test_ref_overrides ../../_testdata/positive/ref_overrides.yml
+//go:generate go run ../../cmd/ogen -v --clean --target test_ref_nullable_sibling ../../_testdata/positive/ref_nullable_sibling.yml
 //go:generate go run ../../cmd/ogen -v --clean --target test_response_header ../../_testdata/positive/response_header.yaml
 //go:generate go run ../../cmd/ogen -v --clean --config _config/security_unsupported.yml --target test_security_unsupported ../../_testdata/positive/security_unsupported.yml
 //go:generate go run ../../cmd/ogen -v --clean --config _config/embed_struct_aliases.yml --target test_embed_struct_aliases ../../_testdata/positive/embed_struct_aliases.yml
