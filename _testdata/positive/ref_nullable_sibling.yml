@@ -1,0 +1,140 @@
+openapi: 3.0.3
+info:
+  title: Ref nullable sibling
+  description: |
+    Regression coverage for $ref with a nullable: true sibling.
+    See https://github.com/ogen-go/ogen/issues/1358.
+  version: 0.1.0
+paths:
+  /echo:
+    get:
+      operationId: echo
+      parameters:
+        - name: q
+          in: query
+          schema:
+            $ref: "#/components/schemas/ModelB"
+            nullable: true
+        - name: qPlain
+          in: query
+          schema:
+            $ref: "#/components/schemas/ModelB"
+        - name: X-Model
+          in: header
+          schema:
+            $ref: "#/components/schemas/ModelB"
+            nullable: true
+        - name: X-Model-Plain
+          in: header
+          schema:
+            $ref: "#/components/schemas/ModelB"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Payload"
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Payload"
+components:
+  schemas:
+    ModelB:
+      type: object
+      required: [id]
+      properties:
+        id:
+          type: integer
+    Arr:
+      type: array
+      items:
+        type: string
+    Bytes:
+      type: string
+      format: byte
+    Color:
+      type: string
+      enum: [red, green]
+    Node:
+      type: object
+      properties:
+        name:
+          type: string
+        next:
+          $ref: "#/components/schemas/Node"
+          nullable: true
+    Payload:
+      type: object
+      properties:
+        optionalNullable:
+          $ref: "#/components/schemas/ModelB"
+          nullable: true
+        requiredNullable:
+          $ref: "#/components/schemas/ModelB"
+          nullable: true
+        plain:
+          $ref: "#/components/schemas/ModelB"
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/ModelB"
+            nullable: true
+        itemsPlain:
+          type: array
+          items:
+            $ref: "#/components/schemas/ModelB"
+        extra:
+          type: object
+          additionalProperties:
+            $ref: "#/components/schemas/ModelB"
+            nullable: true
+        extraPlain:
+          type: object
+          additionalProperties:
+            $ref: "#/components/schemas/ModelB"
+        node:
+          $ref: "#/components/schemas/Node"
+        colorNullable:
+          $ref: "#/components/schemas/Color"
+          nullable: true
+        colorPlain:
+          $ref: "#/components/schemas/Color"
+        # Both declaration orders for a referenced array: boxing can mutate
+        # NilSemantic on the shared named type.
+        arrNullableFirst:
+          $ref: "#/components/schemas/Arr"
+          nullable: true
+        arrPlainAfter:
+          $ref: "#/components/schemas/Arr"
+        arrPlainFirst:
+          $ref: "#/components/schemas/Arr"
+        arrNullableLast:
+          $ref: "#/components/schemas/Arr"
+          nullable: true
+        arrRequiredNullableFirst:
+          $ref: "#/components/schemas/Arr"
+          nullable: true
+        arrRequiredPlainAfter:
+          $ref: "#/components/schemas/Arr"
+        bytesNullableFirst:
+          $ref: "#/components/schemas/Bytes"
+          nullable: true
+        bytesPlainAfter:
+          $ref: "#/components/schemas/Bytes"
+        bytesPlainFirst:
+          $ref: "#/components/schemas/Bytes"
+        bytesNullableLast:
+          $ref: "#/components/schemas/Bytes"
+          nullable: true
+        allOfNullable:
+          allOf:
+            - $ref: "#/components/schemas/ModelB"
+          nullable: true
+      required:
+        - requiredNullable
+        - arrRequiredNullableFirst
+        - arrRequiredPlainAfter

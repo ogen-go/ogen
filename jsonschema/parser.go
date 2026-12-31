@@ -97,6 +97,14 @@ func (p *Parser) parse1(schema *RawSchema, ctx *jsonpointer.ResolveCtx, hook fun
 		}
 	}
 
+	// $ref siblings are applied on a copy so the cached schema stays intact.
+	// RawSchema.Nullable is a bool: omitted and false are indistinguishable, so
+	// only a true sibling is applied and never assigned back to false.
+	if schema.Ref != "" && schema.Nullable {
+		makeShallowCopy()
+		s.Nullable = s.Nullable || schema.Nullable
+	}
+
 	if rd := schema.Discriminator; rd != nil {
 		makeShallowCopy()
 		d, err := p.parseDiscriminator(rd, ctx)

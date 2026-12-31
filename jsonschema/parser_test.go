@@ -307,6 +307,182 @@ func TestSchemaSideEffects(t *testing.T) {
 	require.Equal(t, expect, out)
 }
 
+func TestSchemaRefNullableSibling(t *testing.T) {
+	components := components{
+		"ModelB": {
+			Type: "object",
+			Properties: []RawProperty{
+				{
+					Name:   "id",
+					Schema: &RawSchema{Type: "integer"},
+				},
+			},
+			Required: []string{"id"},
+		},
+	}
+
+	parser := NewParser(Settings{
+		Resolver: components,
+	})
+
+	out, err := parser.Parse(&RawSchema{
+		Type: "object",
+		Properties: []RawProperty{
+			{
+				Name: "propA",
+				Schema: &RawSchema{
+					Ref:      "#/components/schemas/ModelB",
+					Nullable: true,
+				},
+			},
+			{
+				Name: "propB",
+				Schema: &RawSchema{
+					Ref: "#/components/schemas/ModelB",
+				},
+			},
+		},
+	}, testCtx())
+	require.NoError(t, err)
+
+	cached, ok := parser.refcache[jsonpointer.RefKey{Loc: "/root.json", Ptr: "#/components/schemas/ModelB"}]
+	require.True(t, ok)
+	require.False(t, cached.Nullable, "cached component must stay non-nullable")
+
+	propA := out.Properties[0].Schema
+	propB := out.Properties[1].Schema
+	require.True(t, propA.Nullable, "$ref with nullable: true sibling must be nullable")
+	require.False(t, propB.Nullable, "plain $ref to the same component must stay non-nullable")
+	require.NotSame(t, cached, propA, "nullable sibling must copy the cached schema")
+	require.Same(t, cached, propB, "plain $ref must reuse the cached schema")
+}
+
+func TestSchemaRefAlreadyNullableComponent(t *testing.T) {
+	components := components{
+		"NullableStr": {
+			Type:     "string",
+			Nullable: true,
+		},
+	}
+
+	parser := NewParser(Settings{
+		Resolver: components,
+	})
+
+	out, err := parser.Parse(&RawSchema{
+		Type: "object",
+		Properties: []RawProperty{
+			{
+				Name: "value",
+				Schema: &RawSchema{
+					Ref: "#/components/schemas/NullableStr",
+				},
+			},
+		},
+	}, testCtx())
+	require.NoError(t, err)
+
+	cached, ok := parser.refcache[jsonpointer.RefKey{Loc: "/root.json", Ptr: "#/components/schemas/NullableStr"}]
+	require.True(t, ok)
+	require.True(t, cached.Nullable)
+	require.True(t, out.Properties[0].Schema.Nullable, "plain $ref to a nullable component must stay nullable")
+	require.Same(t, cached, out.Properties[0].Schema)
+}
+
+func TestSchemaRefNullableSiblingDefault(t *testing.T) {
+	components := components{
+		"Str": {
+			Type: "string",
+		},
+	}
+
+	parser := NewParser(Settings{
+		Resolver: components,
+	})
+
+	out, err := parser.Parse(&RawSchema{
+		Type: "object",
+		Properties: []RawProperty{
+			{
+				Name: "first",
+				Schema: &RawSchema{
+					Ref:      "#/components/schemas/Str",
+					Nullable: true,
+					Default:  Default(`"hello"`),
+				},
+			},
+			{
+				Name: "second",
+				Schema: &RawSchema{
+					Ref: "#/components/schemas/Str",
+				},
+			},
+		},
+	}, testCtx())
+	require.NoError(t, err)
+
+	cached, ok := parser.refcache[jsonpointer.RefKey{Loc: "/root.json", Ptr: "#/components/schemas/Str"}]
+	require.True(t, ok)
+	require.False(t, cached.Nullable, "cached component must stay non-nullable")
+	require.False(t, cached.DefaultSet, "cached component must not inherit the sibling default")
+
+	first := out.Properties[0].Schema
+	require.NotSame(t, cached, first, "nullable+default siblings must share a single shallow copy")
+	require.True(t, first.Nullable)
+	require.True(t, first.DefaultSet)
+	require.Equal(t, "hello", first.Default)
+
+	second := out.Properties[1].Schema
+	require.Same(t, cached, second)
+	require.False(t, second.Nullable)
+	require.False(t, second.DefaultSet)
+}
+
+func TestSchemaRefNullableSiblingEnum(t *testing.T) {
+	components := components{
+		"Color": {
+			Type: "string",
+			Enum: Enum{[]byte(`"red"`), []byte(`"green"`)},
+		},
+	}
+
+	parser := NewParser(Settings{
+		Resolver: components,
+	})
+
+	out, err := parser.Parse(&RawSchema{
+		Type: "object",
+		Properties: []RawProperty{
+			{
+				Name: "nullableColor",
+				Schema: &RawSchema{
+					Ref:      "#/components/schemas/Color",
+					Nullable: true,
+				},
+			},
+			{
+				Name: "plainColor",
+				Schema: &RawSchema{
+					Ref: "#/components/schemas/Color",
+				},
+			},
+		},
+	}, testCtx())
+	require.NoError(t, err)
+
+	cached, ok := parser.refcache[jsonpointer.RefKey{Loc: "/root.json", Ptr: "#/components/schemas/Color"}]
+	require.True(t, ok)
+	require.False(t, cached.Nullable, "cached enum component must stay non-nullable")
+
+	nullableColor := out.Properties[0].Schema
+	plainColor := out.Properties[1].Schema
+	require.True(t, nullableColor.Nullable)
+	require.NotSame(t, cached, nullableColor)
+	require.Equal(t, cached.Enum, nullableColor.Enum)
+	require.False(t, plainColor.Nullable)
+	require.Same(t, cached, plainColor)
+}
+
 func TestSchemaReferencedArray(t *testing.T) {
 	components := components{
 		"Pets": {
