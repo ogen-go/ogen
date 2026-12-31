@@ -1,6 +1,7 @@
 package location
 
 import (
+	stderrors "errors"
 	"fmt"
 	"io"
 	"slices"
@@ -8,10 +9,19 @@ import (
 
 	"github.com/go-faster/errors"
 	"github.com/go-faster/yaml"
-	"go.uber.org/multierr"
 
 	"github.com/ogen-go/ogen/internal/xmaps"
 )
+
+func flatten(err error) []error {
+	if err == nil {
+		return nil
+	}
+	if u, ok := err.(interface{ Unwrap() []error }); ok {
+		return u.Unwrap()
+	}
+	return []error{err}
+}
 
 var _ interface {
 	errors.Wrapper
@@ -228,7 +238,7 @@ func (e *MultiError) prettyPrint(w io.Writer, opts PrintListingOptions) (handled
 		}
 
 		f := c.File
-		multierr.AppendInto(&writeErr, f.PrintHighlights(w, c.Msg, c.Highlights, opts))
+		writeErr = stderrors.Join(writeErr, f.PrintHighlights(w, c.Msg, c.Highlights, opts))
 		printed++
 	}
 
@@ -246,7 +256,7 @@ func printYAMLError(w io.Writer, err error, f File, opts PrintListingOptions) (h
 
 	if e, ok := errors.Into[*yaml.TypeError](err); ok {
 		printed := 0
-		for _, e := range multierr.Errors(e.Group) {
+		for _, e := range flatten(e.Group) {
 			if printed >= printLimit {
 				break
 			}
@@ -256,7 +266,7 @@ func printYAMLError(w io.Writer, err error, f File, opts PrintListingOptions) (h
 					Column: e.Node.Column,
 					Node:   e.Node,
 				}
-				multierr.AppendInto(&writeErr, f.PrintListing(w, e.Err.Error(), loc, opts))
+				writeErr = stderrors.Join(writeErr, f.PrintListing(w, e.Err.Error(), loc, opts))
 				printed++
 			}
 		}
